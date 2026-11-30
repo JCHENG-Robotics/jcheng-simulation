@@ -8,8 +8,17 @@ All notable changes to this project are documented here. Format based on
 
 ### Changed
 
-- The contract job uses Python 3.12, matching the Jazzy/Ubuntu 24.04 default
-  toolchain. The ROS build already ran on `ros:jazzy-ros-base`.
+- Adopted `jcheng-interfaces` v0.3.0 (2026-11-29): the pin moves to
+  `>=0.3,<0.4` with contract hash `sha256:8bc92d…`. The tagged v0.3.0 schema
+  still requires domain 42 and a lease, so the offline domain-43/`requires_lease:
+  false` deviation is unchanged and remains asserted by `tests/test_contract.py`.
+  No runtime change.
+- Documentation sync (2026-11-30): README, ROADMAP and ACCEPTANCE record the
+  v0.3.0 pin, the Jazzy image pin + Python 3.12 CI and the three-robot catalog
+  (86 passed, 2 skipped on current `main`). No code or evidence change.
+- CI pins `ros:jazzy-ros-base` by digest and the contract job uses Python 3.12,
+  matching the Jazzy/Ubuntu 24.04 default toolchain. The ROS build already ran
+  on `ros:jazzy-ros-base`.
 
 ### Added
 

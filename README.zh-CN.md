@@ -7,10 +7,11 @@ JCHENG 生态的离线仿真被控对象。它是一个**多机器人引擎**：
 确定性 mock 植物或 Gazebo Harmonic 植物。一切都限制在 ROS 域 43。不打开设备、不加入域
 0/41/42，也绝不向真实系统层发送运动命令。
 
-> 状态：**实验性**，截至 2026-11-26，v0.1.0，离线仿真部分验证。mock 与 Gazebo 后端已在
-> Jazzy/Harmonic 上通过离线运行，但这里没有任何硬件验证：几何是简化的临时模型，没有第二个
-> 夹爪手指、深度流或移动底盘。目录中已有两个机器人；新增设备只需一个目录加一份 profile ——
-> 见 [docs/MULTI_ROBOT.md](docs/MULTI_ROBOT.md)。
+> 状态：**实验性**，截至 2026-11-30，v0.1.0，pin `jcheng-interfaces` v0.3.0，
+> 离线仿真部分验证。mock 与 Gazebo 后端已在 Jazzy/Harmonic 上通过离线运行，CI 也已
+> 固定 Jazzy 镜像与 Python 3.12（2026-11-28），但这里没有任何硬件验证：几何是简化的
+> 临时模型，没有第二个夹爪手指、深度流或移动底盘。目录中已有三个机器人；新增设备只需
+> 一个目录加一份 profile —— 见 [docs/MULTI_ROBOT.md](docs/MULTI_ROBOT.md)。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
 ## 范围与边界
@@ -59,7 +60,7 @@ JCHENG 生态的离线仿真被控对象。它是一个**多机器人引擎**：
 
 ### 清单说明
 
-`capability-manifest.v1`（interfaces v0.1.0）把 `runtime.ros_domains` 钉死为
+`capability-manifest.v1`（interfaces v0.3.0）仍把 `runtime.ros_domains` 钉死为
 `[42]`，并要求 `safety.requires_lease: true`。本仓库是**离线植物**，因此有意声明
 `ros_domains: [43]`、`requires_lease: false`、`safety.class: offline`。该偏差由
 `tests/test_contract.py` 显式断言，并在 [ROADMAP.md](ROADMAP.md) 的 M3 中跟踪；
@@ -99,8 +100,9 @@ jcheng-simulation/
   `robot_state_publisher`、`xacro`。
 - **引擎构建/测试：** `ament_cmake_python`；`joint_state_publisher_gui` 与 `rviz2`
   仅用于 `display.launch.py gui:=true`。
-- **契约：** `jcheng-interfaces` `>=0.2,<0.3`，契约哈希
-  `sha256:afca22a4…c35b1c`。
+- **契约：** `jcheng-interfaces` `>=0.3,<0.4`，契约哈希
+  `sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358`
+  （2026-11-29 采纳）。域 43/offline 偏差不变，仍由 `tests/test_contract.py` 断言。
 - 不需要也不访问硬件。机器人上的 Humble 栈不被本仓库使用。
 
 ## 快速开始
@@ -217,9 +219,10 @@ bash scripts/check_repo_gate.sh
 
 | 声明 | 级别 | 结果 | 证据 |
 |---|---|---|---|
-| 契约、目录、边界与单元测试 | L0/L1 | 通过 | `tests/` |
-| 仓库 gate（两个目录 profile） | L0 | 通过 | `scripts/check_repo_gate.sh` |
-| 目录 URDF/SDF（两个机器人） | L0 | 通过 | [证据](evidence/20261126_multi_robot_engine/README.md) |
+| 契约、目录、边界与单元测试 | L0/L1 | 通过（86 通过、2 跳过，2026-11-30） | `tests/` |
+| 契约 pin `jcheng-interfaces` `>=0.3,<0.4` | L0 | 通过（2026-11-29） | `capability.yaml`；`tests/test_contract.py` |
+| 仓库 gate（全部目录 profile） | L0 | 通过（3 个机器人、4 个控制器 profile） | `scripts/check_repo_gate.sh` |
+| 目录 URDF/SDF（全部机器人） | L0 | 通过（armpi_ultra、gate2_arm、piper_x 外部资产） | [证据](evidence/20261126_multi_robot_engine/README.md) |
 | `armpi_ultra` mock 后端端到端 | L2 | 通过 | 同上 |
 | `armpi_ultra` Gazebo 后端与 JTC 轨迹 | L2 | 通过 | 同上 |
 | `gate2_arm` Gazebo 后端与 JTC 轨迹 | L2 | 通过 | 同上 |
