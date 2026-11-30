@@ -1,10 +1,14 @@
 # Acceptance report — jcheng-simulation
 
-> Status: **pass (offline simulation only)** as of 2026-11-26 for v0.1.0.
+> Status: **pass (offline simulation only)** as of 2026-11-30 for v0.1.0, pin
+> `jcheng-interfaces` v0.3.0. The last Gazebo/mock runs remain 2026-11-26; the
+> 2026-11-28 Jazzy image/Python 3.12 CI change and the 2026-11-29 contract pin
+> were not re-run as plant evidence here.
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: the capability contract, the domain-43 boundary, the no-hardware
-> boundary, the deterministic mock plant, the Gazebo Harmonic plant and one
-> simulated arm trajectory.
+> boundary, the deterministic mock plant, the Gazebo Harmonic plant, one
+> simulated arm trajectory, the migrated 2-DoF arm and the Piper X
+> external-asset profile.
 > **No hardware was accessed and no hardware motion was commanded.** L5 is not
 > applicable because this repository has no hardware path.
 
@@ -12,7 +16,8 @@
 
 | Gate | Command | Level | Result | Evidence |
 |---|---|---|---|---|
-| Contract, boundary and unit tests | `python3 -m pytest -q tests` | L0/L1 | pass (37 tests) | `tests/` |
+| Contract, boundary and unit tests | `python3 -m pytest -q tests` | L0/L1 | pass (86 passed, 2 skipped, 2026-11-30; 37 at the first snapshot) | `tests/` |
+| Contract pin (v0.3.0) | `pytest tests/test_contract.py` | L0 | pass | `capability.yaml`; `tests/test_contract.py` |
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | `scripts/check_repo_gate.sh` |
 | URDF expansion | `xacro …` | L0 | pass (447 lines) | [evidence](evidence/20261126_offline_validation/README.md) |
 | Robot and world SDF | `gz sdf -p …` | L0 | pass (589 / 159 lines) | same evidence |
@@ -28,7 +33,7 @@
 | Claim | Level | Evidence |
 |---|---|---|
 | The manifest declares `class: offline`, `hardware_access: none`, domain 43, no lease and a 500 ms mock command timeout | L0 | `capability.yaml`; `tests/test_contract.py` |
-| The contract hash matches `jcheng-interfaces` v0.1.0 | L0 | `tests/test_contract.py` |
+| The contract hash matches `jcheng-interfaces` v0.3.0, with the documented domain-43/lease deviation | L0 | `tests/test_contract.py`; `capability.yaml` |
 | The launch refuses any domain other than 43 | L0 | `tests/test_domain_isolation.py`; launch source |
 | No device path, serial/CAN/GPIO token, vendor topic, vendor mesh or model weight exists in the package | L0 | `tests/test_no_hardware.py`; gate |
 | The joint limits in YAML, URDF and controllers agree | L0 | `tests/test_limits_consistency.py` |
@@ -50,7 +55,8 @@
 | Mobile base, Nav2 and `/cmd_vel` | Not modeled in v0.1 | No base integration evidence |
 | Robot-bound Humble timing and Pi 5 load | Host is Jazzy/Harmonic | Real-time behavior remains unknown |
 | Controller-level joint-limit enforcement | `gz_ros2_control` logs that command limits are disabled | Gazebo commands are not clamped by the controller |
-| `capability-manifest.v1` compliance | Intentional domain/lease deviation | Automated admission using the v0.1 schema would reject the manifest |
+| `capability-manifest.v1` compliance | Intentional domain/lease deviation; the tagged v0.3.0 schema still requires domain 42 and a lease | Automated admission using the v0.3.0 schema would reject the manifest |
+| Jazzy image/Python 3.12 CI path | Pinned 2026-11-28; the plant evidence above was produced before it | CI-toolchain behavior of the plants is not re-run here |
 | SROS2 or a security boundary on domain 43 | Not implemented | Domain isolation is environment-based |
 
 ## 4. Limitations
@@ -62,7 +68,8 @@
 - Mock and Gazebo use different command interfaces; there is no unified
   scenario adapter yet.
 - The Gazebo path targets ROS 2 Jazzy + Gazebo Harmonic on the operator host;
-  the robot runs Humble. This is not a robot-bound validation.
+  the robot runs Humble. CI pins the Jazzy image and Python 3.12, but this is
+  not a robot-bound validation.
 - The model has one gripper finger; `l_joint` is a future milestone.
 - The camera mount and world dimensions are provisional.
 - The Gazebo run emitted a `libEGL` headless-rendering warning; sensor topics
@@ -73,7 +80,7 @@
 
 | Role | Name | Date |
 |---|---|---|
-| Operator | JerichoCheng | 2026-11-26 |
+| Operator | JerichoCheng | 2026-11-30 |
 | Reviewer | pending | — |
 
 ## 6. Machine-readable report

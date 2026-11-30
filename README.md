@@ -10,11 +10,13 @@ Everything is confined to ROS domain 43. Nothing opens a device, joins domains
 0/41/42, or sends a motion command to the real system layer.
 
 > Status: **Experimental**, partially verified (offline simulation) as of
-> 2026-11-26, v0.1.0. The mock and Gazebo backends pass offline runs on
-> Jazzy/Harmonic, but nothing here is hardware validation: the geometry is
-> primitive and provisional, and no model has a second gripper finger, a depth
-> stream or a mobile base. Two robots are in the catalog; adding a device is one
-> directory plus a profile — see [docs/MULTI_ROBOT.md](docs/MULTI_ROBOT.md).
+> 2026-11-30, v0.1.0, pin `jcheng-interfaces` v0.3.0. The mock and Gazebo
+> backends pass offline runs on Jazzy/Harmonic and CI pins the Jazzy image and
+> Python 3.12 (2026-11-28), but nothing here is hardware validation: the
+> geometry is primitive and provisional, and no model has a second gripper
+> finger, a depth stream or a mobile base. Three robots are in the catalog;
+> adding a device is one directory plus a profile — see
+> [docs/MULTI_ROBOT.md](docs/MULTI_ROBOT.md).
 > English canonical; the Chinese README is a translation.
 
 ## Scope and boundary
@@ -67,12 +69,12 @@ and asset rules are in [docs/MULTI_ROBOT.md](docs/MULTI_ROBOT.md).
 
 ### Manifest note
 
-`capability-manifest.v1` (interfaces v0.1.0) constrains `runtime.ros_domains`
-to `[42]` and requires `safety.requires_lease: true`. This repository is an
-**offline plant**, so it deliberately declares `ros_domains: [43]` and
-`requires_lease: false`, with `safety.class: offline`. The deviation is
-asserted by `tests/test_contract.py` and tracked as M3 in [ROADMAP.md](ROADMAP.md);
-it is not a silent schema violation.
+`capability-manifest.v1` (interfaces v0.3.0) still constrains
+`runtime.ros_domains` to `[42]` and requires `safety.requires_lease: true`.
+This repository is an **offline plant**, so it deliberately declares
+`ros_domains: [43]` and `requires_lease: false`, with `safety.class: offline`.
+The deviation is asserted by `tests/test_contract.py` and tracked as M3 in
+[ROADMAP.md](ROADMAP.md); it is not a silent schema violation.
 
 ## Repository layout
 
@@ -108,8 +110,10 @@ jcheng-simulation/
   `joint_trajectory_controller`, `robot_state_publisher`, `xacro`.
 - **Engine build/test:** `ament_cmake_python`; `joint_state_publisher_gui` and
   `rviz2` only for `display.launch.py gui:=true`.
-- **Contract:** `jcheng-interfaces` `>=0.2,<0.3`, contract hash
-  `sha256:afca22a4…c35b1c`.
+- **Contract:** `jcheng-interfaces` `>=0.3,<0.4`, contract hash
+  `sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358`
+  (adopted 2026-11-29). The domain-43/offline deviation is unchanged and still
+  asserted by `tests/test_contract.py`.
 - No hardware is required or accessed. The robot's Humble stack is not used by
   this repository.
 
@@ -235,9 +239,10 @@ when ROS 2 is sourced and skip otherwise.
 
 | Claim | Level | Result | Evidence |
 |---|---|---|---|
-| Contract, catalog, boundary and unit tests | L0/L1 | pass | `tests/` |
-| Repository gate (both catalog profiles) | L0 | pass | `scripts/check_repo_gate.sh` |
-| Catalog URDF/SDF (both robots) | L0 | pass | [evidence](evidence/20261126_multi_robot_engine/README.md) |
+| Contract, catalog, boundary and unit tests | L0/L1 | pass (86 passed, 2 skipped, 2026-11-30) | `tests/` |
+| Contract pin `jcheng-interfaces` `>=0.3,<0.4` | L0 | pass (2026-11-29) | `capability.yaml`; `tests/test_contract.py` |
+| Repository gate (all catalog profiles) | L0 | pass (3 robots, 4 controller profiles) | `scripts/check_repo_gate.sh` |
+| Catalog URDF/SDF (all robots) | L0 | pass (armpi_ultra, gate2_arm, piper_x external assets) | [evidence](evidence/20261126_multi_robot_engine/README.md) |
 | `armpi_ultra` mock backend end-to-end | L2 | pass | same evidence |
 | `armpi_ultra` Gazebo backend and JTC trajectory | L2 | pass | same evidence |
 | `gate2_arm` Gazebo backend and JTC trajectory | L2 | pass | same evidence |
