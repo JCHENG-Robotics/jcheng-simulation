@@ -28,6 +28,7 @@
 | `pyAgxArm` | Dependency of the PiPER X real-robot/DSRL path; not in git | LGPL-3.0 | Medium; review obligations if redistributed |
 | PiPER X MuJoCo scene assets (camera mounts, table, tray, box) | External asset root, not in git | Owner's | Low/medium; provenance review |
 | PiPER X v1.1 gripper mesh variant | `~/.local/share/jcheng/assets/piper_x/variants/5090-gripper-mesh-20261203/`, not in git | Owner's | Low; recorded in the asset library |
+| `agx_arm_sim`-derived MuJoCo code | In-tree under permission; upstream not fetched | Owner's permission (2026-12-03) | Resolved; record the permission terms |
 
 No model weights, vendor meshes or vendor source files are part of this
 repository.
@@ -44,16 +45,12 @@ assets are copied into this repository. Open obligations: the LGPL-3.0
 path; the scene assets' provenance is the owner's and should be recorded before
 any image redistribution.
 
-**Blocking provenance question.** `wyt/piper_kit/BASE_SNAPSHOT.txt` on the 5090
-records the `rjx/piper_x/{mujoco,agx_arm_urdf}` trees as a read-only copy of a
-"师兄版本" tree. This repository's own `scripts/fetch_piper_x_assets.sh`
-deliberately **does not** fetch `agx_arm_sim` because that upstream has no
-LICENSE file. If the MuJoCo code in
-`pipelines/piper_x_mujoco/{rjx,wyt}/mujoco` derives from `agx_arm_sim`, it cannot
-be redistributed without permission. Confirm the provenance (own rewrite vs
-derived) or obtain permission **before merging this branch or publishing a
-simulation image**. Until then this pipeline is a review-pending landing, not a
-released component.
+**Provenance (resolved 2026-12-03).** The owner confirms that the
+`rjx/wyt/mujoco` code derived from `agx_arm_sim` (which has no LICENSE file
+upstream) is used with permission. The permission terms are held with the
+project's licence records; the pipeline is cleared for this repository's pending
+licence review. `agx_arm_sim` itself is still not fetched into the asset bundle;
+the code stays in-tree under that permission.
 
 ## 3. Open questions
 

@@ -106,3 +106,11 @@ The MuJoCo scene assets and the v1.1 gripper mesh variant
 (`variants/5090-gripper-mesh-20261203/`) are in the external asset root
 (`scripts/install_piper_x_mujoco_assets.sh`), not in this repository. No model
 weights or recorded datasets are included.
+
+## PiPER X MuJoCo code provenance
+
+The MuJoCo code under `pipelines/piper_x_mujoco/{rjx,wyt}/mujoco` is derived
+from `agx_arm_sim` (the upstream repository has no LICENSE file) and is used
+with the owner's permission (recorded 2026-12-03). The upstream repository is
+not fetched into the asset bundle; the permission terms are held with the
+project's licence records.
