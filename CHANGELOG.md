@@ -6,6 +6,16 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+### Added
+
+- PiPER X MuJoCo replay / RL / DSRL pipeline under
+  `pipelines/piper_x_mujoco/` (the owner's `rjx` and `wyt` trees; code only —
+  the scene assets and the v1.1 gripper mesh variant stay in the external asset
+  root). The replay default is arms from `observation.state` and gripper from
+  `action`: 64/101 picked on 1124-100, versus 0/9 with raw actions. Assets are
+  materialised by `scripts/fetch_piper_x_assets.sh` and
+  `scripts/install_piper_x_mujoco_assets.sh`; no weights or datasets are added.
+
 ## [0.2.0] — 2026-12-03
 
 ### Changed

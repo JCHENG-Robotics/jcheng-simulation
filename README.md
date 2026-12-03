@@ -50,6 +50,13 @@ measurement. Mock and Gazebo results are never reported as hardware validation.
 ament prefix; without them it is catalogued and validated but refuses to
 launch. See [docs/robots/piper_x/](docs/robots/piper_x/README.md).
 
+The same arm has an **offline MuJoCo replay / RL / DSRL pipeline** at
+[`pipelines/piper_x_mujoco/`](pipelines/piper_x_mujoco/README.md). It is not
+the Gazebo plant: it consumes the recorded 1123-50/1124-100 LeRobot datasets,
+uses the same external asset root, and keeps the v1.1 mesh variant outside git.
+The replay default is arms from `observation.state` and gripper from `action`
+(64/101 picked on 1124-100; raw `action` is 0/9).
+
 Both `/sim` naming, the `jcheng-sim` Gazebo partition and domain 43 apply to
 every robot. Run **one plant at a time**: each claims `/sim/controller_manager`
 and its controller actions. The Gazebo backends publish `/sim/truth/source`;

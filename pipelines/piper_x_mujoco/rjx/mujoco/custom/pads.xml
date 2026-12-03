@@ -1,0 +1,32 @@
+<!--
+  手指接触片 (自定义爪 v1.1)
+
+  本文件由 scripts/build/build_scene.py 读取, 内容会被注入 gripper_link1 /
+  gripper_link2 两个 body, 并自动设置好优先级.
+
+  规则
+  1. 文件只有一个顶层元素 mujocoinclude
+  2. 只写 body 内的元素 (也就是 geom)
+  3. XML 注释里不能出现两个连续的连字符, 所以下面的分隔线用等号
+
+  == 自定义爪 v1.1 实测几何 (body 坐标系, 米) ==
+  垫片 (gripper_pad_v11.stl, 原 STL 54 x 20 x 3 mm)
+      x: -0.0270 .. +0.0270      宽 54 mm (爪宽 56 mm, 两侧各让 1 mm)
+      y: -0.0221 .. -0.0021      长 20 mm, 位于爪尖段 (爪尖 y=0)
+      z:  0.0000 .. +0.0030      厚 3 mm, z=0 是抓取面 (贴向另一片爪)
+  爪体 (gripper_link1/2.stl, 原 STL 56 x 75 x 25 mm)
+      x: -0.0280 .. +0.0280      宽 56 mm
+      y: -0.0765 .. -0.0015      长 75 mm, 安装端在 -y (接关节), 爪尖在 y=0
+      z:  0.0000 .. +0.0145      凸台已裁到抓取面 (实物里藏在滑块内)
+
+  == 碰撞体 ==
+  爪体网格与垫片网格都是 visual (contype=0), 真正参与碰撞的只有下面的 box.
+  垫片是平面, 所以用 2 片 box 沿宽度对半分, 取代原装的 8 片阶梯拟合.
+  摩擦/软度参数沿用原 pads.xml.
+-->
+<mujocoinclude>
+  <!-- 垫片左半: x -27 .. 0 mm -->
+  <geom type="box" size="0.0135 0.0100 0.0015" pos="-0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1"/>
+  <!-- 垫片右半: x 0 .. +27 mm -->
+  <geom type="box" size="0.0135 0.0100 0.0015" pos="+0.0135 -0.0121 0.0015" quat="1 0 0 0" friction="1 0.005 0.0005" condim="6" solref="0.01 1" priority="1" group="3" contype="1" conaffinity="1"/>
+</mujocoinclude>

@@ -1,0 +1,11 @@
+# Asset and build symlinks are created by scripts/install_piper_x_mujoco_assets.sh.
+rjx/mujoco/assets
+wyt/mujoco/assets
+rjx/agx_arm_urdf
+wyt/agx_arm_urdf
+rjx/mujoco/build
+wyt/mujoco/build
+rjx/mujoco/renders
+wyt/mujoco/renders
+__pycache__/
+*.pyc

@@ -1,0 +1,4 @@
+WARNING Wed Nov 18 09:22:49 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Wed Nov 18 09:22:52 2026: Nan, Inf or huge value in CTRL at ACTUATOR 0. The simulation is unstable. Time = 0.3500.
+
