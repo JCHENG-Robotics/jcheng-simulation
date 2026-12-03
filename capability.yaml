@@ -13,7 +13,7 @@
 # is tracked as M3 in ROADMAP.md; do not silently "fix" these values.
 schema_version: 1
 name: jcheng-simulation
-version: 0.1.0
+version: 0.2.0
 contract:
   interfaces: ">=0.3,<0.4"
   contract_hash: "sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358"

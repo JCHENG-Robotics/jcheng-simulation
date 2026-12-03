@@ -2,7 +2,7 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>jcheng_simulation_bringup</name>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
   <description>
     Deprecated compatibility entry point for the ArmPi Ultra plant. The
     implementation moved to jcheng_simulation_robots (robots/armpi_ultra).
