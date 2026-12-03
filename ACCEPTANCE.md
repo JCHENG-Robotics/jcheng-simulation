@@ -1,6 +1,7 @@
 # Acceptance report — jcheng-simulation
 
-> Status: **pass (offline simulation only)** as of 2026-11-30 for v0.1.0, pin
+> Status: **pass (offline simulation only)** as of 2026-11-30 for the v0.1.0
+> evidence set; v0.2.0 reuses it, pin
 > `jcheng-interfaces` v0.3.0. The last Gazebo/mock runs remain 2026-11-26; the
 > 2026-11-28 Jazzy image/Python 3.12 CI change and the 2026-11-29 contract pin
 > were not re-run as plant evidence here.

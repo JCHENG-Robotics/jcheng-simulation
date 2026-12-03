@@ -1,6 +1,6 @@
 # jcheng-simulation roadmap
 
-> Status: **v0.1.0** as of 2026-11-30, pin `jcheng-interfaces` v0.3.0. A
+> Status: **v0.2.0 release candidate** as of 2026-12-03, pin `jcheng-interfaces` v0.3.0. A
 > multi-robot catalog and a single plant engine run offline on Jazzy/Harmonic:
 > `armpi_ultra` and `gate2_arm` on both backends, and `piper_x` from an external
 > MIT description (mock verified, Gazebo partially verified). CI pins the Jazzy

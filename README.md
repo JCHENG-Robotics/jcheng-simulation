@@ -10,7 +10,7 @@ Everything is confined to ROS domain 43. Nothing opens a device, joins domains
 0/41/42, or sends a motion command to the real system layer.
 
 > Status: **Experimental**, partially verified (offline simulation) as of
-> 2026-11-30, v0.1.0, pin `jcheng-interfaces` v0.3.0. The mock and Gazebo
+> 2026-12-03, v0.2.0 release candidate, pin `jcheng-interfaces` v0.3.0. The mock and Gazebo
 > backends pass offline runs on Jazzy/Harmonic and CI pins the Jazzy image and
 > Python 3.12 (2026-11-28), but nothing here is hardware validation: the
 > geometry is primitive and provisional, and no model has a second gripper

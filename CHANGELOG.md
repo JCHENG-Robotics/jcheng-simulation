@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-03
+
 ### Changed
 
 - Adopted `jcheng-interfaces` v0.3.0 (2026-11-29): the pin moves to
