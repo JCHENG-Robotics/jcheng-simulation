@@ -46,6 +46,15 @@ limit of the sim, not the box macro geometry. Full record:
 The recorded v1.1 box is **128×86×42.93 mm, outer wall 8.5 mm, inner 2.3 mm,
 grid 16.8×16.8 mm** (12-cell plastic box).
 
+**Baseline scene note.** The 64/101 figure was measured with the analysis scene
+(128×86×44 mm box, 28.5 mm pad offset) exported as
+`phase1-piperx-absorb/verify-a1/replay_kit_bench_dz.patch` in the absorption
+workspace. The checked-in `wyt`/`rjx` scenes are the kit baseline
+(124×82×45 mm box, 25 mm pads). A 5090 smoke with the checked-in scene passed
+ep0 (picked+placed, 1/1), but the full-101 rate has **not** been re-measured
+with it; apply the analysis patch (or port the variant) before quoting 64/101
+in a reproducible run.
+
 ## Assets (not in git)
 
 The MuJoCo meshes, scene assets and URDF are materialised outside every git

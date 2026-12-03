@@ -28,6 +28,7 @@
 | `pyAgxArm` | Dependency of the PiPER X real-robot/DSRL path; not in git | LGPL-3.0 | Medium; review obligations if redistributed |
 | PiPER X MuJoCo scene assets (camera mounts, table, tray, box) | External asset root, not in git | Owner's | Low/medium; provenance review |
 | PiPER X v1.1 gripper mesh variant | `~/.local/share/jcheng/assets/piper_x/variants/5090-gripper-mesh-20261203/`, not in git | Owner's | Low; recorded in the asset library |
+| `agx_arm_sim`-derived MuJoCo code | In-tree under permission; upstream not fetched | Owner's permission (2026-12-03) | Resolved; record the permission terms |
 
 No model weights, vendor meshes or vendor source files are part of this
 repository.
@@ -43,6 +44,13 @@ assets are copied into this repository. Open obligations: the LGPL-3.0
 `pyAgxArm` dependency is not distributed here but is required by the real-robot
 path; the scene assets' provenance is the owner's and should be recorded before
 any image redistribution.
+
+**Provenance (resolved 2026-12-03).** The owner confirms that the
+`rjx/wyt/mujoco` code derived from `agx_arm_sim` (which has no LICENSE file
+upstream) is used with permission. The permission terms are held with the
+project's licence records; the pipeline is cleared for this repository's pending
+licence review. `agx_arm_sim` itself is still not fetched into the asset bundle;
+the code stays in-tree under that permission.
 
 ## 3. Open questions
 
