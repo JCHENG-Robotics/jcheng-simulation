@@ -44,6 +44,17 @@ assets are copied into this repository. Open obligations: the LGPL-3.0
 path; the scene assets' provenance is the owner's and should be recorded before
 any image redistribution.
 
+**Blocking provenance question.** `wyt/piper_kit/BASE_SNAPSHOT.txt` on the 5090
+records the `rjx/piper_x/{mujoco,agx_arm_urdf}` trees as a read-only copy of a
+"师兄版本" tree. This repository's own `scripts/fetch_piper_x_assets.sh`
+deliberately **does not** fetch `agx_arm_sim` because that upstream has no
+LICENSE file. If the MuJoCo code in
+`pipelines/piper_x_mujoco/{rjx,wyt}/mujoco` derives from `agx_arm_sim`, it cannot
+be redistributed without permission. Confirm the provenance (own rewrite vs
+derived) or obtain permission **before merging this branch or publishing a
+simulation image**. Until then this pipeline is a review-pending landing, not a
+released component.
+
 ## 3. Open questions
 
 - [ ] Confirm the ecosystem-wide license decision before v1.0.
