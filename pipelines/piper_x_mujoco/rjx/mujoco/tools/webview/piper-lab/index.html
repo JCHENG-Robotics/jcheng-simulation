@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PiPER Lab · MuJoCo 双臂实验</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="layout">
+    <section class="panel scene" aria-labelledby="scene-title">
+      <header class="panel-head">
+        <h2 id="scene-title">5090 实时画面</h2>
+        <div class="status" id="status" role="status" data-link="waiting"><i></i><span>正在连接…</span></div>
+      </header>
+      <div class="view">
+        <canvas id="stream" width="1280" height="800" role="img" aria-label="MuJoCo PiPER-X 双臂实时画面"></canvas>
+        <p class="view-note" id="stream-message">正在等待 MJPEG 视频流…</p>
+      </div>
+      <div class="bar">
+        <div class="cameras" id="cameras" aria-label="相机视角">
+          <button type="button" data-camera="main" data-write disabled>主相机</button>
+          <button type="button" data-camera="wrist_l" data-write disabled>左腕</button>
+          <button type="button" data-camera="wrist_r" data-write disabled>右腕</button>
+          <button type="button" data-camera="free" data-write disabled>自由视角</button>
+        </div>
+        <a class="button" id="snapshot" target="_blank" rel="noopener">打开快照</a>
+      </div>
+      <fieldset id="free" class="free" hidden disabled>
+        <legend>自由视角</legend>
+        <label>方位角 ° <input id="az" type="number" step="1"></label>
+        <label>俯仰角 ° <input id="el" type="number" min="-89" max="30" step="1"></label>
+        <label>距离 m <input id="dist" type="number" min=".3" max="6" step=".1"></label>
+        <button type="button" id="apply-free">应用</button>
+      </fieldset>
+      <dl class="readouts">
+        <div><dt>渲染帧率</dt><dd id="fps">—</dd></div>
+        <div><dt>仿真时间</dt><dd id="clock">—</dd></div>
+        <div><dt>左 TCP · 世界坐标 m</dt><dd id="tcp-l">—</dd></div>
+        <div><dt>右 TCP · 世界坐标 m</dt><dd id="tcp-r">—</dd></div>
+      </dl>
+    </section>
+
+    <aside class="panel controls" aria-labelledby="control-title">
+      <header class="panel-head">
+        <h2 id="control-title">双臂控制</h2>
+        <span id="run-state" class="caption">等待反馈</span>
+      </header>
+      <div class="controls-body">
+        <div class="buttons">
+          <button type="button" id="pause" data-write disabled>暂停</button>
+          <button type="button" id="reset" data-write disabled>重置场景</button>
+        </div>
+        <fieldset id="presets" disabled>
+          <legend>预设</legend>
+          <div class="buttons">
+            <button type="button" data-preset="home">回零</button>
+            <button type="button" data-preset="dataset_home">数据集初始位</button>
+            <button type="button" data-preset="open">张爪</button>
+            <button type="button" data-preset="close">闭爪</button>
+          </div>
+        </fieldset>
+        <div class="buttons arm-tabs" aria-label="选择要控制的机械臂">
+          <button type="button" data-arm="L" aria-pressed="true">左臂 L</button>
+          <button type="button" data-arm="R" aria-pressed="false">右臂 R</button>
+        </div>
+        <div class="column-labels"><span>关节</span><span>设定值</span><span>实际值</span></div>
+        <div id="arms"></div>
+        <p id="feedback" class="feedback" aria-live="polite">调整目标后，点「下发目标」执行。</p>
+      </div>
+    </aside>
+    <details class="panel logs"><summary>服务日志</summary><pre id="log">等待反馈</pre></details>
+  </main>
+</body>
+</html>

@@ -24,9 +24,25 @@
 | `joint_state_broadcaster`, `joint_trajectory_controller` | Controllers | Apache-2.0 / BSD-3-Clause | Low |
 | CycloneDDS | DDS (if enabled) | EPL-2.0 / EDL | Medium if distributed in an image |
 | Vendor ArmPi Ultra meshes and URDF | **Not in this repository** | Vendor | Loaded read-only from the vendor workspace when needed; primitive geometry is used otherwise |
+| `agx_arm_urdf` / `agx_arm_ros` / `piper_sdk` | Fetched to the external asset root, not in git | MIT | Low |
+| `pyAgxArm` | Dependency of the PiPER X real-robot/DSRL path; not in git | LGPL-3.0 | Medium; review obligations if redistributed |
+| PiPER X MuJoCo scene assets (camera mounts, table, tray, box) | External asset root, not in git | Owner's | Low/medium; provenance review |
+| PiPER X v1.1 gripper mesh variant | `~/.local/share/jcheng/assets/piper_x/variants/5090-gripper-mesh-20261203/`, not in git | Owner's | Low; recorded in the asset library |
 
 No model weights, vendor meshes or vendor source files are part of this
 repository.
+
+### 2a. PiPER X MuJoCo pipeline (2026-12-03)
+
+The code under `pipelines/piper_x_mujoco/` is the owner's working tree
+(`rjx`/`wyt`). The upstream geometry and SDK dependencies are materialised
+outside git by `scripts/fetch_piper_x_assets.sh`; the scene assets and the v1.1
+gripper mesh variant stay in the asset root by
+`scripts/install_piper_x_mujoco_assets.sh`. No weights, datasets or vendor
+assets are copied into this repository. Open obligations: the LGPL-3.0
+`pyAgxArm` dependency is not distributed here but is required by the real-robot
+path; the scene assets' provenance is the owner's and should be recorded before
+any image redistribution.
 
 ## 3. Open questions
 

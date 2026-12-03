@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="single_arm_box">
+  <compiler angle="radian" meshdir="../../agx_arm_urdf" autolimits="true" />
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10.0" jacobian="dense" />
+  <visual>
+    <global offwidth="1600" offheight="1000" fovy="45" />
+    <quality shadowsize="4096" offsamples="4" />
+    <headlight ambient="0.32 0.32 0.35" diffuse="0.5 0.5 0.5" specular="0.15 0.15 0.15" />
+    <map znear="0.01" zfar="20" haze="0.02" />
+  </visual>
+  <statistic center="0.65 0 0.480" extent="0.92" />
+  <asset>
+    <mesh name="flange" file="piper_x/meshes/flange.stl" />
+    <mesh name="gripper_base" file="agx_gripper/meshes/gripper_base.stl" />
+    <mesh name="gripper_link1" file="agx_gripper/meshes/gripper_link1.stl" />
+    <mesh name="gripper_link2" file="agx_gripper/meshes/gripper_link2.stl" />
+    <mesh name="base_link" file="piper_x/meshes/base_link.stl" />
+    <mesh name="link1" file="piper_x/meshes/link1.stl" />
+    <mesh name="link2" file="piper_x/meshes/link2.stl" />
+    <mesh name="link3" file="piper_x/meshes/link3.stl" />
+    <mesh name="link4" file="piper_x/meshes/link4.stl" />
+    <mesh name="link5" file="piper_x/meshes/link5.stl" />
+    <mesh name="link6" file="piper_x/meshes/link6.stl" />
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1="0.30 0.32 0.35" rgb2="0.22 0.24 0.27" />
+    <material name="grid" texture="grid" texrepeat="8 8" texuniform="true" reflectance="0.03" />
+    <material name="base_metal" rgba="0.055 0.055 0.060 1" specular="0.35" shininess="0.7" />
+    <material name="link_metal" rgba="0.045 0.045 0.050 1" specular="0.35" shininess="0.75" />
+    <material name="joint_metal" rgba="0.080 0.080 0.085 1" specular="0.35" shininess="0.8" />
+    <material name="finger_metal" rgba="0.120 0.120 0.130 1" specular="0.1" shininess="0.6" />
+    <material name="table_mat" rgba="0.620 0.620 0.640 1.000" specular="0.15" shininess="0.25" />
+    <material name="target_obj" rgba="0.880 0.420 0.450 1" specular="0.1" shininess="0.25" />
+    <mesh name="mount_pivot" file="../mujoco/assets/camera_mount/cam_pivot_v2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="mount_plate" file="../mujoco/assets/camera_mount/cam_plate_v2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="tabletop_skin" vertex="0.0 -0.88 0.3806  1.3 -0.88 0.3806  1.3 0.43 0.3806  0.0 0.43 0.3806" face="0 1 2  0 2 3" inertia="shell" />
+    <material name="mat_box" rgba="0.90 0.86 0.52 1" specular="0.04" shininess="0.05" />
+    <material name="mat_red_line" rgba="0.85 0.12 0.10 1" specular="0.05" shininess="0.1" />
+    <mesh name="finger_pad" file="agx_gripper/meshes/gripper_pad_v11.stl" />
+    <material name="pad_rubber" rgba="0.10 0.10 0.11 1" specular="0.10" shininess="0.3" />
+    <mesh name="plate_kongban" file="../mujoco/assets/plate/kongban_plate.stl" scale="0.001 0.001 0.001" />
+    <material name="mat_mount_plate" rgba="0.06 0.06 0.07 1" specular="0.25" shininess="0.35" />
+  </asset>
+  <include file="../parts/robot_left.xml" />
+  <include file="../parts/robot_right.xml" />
+  <include file="../parts/table.xml" />
+  <include file="../parts/main_cam.xml" />
+  <worldbody>
+    <light name="key" directional="true" pos="0.6 -0.9 1.6" dir="-0.5 0.7 -1" diffuse="0.75 0.74 0.7" specular="0.3 0.3 0.3" castshadow="true" />
+    <light name="fill" directional="true" pos="-0.8 0.6 1.2" dir="0.6 -0.5 -0.9" diffuse="0.35 0.37 0.42" specular="0.1 0.1 0.1" castshadow="false" />
+    <geom name="floor" type="plane" size="2.5 2.5 0.02" pos="0 0 0" material="grid" condim="3" friction="1.0 0.02 0.001" />
+    <body name="robot_plate" pos="0.0585 0.0 0.3800">
+      <geom name="robot_plate_geom" type="box" size="0.0500 0.0500 0.0055" pos="0 0 0.0055" rgba="0.450 0.450 0.480 1.000" />
+    </body>
+    <body name="robot_plate_R" pos="1.2415 0.0 0.3800">
+      <geom name="robot_plate_R_geom" type="box" size="0.0500 0.0500 0.0055" pos="0 0 0.0055" rgba="0.450 0.450 0.480 1.000" />
+    </body>
+    <body name="target" pos="1.0 -0.16 0.4045">
+      <freejoint name="target_free" />
+      <geom name="target_geom" type="box" size="0.0620 0.0410 0.0225" mass="0.05" material="mat_box" friction="1.0 0.02 0.001" condim="3" />
+    </body>
+    <body name="kongban_plate" quat="1 0 0 0" pos="0.9260 0.1480 0.3823">
+      <geom name="kongban_plate_geom" type="mesh" mesh="plate_kongban" material="mat_mount_plate" contype="1" conaffinity="1" friction="1.0 0.02 0.001" condim="3" />
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="base_link" body2="link1" />
+    <exclude body1="base_link_R" body2="link1_R" />
+  </contact>
+</mujoco>

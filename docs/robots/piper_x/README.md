@@ -16,7 +16,7 @@ The ecosystem has no robot-description/asset layer, and the only mesh precedent
 is the frozen `jcheng-manipulation` description package, which must not be
 reused.
 
-Piper X therefore enters the ecosystem as four text-only pieces:
+Piper X therefore enters the ecosystem as five text-only pieces:
 
 1. a pinned source manifest ([`SOURCES.yaml`](SOURCES.yaml));
 2. a checked-in joint table ([`joint_map.yaml`](joint_map.yaml));
@@ -25,7 +25,12 @@ Piper X therefore enters the ecosystem as four text-only pieces:
 4. a catalog profile
    ([`robots/piper_x/robot.yaml`](../../../ros2_ws/src/jcheng_simulation_robots/robots/piper_x/robot.yaml))
    plus an in-tree Gazebo wrapper that includes the external URDF and adds the
-   `ros2_control` block.
+   `ros2_control` block;
+5. an offline **MuJoCo replay / RL / DSRL pipeline**
+   ([`pipelines/piper_x_mujoco/`](../../../pipelines/piper_x_mujoco/README.md)),
+   sharing the same external asset root and adding the v1.1 mesh variant
+   (`variants/5090-gripper-mesh-20261203/`). It is not loaded by
+   `sim.launch.py` and is not a motion source.
 
 The mesh binaries live in `~/.local/share/jcheng/assets/piper_x/` (override with
 `JCHENG_ASSET_ROOT`), not in this repository.

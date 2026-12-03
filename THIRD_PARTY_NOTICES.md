@@ -88,3 +88,21 @@ license.
 
 If an attribution is wrong, open an issue with the path and the applicable
 license.
+
+## PiPER X MuJoCo pipeline (2026-12-03)
+
+`pipelines/piper_x_mujoco/` contains the owner's MuJoCo replay/RL/DSRL code. The
+upstream dependencies are materialised outside git by
+`scripts/fetch_piper_x_assets.sh` (pinned in
+`docs/robots/piper_x/SOURCES.yaml`):
+
+- `agilexrobotics/agx_arm_urdf` @ `680fa925` — MIT
+- `agilexrobotics/agx_arm_ros` @ `747d0722` — MIT
+- `agilexrobotics/piper_sdk` @ `b847e539` — MIT
+- `agilexrobotics/pyAgxArm` @ `d90e234b` — LGPL-3.0 (dependency; not copied into
+  this repository)
+
+The MuJoCo scene assets and the v1.1 gripper mesh variant
+(`variants/5090-gripper-mesh-20261203/`) are in the external asset root
+(`scripts/install_piper_x_mujoco_assets.sh`), not in this repository. No model
+weights or recorded datasets are included.

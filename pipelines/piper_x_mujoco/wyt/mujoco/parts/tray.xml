@@ -1,0 +1,39 @@
+<mujocoinclude>
+  <asset>
+    <mesh name="tray_mesh" file="../mujoco/assets/tray/kongban_plate.stl" scale="0.001 0.001 0.001" />
+    <material name="tray_black" rgba="0.06 0.06 0.07 1" specular="0.25" shininess="0.35" />
+  </asset>
+  <worldbody>
+    <!-- Native STL y is the long side. Rotate -90 degrees about world z. -->
+    <body name="tray" pos="0.921 0.080 0.380" quat="0.707106781186548 0 0 -0.707106781186548">
+      <geom name="tray_visual" type="mesh" mesh="tray_mesh" material="tray_black" contype="0" conaffinity="0" />
+      <!-- Site is the inner-wall rectangle at the floor; not a collision geom. -->
+      <site name="tray_placement_zone" type="box" pos="0.0465 0.0675 0.004"
+            size="0.0435 0.0645 0.0005" rgba="0 0 0 0" />
+      <!-- Flat 4 mm floor, approximating the rounded side cutouts with three boxes. -->
+      <geom name="tray_floor_mid" type="box" size="0.0365 0.0475 0.002" pos="0.0465 0.0675 0.002"
+            rgba="0 0 0 0" group="3" friction="1.0 0.02 0.001" condim="3" />
+      <geom name="tray_floor_end_lo" type="box" size="0.0465 0.01 0.002" pos="0.0465 0.01 0.002"
+            rgba="0 0 0 0" group="3" friction="1.0 0.02 0.001" condim="3" />
+      <geom name="tray_floor_end_hi" type="box" size="0.0465 0.01 0.002" pos="0.0465 0.125 0.002"
+            rgba="0 0 0 0" group="3" friction="1.0 0.02 0.001" condim="3" />
+      <!-- Four L-shaped corners, two nonoverlapping box legs each. -->
+      <geom name="tray_corner_lo_lo_along_x" type="box" size="0.01 0.0015 0.0025" pos="0.01 0.0015 0.0065"
+            rgba="0 0 0 0" group="3" friction="1.0 0.02 0.001" condim="3" />
+      <geom name="tray_corner_lo_lo_along_y" type="box" size="0.0015 0.0085 0.0025" pos="0.0015 0.0115 0.0065"
+            rgba="0 0 0 0" group="3" friction="1.0 0.02 0.001" condim="3" />
+      <geom name="tray_corner_lo_hi_along_x" type="box" size="0.01 0.0015 0.0025" pos="0.01 0.1335 0.0065"
+            rgba="0 0 0 0" group="3" friction="1.0 0.02 0.001" condim="3" />
+      <geom name="tray_corner_lo_hi_along_y" type="box" size="0.0015 0.0085 0.0025" pos="0.0015 0.1235 0.0065"
+            rgba="0 0 0 0" group="3" friction="1.0 0.02 0.001" condim="3" />
+      <geom name="tray_corner_hi_lo_along_x" type="box" size="0.01 0.0015 0.0025" pos="0.083 0.0015 0.0065"
+            rgba="0 0 0 0" group="3" friction="1.0 0.02 0.001" condim="3" />
+      <geom name="tray_corner_hi_lo_along_y" type="box" size="0.0015 0.0085 0.0025" pos="0.0915 0.0115 0.0065"
+            rgba="0 0 0 0" group="3" friction="1.0 0.02 0.001" condim="3" />
+      <geom name="tray_corner_hi_hi_along_x" type="box" size="0.01 0.0015 0.0025" pos="0.083 0.1335 0.0065"
+            rgba="0 0 0 0" group="3" friction="1.0 0.02 0.001" condim="3" />
+      <geom name="tray_corner_hi_hi_along_y" type="box" size="0.0015 0.0085 0.0025" pos="0.0915 0.1235 0.0065"
+            rgba="0 0 0 0" group="3" friction="1.0 0.02 0.001" condim="3" />
+    </body>
+  </worldbody>
+</mujocoinclude>
