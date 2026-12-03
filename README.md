@@ -16,7 +16,12 @@ Everything is confined to ROS domain 43. Nothing opens a device, joins domains
 > geometry is primitive and provisional, and no model has a second gripper
 > finger, a depth stream or a mobile base. Three robots are in the catalog;
 > adding a device is one directory plus a profile — see
-> [docs/MULTI_ROBOT.md](docs/MULTI_ROBOT.md).
+> [docs/MULTI_ROBOT.md](docs/MULTI_ROBOT.md). The absorbed **PiPER X MuJoCo
+> replay / RL / DSRL pipeline** is offline: replay on 1124-100 reports 64/101
+> picked and 68/101 placed with the checked-in baseline scene, and that full-101
+> figure was measured on the analysis scene (128×86×44, 28.5 mm pads), not the
+> checked-in 124×82×45 / 25 mm baseline; the ep0 smoke on the checked-in scene
+> passed 1/1 but is not a full re-measurement.
 > English canonical; the Chinese README is a translation.
 
 ## Scope and boundary
@@ -55,7 +60,10 @@ The same arm has an **offline MuJoCo replay / RL / DSRL pipeline** at
 the Gazebo plant: it consumes the recorded 1123-50/1124-100 LeRobot datasets,
 uses the same external asset root, and keeps the v1.1 mesh variant outside git.
 The replay default is arms from `observation.state` and gripper from `action`
-(64/101 picked on 1124-100; raw `action` is 0/9).
+(64/101 picked on 1124-100; raw `action` is 0/9). The source trees are the
+owner's 5090 `rjx/`/`wyt/` work; the `rjx`/`wyt` MuJoCo asset provenance
+records a read-only copy of a colleague tree, and `agx_arm_sim` is excluded
+because it has no LICENSE — confirm or obtain permission before publication.
 
 Both `/sim` naming, the `jcheng-sim` Gazebo partition and domain 43 apply to
 every robot. Run **one plant at a time**: each claims `/sim/controller_manager`
@@ -246,8 +254,10 @@ when ROS 2 is sourced and skip otherwise.
 
 | Claim | Level | Result | Evidence |
 |---|---|---|---|
-| Contract, catalog, boundary and unit tests | L0/L1 | pass (86 passed, 2 skipped, 2026-11-30) | `tests/` |
+| Contract, catalog, boundary and unit tests | L0/L1 | pass (95 passed, 7 skipped in the gate environment, 2026-12-03; 86 passed + 2 skipped with `pytest` without ROS sourced) | `tests/` |
 | Contract pin `jcheng-interfaces` `>=0.3,<0.4` | L0 | pass (2026-11-29) | `capability.yaml`; `tests/test_contract.py` |
+| PiPER X MuJoCo replay semantics (state arms + action gripper) | L1 | pass, offline — 64/101 picked / 68/101 placed on 1124-100 (analysis scene); raw `action` 0/9 | `pipelines/piper_x_mujoco/`; `references/manipulation/piper-v11-replay.md` (research) |
+| PiPER X MuJoCo baseline-scene caveat | Unverified for full-101 | ep0 smoke 1/1 on the checked-in 124×82×45 / 25 mm scene; full rate not re-measured | `pipelines/piper_x_mujoco/README.md` |
 | Repository gate (all catalog profiles) | L0 | pass (3 robots, 4 controller profiles) | `scripts/check_repo_gate.sh` |
 | Catalog URDF/SDF (all robots) | L0 | pass (armpi_ultra, gate2_arm, piper_x external assets) | [evidence](evidence/20261126_multi_robot_engine/README.md) |
 | `armpi_ultra` mock backend end-to-end | L2 | pass | same evidence |

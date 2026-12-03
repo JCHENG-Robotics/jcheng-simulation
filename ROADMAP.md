@@ -4,8 +4,11 @@
 > multi-robot catalog and a single plant engine run offline on Jazzy/Harmonic:
 > `armpi_ultra` and `gate2_arm` on both backends, and `piper_x` from an external
 > MIT description (mock verified, Gazebo partially verified). CI pins the Jazzy
-> image and Python 3.12 (2026-11-28). The mobile base, the second gripper
-> finger, the external camera model and the contract revision are not started.
+> image and Python 3.12 (2026-11-28). The absorbed PiPER X MuJoCo replay / RL /
+> DSRL pipeline runs offline (64/101 picked / 68/101 placed on 1124-100 with the
+> analysis scene; the checked-in baseline full-101 rate is not re-measured). The
+> mobile base, the second gripper finger, the external camera model and the
+> contract revision are not started.
 
 ## Current state
 
@@ -18,6 +21,9 @@
 | `armpi_ultra` Gazebo plant, lidar, camera, gripper | Complete, offline (2026-11-26) | same evidence |
 | `gate2_arm` Gazebo plant and controller profiles | Complete, offline (2026-11-26) | same evidence |
 | `piper_x` profile from the external MIT description | Partially verified (2026-11-26) | `docs/robots/piper_x/`; evidence §12 |
+| PiPER X MuJoCo replay / RL / DSRL pipeline (`rjx`, `wyt`, `dsrl_real`, `rl_grasp`) | Complete, offline (2026-12-03): replay default arms from `observation.state`, gripper from `action`; assets outside git | `pipelines/piper_x_mujoco/`; `pipelines/piper_x_mujoco/README.md` |
+| PiPER X MuJoCo baseline-scene full-101 rate | Unverified (2026-12-03): 64/101 used the analysis scene; checked-in 124×82×45 scene only ep0 1/1 | `pipelines/piper_x_mujoco/README.md` |
+| PiPER X MuJoCo upstream asset provenance | Open (2026-12-03): `rjx`/`wyt` MuJoCo copy of a colleague tree; `agx_arm_sim` excluded (no LICENSE); permission to confirm | `pipelines/piper_x_mujoco/README.md` |
 | External-asset profiles (`requires_env`, `asset_prefix`) | Complete (2026-11-26) | engine tests; piper_x |
 | Fail-closed startup chain (every Gazebo plant) | Complete, offline (2026-11-26) | same evidence |
 | Compatibility entry points (`sim.launch.py`, `gazebo.launch.py`) | Deprecated but working (2026-11-26) | `ros2_ws/src/jcheng_simulation_{bringup,arm}/launch/` |
