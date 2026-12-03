@@ -9,3 +9,5 @@ rjx/mujoco/renders
 wyt/mujoco/renders
 __pycache__/
 *.pyc
+
+MUJOCO_LOG.TXT
