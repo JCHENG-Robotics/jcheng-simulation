@@ -7,11 +7,16 @@ JCHENG 生态的离线仿真被控对象。它是一个**多机器人引擎**：
 确定性 mock 植物或 Gazebo Harmonic 植物。一切都限制在 ROS 域 43。不打开设备、不加入域
 0/41/42，也绝不向真实系统层发送运动命令。
 
-> 状态：**实验性**，截至 2026-11-30，v0.1.0，pin `jcheng-interfaces` v0.3.0，
-> 离线仿真部分验证。mock 与 Gazebo 后端已在 Jazzy/Harmonic 上通过离线运行，CI 也已
-> 固定 Jazzy 镜像与 Python 3.12（2026-11-28），但这里没有任何硬件验证：几何是简化的
-> 临时模型，没有第二个夹爪手指、深度流或移动底盘。目录中已有三个机器人；新增设备只需
-> 一个目录加一份 profile —— 见 [docs/MULTI_ROBOT.md](docs/MULTI_ROBOT.md)。
+> 状态：**实验性**，截至 2026-12-03，v0.2.0 release candidate，pin
+> `jcheng-interfaces` v0.3.0，离线仿真部分验证。mock 与 Gazebo 后端已在
+> Jazzy/Harmonic 上通过离线运行，CI 也已固定 Jazzy 镜像与 Python 3.12
+> （2026-11-28），但这里没有任何硬件验证：几何是简化的临时模型，没有第二个夹爪
+> 手指、深度流或移动底盘。目录中已有三个机器人；新增设备只需一个目录加一份
+> profile —— 见 [docs/MULTI_ROBOT.md](docs/MULTI_ROBOT.md)。已吸收的 **PiPER X
+> MuJoCo replay / RL / DSRL** 流水线为离线能力：1124-100 上默认回放报告
+> 64/101 抓取、68/101 放置，但该全 101 结果使用分析场景（128×86×44、28.5 mm
+> 垫片），并非仓库内 124×82×45 / 25 mm 基线场景；基线场景仅有 ep0 1/1 烟测，
+> 未重新测量全量。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
 ## 范围与边界
@@ -219,8 +224,10 @@ bash scripts/check_repo_gate.sh
 
 | 声明 | 级别 | 结果 | 证据 |
 |---|---|---|---|
-| 契约、目录、边界与单元测试 | L0/L1 | 通过（86 通过、2 跳过，2026-11-30） | `tests/` |
+| 契约、目录、边界与单元测试 | L0/L1 | 通过（gate 环境 95 通过、7 跳过，2026-12-03；未 source ROS 时 86 通过 + 2 跳过） | `tests/` |
 | 契约 pin `jcheng-interfaces` `>=0.3,<0.4` | L0 | 通过（2026-11-29） | `capability.yaml`；`tests/test_contract.py` |
+| PiPER X MuJoCo replay/RL/DSRL 流水线 | L1 | 通过（离线）：1124-100 上 64/101 抓取、68/101 放置（分析场景）；原始 `action` 0/9 | `pipelines/piper_x_mujoco/` |
+| PiPER X MuJoCo 基线场景全 101 | L1 | 未重测：仓库内 124×82×45 场景仅 ep0 1/1 烟测 | `pipelines/piper_x_mujoco/README.md` |
 | 仓库 gate（全部目录 profile） | L0 | 通过（3 个机器人、4 个控制器 profile） | `scripts/check_repo_gate.sh` |
 | 目录 URDF/SDF（全部机器人） | L0 | 通过（armpi_ultra、gate2_arm、piper_x 外部资产） | [证据](evidence/20261126_multi_robot_engine/README.md) |
 | `armpi_ultra` mock 后端端到端 | L2 | 通过 | 同上 |
