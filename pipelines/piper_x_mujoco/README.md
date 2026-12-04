@@ -46,14 +46,22 @@ limit of the sim, not the box macro geometry. Full record:
 The recorded v1.1 box is **128×86×42.93 mm, outer wall 8.5 mm, inner 2.3 mm,
 grid 16.8×16.8 mm** (12-cell plastic box).
 
-**Baseline scene note.** The 64/101 figure was measured with the analysis scene
-(128×86×44 mm box, 28.5 mm pad offset) exported as
-`phase1-piperx-absorb/verify-a1/replay_kit_bench_dz.patch` in the absorption
-workspace. The checked-in `wyt`/`rjx` scenes are the kit baseline
-(124×82×45 mm box, 25 mm pads). A 5090 smoke with the checked-in scene passed
-ep0 (picked+placed, 1/1), but the full-101 rate has **not** been re-measured
-with it; apply the analysis patch (or port the variant) before quoting 64/101
-in a reproducible run.
+**Baseline scene note.** The checked-in `wyt`/`rjx` scenes are the kit baseline
+(124×82×45 mm box, 25 mm pads). The 64/101 figure was measured with the analysis
+scene (128×86×44 mm box, 28.5 mm pads); `--scene-variant analysis` now
+materialises that scene under `runs/<out>/scene_analysis/` and compiles it, so
+no second XML tree is tracked in git:
+
+```bash
+--scene-variant analysis
+```
+
+It changes only the box size (`target_geom`) and shifts the pad collider rows
++1.75 mm outward (closed pad gap 25 → 28.5 mm); friction, controller gains and
+the rest of the scene are unchanged. The generated scene and its parts are
+hashed into `results.json` (`scene_variant`, `scene_variant_spec`,
+`scene_file`, `source_hashes`). The checked-in baseline scene still passes the
+ep0 smoke; do not quote 64/101 for a baseline-scene run.
 
 ## Assets (not in git)
 
@@ -87,13 +95,16 @@ tracked.
 cd pipelines/piper_x_mujoco/wyt
 # PIPER_REPLAY_PYTHON overrides the interpreter; default is the current one.
 PIPER_REPLAY_PYTHON=$(command -v python) python -B tools/replay_kit.py \
-  --data /path/to/1124-100 --out runs/full1124_state --goal tray --arm-source state
+  --data /path/to/1124-100 --out runs/full1124_state --goal tray --arm-source state \
+  --scene-variant analysis
 ```
 
 MuJoCo 3.17.0 is required; the tool checks `mj.__version__`. The `--gap-warn-deg`
 (default 2.0°) warns when the action–state gap at the grasp is large;
 `--gap-strict` rejects the episode. `--bench-dz` raises table, tray and spawn
 together (a workaround for the old 28 mm bench hypothesis, not the root cause).
+`--scene-variant analysis` switches from the checked-in kit scene to the
+128×86×44 mm box / 28.5 mm pad geometry used for the 64/101 run.
 
 ## Boundaries
 

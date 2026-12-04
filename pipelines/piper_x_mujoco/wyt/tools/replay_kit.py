@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Replay 1123-50 unchanged, using only the frozen GraspEnv physics."""
+"""Replay recorded PiPER episodes using only the frozen GraspEnv physics.
+
+The checked-in scenes are the kit baseline. ``--scene-variant analysis``
+materialises the documented analysis scene under ``runs/<out>/scene_analysis``
+(the 1124-100 64/101 replay: 44 mm box, 28.5 mm closed pad gap) and compiles it,
+so the box inertia and collision bounds match an XML-authored variant.
+"""
 from __future__ import annotations
 
 import argparse
@@ -200,6 +206,58 @@ def apply_bench_dz(env, dz):
     mj.mj_forward(env.m, env.d)
 
 
+SCENE_VARIANTS = {
+    "baseline": None,
+    "analysis": {
+        "target_size_line": (
+            'type="box" size="0.0620 0.0410 0.0225" mass="0.05"',
+            'type="box" size="0.0640 0.0430 0.0220" mass="0.05"',
+        ),
+        "pad_z": ("0.0140", "0.01575"),  # closed pad gap 25 -> 28.5 mm
+        "target_size_m": (0.0640, 0.0430, 0.0220),
+    },
+}
+
+ANALYSIS_PARTS = ("robot_left.xml", "robot_right.xml", "table.xml", "main_cam.xml", "tray.xml")
+
+
+def write_analysis_scene(project, out, goal):
+    """Materialise the analysis scene under the run output and return its path.
+
+    The 64/101 baseline used an XML variant, not a post-compile model edit: the
+    box was 128 x 86 x 44 mm and both pad collider rows sat at z=0.01575
+    (closed gap 28.5 mm instead of 25 mm). Compiling a real XML keeps the box
+    inertia and collision bounds identical to that run.
+
+    The checked-in scene and parts are copied; only those two values change.
+    Everything is written under ``runs/<out>/scene_analysis`` (git-ignored).
+    """
+    spec = SCENE_VARIANTS["analysis"]
+    src_scene = project / "scenes" / scene_for_goal(goal)
+    dst = out / "scene_analysis"
+    (dst / "parts").mkdir(parents=True, exist_ok=True)
+    text = src_scene.read_text()
+    text = text.replace('meshdir="../../agx_arm_urdf"',
+                        f'meshdir="{project.parent / "agx_arm_urdf"}"')
+    text = text.replace('file="../parts/', 'file="parts/')
+    old, new = spec["target_size_line"]
+    if text.count(old) != 1:
+        raise RuntimeError(f"analysis variant: expected one target_geom line in {src_scene.name}")
+    text = text.replace(old, new)
+    (dst / "scene.xml").write_text(text)
+    for name in ANALYSIS_PARTS:
+        body = (project / "parts" / name).read_text()
+        if name.startswith("robot_"):
+            _old, _new = spec["pad_z"]
+            for x in ("-0.0135", "+0.0135"):
+                needle = f'pos="{x} -0.0121 {_old}"'
+                if body.count(needle) != 2:
+                    raise RuntimeError(f"analysis variant: expected two pad lines {needle} in {name}")
+                body = body.replace(needle, f'pos="{x} -0.0121 {_new}"')
+        (dst / "parts" / name).write_text(body)
+    return dst / "scene.xml"
+
+
 def replay_episode(env, eid, actions, states, frames, out=None, goal_mode="frame",
                    arm_source="state", gap_warn_deg=2.0, gap_strict=False):
     started = time.monotonic()
@@ -375,7 +433,7 @@ def write_reports(out, payload):
     lines += [f"ep{r['episode']:02d}：hold_pct={r['hold_pct']:.2f}%，t_c={r['t_c']}，t_g={r['t_g']}，松手帧={r['t_release']}；{r['reason']}" for r in unusual] or ["无。"]
     lines += ["", "## 每条失败原因", ""]
     lines += [f"- ep{r['episode']:02d}：{r['reason']}" for r in records if not r.get("placed")]
-    lines += ["", "## 口径与边界", "", f"- 手臂指令源={payload.get('arm_source','state')}（state=实测位姿，action=下发目标）；夹爪始终用 action。只省掉不参与物理的相机观察；未改场景、控制器、摩擦或碰撞参数。",
+    lines += ["", "## 口径与边界", "", f"- 手臂指令源={payload.get('arm_source','state')}（state=实测位姿，action=下发目标）；夹爪始终用 action。只省掉不参与物理的相机观察；场景变体={payload.get('scene_variant','baseline')}（baseline=仓库 kit 场景 124×82×45 mm 盒/25 mm 垫片；analysis=分析场景 128×86×44 mm 盒/28.5 mm 垫片），场景文件={payload.get('scene_file','')}，未改控制器、摩擦或碰撞参数。",
         "- 夹持起点：action[6]<20 且 state[6]>30；稳定帧=t_c+10；松手帧是后续 action[6] 首次回到 >=20 的帧。hold_pct 取这段内满足夹持条件的实际开度中位数。",
         "- picked：某帧双指均接触盒子且盒子最低点比桌面高 >3 cm。placed：末帧两指均不接触、中心在实际内沿且 z 轴倾角 <15 度。此标准只要求中心在框内，不要求整盒完全在框内。",
         "- dropped：任一帧盒子中心 z<0.30 m；失败原因是按轨迹条件给出的现象，不等于已证实根因。",
@@ -421,21 +479,34 @@ def main():
                     help="reject episodes whose action-state gap exceeds --gap-warn-deg")
     ap.add_argument("--bench-dz",type=float,default=0.0,
                     help="raise table, tray and spawn height together (m)")
+    ap.add_argument("--scene-variant",choices=tuple(SCENE_VARIANTS),default="baseline",
+                    help="baseline=checked-in kit scene; analysis=128x86x44 mm box + 28.5 mm pads")
     args=ap.parse_args(); runtime_check()
     if args.videos < 0 or args.videos > 2: ap.error("--videos must be 0, 1, or 2")
     out=allowed_output(args.out); os.chdir(out)
-    os.environ["SCENE"]=scene_for_goal(args.goal)
+    if args.scene_variant == "analysis":
+        scene_path = write_analysis_scene(PROJECT, out, args.goal)
+        os.environ["SCENE"] = str(scene_path)
+    else:
+        scene_path = PROJECT/"scenes"/scene_for_goal(args.goal)
+        os.environ["SCENE"] = scene_for_goal(args.goal)
     episodes,expected,info=load_episodes(args.data,args.episodes)
     env=ReplayEnv(); records=[]
-    source_paths = [PROJECT/"envs/grasp_env.py", PROJECT/"scenes"/scene_for_goal(args.goal),
-                    PROJECT/"scenes"/scene_for_goal(args.goal, photo=True)]
-    if args.goal == "tray":
-        source_paths.append(PROJECT/"parts/tray.xml")
+    if args.scene_variant == "analysis":
+        source_paths = [PROJECT/"envs/grasp_env.py", scene_path]
+        source_paths += sorted((scene_path.parent/"parts").glob("*.xml"))
+    else:
+        source_paths = [PROJECT/"envs/grasp_env.py", scene_path,
+                        PROJECT/"scenes"/scene_for_goal(args.goal, photo=True)]
+        if args.goal == "tray":
+            source_paths.append(PROJECT/"parts/tray.xml")
     source_hashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in source_paths}
     payload=dict(data=str(Path(args.data).expanduser().resolve()),fps=30,python=sys.executable,
         mujoco=mj.__version__,expected_episodes=expected,source_hashes=source_hashes,
         arm_source=args.arm_source,gap_warn_deg=args.gap_warn_deg,gap_strict=args.gap_strict,
-        bench_dz=args.bench_dz,results=records,summary={})
+        bench_dz=args.bench_dz,scene_variant=args.scene_variant,
+        scene_file=str(scene_path.relative_to(ROOT)),
+        scene_variant_spec=SCENE_VARIANTS[args.scene_variant],results=records,summary={})
     if args.goal == "tray":
         payload["goal"] = "tray"
     try:
