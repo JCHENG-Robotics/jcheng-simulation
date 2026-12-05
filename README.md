@@ -17,11 +17,15 @@ Everything is confined to ROS domain 43. Nothing opens a device, joins domains
 > finger, a depth stream or a mobile base. Three robots are in the catalog;
 > adding a device is one directory plus a profile — see
 > [docs/MULTI_ROBOT.md](docs/MULTI_ROBOT.md). The absorbed **PiPER X MuJoCo
-> replay / RL / DSRL pipeline** is offline: replay on 1124-100 reports 64/101
-> picked and 68/101 placed with the checked-in baseline scene, and that full-101
-> figure was measured on the analysis scene (128×86×44, 28.5 mm pads), not the
-> checked-in 124×82×45 / 25 mm baseline; the ep0 smoke on the checked-in scene
-> passed 1/1 but is not a full re-measurement.
+> replay / RL / DSRL pipeline** is offline: `--scene-variant analysis`
+> materialises the 128×86×44 mm box / 28.5 mm pad scene under
+> `runs/<out>/scene_analysis` and compiles it, so a full 101-episode replay from
+> the repository tree now reproduces 64 picked / 68 placed / 0 dropped /
+> 0 errors with per-episode equality against the 2026-12-03 run (status,
+> pick/place, t_c/t_g, lift, contact frames, pad distances). The checked-in
+> baseline scene is 124×82×45 / 25 mm pads and its full-101 rate is still not
+> measured (ep0 smoke 1/1); quote 64/101 only for the analysis variant. This is
+> offline simulation, not hardware validation.
 > English canonical; the Chinese README is a translation.
 
 ## Scope and boundary
@@ -60,7 +64,8 @@ The same arm has an **offline MuJoCo replay / RL / DSRL pipeline** at
 the Gazebo plant: it consumes the recorded 1123-50/1124-100 LeRobot datasets,
 uses the same external asset root, and keeps the v1.1 mesh variant outside git.
 The replay default is arms from `observation.state` and gripper from `action`
-(64/101 picked on 1124-100; raw `action` is 0/9). The source trees are the
+(64/101 picked on 1124-100 with `--scene-variant analysis`; raw `action` is
+0/9). The source trees are the
 owner's 5090 `rjx/`/`wyt/` work; the `rjx`/`wyt` MuJoCo asset provenance
 records a read-only copy of a colleague tree, and `agx_arm_sim` is excluded
 because it has no LICENSE — confirm or obtain permission before publication.

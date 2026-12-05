@@ -1,10 +1,11 @@
 # Acceptance report — jcheng-simulation
 
-> Status: **pass (offline simulation only)** as of 2026-12-03 for the v0.1.0
+> Status: **pass (offline simulation only)** as of 2026-12-06 for the v0.1.0
 > evidence set; v0.2.0 reuses it, pin
 > `jcheng-interfaces` v0.3.0. The last Gazebo/mock runs remain 2026-11-26; the
-> 2026-11-28 Jazzy image/Python 3.12 CI change, the 2026-11-29 contract pin and
-> the 2026-12-03 PiPER X MuJoCo pipeline were not re-run as plant evidence here.
+> 2026-11-28 Jazzy image/Python 3.12 CI change, the 2026-11-29 contract pin, the
+> 2026-12-03 PiPER X MuJoCo pipeline and the 2026-12-05 analysis-scene
+> reproduction were not re-run as plant evidence here.
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: the capability contract, the domain-43 boundary, the no-hardware
 > boundary, the deterministic mock plant, the Gazebo Harmonic plant, one
@@ -19,8 +20,9 @@
 | Gate | Command | Level | Result | Evidence |
 |---|---|---|---|---|
 | Contract, boundary and unit tests | `python3 -m pytest -q tests` | L0/L1 | pass (95 passed, 7 skipped in the gate environment, 2026-12-03; 86 passed + 2 skipped without ROS sourced) | `tests/` |
-| PiPER X MuJoCo replay/RL/DSRL pipeline | `bash scripts/check_repo_gate.sh`; replay on 1124-100 | L1 | pass, offline — 64/101 picked / 68/101 placed (analysis scene); raw `action` 0/9 | `pipelines/piper_x_mujoco/` |
-| PiPER X MuJoCo baseline-scene full-101 | replay on the checked-in 124×82×45 scene | L1 | not re-measured; ep0 smoke 1/1 | `pipelines/piper_x_mujoco/README.md` |
+| PiPER X MuJoCo replay/RL/DSRL pipeline | `bash scripts/check_repo_gate.sh`; replay on 1124-100 | L1 | pass, offline — 64/101 picked / 68/101 placed with `--scene-variant analysis`; raw `action` 0/9 | `pipelines/piper_x_mujoco/` |
+| PiPER X MuJoCo analysis-scene reproduction | full 101-episode replay with `--scene-variant analysis` | L1 | pass, offline — 64 picked / 68 placed / 0 dropped / 0 errors; per-episode equality with the 2026-12-03 run; scene/part hashes in `results.json` | `pipelines/piper_x_mujoco/wyt/tools/replay_kit.py`; `pipelines/piper_x_mujoco/README.md` |
+| PiPER X MuJoCo baseline-scene full-101 | replay on the checked-in 124×82×45 scene | L1 | not measured; ep0 smoke 1/1; do not quote 64/101 for the baseline | `pipelines/piper_x_mujoco/README.md` |
 | Contract pin (v0.3.0) | `pytest tests/test_contract.py` | L0 | pass | `capability.yaml`; `tests/test_contract.py` |
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | `scripts/check_repo_gate.sh` |
 | URDF expansion | `xacro …` | L0 | pass (447 lines) | [evidence](evidence/20261126_offline_validation/README.md) |
