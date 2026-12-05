@@ -1,12 +1,14 @@
 # jcheng-simulation roadmap
 
-> Status: **v0.2.0 release candidate** as of 2026-12-03, pin `jcheng-interfaces` v0.3.0. A
+> Status: **v0.2.0 release candidate** as of 2026-12-06, pin `jcheng-interfaces` v0.3.0. A
 > multi-robot catalog and a single plant engine run offline on Jazzy/Harmonic:
 > `armpi_ultra` and `gate2_arm` on both backends, and `piper_x` from an external
 > MIT description (mock verified, Gazebo partially verified). CI pins the Jazzy
 > image and Python 3.12 (2026-11-28). The absorbed PiPER X MuJoCo replay / RL /
-> DSRL pipeline runs offline (64/101 picked / 68/101 placed on 1124-100 with the
-> analysis scene; the checked-in baseline full-101 rate is not re-measured). The
+> DSRL pipeline runs offline and now reproduces the 64/101 picked / 68/101
+> placed 1124-100 result from the repository tree with one flag
+> (`--scene-variant analysis`, 128×86×44 mm box / 28.5 mm pads); the checked-in
+> 124×82×45 baseline full-101 rate is still not measured. The
 > mobile base, the second gripper finger, the external camera model and the
 > contract revision are not started.
 
@@ -22,7 +24,8 @@
 | `gate2_arm` Gazebo plant and controller profiles | Complete, offline (2026-11-26) | same evidence |
 | `piper_x` profile from the external MIT description | Partially verified (2026-11-26) | `docs/robots/piper_x/`; evidence §12 |
 | PiPER X MuJoCo replay / RL / DSRL pipeline (`rjx`, `wyt`, `dsrl_real`, `rl_grasp`) | Complete, offline (2026-12-03): replay default arms from `observation.state`, gripper from `action`; assets outside git | `pipelines/piper_x_mujoco/`; `pipelines/piper_x_mujoco/README.md` |
-| PiPER X MuJoCo baseline-scene full-101 rate | Unverified (2026-12-03): 64/101 used the analysis scene; checked-in 124×82×45 scene only ep0 1/1 | `pipelines/piper_x_mujoco/README.md` |
+| PiPER X MuJoCo analysis-scene full-101 reproduction | Verified, offline (2026-12-05): `--scene-variant analysis` materialises the 128×86×44 / 28.5 mm scene under `runs/<out>/scene_analysis` and compiles it; 64 picked / 68 placed / 0 dropped / 0 errors, per-episode equality with the 2026-12-03 run | `pipelines/piper_x_mujoco/wyt/tools/replay_kit.py`; `pipelines/piper_x_mujoco/README.md` |
+| PiPER X MuJoCo baseline-scene full-101 rate | Unverified (2026-12-05): checked-in 124×82×45 / 25 mm scene only ep0 1/1; do not quote 64/101 for it | `pipelines/piper_x_mujoco/README.md` |
 | PiPER X MuJoCo upstream asset provenance | Open (2026-12-03): `rjx`/`wyt` MuJoCo copy of a colleague tree; `agx_arm_sim` excluded (no LICENSE); permission to confirm | `pipelines/piper_x_mujoco/README.md` |
 | External-asset profiles (`requires_env`, `asset_prefix`) | Complete (2026-11-26) | engine tests; piper_x |
 | Fail-closed startup chain (every Gazebo plant) | Complete, offline (2026-11-26) | same evidence |

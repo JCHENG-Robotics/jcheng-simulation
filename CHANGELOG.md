@@ -8,6 +8,16 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- One-flag reproduction of the 1124-100 analysis scene (2026-12-05):
+  `replay_kit.py --scene-variant analysis` copies the checked-in scene and
+  parts under `runs/<out>/scene_analysis`, applies only the 128×86×44 mm box
+  and the +1.75 mm pad collider shift (closed gap 25 → 28.5 mm), and compiles
+  the copy. A full 101-episode replay from the repository tree then matches the
+  2026-12-03 run: 64 picked / 68 placed / 0 dropped / 0 errors, per-episode
+  equality on status, pick/place, t_c/t_g, lift, contact frames and pad
+  distances. `results.json` records `scene_variant`, `scene_variant_spec`,
+  `scene_file` and the generated scene/part hashes. The checked-in baseline
+  scene's full-101 rate remains unmeasured; this is still offline simulation.
 - PiPER X MuJoCo replay / RL / DSRL pipeline under
   `pipelines/piper_x_mujoco/` (the owner's `rjx` and `wyt` trees; code only —
   the scene assets and the v1.1 gripper mesh variant stay in the external asset
