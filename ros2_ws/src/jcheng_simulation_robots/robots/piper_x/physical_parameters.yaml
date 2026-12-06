@@ -1,0 +1,134 @@
+# Physical parameter registry — DTC-20261206-G1
+#
+# Provenance classes (required):
+#   MEASURED              measured on the real device in this campaign
+#   MANUFACTURER_SPECIFIED from the vendor/pinned description
+#   DERIVED               computed from another recorded value
+#   ASSUMED               engineering assumption, not calibrated
+#   UNKNOWN               not available yet
+#
+# No value here was tuned to make a simulation run succeed. Values marked
+# UNKNOWN must not be replaced by invented numbers; provide a measurement.
+schema_version: 1
+robot_id: piper_x
+updated_at: "2026-12-06T00:00:00+00:00"
+model_source:
+  description: agx_arm_urdf-680fa925 (pinned upstream, MIT)
+  joint_map: docs/robots/piper_x/joint_map.yaml (system repo)
+parameters:
+  - name: joint_limits
+    value: "see ros2_ws/src/jcheng_simulation_robots/robots/piper_x/robot.yaml"
+    unit: rad
+    source: MANUFACTURER_SPECIFIED
+    method: transcribed from the pinned upstream URDF; joint6 uses the 2.880 rad soft limit
+    uncertainty: "joint6 upper is conservative vs the 2.967 rad firmware value"
+    validation_requirement: read the real limits from the bus once authorized
+
+  - name: link_masses
+    value:
+      base_link: 1.02
+      link1: 0.71
+      link2: 1.16
+      flange_link: 0.04
+      gripper_base: 0.45
+      gripper_link1: 0.025
+      gripper_link2: 0.025
+    unit: kg
+    source: MANUFACTURER_SPECIFIED
+    method: from the pinned URDF via the loaded Gazebo model
+    uncertainty: "vendor inertial model; not weighed"
+    validation_requirement: optional weighing of the real links
+
+  - name: gripper_opening
+    value: {closed: 0.0, open: 0.1}
+    unit: m
+    source: MANUFACTURER_SPECIFIED
+    method: prismatic joint range in the pinned URDF
+    uncertainty: "finger tip geometry is mesh-derived"
+    validation_requirement: measure the real finger stroke
+
+  - name: finger_contact_geometry
+    value: UNKNOWN
+    unit: m
+    source: UNKNOWN
+    method: not measured
+    uncertainty: UNKNOWN
+    validation_requirement: measure finger pad size, radius and material
+
+  - name: finger_friction
+    value: UNKNOWN
+    unit: dimensionless
+    source: UNKNOWN
+    method: not measured
+    uncertainty: UNKNOWN
+    validation_requirement: measure with the real pad material or a pull test
+
+  - name: tray_dimensions
+    value: UNKNOWN
+    unit: m
+    source: UNKNOWN
+    method: not measured
+    uncertainty: UNKNOWN
+    validation_requirement: measure L x W x H and wall thickness
+
+  - name: tray_mass
+    value: UNKNOWN
+    unit: kg
+    source: UNKNOWN
+    method: not measured
+    uncertainty: UNKNOWN
+    validation_requirement: weigh the tray with its nominal contents
+
+  - name: tray_contact_material
+    value: UNKNOWN
+    source: UNKNOWN
+    method: not measured
+    uncertainty: UNKNOWN
+    validation_requirement: identify material and estimate static/dynamic friction
+
+  - name: insertion_fixture
+    value:
+      opening_dimensions: UNKNOWN
+      clearance: UNKNOWN
+      depth: UNKNOWN
+      chamfer: UNKNOWN
+      pose_relative_to_base: UNKNOWN
+    unit: m
+    source: UNKNOWN
+    method: not measured
+    uncertainty: UNKNOWN
+    validation_requirement: measure the slot and its pose in the robot base frame
+
+  - name: table
+    value: {height_m: 0.0, dimensions: UNKNOWN}
+    unit: m
+    source: ASSUMED
+    method: the diagnostic world uses a ground plane at z=0; it is not a measured table
+    uncertainty: "table height and extent are not modelled"
+    validation_requirement: measure table height and the robot base mounting pose
+
+  - name: camera_top
+    value:
+      model: UNKNOWN
+      resolution: "640x480 (from the dataset manifest)"
+      intrinsics: UNKNOWN
+      extrinsics: UNKNOWN
+      depth_scale: UNKNOWN
+    source: UNKNOWN
+    method: resolution read from the recorded dataset; calibration not available here
+    uncertainty: UNKNOWN
+    validation_requirement: provide the calibration file and the mounting pose
+
+  - name: workcell_frames
+    value: {base_frame: base_link, table_frame: UNKNOWN, fixture_frame: UNKNOWN}
+    source: UNKNOWN
+    method: not measured
+    uncertainty: UNKNOWN
+    validation_requirement: measure base-to-table and base-to-fixture transforms
+
+  - name: engine_contact_model
+    value: "gz-physics-bullet-featherstone"
+    source: DERIVED
+    method: selected to support STL collision meshes; default dartsim cannot build them
+    uncertainty: "contact stiffness/damping are engine defaults, not calibrated"
+    validation_requirement: calibrate contact parameters against a measured drop/press test
