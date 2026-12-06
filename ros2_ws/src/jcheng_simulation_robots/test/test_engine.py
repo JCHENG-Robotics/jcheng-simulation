@@ -275,6 +275,18 @@ class LaunchWiringTest(unittest.TestCase):
         )
         self.assertEqual(callback(context), [])
 
+    def test_watchdog_uses_the_shared_completion_state(self):
+        # DTC: SetLaunchConfiguration was not observed by the watchdog in a real
+        # launch, so completion is also recorded in a closure-shared dict.
+        state = {"arm_controller": True}
+        timer = self.module._watchdog("arm_controller", 12.5, state)
+        callback = timer.actions[0].execute
+        self.assertEqual(callback(SimpleNamespace(launch_configurations={})), [])
+        state["arm_controller"] = False
+        self.assertNotEqual(
+            callback(SimpleNamespace(launch_configurations={})), []
+        )
+
     def test_gazebo_include_requests_shutdown_on_exit(self):
         source = (PACKAGE / "launch" / "robot.launch.py").read_text(encoding="utf-8")
         self.assertIn('"on_exit_shutdown": "true"', source)

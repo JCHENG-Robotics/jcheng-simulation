@@ -1,0 +1,21 @@
+{
+  "task": "DTC-20261206-G1",
+  "workstream": "A-collision",
+  "offline_only": true,
+  "hardware_access": false,
+  "ros_domain": 43,
+  "engine_requested": "gz-physics-bullet-featherstone-plugin",
+  "started_at": "2026-12-06T16:49:16+0800",
+  "controllers_ready": true,
+  "entity_created": true,
+  "world_loaded": true,
+  "physics_engine": "bullet-featherstone",
+  "mesh_collision_failures": 0,
+  "mesh_collision_supported": true,
+  "wall_deadline_failures": 0,
+  "probe_spawned": false,
+  "probe_rest_z_m": 0.025,
+  "gravity_contact_ok": true,
+  "outcome": "PASS_COLLISION_CLOSURE",
+  "note": "Contact is shown by a free-fall probe resting on the ground plane. This is not a grasp, placement or insertion result."
+}

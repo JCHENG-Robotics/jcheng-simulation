@@ -72,24 +72,27 @@ def _shutdown(stage, reason):
     ]
 
 
-def _start_stage(stage, action, timeout_s):
+def _start_stage(stage, action, timeout_s, state=None):
     """Start a stage and its deadline in the same launch event."""
-    return [action, _watchdog(stage, timeout_s)]
+    return [action, _watchdog(stage, timeout_s, state)]
 
 
-def _after_success(stage, next_stage=None, timeout_s=DEFAULT_STARTUP_TIMEOUT_S):
+def _after_success(stage, next_stage=None, timeout_s=DEFAULT_STARTUP_TIMEOUT_S, state=None):
     def callback(event, context):
         if event.returncode == 0:
-            # Use the supported action instead of mutating the context dict:
-            # the OpaqueFunction watchdog reads the launch configuration and a
-            # direct dict write was not observed, producing a false failure at
-            # the wall deadline even though the stage had succeeded.
+            # Record completion in a closure-shared dict as well as in the
+            # launch configuration. SetLaunchConfiguration alone was not
+            # observed by the OpaqueFunction watchdog in a real launch, which
+            # produced a false failure at the wall deadline after a successful
+            # stage.
+            if state is not None:
+                state[stage] = True
             started = [
                 SetLaunchConfiguration(f"robot_startup_{stage}_completed", "true")
             ]
             if next_stage is not None:
                 started.extend(
-                    _start_stage(next_stage[0], next_stage[1], timeout_s)
+                    _start_stage(next_stage[0], next_stage[1], timeout_s, state)
                 )
             return started
         return _shutdown(
@@ -99,8 +102,10 @@ def _after_success(stage, next_stage=None, timeout_s=DEFAULT_STARTUP_TIMEOUT_S):
     return callback
 
 
-def _watchdog(stage, timeout_s):
+def _watchdog(stage, timeout_s, state=None):
     def callback(context):
+        if state is not None and state.get(stage):
+            return []
         if context.launch_configurations.get(f"robot_startup_{stage}_completed") == "true":
             return []
         return _shutdown(stage, f"wall deadline exceeded ({timeout_s}s)")
@@ -236,7 +241,11 @@ def _gz_actions(context, profile: Profile, description: str, selection) -> list:
     headless = LaunchConfiguration("headless").perform(context).strip().lower()
     headless_flag = "--headless-rendering" if headless in ("1", "true", "yes") else ""
     server_flag = "-s" if headless in ("1", "true", "yes") else ""
-    gz_args = f"-r {server_flag} {headless_flag} -v 4 {world}"
+    # DTC: engine selection is explicit so the collision behaviour is
+    # reproducible. Empty keeps the Gazebo default (dartsim).
+    engine = LaunchConfiguration("physics_engine").perform(context).strip()
+    engine_flag = f"--physics-engine {engine}" if engine else ""
+    gz_args = f"-r {server_flag} {headless_flag} {engine_flag} -v 4 {world}"
 
     timeout_value = LaunchConfiguration("startup_timeout").perform(context).strip()
     timeout_s = float(timeout_value) if timeout_value else profile.startup_timeout_s
@@ -319,13 +328,14 @@ def _gz_actions(context, profile: Profile, description: str, selection) -> list:
         )
 
     handlers = []
+    startup_state: dict[str, bool] = {}
     for index, (stage, node) in enumerate(staged):
         next_stage = staged[index + 1] if index + 1 < len(staged) else None
         handlers.append(
             RegisterEventHandler(
                 OnProcessExit(
                     target_action=node,
-                    on_exit=_after_success(stage, next_stage, timeout_s),
+                    on_exit=_after_success(stage, next_stage, timeout_s, startup_state),
                 )
             )
         )
@@ -375,7 +385,7 @@ def _gz_actions(context, profile: Profile, description: str, selection) -> list:
     return [
         *handlers,
         *support,
-        _watchdog("spawn", timeout_s),
+        _watchdog("spawn", timeout_s, startup_state),
         gazebo,
         robot_state_publisher,
         truth,
@@ -458,6 +468,14 @@ def generate_launch_description() -> LaunchDescription:
                 "controller_profile",
                 default_value="default",
                 description="Controller profile from the robot profile (default or a named profile)",
+            ),
+            DeclareLaunchArgument(
+                "physics_engine",
+                default_value="",
+                description=(
+                    "Gazebo physics engine plugin, e.g. gz-physics-bullet-plugin; "
+                    "empty keeps the Gazebo default (dartsim)"
+                ),
             ),
             DeclareLaunchArgument(
                 "controller_config",
