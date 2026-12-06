@@ -1,0 +1,228 @@
+# DTC-20261206-G1 — Digital Twin Calibration & Collision Closure
+
+> Offline only. No real robot motion, reset, enable, E-stop test or production
+> control interface was used. The user being at the robot does **not** grant
+> software motion authority.
+> `REAL-ROBOT SAFETY VERIFIED = NO`, `FUNCTIONAL SAFETY CERTIFIED = NO`,
+> `DEPLOYMENT READY = NO`.
+
+- Base: `jcheng-simulation@1ca673d` (all OCU Closure and RSH PRs are merged)
+- Branch: `dtc/g1-collision-20261206`
+- Date: 2026-12-06
+
+---
+
+## A. Executive summary
+
+### Headline result
+
+**The Gazebo collision failure is closed.** Root cause was not corrupt meshes or
+bad URIs: all 11 Piper X collision shapes are STL meshes, and the default
+**dartsim** build reports *"Mesh construction from an SDF has not been
+implemented yet for dartsim"*. Selecting the already-installed
+**Bullet Featherstone** engine builds every collision with **0 failures** and
+keeps `gz_ros2_control` working.
+
+Real contact is now observable: a 0.05 m probe cube dropped from z = 0.6 m
+rests at **z = 0.025 m** on the ground plane (half its size), i.e. gravity and
+collision are active with no penetration.
+
+### Also completed
+
+- Fixed the startup watchdog for real. `SetLaunchConfiguration` alone was not
+  observed by the `OpaqueFunction` watchdog; a closure-shared completion state
+  now makes the 60 s false failure impossible. Verified by a plant that stayed
+  healthy well past 60 s.
+- Batch replay of **every** authorised episode: 51/51, 25,541 frames, all
+  monotonic, max state reconstruction error 0.0, 51 unique digests.
+- Physical parameter registry with provenance and explicit `UNKNOWN`s, plus a
+  field measurement request for the on-site session.
+- Scoped process ownership: an orphan Gazebo server survived SIGINT to the
+  launcher, and the launch forces `GZ_PARTITION=jcheng-sim` so concurrent runs
+  collide. `scripts/process_owner.py` now manages only processes whose command
+  line contains an explicit token and never the caller's process group.
+
+### Not completed
+
+- **Grasp / placement / insertion:** not executed. They require the tray,
+  fixture, finger and camera parameters that are still `UNKNOWN`; see
+  `FIELD-MEASUREMENT-REQUEST.md`.
+- **Sim-to-real calibration:** not performed. One real trajectory exists; the
+  action semantics are confirmed but no independent validation trajectory and
+  no measured physical parameters are available yet.
+- **Studio frontend:** the npm registry is unreachable from this host, so the
+  React frontend cannot be installed or built.
+
+---
+
+## B. Repository status
+
+| Repo | Base | Branch | Local tests |
+|---|---|---|---|
+| jcheng-simulation | `1ca673d` | `dtc/g1-collision-20261206` | 117 passed, 2 skipped; ROS package 14 passed, 1 skipped |
+| jcheng-learning | `d1e830a` | `dtc/g1-batch-replay-20261206` | 396 passed, 11 skipped |
+| jcheng-studio | `3adc9d5` | `dtc/g1-workbench-20261206` | backend install in progress; frontend blocked |
+
+PRs are opened after the evidence is committed; no review is fabricated and no
+branch protection is bypassed.
+
+---
+
+## C. Collision closure
+
+### Root cause
+
+| Candidate | Finding |
+|---|---|
+| Mesh format | STL, binary, readable; not the problem |
+| URI/path | all resolved; not the problem |
+| Mesh scale/topology | irrelevant; the engine never builds the shape |
+| URDF→SDF | the meshes become SDF mesh collisions |
+| **Engine support** | **dartsim: "Mesh construction from an SDF has not been implemented"** |
+| Alternative engine | **Bullet Featherstone builds all 11 without error** |
+
+### Manifest
+
+See `COLLISION-GEOMETRY-MANIFEST.md`. **No replacement geometry was needed**, so
+no approximation error was introduced and no collision body was removed or
+shrunk.
+
+### Evidence
+
+`evidence/20261206_dtc/dtc_collision.json`:
+`outcome=PASS_COLLISION_CLOSURE`, `physics_engine=bullet-featherstone`,
+`mesh_collision_failures=0`, `controllers_ready=true`,
+`probe_rest_z_m=0.025`, `gravity_contact_ok=true`.
+
+---
+
+## D. Contact dynamics
+
+| Level | Status | Evidence |
+|---|---|---|
+| C1 collision smoke | **PASS** | 0 mesh failures; probe falls and rests; no penetration |
+| C2 gripper contact | NOT RUN | finger pad geometry/material UNKNOWN |
+| C3 grasp and lift | NOT RUN | no verified TCP/object contact parameters |
+| C4 placement | NOT RUN | no measured target pose |
+| C5 tray insertion | NOT RUN | slot geometry/clearance UNKNOWN |
+| C6 failure matrix | NOT RUN | depends on C2–C5 |
+
+The probe test proves **physics and collision**, not grasping. No attach/detach,
+teleport or permanent weld was used.
+
+---
+
+## E. Physical parameters
+
+`ros2_ws/src/jcheng_simulation_robots/robots/piper_x/physical_parameters.yaml`
+
+- `MANUFACTURER_SPECIFIED`: joint limits, link masses, gripper stroke.
+- `DERIVED`: selected contact engine.
+- `ASSUMED`: table is the world ground plane at z = 0 (not a measured table).
+- `UNKNOWN`: finger pad geometry/friction, tray dimensions/mass/material,
+  insertion slot and clearance, camera intrinsics/extrinsics/depth scale,
+  workcell frames.
+
+No friction, mass or calibration value was invented. The field request lists
+exactly what to measure.
+
+---
+
+## F. Batch replay
+
+`evidence/20261206_dtc/batch_replay.json` (jcheng-learning):
+
+| Metric | Value |
+|---|---|
+| Dataset | `own-real-piper_x-20261129-000004` (`own-real`) |
+| Episodes | 51 / 51 replayed |
+| Frames | 25,541 |
+| Monotonic timestamps | all |
+| State reconstruction error | 0.0 |
+| Unique digests | 51 / 51 |
+| Coverage | 1.0 |
+| Mode / authority | `OBSERVATION` / `none` |
+
+Episode outcomes remain `unknown`; this is a data-integrity result, not task
+success.
+
+---
+
+## G. Studio workbench
+
+| Part | Status |
+|---|---|
+| Backend dependencies | **BLOCKED**: `files.pythonhosted.org` read-times-out during download (index reachable) |
+| Frontend dependencies | **BLOCKED**: `registry.npmjs.org` times out from this host |
+| Offline workbench UI | not built |
+
+No Studio code was changed without a runnable test. The workbench remains the
+main open P1 item; it requires npm registry access or a pre-populated
+`node_modules` mirror.
+
+---
+
+## H. Simulation process governance
+
+Incidents observed in this session:
+
+1. An orphan `gz sim` survived SIGINT to `ros2 launch` (the launcher exited, the
+   server did not).
+2. The launch forces `GZ_PARTITION=jcheng-sim`, so two runs on domain 43 share
+   the same transport partition; a stale server makes the next run's
+   `switch_controller` hang and look like a model bug.
+3. A broad `pkill -f` pattern matched the orchestrating shell itself.
+
+Mitigation: `scripts/process_owner.py` requires a ≥8-character ownership token,
+skips the caller's process group, re-verifies the token at cleanup, then
+SIGTERM→SIGKILL only the recorded PIDs. The collision runner uses it and left
+**0** Gazebo processes behind.
+
+See `SIMULATION-PROCESS-AUDIT.md`.
+
+---
+
+## I. Acceptance gates
+
+| Gate | Verdict | Basis |
+|---|---|---|
+| 0 — offline isolation | **PASS** | domain 43; no device/CAN/serial; evidence flags |
+| 1 — baselines preserved | **PASS** | 112→117 (sim), 396 (learn); no test removed |
+| 2 — key collisions load | **PASS** | 0 mesh failures under Bullet Featherstone |
+| 3 — contact behaviour | **PASS (smoke)** | gravity + rest, no penetration |
+| 4 — grasp/place/insert | **BLOCKED** | parameters UNKNOWN; not executed |
+| 5 — parameter provenance | **PARTIAL** | registry exists; many UNKNOWN |
+| 6 — batch real replay | **PASS** | 51/51, 0.0, unique digests |
+| 7 — Studio runs real artifacts | **BLOCKED** | npm registry unreachable |
+| 8 — benchmark/research consistency | **PARTIAL** | DTC evidence not yet re-run through v2 |
+| 9 — process cleanup ownership | **PASS** | scoped tool, 0 leftovers |
+| 10 — contracts/approval respected | **PASS** | no RSH/Skills changes; no bypass |
+
+---
+
+## J. Final status
+
+| Status | Verdict |
+|---|---|
+| COLLISION GEOMETRY READY | **YES** |
+| PHYSICAL CONTACT SIMULATION READY | **PARTIAL** |
+| GRASP SIMULATION VERIFIED | **NO** |
+| PLACEMENT SIMULATION VERIFIED | **NO** |
+| INSERTION SIMULATION VERIFIED | **NO** |
+| PHYSICAL PARAMETER PROVENANCE READY | **PARTIAL** |
+| DIGITAL TWIN GEOMETRY VERIFIED | **NO** |
+| DIGITAL TWIN PHYSICS CALIBRATED | **NO** |
+| BATCH REAL-DATA REPLAY READY | **YES** |
+| STUDIO OFFLINE WORKBENCH READY | **BLOCKED** |
+| SIMULATION PROCESS GOVERNANCE READY | **YES** |
+| CROSS-REPOSITORY INTEGRATION READY | **PARTIAL** |
+| REAL-ROBOT SAFETY VERIFIED | **NO** |
+| FUNCTIONAL SAFETY CERTIFIED | **NO** |
+| DEPLOYMENT READY | **NO** |
+
+## K. Next step
+
+Send the values from `FIELD-MEASUREMENT-REQUEST.md` (priority 1: finger, tray
+and slot measurements). With those, the next increment can build the tray and
+fixture in the world and run C2–C5 as genuine contact tests. Without them, any
+grasp success would be tuned fiction.
