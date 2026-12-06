@@ -1,0 +1,244 @@
+{
+  "backend": {
+    "description": "exact joint targets and URDF FK; no dynamics, contact or tracking error",
+    "deterministic": true,
+    "hardware_access": "none",
+    "level": "L1",
+    "name": "kinematic",
+    "physics": false
+  },
+  "configuration": {
+    "config_hash": "sha256:3e7a5e357af2617017149168b31a27090ad7c7877c958369ef821cfdddf66118",
+    "perturbation": {
+      "camera_rotation_rad": 0.01,
+      "camera_translation_m": 0.005,
+      "command_latency_steps": 0,
+      "depth_scale_error": 0.02,
+      "friction_scale": 0.15,
+      "grasp_offset_m": 0.004,
+      "object_mass_scale": 0.1,
+      "object_xy_m": 0.01,
+      "object_yaw_rad": 0.15,
+      "observation_noise_rad": 0.001,
+      "occlusion_probability": 0.2,
+      "seed": 5,
+      "slot_clearance_delta_m": 0.002
+    }
+  },
+  "faults": [],
+  "generated_at": "2026-12-06T04:24:42.099301+00:00",
+  "hardware_access": "none",
+  "limitations": "L1 only: exact joint targets and URDF FK, no dynamics, contact, compliance or calibration. Passing does not validate a physical grasp or insertion.",
+  "metrics": {
+    "fault_count": 0,
+    "max_ik_residual_m": 0.0,
+    "placement_error_m": null,
+    "sim_time_s": 0.0,
+    "steps": 0,
+    "success": false
+  },
+  "result": {
+    "backend": "kinematic",
+    "faults": [],
+    "grasped": false,
+    "inserted": false,
+    "level": "L1",
+    "max_ik_residual_m": 0.0,
+    "object_center_m": null,
+    "placement_error_m": null,
+    "reason": "target_not_perceived",
+    "sim_time_s": 0.0,
+    "steps": 0,
+    "success": false,
+    "target_center_m": [
+      0.22,
+      -0.1,
+      0.31
+    ],
+    "waypoint_count": 0
+  },
+  "robot_chain": {
+    "joints": [
+      {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "child": "link1",
+        "kind": "revolute",
+        "lower": -1.8012,
+        "name": "joint1",
+        "origin_rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "origin_xyz": [
+          0.0,
+          0.0,
+          0.06
+        ],
+        "parent": "base_link",
+        "upper": 1.8012
+      },
+      {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "child": "link2",
+        "kind": "revolute",
+        "lower": -0.6618,
+        "name": "joint2",
+        "origin_rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "origin_xyz": [
+          0.0,
+          0.0,
+          0.075
+        ],
+        "parent": "link1",
+        "upper": 1.1519
+      },
+      {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "child": "link3",
+        "kind": "revolute",
+        "lower": -1.8012,
+        "name": "joint3",
+        "origin_rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "origin_xyz": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "parent": "link2",
+        "upper": 0.0
+      },
+      {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "child": "link4",
+        "kind": "revolute",
+        "lower": -1.5917,
+        "name": "joint4",
+        "origin_rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "origin_xyz": [
+          0.0,
+          0.0,
+          0.095
+        ],
+        "parent": "link3",
+        "upper": 1.5917
+      },
+      {
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "child": "link5",
+        "kind": "revolute",
+        "lower": -1.5917,
+        "name": "joint5",
+        "origin_rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "origin_xyz": [
+          0.0,
+          0.0,
+          0.056
+        ],
+        "parent": "link4",
+        "upper": 1.5499
+      },
+      {
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "child": "end_effector_link",
+        "kind": "fixed",
+        "lower": null,
+        "name": "end_effector_joint",
+        "origin_rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "origin_xyz": [
+          0.0,
+          0.0,
+          0.08
+        ],
+        "parent": "link5",
+        "upper": null
+      }
+    ],
+    "source": "/home/jerichocheng/01_Projects/jcheng-robotics/.worktrees/ocu-g1-simulation/ros2_ws/src/jcheng_simulation_robots/robots/armpi_ultra/urdf/jcheng_armpi_sim.urdf.xacro"
+  },
+  "run_id": "sha256:b06b7d77432bd0e1ea4de93d3881c05264e2c8a96cc021ff371091fab5248fa2",
+  "sample": {
+    "camera_drot_rad": 0.008446499933308342,
+    "camera_dx_m": 0.0044245028377705034,
+    "camera_dy_m": 0.0023989857473993067,
+    "command_latency_steps": 0,
+    "depth_scale": 0.9811602091313446,
+    "friction_scale": 1.0446923659410772,
+    "grasp_offset_m": -0.00027501876497515714,
+    "object_dx_m": 0.002458033897794039,
+    "object_dy_m": 0.004835739785214588,
+    "object_dyaw_rad": 0.088558069669709,
+    "object_mass_scale": 1.0801800983501246,
+    "observation_noise_rad": 0.001,
+    "occlusion_probability": 0.2,
+    "seed": 5,
+    "slot_clearance_delta_m": 0.0017734268679932548
+  },
+  "scene": {
+    "hash": "sha256:8d8f8d5f508957e800fc16fd92370ce2b7213a0e32a4e5d9b95457c9c4287ded",
+    "name": "ocu_lab_cell_v1",
+    "provenance": {
+      "camera_fov_deg": "engineering assumption: 60 deg horizontal field of view",
+      "camera_look_at_xyz": "engineering assumption: looks at the pick zone",
+      "camera_position_xyz": "engineering assumption: fixed side camera; the cell has no measured extrinsic",
+      "object_start.center_xyz": "engineering assumption: pick point on the table inside the URDF reach envelope (x<=0.29 m)",
+      "object_start.size_xyz": "copied from the 0.04 m red cube in jcheng_lab.sdf",
+      "object_yaw_rad": "engineering assumption: 0 rad; the replayed task perturbs it",
+      "robot_chain": "parsed from ros2_ws/src/jcheng_simulation_robots/robots/armpi_ultra/urdf/jcheng_armpi_sim.urdf.xacro",
+      "shelf": "engineering assumption: shelf with a top-opening 0.08 x 0.06 m slot; not measured on the cell",
+      "shelf_slot": "engineering assumption: top-opening slot centre 0.06 m above the table top; unmeasured",
+      "table.center_xyz": "derived from the jcheng_lab table pose (top surface z=0.25)",
+      "table.size_xyz": "copied from ros2_ws/src/jcheng_simulation_robots/robots/armpi_ultra/worlds/jcheng_lab.sdf (0.42 x 0.50 top, z=0.25)",
+      "tray.center_xyz": "engineering assumption: tray on the table top inside the URDF reach envelope",
+      "tray.size_xyz": "copied from the MuJoCo analysis tray variant pipelines/piper_x_mujoco/wyt/mujoco/scenes/single_arm_tray.xml (0.128 x 0.086 x 0.044)",
+      "workspace": "engineering assumption: reach envelope checked against the URDF TCP length"
+    }
+  },
+  "schema": "jcheng.simulation.execution_record.v1",
+  "task": "ocu_cell_pick_insert_v1",
+  "truth_source": "simulated"
+}

@@ -1,0 +1,102 @@
+{
+  "backend": "kinematic",
+  "count": 10,
+  "reasons": [
+    "inserted"
+  ],
+  "runs": [
+    {
+      "max_ik_residual_m": 0.007436696380235808,
+      "placement_error_m": 0.004264571105338704,
+      "reason": "inserted",
+      "seed": 0,
+      "sim_time_s": 2.92,
+      "steps": 146,
+      "success": true
+    },
+    {
+      "max_ik_residual_m": 0.007443590700972574,
+      "placement_error_m": 0.003781444534078938,
+      "reason": "inserted",
+      "seed": 1,
+      "sim_time_s": 2.88,
+      "steps": 144,
+      "success": true
+    },
+    {
+      "max_ik_residual_m": 0.0074451691559174245,
+      "placement_error_m": 0.006705481178502516,
+      "reason": "inserted",
+      "seed": 2,
+      "sim_time_s": 2.88,
+      "steps": 144,
+      "success": true
+    },
+    {
+      "max_ik_residual_m": 0.007444918119913236,
+      "placement_error_m": 0.005553047439078421,
+      "reason": "inserted",
+      "seed": 3,
+      "sim_time_s": 2.9,
+      "steps": 145,
+      "success": true
+    },
+    {
+      "max_ik_residual_m": 0.007429086403144216,
+      "placement_error_m": 0.008891873484728738,
+      "reason": "inserted",
+      "seed": 4,
+      "sim_time_s": 2.88,
+      "steps": 144,
+      "success": true
+    },
+    {
+      "max_ik_residual_m": 0.00743338498536625,
+      "placement_error_m": 0.007185788681857219,
+      "reason": "inserted",
+      "seed": 5,
+      "sim_time_s": 2.9,
+      "steps": 145,
+      "success": true
+    },
+    {
+      "max_ik_residual_m": 0.007438484522634798,
+      "placement_error_m": 0.00746429556346863,
+      "reason": "inserted",
+      "seed": 6,
+      "sim_time_s": 2.9,
+      "steps": 145,
+      "success": true
+    },
+    {
+      "max_ik_residual_m": 0.007444403369525229,
+      "placement_error_m": 0.006365174438798581,
+      "reason": "inserted",
+      "seed": 7,
+      "sim_time_s": 2.88,
+      "steps": 144,
+      "success": true
+    },
+    {
+      "max_ik_residual_m": 0.007429708856119294,
+      "placement_error_m": 0.00608703350628696,
+      "reason": "inserted",
+      "seed": 8,
+      "sim_time_s": 2.92,
+      "steps": 146,
+      "success": true
+    },
+    {
+      "max_ik_residual_m": 0.007429236736567272,
+      "placement_error_m": 0.00592677404430191,
+      "reason": "inserted",
+      "seed": 9,
+      "sim_time_s": 2.92,
+      "steps": 146,
+      "success": true
+    }
+  ],
+  "scene_hash": "sha256:8d8f8d5f508957e800fc16fd92370ce2b7213a0e32a4e5d9b95457c9c4287ded",
+  "success_rate": 1.0,
+  "successes": 10
+}

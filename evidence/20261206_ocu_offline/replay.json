@@ -1,0 +1,9 @@
+{
+  "claim": "replay cursor and validity only; not a task success",
+  "faults": [],
+  "gap_seen": true,
+  "last_t_s": 0.1,
+  "level": "L3",
+  "samples": 25,
+  "source_class": "synthetic"
+}
