@@ -1,0 +1,64 @@
+{
+  "task": "OCU-20261206-CLOSURE",
+  "workstream": "L2",
+  "offline_only": true,
+  "hardware_access": false,
+  "ros_domain": 43,
+  "scenario": "nominal",
+  "gazebo_version": "8.15.0",
+  "world": "/home/jerichocheng/01_Projects/jcheng-robotics/.worktrees/ocu-simulation/ros2_ws/src/jcheng_simulation_robots/robots/piper_x/worlds/piper_x_lab.sdf",
+  "world_sha256": "sha256:c579b51a6e7bf047ba3e42ba1367979db835d564302e12251d8cacce5166b129",
+  "started_at": "2026-12-06T14:33:14+0800",
+  "controllers_ready": true,
+  "entity_created": true,
+  "physics_engine": "dartsim",
+  "world_loaded": true,
+  "mesh_collision_failures": 1,
+  "mesh_collision_unsupported": true,
+  "wall_deadline_failures": 0,
+  "launch_failure_lines": [],
+  "commanded_positions": {
+    "joint1": 0.2,
+    "joint2": 0.3,
+    "joint3": -0.5,
+    "joint4": 0.0,
+    "joint5": 0.0,
+    "joint6": 0.0
+  },
+  "measured_before": {
+    "joint2": 0.0019794368312748157,
+    "joint3": 6.864923907112762e-14,
+    "joint1": 0.008983709237253508,
+    "joint4": -0.005711102087324307,
+    "joint5": -0.027566282063979927,
+    "joint6": -0.020107097985566046,
+    "gripper": 1.9100442983020366e-05
+  },
+  "measured_after": {
+    "joint2": 0.3324632312023699,
+    "joint3": -0.5691453169817147,
+    "joint1": 0.2474892140616589,
+    "joint4": 0.023202558651954454,
+    "joint5": 0.01600158548507955,
+    "joint6": 0.024128517255710843,
+    "gripper": 6.83577284735667e-05
+  },
+  "goal_status": "SUCCEEDED",
+  "action_output_tail": [
+    "error_string: Goal successfully reached!",
+    "",
+    "Goal finished with status: SUCCEEDED"
+  ],
+  "measured_minus_commanded_rad": {
+    "joint1": 0.047489,
+    "joint2": 0.032463,
+    "joint3": -0.069145,
+    "joint4": 0.023203,
+    "joint5": 0.016002,
+    "joint6": 0.024129
+  },
+  "moved": true,
+  "outcome": "PASS_L2_SUBTASK",
+  "contact_dynamics_verified": false,
+  "note": "Collision meshes fail to load under dartsim, so contact/grasp behaviour is NOT validated by this run."
+}

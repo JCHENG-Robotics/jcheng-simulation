@@ -251,9 +251,13 @@ class LaunchWiringTest(unittest.TestCase):
         result = self.module._after_success("spawn", ("jsb", next_action), 12.5)(
             SimpleNamespace(returncode=0, process_name="spawn"), context
         )
-        self.assertEqual(context.launch_configurations["robot_startup_spawn_completed"], "true")
-        self.assertIs(result[0], next_action)
-        self.assertEqual(result[1].period, 12.5)
+        # The completion flag is published as a SetLaunchConfiguration action:
+        # mutating the context dict directly was not observed by the watchdog.
+        self.assertEqual(type(result[0]).__name__, "SetLaunchConfiguration")
+        self.assertEqual(result[0].name[0].text, "robot_startup_spawn_completed")
+        self.assertEqual(result[0].value[0].text, "true")
+        self.assertIs(result[1], next_action)
+        self.assertEqual(result[2].period, 12.5)
 
     def test_nonzero_exit_does_not_start_the_next_stage(self):
         context = SimpleNamespace(launch_configurations={})

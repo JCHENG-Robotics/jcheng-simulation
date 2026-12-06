@@ -1,0 +1,22 @@
+{
+  "task": "OCU-20261206-CLOSURE",
+  "workstream": "L2",
+  "offline_only": true,
+  "hardware_access": false,
+  "ros_domain": 43,
+  "scenario": "missing-world",
+  "gazebo_version": "8.15.0",
+  "world": "/home/jerichocheng/01_Projects/jcheng-robotics/.worktrees/ocu-simulation/ros2_ws/src/jcheng_simulation_robots/robots/piper_x/worlds/piper_x_lab.sdf",
+  "world_sha256": "sha256:c579b51a6e7bf047ba3e42ba1367979db835d564302e12251d8cacce5166b129",
+  "started_at": "2026-12-06T14:29:58+0800",
+  "controllers_ready": false,
+  "entity_created": false,
+  "physics_engine": "unknown",
+  "world_loaded": false,
+  "mesh_collision_failures": 0,
+  "mesh_collision_unsupported": false,
+  "wall_deadline_failures": 0,
+  "launch_failure_lines": [],
+  "expected_fail_closed": true,
+  "outcome": "PASS_FAIL_CLOSED"
+}

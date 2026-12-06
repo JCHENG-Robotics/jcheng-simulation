@@ -6,6 +6,14 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- OCU Closure L2 (2026-12-06, offline): a real headless Gazebo 8.15.0/dartsim run
+  loads `piper_x_lab.sdf`, activates the controllers, executes a bounded joint
+  trajectory and records measured joint motion; a missing world fails closed.
+  Adds `scripts/l2_gazebo_evidence.py`, evidence and integrity tests. Fixes a
+  false startup failure caused by a flag the watchdog could not observe. The
+  dartsim build cannot construct the mesh collisions, so contact/grasp is NOT
+  verified and no task-level claim is made.
+
 ### Added
 
 - OCU Generation-1 offline execution ladder (2026-12-06): a ROS-free
