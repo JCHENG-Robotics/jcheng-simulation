@@ -33,6 +33,7 @@ from launch.actions import (
     OpaqueFunction,
     RegisterEventHandler,
     SetEnvironmentVariable,
+    SetLaunchConfiguration,
     TimerAction,
 )
 from launch.conditions import IfCondition
@@ -79,12 +80,18 @@ def _start_stage(stage, action, timeout_s):
 def _after_success(stage, next_stage=None, timeout_s=DEFAULT_STARTUP_TIMEOUT_S):
     def callback(event, context):
         if event.returncode == 0:
-            context.launch_configurations[f"robot_startup_{stage}_completed"] = "true"
-            return (
-                _start_stage(next_stage[0], next_stage[1], timeout_s)
-                if next_stage is not None
-                else []
-            )
+            # Use the supported action instead of mutating the context dict:
+            # the OpaqueFunction watchdog reads the launch configuration and a
+            # direct dict write was not observed, producing a false failure at
+            # the wall deadline even though the stage had succeeded.
+            started = [
+                SetLaunchConfiguration(f"robot_startup_{stage}_completed", "true")
+            ]
+            if next_stage is not None:
+                started.extend(
+                    _start_stage(next_stage[0], next_stage[1], timeout_s)
+                )
+            return started
         return _shutdown(
             stage, f"command={event.process_name}; returncode={event.returncode}"
         )
