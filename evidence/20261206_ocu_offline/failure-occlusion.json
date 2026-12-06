@@ -26,7 +26,7 @@
     }
   },
   "faults": [],
-  "generated_at": "2026-12-06T04:21:58.598321+00:00",
+  "generated_at": "2026-12-06T04:24:42.099301+00:00",
   "hardware_access": "none",
   "limitations": "L1 only: exact joint targets and URDF FK, no dynamics, contact, compliance or calibration. Passing does not validate a physical grasp or insertion.",
   "metrics": {

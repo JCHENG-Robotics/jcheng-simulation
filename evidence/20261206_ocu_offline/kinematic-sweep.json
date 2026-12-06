@@ -10,6 +10,7 @@
       "placement_error_m": 0.004264571105338704,
       "reason": "inserted",
       "seed": 0,
+      "sim_time_s": 2.92,
       "steps": 146,
       "success": true
     },
@@ -18,6 +19,7 @@
       "placement_error_m": 0.003781444534078938,
       "reason": "inserted",
       "seed": 1,
+      "sim_time_s": 2.88,
       "steps": 144,
       "success": true
     },
@@ -26,6 +28,7 @@
       "placement_error_m": 0.006705481178502516,
       "reason": "inserted",
       "seed": 2,
+      "sim_time_s": 2.88,
       "steps": 144,
       "success": true
     },
@@ -34,6 +37,7 @@
       "placement_error_m": 0.005553047439078421,
       "reason": "inserted",
       "seed": 3,
+      "sim_time_s": 2.9,
       "steps": 145,
       "success": true
     },
@@ -42,6 +46,7 @@
       "placement_error_m": 0.008891873484728738,
       "reason": "inserted",
       "seed": 4,
+      "sim_time_s": 2.88,
       "steps": 144,
       "success": true
     },
@@ -50,6 +55,7 @@
       "placement_error_m": 0.007185788681857219,
       "reason": "inserted",
       "seed": 5,
+      "sim_time_s": 2.9,
       "steps": 145,
       "success": true
     },
@@ -58,6 +64,7 @@
       "placement_error_m": 0.00746429556346863,
       "reason": "inserted",
       "seed": 6,
+      "sim_time_s": 2.9,
       "steps": 145,
       "success": true
     },
@@ -66,6 +73,7 @@
       "placement_error_m": 0.006365174438798581,
       "reason": "inserted",
       "seed": 7,
+      "sim_time_s": 2.88,
       "steps": 144,
       "success": true
     },
@@ -74,6 +82,7 @@
       "placement_error_m": 0.00608703350628696,
       "reason": "inserted",
       "seed": 8,
+      "sim_time_s": 2.92,
       "steps": 146,
       "success": true
     },
@@ -82,6 +91,7 @@
       "placement_error_m": 0.00592677404430191,
       "reason": "inserted",
       "seed": 9,
+      "sim_time_s": 2.92,
       "steps": 146,
       "success": true
     }
