@@ -1,0 +1,92 @@
+{
+  "backend": "mock",
+  "count": 10,
+  "reasons": [
+    "inserted"
+  ],
+  "runs": [
+    {
+      "max_ik_residual_m": 0.007435799160789999,
+      "placement_error_m": 0.004264691381420577,
+      "reason": "inserted",
+      "seed": 0,
+      "steps": 268,
+      "success": true
+    },
+    {
+      "max_ik_residual_m": 0.0074453501593078255,
+      "placement_error_m": 0.003781995223778555,
+      "reason": "inserted",
+      "seed": 1,
+      "steps": 264,
+      "success": true
+    },
+    {
+      "max_ik_residual_m": 0.007445272688703378,
+      "placement_error_m": 0.0067050073116094455,
+      "reason": "inserted",
+      "seed": 2,
+      "steps": 264,
+      "success": true
+    },
+    {
+      "max_ik_residual_m": 0.007446078331857955,
+      "placement_error_m": 0.005552039393016274,
+      "reason": "inserted",
+      "seed": 3,
+      "steps": 263,
+      "success": true
+    },
+    {
+      "max_ik_residual_m": 0.007429373036973466,
+      "placement_error_m": 0.008893077906909118,
+      "reason": "inserted",
+      "seed": 4,
+      "steps": 265,
+      "success": true
+    },
+    {
+      "max_ik_residual_m": 0.007430896268609846,
+      "placement_error_m": 0.007185417874571566,
+      "reason": "inserted",
+      "seed": 5,
+      "steps": 265,
+      "success": true
+    },
+    {
+      "max_ik_residual_m": 0.007439870892050318,
+      "placement_error_m": 0.007463999987997699,
+      "reason": "inserted",
+      "seed": 6,
+      "steps": 265,
+      "success": true
+    },
+    {
+      "max_ik_residual_m": 0.007445653581088271,
+      "placement_error_m": 0.006365070099220615,
+      "reason": "inserted",
+      "seed": 7,
+      "steps": 264,
+      "success": true
+    },
+    {
+      "max_ik_residual_m": 0.007428289319154885,
+      "placement_error_m": 0.006088133542528952,
+      "reason": "inserted",
+      "seed": 8,
+      "steps": 265,
+      "success": true
+    },
+    {
+      "max_ik_residual_m": 0.007430249202196946,
+      "placement_error_m": 0.0059281320508271645,
+      "reason": "inserted",
+      "seed": 9,
+      "steps": 265,
+      "success": true
+    }
+  ],
+  "scene_hash": "sha256:8d8f8d5f508957e800fc16fd92370ce2b7213a0e32a4e5d9b95457c9c4287ded",
+  "success_rate": 1.0,
+  "successes": 10
+}

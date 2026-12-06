@@ -8,6 +8,14 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- OCU Generation-1 offline execution ladder (2026-12-06): a ROS-free
+  `jcheng_simulation_robots.offline` package with L0 mock, L1 URDF-kinematic and
+  L3 replay backends, a refused L4 hardware stub, a provenance-hashed lab-cell
+  scene, seeded perturbations, a deterministic pick/insert task, a headless
+  smoke CLI and `jcheng.simulation.execution_record.v1`. Adds the
+  `ocu_lab_cell.sdf` primitive cell (table, tray, top-opening shelf slot, fixed
+  side camera) for the existing `world:=` override. No device or DDS path.
+  See `docs/OFFLINE_EXECUTION.md` and `evidence/20261206_ocu_offline/`.
 - One-flag reproduction of the 1124-100 analysis scene (2026-12-05):
   `replay_kit.py --scene-variant analysis` copies the checked-in scene and
   parts under `runs/<out>/scene_analysis`, applies only the 128×86×44 mm box
