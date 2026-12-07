@@ -134,10 +134,9 @@ Confirmed: **44 mm outer height; 17 mm is the inner/top-face height**. The
 white tray in `tray_pose_20261202` is the 44 mm tray; `dtc_tray.sdf` is
 consistent with it.
 
-### One more geometry check (2026-12-07)
+### Geometry note (corrected 2026-12-07)
 
-The numbers are mutually inconsistent for a single insertion pair: a 128 × 86 mm
-tray cannot enter an 87 mm opening, and an 86 mm wide plate cannot carry an
-87 mm opening across its width. Please confirm which object actually goes into
-the 87 mm slot (the small grid tray from 1127-20?), or re-measure the plate's
-external size and the opening direction.
+The tray's 86 mm width enters the 87 mm opening with 1 mm total clearance; this
+is consistent. Still unmeasured: the plate's outer length/width and the
+opening's length along the insertion direction. The earlier "cannot fit" note
+was based on a wrong plate-size assumption and is withdrawn.

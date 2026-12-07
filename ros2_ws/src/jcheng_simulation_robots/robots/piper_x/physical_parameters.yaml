@@ -130,11 +130,16 @@ parameters:
       clearance_m: 0.001
       overall_thickness_m: 0.00912
       chamfer: none
-      fits_measured_tray: false
+      opening_length_m: UNKNOWN
+      plate_length_m: UNKNOWN
+      plate_width_m: UNKNOWN
+      insertion_axis: lateral along the tray length
       geometry_note: >
-        a 128x86 mm tray cannot pass an 87 mm opening (128 > 87 along the length;
-        the 86 mm plate width cannot carry an 87 mm opening across the width).
-        The 87 mm slot must receive a smaller object, not the 128x86 tray.
+        the tray is 128x86; its 86 mm width enters the 87 mm opening with 1 mm
+        total clearance. The plate outer length/width and the opening length
+        were not measured; only the 9.12 mm thickness and 4.89 mm depth are
+        known. An earlier note that the tray could not fit assumed a 128x86
+        plate; that assumption was wrong and is withdrawn.
       pose_relative_to_base:
         distance_m: 0.14568
         frame: base front-edge centre

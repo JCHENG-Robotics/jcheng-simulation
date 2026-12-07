@@ -337,16 +337,13 @@ recorded state, not the recorded action.
 
 ---
 
-## O. Geometry inconsistency found before building the fixture
+## O. Geometry check corrected (2026-12-07)
 
-The measured values cannot describe one insertion pair:
+An earlier revision claimed the 128 × 86 tray could not enter the 87 mm opening.
+That claim **assumed the plate was 128 × 86**, which was never measured; it was
+the tray's size. With the tray's 86 mm width entering an 87 mm opening the fit
+is 1 mm total (0.5 mm per side), as measured.
 
-- tray 128 × 86 mm; plate 128 × 86 mm; opening 87 mm
-- along the tray length: 128 > 87 → the tray cannot pass
-- across the width: the plate is only 86 mm wide, so an 87 mm opening cannot
-  exist in that direction either
-
-Therefore the 87 mm slot must receive a **smaller object** than the 128 × 86 × 44
-tray (the 1127-20 grid tray looks roughly 40–50 mm), or the 87 mm figure belongs
-to a different plate. Building the slot+tray contact test on the current numbers
-would be meaningless, so it is paused pending this one clarification.
+Known: tray 128 × 86 × 44, opening width 87, depth 4.89, plate thickness 9.12,
+insertion lateral along the tray length.
+Unknown: plate outer length/width and the opening length.
