@@ -11,10 +11,15 @@
     "wall_thickness_m": 0.0056
   },
   "tray_expected_mass_kg": 0.069,
+  "tray_spawn_pose_xy_m": [
+    0.18568,
+    0.0
+  ],
+  "tray_pose_source": "DERIVED from base front-edge 145.68 mm + base mesh bbox",
   "measured_finger_stroke_m": 0.10308,
   "urdf_open_max_m": 0.1,
   "stroke_exceeds_model_m": 0.00308,
-  "started_at": "2026-12-07T15:31:58+0800",
+  "started_at": "2026-12-07T16:02:15+0800",
   "controllers_ready": true,
   "mesh_collision_failures": 0,
   "tray_spawned": true,

@@ -237,12 +237,13 @@ The user provided caliper values at the robot (no motion). They are recorded as
 | Quantity | Measured | Note |
 |---|---|---|
 | Finger stroke | 103.08 mm | exceeds the URDF 100 mm max by **3.08 mm** (recorded, not silently clamped) |
-| Finger pad | 20.85 × 55.25 mm, 3D-printed plastic | thickness and friction UNKNOWN |
+| Finger pad | 20.85 × 55.25 × 2.68 mm, PETG-HF | friction and corner radius UNKNOWN |
 | Tray | 128 × 86 × 44 mm, wall 5.6 mm | outer dimensions |
-| Tray mass | 69 g | assumed empty; to confirm |
+| Tray mass | 69 g | confirmed empty; loaded mass UNKNOWN |
 | Slot | opening 87 mm, depth 4.89 mm, no chamfer | radial clearance UNKNOWN |
+| Slot pose | 145.68 mm from the base front-edge centre, +x | slot_x = 0.18568 m in base_link (base edge mesh-derived) |
 | Slot pose | 145.68 mm | **axis and datum UNKNOWN** |
-| Materials | 3D-printed plastic (finger pad, tray) | filament type UNKNOWN |
+| Materials | PETG-HF (finger pad, tray) | friction not measured |
 
 ### What this enabled
 
@@ -256,7 +257,8 @@ a grasp, placement or insertion result.
 
 ### Still blocking C2–C5
 
-1. The 145.68 mm axis/datum, 69 g empty-vs-loaded, 44 mm outer-vs-inner.
-2. Finger pad thickness/radius and friction; tray/finger filament type.
-3. Priority 2: table height, base mounting pose, camera calibration.
+1. Radial clearance (4.89 mm is the slot depth).
+2. A measured base plate depth (the 0.04 m offset is mesh-derived).
+3. Friction coefficients and finger corner radius.
+4. Priority 2: table height, base mounting pose, camera calibration.
 4. `REAL-ROBOT SAFETY VERIFIED = NO`; no hardware motion was performed.

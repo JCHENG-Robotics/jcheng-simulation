@@ -78,21 +78,24 @@ Recorded in `physical_parameters.yaml` as `MEASURED`:
 | 5 | 69 g | `tray_mass.empty_kg` |
 | 6 | 3D-printed plastic | `tray_contact_material` (friction still UNKNOWN) |
 | 7 | 87 mm / 4.89 mm depth / none | `insertion_fixture.opening_width_m`, `depth_m`, `chamfer` (clearance UNKNOWN) |
-| 8 | 145.68 mm | `insertion_fixture.pose_relative_to_base.distance_m` |
+| 8 | 145.68 mm | `...distance_m`, frame "base front-edge centre", axis "+x forward"; derived slot_x = 0.18568 m |
 
-### Five clarifications needed before C2–C5
+### Clarifications resolved (2026-12-07)
 
-1. **145.68 mm**: measured from which datum (robot base centre? base edge?) and
-   along which axis (x forward / y lateral / z height)?
-2. **69 g**: empty tray, or with the nominal contents?
-   (4.89 mm has been confirmed as the slot **depth**, not the clearance; the
-   radial clearance is still needed.)
-3. **44 mm**: outer height including the wall, or internal depth?
-4. **Finger pad**: thickness and corner radius (contact area matters).
-5. **Filament**: PLA / PETG / ABS? Needed before estimating friction.
+1. ~~145.68 mm datum/axis~~ → base **front-edge centre**, **+x forward**;
+   base-edge offset 0.04 m is DERIVED from the pinned base_link mesh bbox, so the
+   slot sits at **x = 0.18568 m** in base_link, y = 0.
+2. ~~69 g loaded?~~ → **empty tray**; loaded mass remains UNKNOWN.
+3. ~~44 mm inner or outer?~~ → **outer height including the wall**.
+4. ~~Pad thickness~~ → **2.68 mm**; corner radius remains UNKNOWN.
+5. ~~Filament~~ → **PETG-HF**.
 
-Still fully UNKNOWN (priority 2): table height, robot base mounting pose, camera
-model/intrinsics/extrinsics/depth scale, and the workcell frames.
+### Still open
+
+- **Radial clearance** (4.89 mm was the depth).
+- A **measured** base plate depth (currently mesh-derived, not calipered).
+- Priority 2: table height, base mounting pose, camera model/intrinsics/
+  extrinsics/depth scale, workcell frames.
 
 ### What was verified with these values
 

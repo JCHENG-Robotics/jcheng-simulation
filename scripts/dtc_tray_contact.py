@@ -82,6 +82,9 @@ def run(out_path: Path) -> int:
     env.setdefault("JCHENG_ASSET_ROOT", "/home/jerichocheng/.local/share/jcheng/assets")
     dims = _param("tray_dimensions")
     mass_value = _param("tray_mass")
+    fixture = _param("insertion_fixture")
+    tray_x = float(fixture["pose_relative_to_base"]["slot_x_in_base_link_m"])
+    tray_y = float(fixture["pose_relative_to_base"]["lateral_offset_m"])
     height = float(dims["height_m"])
     expected_mass = float(mass_value["empty_kg"])
 
@@ -99,6 +102,8 @@ def run(out_path: Path) -> int:
         "ros_domain": int(DOMAIN),
         "tray_dimensions_m": dims,
         "tray_expected_mass_kg": expected_mass,
+        "tray_spawn_pose_xy_m": [tray_x, tray_y],
+        "tray_pose_source": "DERIVED from base front-edge 145.68 mm + base mesh bbox",
         "measured_finger_stroke_m": 0.10308,
         "urdf_open_max_m": 0.1,
         "stroke_exceeds_model_m": round(0.10308 - 0.1, 6),
@@ -140,7 +145,7 @@ def run(out_path: Path) -> int:
             create = _run(
                 ["ros2", "run", "ros_gz_sim", "create", "-world", "piper_x_lab",
                  "-file", str(TRAY_MODEL), "-name", "dtc_tray",
-                 "-x", "0.25", "-y", "0.0", "-z", f"{height + 0.001}"],
+                 "-x", f"{tray_x}", "-y", f"{tray_y}", "-z", f"{height + 0.001}"],
                 25, env,
             )
             time.sleep(3.0)

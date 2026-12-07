@@ -40,8 +40,18 @@ def test_measured_values_are_recorded_with_provenance() -> None:
     assert fixture["depth_m"] == 0.00489
     assert fixture["clearance_m"] == "UNKNOWN"
     assert fixture["chamfer"] == "none"
-    assert fixture["pose_relative_to_base"]["distance_m"] == 0.14568
-    assert fixture["pose_relative_to_base"]["axis"] == "UNKNOWN"
+    pose = fixture["pose_relative_to_base"]
+    assert pose["distance_m"] == 0.14568
+    assert pose["frame"] == "base front-edge centre"
+    assert pose["axis"] == "+x forward"
+    assert pose["lateral_offset_m"] == 0.0
+    assert pose["base_front_edge_x_m"] == 0.04
+    assert pose["slot_x_in_base_link_m"] == 0.18568
+    assert params["finger_contact_geometry"]["value"]["thickness_m"] == 0.00268
+    assert params["finger_contact_material"]["value"] == "PETG-HF"
+    assert params["tray_contact_material"]["value"] == "PETG-HF"
+    assert params["tray_mass"]["value"]["empty_kg"] == 0.069
+    assert params["tray_mass"]["value"]["loaded_kg"] == "UNKNOWN"
 
 
 def test_unknowns_are_not_invented() -> None:

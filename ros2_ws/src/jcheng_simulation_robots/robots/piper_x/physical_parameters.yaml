@@ -52,18 +52,18 @@ parameters:
       widen the URDF limit before commanding full open
 
   - name: finger_contact_geometry
-    value: {length_m: 0.05525, width_m: 0.02085, thickness_m: UNKNOWN}
+    value: {length_m: 0.05525, width_m: 0.02085, thickness_m: 0.00268, corner_radius_m: UNKNOWN}
     unit: m
     source: MEASURED
     method: caliper, user-provided 2026-12-07
-    uncertainty: "pad thickness and corner radius not measured"
-    validation_requirement: measure pad thickness/radius if contact pressure matters
+    uncertainty: "corner radius not measured"
+    validation_requirement: measure the corner radius only if contact pressure matters
 
   - name: finger_contact_material
-    value: 3D-printed plastic
+    value: PETG-HF
     source: MEASURED
-    method: user-provided 2026-12-07
-    uncertainty: "polymer type (PLA/PETG/ABS) and surface finish not identified"
+    method: user-provided 2026-12-07 (filament type)
+    uncertainty: "print settings and surface finish not recorded"
 
   - name: finger_friction
     value: UNKNOWN
@@ -79,21 +79,21 @@ parameters:
     source: MEASURED
     method: caliper/tape, user-provided 2026-12-07
     uncertainty: "outer dimensions; internal fillets not measured"
-    validation_requirement: confirm whether 44 mm is the outer height including the wall
+    validation_requirement: none; confirmed outer height including the wall
 
   - name: tray_mass
-    value: {empty_kg: 0.069}
+    value: {empty_kg: 0.069, loaded_kg: UNKNOWN}
     unit: kg
     source: MEASURED
-    method: scale, user-provided 2026-12-07
-    uncertainty: "assumed to be the empty tray; contents not weighed"
-    validation_requirement: confirm empty vs loaded and weigh the nominal contents
+    method: scale, user-provided 2026-12-07; confirmed empty
+    uncertainty: "nominal contents not weighed"
+    validation_requirement: weigh the nominal loaded tray if a loaded task is needed
 
   - name: tray_contact_material
-    value: 3D-printed plastic
+    value: PETG-HF
     source: MEASURED
-    method: "user-provided 2026-12-07 (photo: black printed part)"
-    uncertainty: "polymer type and surface finish unknown; friction not measured"
+    method: user-provided 2026-12-07 (filament type)
+    uncertainty: "print settings and surface finish not recorded; friction not measured"
     validation_requirement: identify the filament and measure static/dynamic friction
 
   - name: insertion_fixture
@@ -102,14 +102,24 @@ parameters:
       depth_m: 0.00489
       clearance_m: UNKNOWN
       chamfer: none
-      pose_relative_to_base: {distance_m: 0.14568, axis: UNKNOWN}
+      pose_relative_to_base:
+        distance_m: 0.14568
+        frame: base front-edge centre
+        axis: +x forward
+        lateral_offset_m: 0.0
+        base_front_edge_x_m: 0.04
+        slot_x_in_base_link_m: 0.18568
     unit: m
     source: MEASURED
-    method: caliper/tape, user-provided 2026-12-07
+    method: >
+      caliper/tape, user-provided 2026-12-07; the 145.68 mm is from the base
+      front-edge centre along +x, assumed centred laterally (y = 0). The
+      front-edge offset 0.04 m is DERIVED from the pinned base_link mesh bbox
+      (x range -0.0585..0.04 m).
     uncertainty: >
-      opening width and 4.89 mm depth are measured; the radial clearance is not,
-      and the 145.68 mm distance has no declared axis or reference frame
-    validation_requirement: confirm the 145.68 mm axis/frame and measure the radial clearance
+      radial clearance not measured; the y offset is assumed 0; the base-edge
+      offset is mesh-derived, not measured on the physical base plate
+    validation_requirement: measure the radial clearance and the base plate depth
     validation_requirement: measure the slot and its pose in the robot base frame
 
   - name: table
