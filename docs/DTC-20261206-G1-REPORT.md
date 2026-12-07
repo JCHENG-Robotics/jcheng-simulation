@@ -517,7 +517,17 @@ Reinstall options are currently network-limited: a PyPI probe from the 5090
 returned no response, and no Isaac Docker image is cached (Docker 29.1.3 and
 nvidia-ctk 1.20.2 are installed).
 
-Recommended order: (1) run the Isaac GUI inside the VNC session on `:0` rather
-than SSH/xrdp; (2) repair or reinstall 5.1.0 stable in a fresh env; (3) use the
-official `nvcr.io/nvidia/isaac-sim:5.1.0` container. No Isaac scene ran; retries
-stopped after five crashes across three configurations.
+Deeper check: `xrandr` on `:0` reported **every output disconnected** (only a
+1920x1080 framebuffer). A virtual monitor was added
+(`xrandr --setmonitor Isa 1920/508x1080/286+0+0 none`) and the minimal
+`base.python` kit was retried: it still exits **139 at ~4.5 s during extension
+startup**. So the invalid monitor is a symptom, not the root cause; the crash is
+in the extension/install layer.
+
+Recommended order: (1) clean reinstall of **isaacsim 5.1.0 stable** in a fresh
+conda env (the current 5.1 env is an rc and crashes during extension load; the
+5.0 env is missing `omni.kit.usd`); (2) if network allows, the official
+`nvcr.io/nvidia/isaac-sim:5.1.0` container; (3) an HDMI dummy plug only helps
+the GUI path, not this crash. No Isaac scene ran; retries stopped after six
+crashes across four configurations. The virtual monitor is harmless and can be
+removed with `xrandr --delmonitor Isa`.
