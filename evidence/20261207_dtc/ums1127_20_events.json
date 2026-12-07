@@ -1,0 +1,312 @@
+{
+  "caveat": "not a visual slot label; needs the slot definition or an annotation to certify 'tray into slot'",
+  "dataset": "/media/jerichocheng/E344EDF7C74259F9/ckwdata/02-Areas-\u9886\u57df/PiPER-ums-piper-real-machine/datasets/1127-20",
+  "episodes": [
+    {
+      "episode_index": 0,
+      "frames": 481,
+      "grasp_events": [
+        108
+      ],
+      "insertion_candidate_frame": 380,
+      "insertion_candidate_video_s": 12.667,
+      "meta_length": 481,
+      "release_events": [
+        380
+      ],
+      "release_found": true,
+      "video_from_s": 0.0
+    },
+    {
+      "episode_index": 1,
+      "frames": 451,
+      "grasp_events": [
+        84
+      ],
+      "insertion_candidate_frame": 393,
+      "insertion_candidate_video_s": 29.133,
+      "meta_length": 451,
+      "release_events": [
+        393
+      ],
+      "release_found": true,
+      "video_from_s": 16.033
+    },
+    {
+      "episode_index": 2,
+      "frames": 470,
+      "grasp_events": [
+        89
+      ],
+      "insertion_candidate_frame": 387,
+      "insertion_candidate_video_s": 43.967,
+      "meta_length": 470,
+      "release_events": [
+        387
+      ],
+      "release_found": true,
+      "video_from_s": 31.067
+    },
+    {
+      "episode_index": 3,
+      "frames": 550,
+      "grasp_events": [
+        81
+      ],
+      "insertion_candidate_frame": 442,
+      "insertion_candidate_video_s": 61.467,
+      "meta_length": 550,
+      "release_events": [
+        442
+      ],
+      "release_found": true,
+      "video_from_s": 46.733
+    },
+    {
+      "episode_index": 4,
+      "frames": 489,
+      "grasp_events": [
+        84
+      ],
+      "insertion_candidate_frame": 396,
+      "insertion_candidate_video_s": 78.267,
+      "meta_length": 489,
+      "release_events": [
+        396
+      ],
+      "release_found": true,
+      "video_from_s": 65.067
+    },
+    {
+      "episode_index": 5,
+      "frames": 515,
+      "grasp_events": [
+        113
+      ],
+      "insertion_candidate_frame": 413,
+      "insertion_candidate_video_s": 95.133,
+      "meta_length": 515,
+      "release_events": [
+        413
+      ],
+      "release_found": true,
+      "video_from_s": 81.367
+    },
+    {
+      "episode_index": 6,
+      "frames": 468,
+      "grasp_events": [
+        78
+      ],
+      "insertion_candidate_frame": 365,
+      "insertion_candidate_video_s": 110.7,
+      "meta_length": 468,
+      "release_events": [
+        365
+      ],
+      "release_found": true,
+      "video_from_s": 98.533
+    },
+    {
+      "episode_index": 7,
+      "frames": 559,
+      "grasp_events": [
+        117
+      ],
+      "insertion_candidate_frame": 455,
+      "insertion_candidate_video_s": 129.3,
+      "meta_length": 559,
+      "release_events": [
+        455
+      ],
+      "release_found": true,
+      "video_from_s": 114.133
+    },
+    {
+      "episode_index": 8,
+      "frames": 628,
+      "grasp_events": [
+        120
+      ],
+      "insertion_candidate_frame": 535,
+      "insertion_candidate_video_s": 150.6,
+      "meta_length": 628,
+      "release_events": [
+        535
+      ],
+      "release_found": true,
+      "video_from_s": 132.767
+    },
+    {
+      "episode_index": 9,
+      "frames": 487,
+      "grasp_events": [
+        72
+      ],
+      "insertion_candidate_frame": 399,
+      "insertion_candidate_video_s": 167.0,
+      "meta_length": 487,
+      "release_events": [
+        399
+      ],
+      "release_found": true,
+      "video_from_s": 153.7
+    },
+    {
+      "episode_index": 10,
+      "frames": 424,
+      "grasp_events": [
+        110
+      ],
+      "insertion_candidate_frame": 358,
+      "insertion_candidate_video_s": 181.867,
+      "meta_length": 424,
+      "release_events": [
+        358
+      ],
+      "release_found": true,
+      "video_from_s": 169.933
+    },
+    {
+      "episode_index": 11,
+      "frames": 483,
+      "grasp_events": [
+        102
+      ],
+      "insertion_candidate_frame": 400,
+      "insertion_candidate_video_s": 197.4,
+      "meta_length": 483,
+      "release_events": [
+        400
+      ],
+      "release_found": true,
+      "video_from_s": 184.067
+    },
+    {
+      "episode_index": 12,
+      "frames": 460,
+      "grasp_events": [
+        123
+      ],
+      "insertion_candidate_frame": 398,
+      "insertion_candidate_video_s": 213.433,
+      "meta_length": 460,
+      "release_events": [
+        398
+      ],
+      "release_found": true,
+      "video_from_s": 200.167
+    },
+    {
+      "episode_index": 13,
+      "frames": 486,
+      "grasp_events": [
+        108
+      ],
+      "insertion_candidate_frame": 404,
+      "insertion_candidate_video_s": 228.967,
+      "meta_length": 486,
+      "release_events": [
+        404
+      ],
+      "release_found": true,
+      "video_from_s": 215.5
+    },
+    {
+      "episode_index": 14,
+      "frames": 500,
+      "grasp_events": [
+        101
+      ],
+      "insertion_candidate_frame": 416,
+      "insertion_candidate_video_s": 245.567,
+      "meta_length": 500,
+      "release_events": [
+        416
+      ],
+      "release_found": true,
+      "video_from_s": 231.7
+    },
+    {
+      "episode_index": 15,
+      "frames": 478,
+      "grasp_events": [
+        85
+      ],
+      "insertion_candidate_frame": 385,
+      "insertion_candidate_video_s": 261.2,
+      "meta_length": 478,
+      "release_events": [
+        385
+      ],
+      "release_found": true,
+      "video_from_s": 248.367
+    },
+    {
+      "episode_index": 16,
+      "frames": 418,
+      "grasp_events": [
+        66
+      ],
+      "insertion_candidate_frame": 347,
+      "insertion_candidate_video_s": 275.867,
+      "meta_length": 418,
+      "release_events": [
+        347
+      ],
+      "release_found": true,
+      "video_from_s": 264.3
+    },
+    {
+      "episode_index": 17,
+      "frames": 373,
+      "grasp_events": [
+        72
+      ],
+      "insertion_candidate_frame": 300,
+      "insertion_candidate_video_s": 288.233,
+      "meta_length": 373,
+      "release_events": [
+        300
+      ],
+      "release_found": true,
+      "video_from_s": 278.233
+    },
+    {
+      "episode_index": 18,
+      "frames": 464,
+      "grasp_events": [
+        99
+      ],
+      "insertion_candidate_frame": 405,
+      "insertion_candidate_video_s": 304.167,
+      "meta_length": 464,
+      "release_events": [
+        405
+      ],
+      "release_found": true,
+      "video_from_s": 290.667
+    },
+    {
+      "episode_index": 19,
+      "frames": 416,
+      "grasp_events": [
+        78
+      ],
+      "insertion_candidate_frame": 346,
+      "insertion_candidate_video_s": 317.667,
+      "meta_length": 416,
+      "release_events": [
+        346
+      ],
+      "release_found": true,
+      "video_from_s": 306.133
+    }
+  ],
+  "gripper_channel": "observation.state[6] (servo degrees)",
+  "hardware_access": false,
+  "method": "run transitions on the inverted gripper channel; the last high->low crossing is the release/placement candidate",
+  "offline_only": true,
+  "task": "DTC-20261206-G1",
+  "workstream": "D-tray-insertion-frames"
+}

@@ -293,3 +293,43 @@ does not. The `dtc_tray.sdf` currently uses the 44 mm / 69 g values and is
 
 Resolution needed: is the task tray the white 17 mm part or the 44 mm black
 part (or are they the same part with 17 mm being a top-face height)?
+
+---
+
+## N. 1127-20 insertion frames and one sim-to-real comparison
+
+### 1127-20 (external drive)
+
+Located at
+`/media/.../PiPER-ums-piper-real-machine/datasets/1127-20` (LeRobot v3, 30 fps,
+20 episodes, task `整理桌面`). `scripts/dtc_ums1127_events.py` finds exactly one
+grasp and one release per episode; the **release frame is the placement
+candidate** (e.g. ep0 f380, ep3 f442, ep8 f535; full table in
+`docs/DATASET-EPISODE-IDENTIFICATION.md`). A review mosaic shows the grid tray
+over the black slot in a subset of episodes. This is a kinematic/visual
+candidate, not a certified "fully seated" label.
+
+### Sim-to-real tracking comparison (offline)
+
+`scripts/dtc_sim_to_real.py` replayed `ep_0016` (own-real) as a
+FollowJointTrajectory goal on the Gazebo plant (Bullet Featherstone, domain 43):
+
+- 174 target points at 10 Hz, 17.3 s; goal **accepted and succeeded**
+- 1,834 simulated joint-state samples
+- per-joint MAE / max (rad):
+
+| joint | MAE | max |
+|---|---|---|
+| joint1 | 0.0399 | 0.1292 |
+| joint2 | 0.0284 | 0.1131 |
+| joint3 | 0.0185 | 0.0816 |
+| joint4 | 0.0234 | 0.3812 |
+| joint5 | 0.0266 | 0.0651 |
+| joint6 | 0.0229 | 0.0491 |
+
+Evidence: `evidence/20261207_dtc/sim_to_real_ep0016.json`.
+
+**Interpretation:** this is trajectory-tracking consistency between the
+recorded measured state and the simulated plant. It is **not** task success,
+not contact validation and not a hardware experiment. The command is the
+recorded state, not the recorded action.

@@ -80,3 +80,58 @@ not the placement target.
   target the tray by other evidence).
 - The 44 mm / 69 g tray model remains valid as the tray geometry; the label
   height of 17 mm is the inner face, confirmed by the user.
+
+---
+
+# 1127-20 (external drive) — per-episode insertion frames
+
+Dataset: `/media/.../PiPER-ums-piper-real-machine/datasets/1127-20`
+(LeRobot v3, 30 fps, 20 episodes, task `整理桌面`).
+
+## Method
+
+`scripts/dtc_ums1127_events.py` reads `observation.state[6]` (gripper servo
+degrees; the channel is **inverted** relative to the physical view: ~0.2 =
+fingers open, high = closed) and detects run transitions:
+
+- **grasp** = low→high (fingers close on the tray)
+- **release** = high→low (tray is placed)
+
+The **last release frame** is the insertion/placement candidate.
+Evidence: `evidence/20261207_dtc/ums1127_20_events.json`.
+
+## Result
+
+| ep | grasp | release (candidate) |
+|---|---|---|
+| 0 | 108 | 380 |
+| 1 | 84 | 393 |
+| 2 | 89 | 387 |
+| 3 | 81 | 442 |
+| 4 | 84 | 396 |
+| 5 | 113 | 413 |
+| 6 | 78 | 365 |
+| 7 | 117 | 455 |
+| 8 | 120 | 535 |
+| 9 | 72 | 399 |
+| 10 | 110 | 358 |
+| 11 | 102 | 400 |
+| 12 | 123 | 398 |
+| 13 | 108 | 404 |
+| 14 | 101 | 416 |
+| 15 | 85 | 385 |
+| 16 | 66 | 347 |
+| 17 | 72 | 300 |
+| 18 | 99 | 405 |
+| 19 | 78 | 346 |
+
+20/20 episodes have exactly one grasp and one release. A review mosaic at the
+release frames shows the grid tray held directly over the black slot in a
+subset (for example ep2, ep3, ep4, ep6, ep8, ep11–ep14, ep16–ep19) and away
+from the slot in others.
+
+## Caveat
+
+The release frame is the **placement moment**, not a certified "tray fully
+seated in slot" label. Certifying insertion depth needs the slot geometry or a
+per-frame annotation. The mosaic is a review aid, not ground truth.

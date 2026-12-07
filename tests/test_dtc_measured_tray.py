@@ -114,3 +114,11 @@ def test_own_real_dataset_does_not_place_into_the_tray() -> None:
     assert data["episodes"] == 51
     assert data["detected"] == 51
     assert data["product_in_tray"] == 0
+
+
+def test_ums1127_events_have_one_release_per_episode() -> None:
+    path = ROOT / "evidence" / "20261207_dtc" / "ums1127_20_events.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert len(data["episodes"]) == 20
+    assert all(item["release_found"] for item in data["episodes"])
+    assert all(item["insertion_candidate_frame"] is not None for item in data["episodes"])
