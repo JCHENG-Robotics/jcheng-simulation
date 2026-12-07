@@ -149,3 +149,9 @@ def test_slot_seating_center_and_offset() -> None:
     assert offset["outcome"] == "PASS_OFFSET_BLOCKED"
     assert offset["tray_z_m"] > 0.0055
     assert center["offline_only"] is True and offset["offline_only"] is True
+
+
+def test_figures_are_present() -> None:
+    for name in ("slot_seating.png", "sim_to_real.png", "cell_layout.png"):
+        path = ROOT / "docs" / "figures" / name
+        assert path.is_file() and path.stat().st_size > 10_000

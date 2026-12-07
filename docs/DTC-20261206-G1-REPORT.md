@@ -371,3 +371,20 @@ envelope is assumed; 4.89 mm is the seating depth, not a full insertion stroke.
 
 Evidence: `evidence/20261207_dtc/slot_drop_center.json`,
 `evidence/20261207_dtc/slot_drop_offset2mm.json`.
+
+---
+
+## Q. Figures (data-driven, not screenshots)
+
+The plant runs headless with no camera, so these are diagrams generated from the
+measured dimensions and the recorded simulation settle poses — **not** rendered
+Gazebo screenshots.
+
+- `docs/figures/slot_seating.png` — cross-section of the seating test: drop
+  start, centered (4.229 mm), and +2 mm offset blocked by the rim (6.715 mm).
+- `docs/figures/sim_to_real.png` — per-joint tracking error and the recorded
+  goal trajectory (ep_0016).
+- `docs/figures/cell_layout.png` — top view of the measured cell: table
+  730 × 500 mm, base flush at the rear edge, slot at 244.2 mm.
+
+Regenerate with `python3 scripts/dtc_make_figures.py`.
