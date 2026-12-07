@@ -226,3 +226,37 @@ Send the values from `FIELD-MEASUREMENT-REQUEST.md` (priority 1: finger, tray
 and slot measurements). With those, the next increment can build the tray and
 fixture in the world and run C2–C5 as genuine contact tests. Without them, any
 grasp success would be tuned fiction.
+
+---
+
+## L. Field measurements integrated (2026-12-07)
+
+The user provided caliper values at the robot (no motion). They are recorded as
+`MEASURED` in `physical_parameters.yaml`:
+
+| Quantity | Measured | Note |
+|---|---|---|
+| Finger stroke | 103.08 mm | exceeds the URDF 100 mm max by **3.08 mm** (recorded, not silently clamped) |
+| Finger pad | 20.85 × 55.25 mm, 3D-printed plastic | thickness and friction UNKNOWN |
+| Tray | 128 × 86 × 44 mm, wall 5.6 mm | outer dimensions |
+| Tray mass | 69 g | assumed empty; to confirm |
+| Slot | opening 87 mm, clearance 4.89 mm, no chamfer | depth UNKNOWN |
+| Slot pose | 145.68 mm | **axis and datum UNKNOWN** |
+| Materials | 3D-printed plastic (finger pad, tray) | filament type UNKNOWN |
+
+### What this enabled
+
+A tray model was generated from the measured geometry (compound 5-collision
+shell + measured mass/inertia). It spawns in the world and settles on the
+ground at its modelled origin with the measured mass:
+`evidence/20261207_dtc/tray_contact.json` → `PASS_TRAY_GEOMETRY_CONTACT`.
+
+This validates **measured geometry, mass, gravity and contact**. It is **not**
+a grasp, placement or insertion result.
+
+### Still blocking C2–C5
+
+1. The 145.68 mm axis/datum, 69 g empty-vs-loaded, 44 mm outer-vs-inner.
+2. Finger pad thickness/radius and friction; tray/finger filament type.
+3. Priority 2: table height, base mounting pose, camera calibration.
+4. `REAL-ROBOT SAFETY VERIFIED = NO`; no hardware motion was performed.

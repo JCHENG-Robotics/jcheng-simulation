@@ -62,3 +62,39 @@ and it will not be guessed.
 
 Until these arrive, the simulation can only validate physics *plausibility*
 (gravity, collision, drop/rest), not task-relevant contact accuracy.
+
+---
+
+## Response received — 2026-12-07
+
+Recorded in `physical_parameters.yaml` as `MEASURED`:
+
+| # | Value | Recorded field |
+|---|---|---|
+| 1 | 103.08 mm | `gripper_opening.measured_stroke` (model max 100 mm → +3.08 mm) |
+| 2 | 20.85 × 55.25 mm | `finger_contact_geometry` (thickness still UNKNOWN) |
+| 3 | 3D-printed plastic | `finger_contact_material` (friction still UNKNOWN) |
+| 4 | 128 × 86 × 44 mm, wall 5.6 mm | `tray_dimensions` |
+| 5 | 69 g | `tray_mass.empty_kg` |
+| 6 | 3D-printed plastic | `tray_contact_material` (friction still UNKNOWN) |
+| 7 | 87 mm / 4.89 mm / none | `insertion_fixture.opening_width_m`, `clearance_m`, `chamfer` |
+| 8 | 145.68 mm | `insertion_fixture.pose_relative_to_base.distance_m` |
+
+### Five clarifications needed before C2–C5
+
+1. **145.68 mm**: measured from which datum (robot base centre? base edge?) and
+   along which axis (x forward / y lateral / z height)?
+2. **69 g**: empty tray, or with the nominal contents?
+3. **44 mm**: outer height including the wall, or internal depth?
+4. **Finger pad**: thickness and corner radius (contact area matters).
+5. **Filament**: PLA / PETG / ABS? Needed before estimating friction.
+
+Still fully UNKNOWN (priority 2): table height, robot base mounting pose, camera
+model/intrinsics/extrinsics/depth scale, and the workcell frames.
+
+### What was verified with these values
+
+The generated tray model (compound 5-collision shell, 69 g) spawns and settles
+on the ground at z = 0 with its measured mass
+(`evidence/20261207_dtc/tray_contact.json`, `PASS_TRAY_GEOMETRY_CONTACT`).
+That is a geometry/mass/physics check — **not** a grasp or insertion.

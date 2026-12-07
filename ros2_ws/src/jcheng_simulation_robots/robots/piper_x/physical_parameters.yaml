@@ -40,63 +40,76 @@ parameters:
     validation_requirement: optional weighing of the real links
 
   - name: gripper_opening
-    value: {closed: 0.0, open: 0.1}
+    value: {closed: 0.0, model_open_max: 0.1, measured_stroke: 0.10308}
     unit: m
-    source: MANUFACTURER_SPECIFIED
-    method: prismatic joint range in the pinned URDF
-    uncertainty: "finger tip geometry is mesh-derived"
-    validation_requirement: measure the real finger stroke
+    source: MEASURED
+    method: >
+      tip-to-tip stroke measured by the user with the robot unpowered
+      (2026-12-07); the pinned URDF maximum is 0.1 m
+    uncertainty: "single caliper measurement, ±0.05 mm resolution"
+    validation_requirement: >
+      the measured stroke exceeds the model limit by 3.08 mm; decide whether to
+      widen the URDF limit before commanding full open
 
   - name: finger_contact_geometry
-    value: UNKNOWN
+    value: {length_m: 0.05525, width_m: 0.02085, thickness_m: UNKNOWN}
     unit: m
-    source: UNKNOWN
-    method: not measured
-    uncertainty: UNKNOWN
-    validation_requirement: measure finger pad size, radius and material
+    source: MEASURED
+    method: caliper, user-provided 2026-12-07
+    uncertainty: "pad thickness and corner radius not measured"
+    validation_requirement: measure pad thickness/radius if contact pressure matters
+
+  - name: finger_contact_material
+    value: 3D-printed plastic
+    source: MEASURED
+    method: user-provided 2026-12-07
+    uncertainty: "polymer type (PLA/PETG/ABS) and surface finish not identified"
 
   - name: finger_friction
     value: UNKNOWN
     unit: dimensionless
     source: UNKNOWN
-    method: not measured
+    method: not measured (material known, coefficient not)
     uncertainty: UNKNOWN
-    validation_requirement: measure with the real pad material or a pull test
+    validation_requirement: pull test with a known mass, or vendor data for the filament
 
   - name: tray_dimensions
-    value: UNKNOWN
+    value: {length_m: 0.128, width_m: 0.086, height_m: 0.044, wall_thickness_m: 0.0056}
     unit: m
-    source: UNKNOWN
-    method: not measured
-    uncertainty: UNKNOWN
-    validation_requirement: measure L x W x H and wall thickness
+    source: MEASURED
+    method: caliper/tape, user-provided 2026-12-07
+    uncertainty: "outer dimensions; internal fillets not measured"
+    validation_requirement: confirm whether 44 mm is the outer height including the wall
 
   - name: tray_mass
-    value: UNKNOWN
+    value: {empty_kg: 0.069}
     unit: kg
-    source: UNKNOWN
-    method: not measured
-    uncertainty: UNKNOWN
-    validation_requirement: weigh the tray with its nominal contents
+    source: MEASURED
+    method: scale, user-provided 2026-12-07
+    uncertainty: "assumed to be the empty tray; contents not weighed"
+    validation_requirement: confirm empty vs loaded and weigh the nominal contents
 
   - name: tray_contact_material
-    value: UNKNOWN
-    source: UNKNOWN
-    method: not measured
-    uncertainty: UNKNOWN
-    validation_requirement: identify material and estimate static/dynamic friction
+    value: 3D-printed plastic
+    source: MEASURED
+    method: "user-provided 2026-12-07 (photo: black printed part)"
+    uncertainty: "polymer type and surface finish unknown; friction not measured"
+    validation_requirement: identify the filament and measure static/dynamic friction
 
   - name: insertion_fixture
     value:
-      opening_dimensions: UNKNOWN
-      clearance: UNKNOWN
-      depth: UNKNOWN
-      chamfer: UNKNOWN
-      pose_relative_to_base: UNKNOWN
+      opening_width_m: 0.087
+      clearance_m: 0.00489
+      depth_m: UNKNOWN
+      chamfer: none
+      pose_relative_to_base: {distance_m: 0.14568, axis: UNKNOWN}
     unit: m
-    source: UNKNOWN
-    method: not measured
-    uncertainty: UNKNOWN
+    source: MEASURED
+    method: caliper/tape, user-provided 2026-12-07
+    uncertainty: >
+      the 145.68 mm distance has no declared axis or reference frame; depth and
+      the slot pose are still unconfirmed
+    validation_requirement: confirm the 145.68 mm axis/frame and measure slot depth
     validation_requirement: measure the slot and its pose in the robot base frame
 
   - name: table

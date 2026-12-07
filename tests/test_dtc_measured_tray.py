@@ -1,0 +1,73 @@
+"""DTC measured tray: registry, model and contact evidence consistency."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+REGISTRY = (
+    ROOT
+    / "ros2_ws/src/jcheng_simulation_robots/robots/piper_x/physical_parameters.yaml"
+)
+TRAY = (
+    ROOT
+    / "ros2_ws/src/jcheng_simulation_robots/robots/piper_x/models/dtc_tray.sdf"
+)
+EVIDENCE = ROOT / "evidence" / "20261207_dtc" / "tray_contact.json"
+
+
+def _params() -> dict:
+    data = yaml.safe_load(REGISTRY.read_text(encoding="utf-8"))
+    return {item["name"]: item for item in data["parameters"]}
+
+
+def test_measured_values_are_recorded_with_provenance() -> None:
+    params = _params()
+    assert params["gripper_opening"]["source"] == "MEASURED"
+    assert params["gripper_opening"]["value"]["measured_stroke"] == 0.10308
+    assert params["tray_dimensions"]["value"] == {
+        "length_m": 0.128,
+        "width_m": 0.086,
+        "height_m": 0.044,
+        "wall_thickness_m": 0.0056,
+    }
+    assert params["tray_mass"]["value"]["empty_kg"] == 0.069
+    fixture = params["insertion_fixture"]["value"]
+    assert fixture["opening_width_m"] == 0.087
+    assert fixture["clearance_m"] == 0.00489
+    assert fixture["chamfer"] == "none"
+    assert fixture["pose_relative_to_base"]["distance_m"] == 0.14568
+    assert fixture["pose_relative_to_base"]["axis"] == "UNKNOWN"
+
+
+def test_unknowns_are_not_invented() -> None:
+    params = _params()
+    assert params["finger_friction"]["source"] == "UNKNOWN"
+    assert params["table"]["value"]["dimensions"] == "UNKNOWN"
+    assert params["insertion_fixture"]["value"]["depth_m"] == "UNKNOWN"
+
+
+def test_tray_model_matches_the_measured_geometry() -> None:
+    text = TRAY.read_text(encoding="utf-8")
+    for size in ("0.128 0.086 0.0056", "0.128 0.0056 0.0384", "0.0056 0.0748 0.0384"):
+        assert size in text
+    assert "<mass>0.069</mass>" in text
+
+
+def test_tray_contact_evidence_passed() -> None:
+    record = json.loads(EVIDENCE.read_text(encoding="utf-8"))
+    assert record["outcome"] == "PASS_TRAY_GEOMETRY_CONTACT"
+    assert record["tray_spawned"] is True
+    assert record["settled_on_ground"] is True
+    assert record["mass_matches_registry"] is True
+    assert record["tray_mass_kg"] == 0.069
+    assert record["offline_only"] is True
+    assert record["hardware_access"] is False
+
+
+def test_stroke_discrepancy_is_recorded_not_hidden() -> None:
+    record = json.loads(EVIDENCE.read_text(encoding="utf-8"))
+    assert record["stroke_exceeds_model_m"] == 0.00308

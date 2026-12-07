@@ -1,0 +1,75 @@
+<?xml version="1.0" ?>
+<!--
+  DTC measured tray — generated from the user's 2026-12-07 caliper values:
+    128 x 86 x 44 mm outer, 5.6 mm wall, 69 g, 3D-printed plastic.
+  Compound collision (floor + four walls); no boolean subtraction is used, so
+  the cavity is open at the top exactly as the real printed part.
+  Friction is intentionally NOT set here: it stays UNKNOWN in
+  physical_parameters.yaml and the engine default applies.
+-->
+<sdf version="1.9">
+  <model name="dtc_tray">
+    <static>false</static>
+    <link name="tray">
+      <inertial>
+        <mass>0.069</mass>
+        <inertia>
+          <ixx>5.366e-05</ixx>
+          <iyy>1.0534e-04</iyy>
+          <izz>1.3674e-04</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <!-- floor: 0.128 x 0.086 x 0.0056, centred at z=0.0028 -->
+      <collision name="floor_collision">
+        <pose>0 0 0.0028 0 0 0</pose>
+        <geometry><box><size>0.128 0.086 0.0056</size></box></geometry>
+      </collision>
+      <visual name="floor_visual">
+        <pose>0 0 0.0028 0 0 0</pose>
+        <geometry><box><size>0.128 0.086 0.0056</size></box></geometry>
+      </visual>
+
+      <!-- long wall +y: 0.128 x 0.0056 x 0.0384 at y=0.0402, z=0.0248 -->
+      <collision name="wall_py_collision">
+        <pose>0 0.0402 0.0248 0 0 0</pose>
+        <geometry><box><size>0.128 0.0056 0.0384</size></box></geometry>
+      </collision>
+      <visual name="wall_py_visual">
+        <pose>0 0.0402 0.0248 0 0 0</pose>
+        <geometry><box><size>0.128 0.0056 0.0384</size></box></geometry>
+      </visual>
+
+      <!-- long wall -y -->
+      <collision name="wall_ny_collision">
+        <pose>0 -0.0402 0.0248 0 0 0</pose>
+        <geometry><box><size>0.128 0.0056 0.0384</size></box></geometry>
+      </collision>
+      <visual name="wall_ny_visual">
+        <pose>0 -0.0402 0.0248 0 0 0</pose>
+        <geometry><box><size>0.128 0.0056 0.0384</size></box></geometry>
+      </visual>
+
+      <!-- short wall +x: 0.0056 x 0.0748 x 0.0384 at x=0.0612 -->
+      <collision name="wall_px_collision">
+        <pose>0.0612 0 0.0248 0 0 0</pose>
+        <geometry><box><size>0.0056 0.0748 0.0384</size></box></geometry>
+      </collision>
+      <visual name="wall_px_visual">
+        <pose>0.0612 0 0.0248 0 0 0</pose>
+        <geometry><box><size>0.0056 0.0748 0.0384</size></box></geometry>
+      </visual>
+
+      <!-- short wall -x -->
+      <collision name="wall_nx_collision">
+        <pose>-0.0612 0 0.0248 0 0 0</pose>
+        <geometry><box><size>0.0056 0.0748 0.0384</size></box></geometry>
+      </collision>
+      <visual name="wall_nx_visual">
+        <pose>-0.0612 0 0.0248 0 0 0</pose>
+        <geometry><box><size>0.0056 0.0748 0.0384</size></box></geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

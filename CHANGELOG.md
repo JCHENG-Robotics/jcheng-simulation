@@ -6,6 +6,13 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- DTC measured parameters (2026-12-07, offline): user-provided caliper values
+  for finger stroke/pads, tray geometry/mass and insertion slot are recorded as
+  MEASURED with provenance. A tray model generated from them settles on the
+  ground with the measured 69 g (`PASS_TRAY_GEOMETRY_CONTACT`). Grasp, placement
+  and insertion remain unverified; five clarifications and the camera/table
+  measurements are still required.
+
 - OCU Closure L2 (2026-12-06, offline): a real headless Gazebo 8.15.0/dartsim run
   loads `piper_x_lab.sdf`, activates the controllers, executes a bounded joint
   trajectory and records measured joint motion; a missing world fails closed.
