@@ -240,7 +240,7 @@ The user provided caliper values at the robot (no motion). They are recorded as
 | Finger pad | 20.85 × 55.25 mm, 3D-printed plastic | thickness and friction UNKNOWN |
 | Tray | 128 × 86 × 44 mm, wall 5.6 mm | outer dimensions |
 | Tray mass | 69 g | assumed empty; to confirm |
-| Slot | opening 87 mm, clearance 4.89 mm, no chamfer | depth UNKNOWN |
+| Slot | opening 87 mm, depth 4.89 mm, no chamfer | radial clearance UNKNOWN |
 | Slot pose | 145.68 mm | **axis and datum UNKNOWN** |
 | Materials | 3D-printed plastic (finger pad, tray) | filament type UNKNOWN |
 

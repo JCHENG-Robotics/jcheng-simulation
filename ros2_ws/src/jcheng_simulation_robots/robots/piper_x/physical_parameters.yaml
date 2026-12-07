@@ -99,17 +99,17 @@ parameters:
   - name: insertion_fixture
     value:
       opening_width_m: 0.087
-      clearance_m: 0.00489
-      depth_m: UNKNOWN
+      depth_m: 0.00489
+      clearance_m: UNKNOWN
       chamfer: none
       pose_relative_to_base: {distance_m: 0.14568, axis: UNKNOWN}
     unit: m
     source: MEASURED
     method: caliper/tape, user-provided 2026-12-07
     uncertainty: >
-      the 145.68 mm distance has no declared axis or reference frame; depth and
-      the slot pose are still unconfirmed
-    validation_requirement: confirm the 145.68 mm axis/frame and measure slot depth
+      opening width and 4.89 mm depth are measured; the radial clearance is not,
+      and the 145.68 mm distance has no declared axis or reference frame
+    validation_requirement: confirm the 145.68 mm axis/frame and measure the radial clearance
     validation_requirement: measure the slot and its pose in the robot base frame
 
   - name: table

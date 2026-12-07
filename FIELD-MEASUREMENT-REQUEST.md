@@ -77,7 +77,7 @@ Recorded in `physical_parameters.yaml` as `MEASURED`:
 | 4 | 128 × 86 × 44 mm, wall 5.6 mm | `tray_dimensions` |
 | 5 | 69 g | `tray_mass.empty_kg` |
 | 6 | 3D-printed plastic | `tray_contact_material` (friction still UNKNOWN) |
-| 7 | 87 mm / 4.89 mm / none | `insertion_fixture.opening_width_m`, `clearance_m`, `chamfer` |
+| 7 | 87 mm / 4.89 mm depth / none | `insertion_fixture.opening_width_m`, `depth_m`, `chamfer` (clearance UNKNOWN) |
 | 8 | 145.68 mm | `insertion_fixture.pose_relative_to_base.distance_m` |
 
 ### Five clarifications needed before C2–C5
@@ -85,6 +85,8 @@ Recorded in `physical_parameters.yaml` as `MEASURED`:
 1. **145.68 mm**: measured from which datum (robot base centre? base edge?) and
    along which axis (x forward / y lateral / z height)?
 2. **69 g**: empty tray, or with the nominal contents?
+   (4.89 mm has been confirmed as the slot **depth**, not the clearance; the
+   radial clearance is still needed.)
 3. **44 mm**: outer height including the wall, or internal depth?
 4. **Finger pad**: thickness and corner radius (contact area matters).
 5. **Filament**: PLA / PETG / ABS? Needed before estimating friction.

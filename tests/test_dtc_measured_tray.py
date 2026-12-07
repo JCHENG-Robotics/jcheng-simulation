@@ -37,7 +37,8 @@ def test_measured_values_are_recorded_with_provenance() -> None:
     assert params["tray_mass"]["value"]["empty_kg"] == 0.069
     fixture = params["insertion_fixture"]["value"]
     assert fixture["opening_width_m"] == 0.087
-    assert fixture["clearance_m"] == 0.00489
+    assert fixture["depth_m"] == 0.00489
+    assert fixture["clearance_m"] == "UNKNOWN"
     assert fixture["chamfer"] == "none"
     assert fixture["pose_relative_to_base"]["distance_m"] == 0.14568
     assert fixture["pose_relative_to_base"]["axis"] == "UNKNOWN"
@@ -47,7 +48,7 @@ def test_unknowns_are_not_invented() -> None:
     params = _params()
     assert params["finger_friction"]["source"] == "UNKNOWN"
     assert params["table"]["value"]["dimensions"] == "UNKNOWN"
-    assert params["insertion_fixture"]["value"]["depth_m"] == "UNKNOWN"
+    assert params["insertion_fixture"]["value"]["clearance_m"] == "UNKNOWN"
 
 
 def test_tray_model_matches_the_measured_geometry() -> None:
