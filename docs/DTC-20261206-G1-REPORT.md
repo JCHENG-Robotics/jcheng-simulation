@@ -496,11 +496,38 @@ Renders: `docs/figures/mj_slot_center_5090.png`,
 Also observed: releasing from 63 mm tunnelled the tray through the 4.2 mm pocket
 floor in MuJoCo (solver/step size), while 20 mm was stable. Recorded, not hidden.
 
-### Isaac Sim status
+### Isaac Sim status (diagnosed, not fixed)
 
-Three bounded attempts on the 5090 all ended in SIGSEGV: headless `--version`
-(88 s), `--version` with `DISPLAY=:0` (~6 s, after `app ready`), and a minimal
-`SimulationApp` + `World` scene (0.2 s, fatal in `libcarb.tasking`). Retries
-stopped after the third per the session policy. This is an environment/startup
-stability blocker on the host, not a physics or model failure; no Isaac scene
-ran.
+Hardware and driver are not the problem: 2 x RTX 5090, driver 595.99.02,
+Vulkan 1.4.329 with both devices visible on `:0`.
+
+| Attempt | Result |
+|---|---|
+| 5.1.0-rc.19 headless `--version` | SIGSEGV after ~88 s |
+| 5.1.0-rc.19 with `DISPLAY=:0` | reaches `app ready` (~6 s), SIGSEGV later |
+| 5.1.0-rc.19 minimal `SimulationApp` + `World` | SIGSEGV at 0.2 s (`libcarb.tasking`) |
+| 5.1.0-rc.19 `isaacsim.exp.base.python.kit --no-window` | SIGSEGV at 8.3 s during extension startup |
+| 5.0.0 env (`isaac50`) minimal scene | `ModuleNotFoundError: omni.kit.usd`, exit 55 (broken install) |
+
+The Kit log shows `getMonitorPrimary: primary monitor is invalid`; the crash
+reporter already recorded several `Headless` crashes on 2026-11-20, so this is
+pre-existing host/environment instability, not caused by this work.
+
+Reinstall options are currently network-limited: a PyPI probe from the 5090
+returned no response, and no Isaac Docker image is cached (Docker 29.1.3 and
+nvidia-ctk 1.20.2 are installed).
+
+Deeper check: `xrandr` on `:0` reported **every output disconnected** (only a
+1920x1080 framebuffer). A virtual monitor was added
+(`xrandr --setmonitor Isa 1920/508x1080/286+0+0 none`) and the minimal
+`base.python` kit was retried: it still exits **139 at ~4.5 s during extension
+startup**. So the invalid monitor is a symptom, not the root cause; the crash is
+in the extension/install layer.
+
+Recommended order: (1) clean reinstall of **isaacsim 5.1.0 stable** in a fresh
+conda env (the current 5.1 env is an rc and crashes during extension load; the
+5.0 env is missing `omni.kit.usd`); (2) if network allows, the official
+`nvcr.io/nvidia/isaac-sim:5.1.0` container; (3) an HDMI dummy plug only helps
+the GUI path, not this crash. No Isaac scene ran; retries stopped after six
+crashes across four configurations. The virtual monitor is harmless and can be
+removed with `xrandr --delmonitor Isa`.
