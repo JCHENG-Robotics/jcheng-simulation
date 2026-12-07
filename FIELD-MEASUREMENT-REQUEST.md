@@ -123,3 +123,14 @@ The generated tray model (compound 5-collision shell, 69 g) spawns and settles
 on the ground at z = 0 with its measured mass
 (`evidence/20261207_dtc/tray_contact.json`, `PASS_TRAY_GEOMETRY_CONTACT`).
 That is a geometry/mass/physics check — **not** a grasp or insertion.
+
+### Tray identity conflict (needs one answer)
+
+`tray_pose_20261202` labels a **white 128 × 86 mm** tray at a **17 mm** plane
+height. Your caliper tray is 128 × 86 × **44 mm**, 69 g. Length/width match;
+height does not.
+
+Please confirm one of:
+1. The task tray is the white 17 mm part (and the 44 mm one is something else).
+2. The 44 mm is the full outer height and 17 mm is only the top-face height.
+3. They are two different trays; the black 44 mm one is the current task tray.

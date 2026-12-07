@@ -1,53 +1,47 @@
-# Dataset episode identification — tray placement (DTC-20261206-G1)
+# Dataset identification — tray vs fixture (DTC-20261206-G1)
 
 Offline, read-only. No ROS, no device, no robot motion.
 
-## Question
+## Correction (2026-12-07)
 
-Which episodes in `own-real-piper_x-20261129-000004` contain the tray task that
-matches the measured fixture (87 mm opening, 4.89 mm internal depth)?
+An earlier revision of this document treated the **black part in the
+`own-real-piper_x-20261129-000004` top view** as the tray. The user confirmed
+that it is **not** the tray. That claim is withdrawn and its script/evidence
+were removed rather than kept as a misleading result.
 
-## What the metadata says
+## What the other dataset shows
 
-All 51 episodes have `task: 商品整理` and `outcome: unknown`; there are no
-per-episode labels. The metadata alone cannot identify a tray-specific episode.
+`~/datasets/tray_pose_20261202` is a labelled tray-pose dataset:
 
-## What the images show
+- `data.yaml`: one class, `0: tray`, with a 4-corner keypoint shape.
+- `labels.jsonl`: 90 labelled samples, each with `length_m: 0.128`,
+  `width_m: 0.086`, `height_m: 0.017`, a 3-D centre, four corners, yaw and
+  quality gates (edge rms ≤ 2 mm, reprojection ≤ 1.5 px).
+- The review sheets show the tray as the **white/light rectangular object** on
+  the wooden table, not the black part in front of the robot base.
 
-Sampled top-view frames (ep_0000, ep_0002, ep_0016, ep_0022, ep_0039) show the
-same cell: wooden table, the black 3D-printed tray in front of the base, and a
-green product being handled. The final frames of ep_0016 and ep_0022 show the
-product seated in the tray with the gripper open.
+So the dataset-derived tray identity is the **white 128 × 86 mm part**.
 
-## Quantitative check
+## Discrepancy to resolve
 
-`scripts/dtc_identify_tray_episodes.py` detects the green product in each
-episode's final frame and checks whether its centroid is inside the fixed tray
-region of the top camera (x 200–380, y 170–300 px).
+| Source | Length | Width | Height | Mass |
+|---|---|---|---|---|
+| `tray_pose_20261202` labels | 128 mm | 86 mm | **17 mm** (plane height) | — |
+| user caliper, 2026-12-07 | 128 mm | 86 mm | **44 mm** (outer, wall 5.6) | 69 g |
 
-Result (`evidence/20261207_dtc/tray_episodes.json`):
+Length and width agree exactly. The height does not: 17 mm is the fitted plane
+height of the white tray, while the user measured a 44 mm outer height. These
+are likely **two different parts** (a shallow white tray vs a taller black
+tray), or the 17 mm is a top-face height while 44 mm is the full outer height.
 
-- episodes analysed: **51**
-- final-frame product inside the tray region: **51 / 51**
-- centroid range: x ≈ 302–313 px, y ≈ 226–233 px
+This must be resolved before the tray geometry is used for contact work. The
+current `dtc_tray.sdf` uses the user's 44 mm / 69 g values and is therefore
+**not yet confirmed as the tray in `tray_pose_20261202`**.
 
-So the whole dataset is a repeated "pick the product and put it in the tray"
-task; there is no single tray episode to isolate. The variation is in the
-approach, not the task.
+## Consequence
 
-## Consequence for sim-to-real
-
-- Use any episode as a **trajectory-tracking reference**; `ep_0016` (520 frames,
-  product clearly seated) is the proposed default.
-- This is an image heuristic, not a ground-truth success label. `outcome` stays
-  `unknown`; nothing here proves task success or contact quality.
-- The comparison must be framed as recorded-joint-state vs simulated-joint-state
-  consistency, not as task replay.
-
-## Caveats
-
-- The ROI is derived from these frames; a re-mounted top camera invalidates it.
-- Green detection depends on the product colour; a different product color
-  would need a new detector.
-- All 51 episodes sharing an endpoint does not mean all succeeded physically;
-  only that the product is visually in the tray region at the end.
+- Do not claim a tray-task episode was identified in `own-real-piper_x`.
+- Do not use the 44 mm tray model as the tray of the pose dataset until the
+  height discrepancy is resolved.
+- The black part in the `own-real` images is a fixture/base element, not the
+  tray; its role is still to be confirmed.

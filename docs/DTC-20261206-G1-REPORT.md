@@ -276,3 +276,20 @@ inside the 730 mm usable depth; its 86 mm width is inside the 500 mm width.
 2. Lateral base placement and the fixture's own frame.
 3. Sim-to-real validation still needs a paired real trajectory.
 4. `REAL-ROBOT SAFETY VERIFIED = NO`; no hardware motion was performed.
+
+
+---
+
+## M. Tray identity correction (2026-12-07)
+
+The black part in the `own-real-piper_x` top view is **not** the tray (user
+confirmation). The earlier episode-identification claim is withdrawn.
+
+The labelled `tray_pose_20261202` dataset defines the tray as the **white
+128 × 86 mm** rectangle (90 samples, `height_m: 0.017`). This conflicts with the
+caliper tray height of 44 mm (wall 5.6 mm, 69 g): length and width agree, height
+does not. The `dtc_tray.sdf` currently uses the 44 mm / 69 g values and is
+**not confirmed** to be the tray from the pose dataset.
+
+Resolution needed: is the task tray the white 17 mm part or the 44 mm black
+part (or are they the same part with 17 mm being a top-face height)?
