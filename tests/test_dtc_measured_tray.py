@@ -33,6 +33,7 @@ def test_measured_values_are_recorded_with_provenance() -> None:
         "width_m": 0.086,
         "height_m": 0.044,
         "wall_thickness_m": 0.0056,
+        "inner_face_height_m": 0.017,
     }
     assert params["tray_mass"]["value"]["empty_kg"] == 0.069
     fixture = params["insertion_fixture"]["value"]
@@ -104,3 +105,12 @@ def test_table_and_camera_calibration_are_recorded() -> None:
     assert params["camera_left_wrist"]["value"]["K"][0] == 369.7321
     assert params["depth_scale"]["value"]["multiplier"] == 0.8446
 
+
+
+def test_own_real_dataset_does_not_place_into_the_tray() -> None:
+    path = ROOT / "evidence" / "20261207_dtc" / "tray_placement_check.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["offline_only"] is True
+    assert data["episodes"] == 51
+    assert data["detected"] == 51
+    assert data["product_in_tray"] == 0

@@ -86,12 +86,19 @@ parameters:
       replace with a pull test on the real pad/tray
 
   - name: tray_dimensions
-    value: {length_m: 0.128, width_m: 0.086, height_m: 0.044, wall_thickness_m: 0.0056}
+    value:
+      length_m: 0.128
+      width_m: 0.086
+      height_m: 0.044
+      wall_thickness_m: 0.0056
+      inner_face_height_m: 0.017
     unit: m
     source: MEASURED
     method: caliper/tape, user-provided 2026-12-07
-    uncertainty: "outer dimensions; internal fillets not measured"
-    validation_requirement: none; confirmed outer height including the wall
+    uncertainty: >
+      44 mm is the outer height; 17 mm is the inner/top face height that the
+      tray_pose_20261202 labels, confirmed by the user
+    validation_requirement: none; outer and inner heights are confirmed
 
   - name: tray_mass
     value: {empty_kg: 0.069, loaded_kg: UNKNOWN}

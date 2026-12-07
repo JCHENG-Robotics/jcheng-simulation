@@ -22,7 +22,16 @@ were removed rather than kept as a misleading result.
 
 So the dataset-derived tray identity is the **white 128 × 86 mm part**.
 
-## Discrepancy to resolve
+## Resolved (2026-12-07)
+
+The user confirmed option 2: **17 mm is the inner/top-face height** measured by
+the pose dataset; **44 mm is the true outer height**. The tray is one part
+(128 × 86 × 44 mm, 5.6 mm wall, 69 g, PETG-HF), and `dtc_tray.sdf` is consistent
+with the labelled tray.
+
+The historical discrepancy table below is kept for traceability.
+
+## Original discrepancy (resolved)
 
 | Source | Length | Width | Height | Mass |
 |---|---|---|---|---|
@@ -45,3 +54,29 @@ current `dtc_tray.sdf` uses the user's 44 mm / 69 g values and is therefore
   height discrepancy is resolved.
 - The black part in the `own-real` images is a fixture/base element, not the
   tray; its role is still to be confirmed.
+
+## Result: the own-real episodes do not place into the tray
+
+`scripts/dtc_check_tray_placement.py` detects the white tray in the first frame
+and the green product in the last frame of every episode.
+
+`evidence/20261207_dtc/tray_placement_check.json`:
+
+- episodes: **51**, tray and product detected in **51 / 51**
+- tray centroid: **(555, 229) px** in every episode (fixed in the top view)
+- product final centroid: ~**(310, 230) px**, distance **242–248 px**
+- episodes with the product in the tray region: **0 / 51**
+
+So the `own-real-piper_x` recordings are a different task (products end at the
+black fixture near the base), and the white tray is present in the scene but is
+not the placement target.
+
+## Consequence for sim-to-real
+
+- There is **no tray-placement joint trajectory** in the available recordings.
+- `tray_pose_20261202` provides tray images and poses only, not joint states.
+- A sim-to-real tray comparison is therefore **BLOCKED** until a recording is
+  made whose product actually ends in the tray (or an episode is confirmed to
+  target the tray by other evidence).
+- The 44 mm / 69 g tray model remains valid as the tray geometry; the label
+  height of 17 mm is the inner face, confirmed by the user.
