@@ -103,3 +103,13 @@ def test_table_and_camera_calibration_are_recorded() -> None:
     assert params["camera_left_wrist"]["value"]["model"] == "Orbbec Gemini 305"
     assert params["camera_left_wrist"]["value"]["K"][0] == 369.7321
     assert params["depth_scale"]["value"]["multiplier"] == 0.8446
+
+
+def test_tray_episode_identification_is_recorded() -> None:
+    path = ROOT / "evidence" / "20261207_dtc" / "tray_episodes.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["offline_only"] is True
+    assert data["hardware_access"] is False
+    assert data["episodes"] == 51
+    assert data["product_in_tray_roi"] == 51
+    assert "heuristic" in data["method"]
