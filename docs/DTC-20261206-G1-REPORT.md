@@ -244,6 +244,11 @@ The user provided caliper values at the robot (no motion). They are recorded as
 | Slot pose | 145.68 mm from the base front-edge centre, +x | slot_x = 0.18568 m in base_link (base edge mesh-derived) |
 | Slot pose | 145.68 mm | **axis and datum UNKNOWN** |
 | Materials | PETG-HF (finger pad, tray) | friction not measured |
+| Fixture plate | internal depth 4.89 mm, overall 9.12 mm | role vs the 87 mm opening to confirm |
+| Clearance | 1 mm radial | measured |
+| Finger corners | sharp (radius 0) | measured |
+| Table | 749 mm; base perpendicular to the edge | extent and edge distance UNKNOWN |
+| Cameras | existing 2026-11-30 calibration: top K/D/T_cell_cam; wrist Orbbec Gemini 305 K/D + TSAI hand-eye; depth ×0.8446 | reused, not re-measured |
 
 ### What this enabled
 
@@ -257,8 +262,8 @@ a grasp, placement or insertion result.
 
 ### Still blocking C2–C5
 
-1. Radial clearance (4.89 mm is the slot depth).
-2. A measured base plate depth (the 0.04 m offset is mesh-derived).
-3. Friction coefficients and finger corner radius.
-4. Priority 2: table height, base mounting pose, camera calibration.
+1. Table extent and the base distance from the table edge.
+2. Friction coefficients for the PETG-HF pad and tray.
+3. Confirmation that the 9.12 mm plate is the 87 mm opening fixture.
+4. Sim-to-real validation still needs a paired real trajectory.
 4. `REAL-ROBOT SAFETY VERIFIED = NO`; no hardware motion was performed.

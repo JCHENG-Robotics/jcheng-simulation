@@ -52,11 +52,11 @@ parameters:
       widen the URDF limit before commanding full open
 
   - name: finger_contact_geometry
-    value: {length_m: 0.05525, width_m: 0.02085, thickness_m: 0.00268, corner_radius_m: UNKNOWN}
+    value: {length_m: 0.05525, width_m: 0.02085, thickness_m: 0.00268, corner_radius_m: 0.0}
     unit: m
     source: MEASURED
     method: caliper, user-provided 2026-12-07
-    uncertainty: "corner radius not measured"
+    uncertainty: "sharp corners reported by the user (radius 0)"
     validation_requirement: measure the corner radius only if contact pressure matters
 
   - name: finger_contact_material
@@ -100,7 +100,8 @@ parameters:
     value:
       opening_width_m: 0.087
       depth_m: 0.00489
-      clearance_m: UNKNOWN
+      clearance_m: 0.001
+      overall_thickness_m: 0.00912
       chamfer: none
       pose_relative_to_base:
         distance_m: 0.14568
@@ -123,31 +124,78 @@ parameters:
     validation_requirement: measure the slot and its pose in the robot base frame
 
   - name: table
-    value: {height_m: 0.0, dimensions: UNKNOWN}
+    value:
+      height_m: 0.749
+      dimensions: UNKNOWN
+      base_mounting: perpendicular to the table edge (orientation only)
+      base_distance_from_edge_m: UNKNOWN
     unit: m
-    source: ASSUMED
-    method: the diagnostic world uses a ground plane at z=0; it is not a measured table
-    uncertainty: "table height and extent are not modelled"
-    validation_requirement: measure table height and the robot base mounting pose
+    source: MEASURED
+    method: tape, user-provided 2026-12-07; the base is mounted square to the table edge
+    uncertainty: "table extent and the base distance from the edge are not measured"
+    validation_requirement: measure the table extent and the base distance from the edge
 
   - name: camera_top
     value:
-      model: UNKNOWN
-      resolution: "640x480 (from the dataset manifest)"
-      intrinsics: UNKNOWN
-      extrinsics: UNKNOWN
-      depth_scale: UNKNOWN
-    source: UNKNOWN
-    method: resolution read from the recorded dataset; calibration not available here
-    uncertainty: UNKNOWN
-    validation_requirement: provide the calibration file and the mounting pose
+      model: "USB camera CP2C8630023G"
+      resolution: "640x480"
+      K: [366.4823, 369.1516, 322.8107, 249.1101]
+      D: [-0.052735, 0.348364, -0.000487, 0.000589, -1.143536]
+      reprojection_rms_px: 0.1642
+      T_cell_cam: [[0.066616, 0.782414, -0.619186, 0.609462],
+                   [0.997756, -0.056456, 0.036006, 0.0],
+                   [-0.006785, -0.620195, -0.784418, 0.462862],
+                   [0.0, 0.0, 0.0, 1.0]]
+      position_cell_m: [0.609462, 0.0, 0.462862]
+      optical_axis_cell: [-0.619186, 0.036006, -0.784418]
+    source: MEASURED
+    method: >
+      existing 2026-11-30 cell calibration; intrinsics and extrinsics read from
+      jcheng-perception/evidence/calibration_20261130_cell_frame/
+    uncertainty: "cell-frame extrinsic, rms 0.164 px; relocating the camera invalidates it"
+    validation_requirement: none unless the camera is moved
+
+  - name: camera_left_wrist
+    value:
+      model: "Orbbec Gemini 305"
+      resolution: "640x480"
+      K: [369.7321, 369.8799, 319.1875, 240.8746]
+      D: [-0.016654, 0.005412, 0.000403, 0.000673, 0.002887]
+      reprojection_rms_px: 0.1166
+      T_link4_camera:
+        translation_m: [-0.0348, -0.0091, 0.0586]
+        rpy_deg: [0.951, -0.058, -89.789]
+    source: MEASURED
+    method: >
+      existing 2026-11-30 intrinsics plus the TSAI hand-eye documented in
+      jcheng-perception/docs/CALIBRATION.md (14 poses, bus-measured joints)
+    uncertainty: "hand-eye board scatter 2.94 mm / 0.39 deg; held-out 3.29 mm / 0.43 deg"
+    validation_requirement: none unless the camera or mount changes
+
+  - name: depth_scale
+    value: {multiplier: 0.8446, reported_mm_per_unit: 1.0}
+    source: MEASURED
+    method: existing jcheng-perception/docs/DEPTH_TARGET.md calibration
+    uncertainty: "device-reported 1.0 is not used; the 0.8446 multiplier is the measured correction"
+    validation_requirement: none unless the depth stream is reconfigured
+
+  - name: base_plate
+    value: {internal_depth_m: 0.00489, overall_thickness_m: 0.00912}
+    source: MEASURED
+    method: caliper, user-provided 2026-12-07
+    uncertainty: "the plate is the same part that carries the 87 mm opening; confirm the role"
+    validation_requirement: confirm whether this is the insertion fixture plate
 
   - name: workcell_frames
-    value: {base_frame: base_link, table_frame: UNKNOWN, fixture_frame: UNKNOWN}
-    source: UNKNOWN
-    method: not measured
-    uncertainty: UNKNOWN
-    validation_requirement: measure base-to-table and base-to-fixture transforms
+    value:
+      base_frame: base_link
+      table_frame: UNKNOWN
+      fixture_frame: UNKNOWN
+      base_mounting: perpendicular to the table edge
+    source: MEASURED
+    method: user-provided 2026-12-07 (orientation); transforms not measured
+    uncertainty: "no numeric base-to-table or base-to-fixture transform"
+    validation_requirement: measure the base-to-table height and base-to-fixture transform
 
   - name: engine_contact_model
     value: "gz-physics-bullet-featherstone"

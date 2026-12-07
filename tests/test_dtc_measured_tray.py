@@ -38,7 +38,8 @@ def test_measured_values_are_recorded_with_provenance() -> None:
     fixture = params["insertion_fixture"]["value"]
     assert fixture["opening_width_m"] == 0.087
     assert fixture["depth_m"] == 0.00489
-    assert fixture["clearance_m"] == "UNKNOWN"
+    assert fixture["clearance_m"] == 0.001
+    assert fixture["overall_thickness_m"] == 0.00912
     assert fixture["chamfer"] == "none"
     pose = fixture["pose_relative_to_base"]
     assert pose["distance_m"] == 0.14568
@@ -48,6 +49,7 @@ def test_measured_values_are_recorded_with_provenance() -> None:
     assert pose["base_front_edge_x_m"] == 0.04
     assert pose["slot_x_in_base_link_m"] == 0.18568
     assert params["finger_contact_geometry"]["value"]["thickness_m"] == 0.00268
+    assert params["finger_contact_geometry"]["value"]["corner_radius_m"] == 0.0
     assert params["finger_contact_material"]["value"] == "PETG-HF"
     assert params["tray_contact_material"]["value"] == "PETG-HF"
     assert params["tray_mass"]["value"]["empty_kg"] == 0.069
@@ -58,7 +60,10 @@ def test_unknowns_are_not_invented() -> None:
     params = _params()
     assert params["finger_friction"]["source"] == "UNKNOWN"
     assert params["table"]["value"]["dimensions"] == "UNKNOWN"
-    assert params["insertion_fixture"]["value"]["clearance_m"] == "UNKNOWN"
+    assert params["base_plate"]["value"] == {
+        "internal_depth_m": 0.00489,
+        "overall_thickness_m": 0.00912,
+    }
 
 
 def test_tray_model_matches_the_measured_geometry() -> None:
@@ -82,3 +87,15 @@ def test_tray_contact_evidence_passed() -> None:
 def test_stroke_discrepancy_is_recorded_not_hidden() -> None:
     record = json.loads(EVIDENCE.read_text(encoding="utf-8"))
     assert record["stroke_exceeds_model_m"] == 0.00308
+
+
+def test_table_and_camera_calibration_are_recorded() -> None:
+    params = _params()
+    assert params["table"]["value"]["height_m"] == 0.749
+    assert params["table"]["value"]["base_mounting"].startswith("perpendicular")
+    assert params["camera_top"]["value"]["K"][0] == 366.4823
+    assert params["camera_top"]["value"]["reprojection_rms_px"] == 0.1642
+    assert params["camera_top"]["value"]["T_cell_cam"][0][3] == 0.609462
+    assert params["camera_left_wrist"]["value"]["model"] == "Orbbec Gemini 305"
+    assert params["camera_left_wrist"]["value"]["K"][0] == 369.7321
+    assert params["depth_scale"]["value"]["multiplier"] == 0.8446

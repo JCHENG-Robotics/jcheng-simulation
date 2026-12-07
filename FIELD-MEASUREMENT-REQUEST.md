@@ -90,12 +90,20 @@ Recorded in `physical_parameters.yaml` as `MEASURED`:
 4. ~~Pad thickness~~ → **2.68 mm**; corner radius remains UNKNOWN.
 5. ~~Filament~~ → **PETG-HF**.
 
+### Resolved in the second round (2026-12-07)
+
+- Radial clearance **1 mm**
+- Fixture plate **internal depth 4.89 mm, overall thickness 9.12 mm**
+- Finger corners **sharp** (radius 0)
+- Table height **749 mm**; base mounted **perpendicular to the table edge**
+- Cameras: existing 2026-11-30 calibration reused — top K/D/T_cell_cam,
+  wrist Orbbec Gemini 305 K/D + TSAI hand-eye, depth multiplier 0.8446
+
 ### Still open
 
-- **Radial clearance** (4.89 mm was the depth).
-- A **measured** base plate depth (currently mesh-derived, not calipered).
-- Priority 2: table height, base mounting pose, camera model/intrinsics/
-  extrinsics/depth scale, workcell frames.
+- Table extent and the **base distance from the table edge**.
+- Friction coefficients for PETG-HF pad/tray (not measured).
+- Confirm the 9.12 mm plate is the same part as the 87 mm opening fixture.
 
 ### What was verified with these values
 
