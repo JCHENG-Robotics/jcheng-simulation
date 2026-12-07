@@ -122,3 +122,12 @@ def test_ums1127_events_have_one_release_per_episode() -> None:
     assert len(data["episodes"]) == 20
     assert all(item["release_found"] for item in data["episodes"])
     assert all(item["insertion_candidate_frame"] is not None for item in data["episodes"])
+
+
+def test_ums1127_release_poses_form_one_cluster() -> None:
+    path = ROOT / "evidence" / "20261207_dtc" / "ums1127_20_events.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    cluster = data["release_pose_cluster"]
+    assert cluster is not None
+    assert cluster["rms_deg_max"] < 10.0
+    assert len(cluster["median_release_pose_deg"]) == 6

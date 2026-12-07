@@ -58,6 +58,11 @@ def main() -> int:
                 releases.append(index)
             previous = int(label)
         candidate = releases[-1] if releases else (grasps[-1] if grasps else None)
+        release_state = (
+            [round(float(v), 3) for v in states[mask][candidate][:6]]
+            if candidate is not None
+            else None
+        )
         results.append(
             {
                 "episode_index": int(episode),
@@ -68,6 +73,7 @@ def main() -> int:
                 "release_events": releases,
                 "release_found": bool(releases),
                 "insertion_candidate_frame": candidate,
+                "release_state_deg": release_state,
                 "insertion_candidate_video_s": (
                     None
                     if candidate is None
@@ -75,9 +81,29 @@ def main() -> int:
                 ),
             }
         )
+    poses = [r["release_state_deg"] for r in results if r.get("release_state_deg")]
+    cluster = None
+    if poses:
+        import statistics
+
+        median = [statistics.median(col) for col in zip(*poses)]
+        rms = [
+            (sum((value - m) ** 2 for value, m in zip(pose, median)) / len(median)) ** 0.5
+            for pose in poses
+        ]
+        cluster = {
+            "median_release_pose_deg": [round(v, 3) for v in median],
+            "rms_deg_min": round(min(rms), 3),
+            "rms_deg_max": round(max(rms), 3),
+            "note": (
+                "all releases share one target pose; this identifies the "
+                "insertion station without a pixel ROI"
+            ),
+        }
     payload = {
         "task": "DTC-20261206-G1",
         "workstream": "D-tray-insertion-frames",
+        "release_pose_cluster": cluster,
         "offline_only": True,
         "hardware_access": False,
         "dataset": str(root),

@@ -15,6 +15,14 @@
         380
       ],
       "release_found": true,
+      "release_state_deg": [
+        1.358,
+        -7.632,
+        14.185,
+        80.517,
+        -0.763,
+        3.381
+      ],
       "video_from_s": 0.0
     },
     {
@@ -30,6 +38,14 @@
         393
       ],
       "release_found": true,
+      "release_state_deg": [
+        0.905,
+        -4.44,
+        4.882,
+        81.0,
+        0.0,
+        1.259
+      ],
       "video_from_s": 16.033
     },
     {
@@ -45,6 +61,14 @@
         387
       ],
       "release_found": true,
+      "release_state_deg": [
+        2.737,
+        -7.083,
+        0.735,
+        84.529,
+        6.81,
+        2.133
+      ],
       "video_from_s": 31.067
     },
     {
@@ -60,6 +84,14 @@
         442
       ],
       "release_found": true,
+      "release_state_deg": [
+        0.125,
+        -11.543,
+        12.311,
+        74.099,
+        -0.828,
+        -0.398
+      ],
       "video_from_s": 46.733
     },
     {
@@ -75,6 +107,14 @@
         396
       ],
       "release_found": true,
+      "release_state_deg": [
+        1.403,
+        -6.026,
+        11.909,
+        72.127,
+        0.0,
+        0.765
+      ],
       "video_from_s": 65.067
     },
     {
@@ -90,6 +130,14 @@
         413
       ],
       "release_found": true,
+      "release_state_deg": [
+        1.48,
+        -1.284,
+        20.795,
+        77.735,
+        -0.644,
+        0.862
+      ],
       "video_from_s": 81.367
     },
     {
@@ -105,6 +153,14 @@
         365
       ],
       "release_found": true,
+      "release_state_deg": [
+        1.366,
+        -4.771,
+        -0.435,
+        85.819,
+        -0.656,
+        2.125
+      ],
       "video_from_s": 98.533
     },
     {
@@ -120,6 +176,14 @@
         455
       ],
       "release_found": true,
+      "release_state_deg": [
+        1.357,
+        -4.414,
+        14.888,
+        71.652,
+        1.154,
+        -0.342
+      ],
       "video_from_s": 114.133
     },
     {
@@ -135,6 +199,14 @@
         535
       ],
       "release_found": true,
+      "release_state_deg": [
+        3.576,
+        -7.632,
+        -7.841,
+        91.954,
+        8.282,
+        0.936
+      ],
       "video_from_s": 132.767
     },
     {
@@ -150,6 +222,14 @@
         399
       ],
       "release_found": true,
+      "release_state_deg": [
+        -0.3,
+        -1.139,
+        0.048,
+        86.152,
+        4.167,
+        2.059
+      ],
       "video_from_s": 153.7
     },
     {
@@ -165,6 +245,14 @@
         358
       ],
       "release_found": true,
+      "release_state_deg": [
+        1.78,
+        -4.819,
+        -3.451,
+        84.302,
+        2.584,
+        0.958
+      ],
       "video_from_s": 169.933
     },
     {
@@ -180,6 +268,14 @@
         400
       ],
       "release_found": true,
+      "release_state_deg": [
+        2.821,
+        -7.582,
+        -6.02,
+        81.773,
+        3.673,
+        0.565
+      ],
       "video_from_s": 184.067
     },
     {
@@ -195,6 +291,14 @@
         398
       ],
       "release_found": true,
+      "release_state_deg": [
+        0.877,
+        -4.312,
+        1.108,
+        92.581,
+        -0.773,
+        0.788
+      ],
       "video_from_s": 200.167
     },
     {
@@ -210,6 +314,14 @@
         404
       ],
       "release_found": true,
+      "release_state_deg": [
+        1.353,
+        -2.648,
+        1.508,
+        87.782,
+        -0.776,
+        1.755
+      ],
       "video_from_s": 215.5
     },
     {
@@ -225,6 +337,14 @@
         416
       ],
       "release_found": true,
+      "release_state_deg": [
+        -0.861,
+        -5.104,
+        16.064,
+        83.462,
+        -5.047,
+        -1.091
+      ],
       "video_from_s": 231.7
     },
     {
@@ -240,6 +360,14 @@
         385
       ],
       "release_found": true,
+      "release_state_deg": [
+        0.845,
+        -4.429,
+        7.449,
+        84.983,
+        0.0,
+        -0.404
+      ],
       "video_from_s": 248.367
     },
     {
@@ -255,6 +383,14 @@
         347
       ],
       "release_found": true,
+      "release_state_deg": [
+        -1.665,
+        -1.109,
+        -1.328,
+        87.9,
+        -5.517,
+        -2.813
+      ],
       "video_from_s": 264.3
     },
     {
@@ -270,6 +406,14 @@
         300
       ],
       "release_found": true,
+      "release_state_deg": [
+        0.525,
+        -2.622,
+        -5.658,
+        92.557,
+        0.0,
+        -1.832
+      ],
       "video_from_s": 278.233
     },
     {
@@ -285,6 +429,14 @@
         405
       ],
       "release_found": true,
+      "release_state_deg": [
+        0.89,
+        -4.307,
+        2.071,
+        81.798,
+        0.0,
+        -0.258
+      ],
       "video_from_s": 290.667
     },
     {
@@ -300,6 +452,14 @@
         346
       ],
       "release_found": true,
+      "release_state_deg": [
+        1.332,
+        -7.619,
+        4.915,
+        85.416,
+        -1.878,
+        2.092
+      ],
       "video_from_s": 306.133
     }
   ],
@@ -307,6 +467,19 @@
   "hardware_access": false,
   "method": "run transitions on the inverted gripper channel; the last high->low crossing is the release/placement candidate",
   "offline_only": true,
+  "release_pose_cluster": {
+    "median_release_pose_deg": [
+      1.343,
+      -4.606,
+      1.79,
+      84.416,
+      0.0,
+      0.825
+    ],
+    "note": "all releases share one target pose; this identifies the insertion station without a pixel ROI",
+    "rms_deg_max": 8.34,
+    "rms_deg_min": 1.183
+  },
   "task": "DTC-20261206-G1",
   "workstream": "D-tray-insertion-frames"
 }

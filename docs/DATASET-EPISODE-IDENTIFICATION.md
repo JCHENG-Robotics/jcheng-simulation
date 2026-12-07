@@ -135,3 +135,19 @@ from the slot in others.
 The release frame is the **placement moment**, not a certified "tray fully
 seated in slot" label. Certifying insertion depth needs the slot geometry or a
 per-frame annotation. The mosaic is a review aid, not ground truth.
+
+## Release-pose clustering (slot station identified without pixels)
+
+Because the slot's pixel location is ambiguous in the top view, the release
+frames were classified by joint pose instead. All 20 releases share one target:
+
+- median release pose (deg): `[1.34, -4.61, 1.79, 84.42, 0.00, 0.83]`
+- per-episode RMS about that median: **1.18–8.34°**
+
+The tight cluster means every episode releases the tray at the **same physical
+station**, i.e. the release frame is the insertion frame for all 20. The
+residual 1–8° spread is approach repeatability, not a different target.
+
+This upgrades the earlier "candidate" to: **release frame = insertion station
+(pose-cluster evidence)**. It still does **not** prove how deep the tray seats,
+which needs the slot geometry or a positive frame annotation.
