@@ -374,11 +374,22 @@ Evidence: `evidence/20261207_dtc/slot_drop_center.json`,
 
 ---
 
-## Q. Figures (data-driven, not screenshots)
+## Q. Figures and a Gazebo GUI screenshot
 
-The plant runs headless with no camera, so these are diagrams generated from the
-measured dimensions and the recorded simulation settle poses — **not** rendered
-Gazebo screenshots.
+The quantitative figures are diagrams generated from the measured dimensions and
+the recorded simulation settle poses. One **actual Gazebo GUI screenshot** was
+also captured from the running plant on the local X display (only the Gazebo
+window was captured; no other desktop window).
+
+### Gazebo GUI (live plant, piper_x + measured slot plate + tray)
+
+- `docs/figures/gazebo_cell_view.png` — the full Gazebo Sim window: 3D scene,
+  entity tree showing `piper_x`, `dtc_slot_plate`, `dtc_tray`, and the physics
+  engine line `bullet-featherstone`.
+- `docs/figures/gazebo_viewport.png` — the 3D viewport cropped from the same
+  screenshot (the default camera is far, so the model is small).
+
+### Data figures
 
 - `docs/figures/slot_seating.png` — cross-section of the seating test: drop
   start, centered (4.229 mm), and +2 mm offset blocked by the rim (6.715 mm).
