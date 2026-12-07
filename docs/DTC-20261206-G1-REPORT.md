@@ -444,3 +444,30 @@ window only).
 Environment caveats: `getMonitorPrimary: primary monitor is invalid` appears at
 startup (the SSH/remote display does not expose a full monitor); EGL/OSMesa
 remain unavailable. These are host/session limitations, not model failures.
+
+### Cross-engine: the same IK waypoints in MuJoCo (5090)
+
+The seven IK waypoints from the Gazebo demo were replayed on the MuJoCo Piper X
+model (`~/rjx/piper_x/mujoco/models/piper_x_gripper.xml`, 7 position actuators,
+joint1-6 ±3.14 rad, gripper 0-0.1 m) at 400 steps per waypoint:
+
+| step | max joint error (rad) |
+|---|---|
+| pre_grasp | 0.2555 (large first step from rest) |
+| grasp | 0.0626 |
+| gripper close | 0.0322 |
+| lift | 0.0184 |
+| above_slot | 0.0106 |
+| lower | 0.0208 |
+| gripper open | 0.0202 |
+| retreat | 0.0058 |
+
+After the initial transient the actuators track the waypoints to ≤0.06 rad,
+settling to 0.006 rad. Renders: `docs/figures/mj_grasp_5090.png`,
+`mj_close_5090.png`, `mj_above_slot_5090.png`, `mj_release_5090.png`,
+`mj_retreat_5090.png`, plus `mujoco_5090_render.png`.
+
+This is a **waypoint-tracking** comparison, not a task or contact validation: the
+MuJoCo scene here has the arm only (no measured tray/slot), and Gazebo's demo did
+not record per-waypoint errors, so the two engines are not ranked against each
+other.
