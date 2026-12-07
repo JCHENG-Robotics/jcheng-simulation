@@ -432,12 +432,75 @@ window only).
 - MuJoCo: `~/miniforge3/envs/mujoco`, Python 3.11, **mujoco 3.17.0**. The Piper X
   model (`~/rjx/piper_x/mujoco/models/piper_x_gripper.xml`) loads (nq=9, nv=9,
   18 geoms) and runs **5000 steps in 0.047 s**.
-- MuJoCo rendering: **blocked** in this SSH session — EGL raises an EGLError and
-  OSMesa has no GL context (no display/EGL device).
-- Isaac Sim: installed as `~/miniforge3/envs/isaacsim` (CLI `isaacsim`). A
-  headless `isaacsim --version` bootstraps for ~88 s, logs
-  `No windowing` / `Cannot set window title without a default window`, then
-  exits **139 (SIGSEGV)**. No Isaac Sim simulation ran.
+- MuJoCo rendering: **works** once an X display is used. With
+  `DISPLAY=:0 XAUTHORITY=/run/user/1000/gdm/Xauthority` and `MUJOCO_GL=glfw`,
+  the Piper X model renders at 640×480: `docs/figures/mujoco_5090_render.png`.
+  (EGL and OSMesa still fail in the plain SSH session.)
+- Isaac Sim 5.1.0-rc.19 (`~/miniforge3/envs/isaacsim`) starts with the same
+  display and ROS 2 Jazzy sourced: it reaches **`app ready`** after ~6.4 s,
+  prints the version, then exits **139 (SIGSEGV) on shutdown**. The crash is in
+  teardown, after startup, not a startup failure. No scene was simulated.
 
-Both remote results are environment-limited (no GPU/display access from the SSH
-session); they are not physics or model failures.
+Environment caveats: `getMonitorPrimary: primary monitor is invalid` appears at
+startup (the SSH/remote display does not expose a full monitor); EGL/OSMesa
+remain unavailable. These are host/session limitations, not model failures.
+
+### Cross-engine: the same IK waypoints in MuJoCo (5090)
+
+The seven IK waypoints from the Gazebo demo were replayed on the MuJoCo Piper X
+model (`~/rjx/piper_x/mujoco/models/piper_x_gripper.xml`, 7 position actuators,
+joint1-6 ±3.14 rad, gripper 0-0.1 m) at 400 steps per waypoint:
+
+| step | max joint error (rad) |
+|---|---|
+| pre_grasp | 0.2555 (large first step from rest) |
+| grasp | 0.0626 |
+| gripper close | 0.0322 |
+| lift | 0.0184 |
+| above_slot | 0.0106 |
+| lower | 0.0208 |
+| gripper open | 0.0202 |
+| retreat | 0.0058 |
+
+After the initial transient the actuators track the waypoints to ≤0.06 rad,
+settling to 0.006 rad. Renders: `docs/figures/mj_grasp_5090.png`,
+`mj_close_5090.png`, `mj_above_slot_5090.png`, `mj_release_5090.png`,
+`mj_retreat_5090.png`, plus `mujoco_5090_render.png`.
+
+This is a **waypoint-tracking** comparison, not a task or contact validation: the
+MuJoCo scene here has the arm only (no measured tray/slot), and Gazebo's demo did
+not record per-waypoint errors, so the two engines are not ranked against each
+other.
+
+### Cross-engine: measured slot seating in MuJoCo (5090)
+
+Independent MuJoCo scene (`~/dtc/slot_drop.xml`): ground plane, static plate
+(129×87 pocket, 4.89 deep, 9.12 thick) and the measured tray (128×86×44,
+69 g) as a free body, released from 20 mm.
+
+| Case | Rest z | Result |
+|---|---|---|
+| centered | **0.00412 m** | seated on the pocket floor (same 4.23 mm plane) |
+| +2 mm offset | **0.00412 m** (y slid 2.0 → 0.42 mm) | **self-centred into the pocket** |
+
+This **differs from Gazebo/Bullet**, where the same 2 mm offset was blocked by
+the rim at 6.7 mm. The measured 0.5 mm per-side clearance therefore does not by
+itself decide "seated vs blocked": at ~1.5 mm interference the outcome depends
+on the contact/friction model (MuJoCo friction is the default 1.0; the PETG
+literature range is 0.2–0.4) and on the drop height. Both outcomes are plausible
+physics; neither is calibrated.
+
+Renders: `docs/figures/mj_slot_center_5090.png`,
+`docs/figures/mj_slot_offset2mm_5090.png`.
+
+Also observed: releasing from 63 mm tunnelled the tray through the 4.2 mm pocket
+floor in MuJoCo (solver/step size), while 20 mm was stable. Recorded, not hidden.
+
+### Isaac Sim status
+
+Three bounded attempts on the 5090 all ended in SIGSEGV: headless `--version`
+(88 s), `--version` with `DISPLAY=:0` (~6 s, after `app ready`), and a minimal
+`SimulationApp` + `World` scene (0.2 s, fatal in `libcarb.tasking`). Retries
+stopped after the third per the session policy. This is an environment/startup
+stability blocker on the host, not a physics or model failure; no Isaac scene
+ran.
