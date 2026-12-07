@@ -59,11 +59,12 @@ def test_measured_values_are_recorded_with_provenance() -> None:
 def test_unknowns_are_not_invented() -> None:
     params = _params()
     assert params["finger_friction"]["source"] == "UNKNOWN"
-    assert params["table"]["value"]["dimensions"] == "UNKNOWN"
-    assert params["base_plate"]["value"] == {
-        "internal_depth_m": 0.00489,
-        "overall_thickness_m": 0.00912,
-    }
+    assert params["workcell_frames"]["value"]["fixture_frame"] == "UNKNOWN"
+    assert params["robot_base_plate"]["value"] == {"thickness_m": 0.013}
+    table = params["table"]["value"]
+    assert table["usable_area_m"] == [0.73, 0.5]
+    assert table["base_back_edge_flush_with_table_edge"] is True
+    assert params["workcell_frames"]["value"]["base_back_offset_from_link_m"] == 0.0585
 
 
 def test_tray_model_matches_the_measured_geometry() -> None:

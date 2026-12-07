@@ -244,7 +244,9 @@ The user provided caliper values at the robot (no motion). They are recorded as
 | Slot pose | 145.68 mm from the base front-edge centre, +x | slot_x = 0.18568 m in base_link (base edge mesh-derived) |
 | Slot pose | 145.68 mm | **axis and datum UNKNOWN** |
 | Materials | PETG-HF (finger pad, tray) | friction not measured |
-| Fixture plate | internal depth 4.89 mm, overall 9.12 mm | role vs the 87 mm opening to confirm |
+| Fixture plate | internal depth 4.89 mm, overall 9.12 mm | confirmed as the 87 mm opening fixture |
+| Robot base plate | **13 mm** thick | corrected by the user (the 9.12 mm figure belongs to the fixture) |
+| Table layout | usable **730 × 500 mm**, height 749 mm; base back edge **flush** with the table edge | base origin 58.5 mm forward of that edge (mesh-derived) |
 | Clearance | 1 mm radial | measured |
 | Finger corners | sharp (radius 0) | measured |
 | Table | 749 mm; base perpendicular to the edge | extent and edge distance UNKNOWN |
@@ -260,10 +262,16 @@ ground at its modelled origin with the measured mass:
 This validates **measured geometry, mass, gravity and contact**. It is **not**
 a grasp, placement or insertion result.
 
+### Cell layout sanity (arithmetic, not a physics result)
+
+With the base back edge on the rear table edge and the base origin 58.5 mm
+forward of it, the slot at x = 185.68 mm in base_link lies 244.2 mm from the
+rear edge. The tray (128 mm long) then spans 180.2–308.2 mm from that edge,
+inside the 730 mm usable depth; its 86 mm width is inside the 500 mm width.
+
 ### Still blocking C2–C5
 
-1. Table extent and the base distance from the table edge.
-2. Friction coefficients for the PETG-HF pad and tray.
-3. Confirmation that the 9.12 mm plate is the 87 mm opening fixture.
-4. Sim-to-real validation still needs a paired real trajectory.
+1. Friction coefficients for the PETG-HF pad and tray.
+2. Lateral base placement and the fixture's own frame.
+3. Sim-to-real validation still needs a paired real trajectory.
 4. `REAL-ROBOT SAFETY VERIFIED = NO`; no hardware motion was performed.

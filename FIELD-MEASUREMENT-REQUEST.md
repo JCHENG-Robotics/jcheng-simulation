@@ -99,11 +99,16 @@ Recorded in `physical_parameters.yaml` as `MEASURED`:
 - Cameras: existing 2026-11-30 calibration reused — top K/D/T_cell_cam,
   wrist Orbbec Gemini 305 K/D + TSAI hand-eye, depth multiplier 0.8446
 
+### Third round (2026-12-07)
+
+- The 9.12 / 4.89 mm plate is confirmed as the **insertion fixture**.
+- The **robot base plate is 13 mm** (earlier 9.12 mm was a mix-up).
+- Table usable area **730 × 500 mm**; base back edge **flush** with the table edge.
+
 ### Still open
 
-- Table extent and the **base distance from the table edge**.
-- Friction coefficients for PETG-HF pad/tray (not measured).
-- Confirm the 9.12 mm plate is the same part as the 87 mm opening fixture.
+- Friction coefficients for PETG-HF pad/tray.
+- Lateral base placement and the fixture's own frame.
 
 ### What was verified with these values
 
