@@ -432,12 +432,15 @@ window only).
 - MuJoCo: `~/miniforge3/envs/mujoco`, Python 3.11, **mujoco 3.17.0**. The Piper X
   model (`~/rjx/piper_x/mujoco/models/piper_x_gripper.xml`) loads (nq=9, nv=9,
   18 geoms) and runs **5000 steps in 0.047 s**.
-- MuJoCo rendering: **blocked** in this SSH session — EGL raises an EGLError and
-  OSMesa has no GL context (no display/EGL device).
-- Isaac Sim: installed as `~/miniforge3/envs/isaacsim` (CLI `isaacsim`). A
-  headless `isaacsim --version` bootstraps for ~88 s, logs
-  `No windowing` / `Cannot set window title without a default window`, then
-  exits **139 (SIGSEGV)**. No Isaac Sim simulation ran.
+- MuJoCo rendering: **works** once an X display is used. With
+  `DISPLAY=:0 XAUTHORITY=/run/user/1000/gdm/Xauthority` and `MUJOCO_GL=glfw`,
+  the Piper X model renders at 640×480: `docs/figures/mujoco_5090_render.png`.
+  (EGL and OSMesa still fail in the plain SSH session.)
+- Isaac Sim 5.1.0-rc.19 (`~/miniforge3/envs/isaacsim`) starts with the same
+  display and ROS 2 Jazzy sourced: it reaches **`app ready`** after ~6.4 s,
+  prints the version, then exits **139 (SIGSEGV) on shutdown**. The crash is in
+  teardown, after startup, not a startup failure. No scene was simulated.
 
-Both remote results are environment-limited (no GPU/display access from the SSH
-session); they are not physics or model failures.
+Environment caveats: `getMonitorPrimary: primary monitor is invalid` appears at
+startup (the SSH/remote display does not expose a full monitor); EGL/OSMesa
+remain unavailable. These are host/session limitations, not model failures.
