@@ -42,6 +42,7 @@ def test_measured_values_are_recorded_with_provenance() -> None:
     assert fixture["clearance_m"] == 0.001
     assert fixture["overall_thickness_m"] == 0.00912
     assert fixture["chamfer"] == "none"
+    assert fixture["fits_measured_tray"] is False
     pose = fixture["pose_relative_to_base"]
     assert pose["distance_m"] == 0.14568
     assert pose["frame"] == "base front-edge centre"

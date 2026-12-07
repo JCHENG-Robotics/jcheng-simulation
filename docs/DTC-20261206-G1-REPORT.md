@@ -333,3 +333,20 @@ Evidence: `evidence/20261207_dtc/sim_to_real_ep0016.json`.
 recorded measured state and the simulated plant. It is **not** task success,
 not contact validation and not a hardware experiment. The command is the
 recorded state, not the recorded action.
+
+
+---
+
+## O. Geometry inconsistency found before building the fixture
+
+The measured values cannot describe one insertion pair:
+
+- tray 128 × 86 mm; plate 128 × 86 mm; opening 87 mm
+- along the tray length: 128 > 87 → the tray cannot pass
+- across the width: the plate is only 86 mm wide, so an 87 mm opening cannot
+  exist in that direction either
+
+Therefore the 87 mm slot must receive a **smaller object** than the 128 × 86 × 44
+tray (the 1127-20 grid tray looks roughly 40–50 mm), or the 87 mm figure belongs
+to a different plate. Building the slot+tray contact test on the current numbers
+would be meaningless, so it is paused pending this one clarification.
