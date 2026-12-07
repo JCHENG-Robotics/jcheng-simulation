@@ -471,3 +471,36 @@ This is a **waypoint-tracking** comparison, not a task or contact validation: th
 MuJoCo scene here has the arm only (no measured tray/slot), and Gazebo's demo did
 not record per-waypoint errors, so the two engines are not ranked against each
 other.
+
+### Cross-engine: measured slot seating in MuJoCo (5090)
+
+Independent MuJoCo scene (`~/dtc/slot_drop.xml`): ground plane, static plate
+(129×87 pocket, 4.89 deep, 9.12 thick) and the measured tray (128×86×44,
+69 g) as a free body, released from 20 mm.
+
+| Case | Rest z | Result |
+|---|---|---|
+| centered | **0.00412 m** | seated on the pocket floor (same 4.23 mm plane) |
+| +2 mm offset | **0.00412 m** (y slid 2.0 → 0.42 mm) | **self-centred into the pocket** |
+
+This **differs from Gazebo/Bullet**, where the same 2 mm offset was blocked by
+the rim at 6.7 mm. The measured 0.5 mm per-side clearance therefore does not by
+itself decide "seated vs blocked": at ~1.5 mm interference the outcome depends
+on the contact/friction model (MuJoCo friction is the default 1.0; the PETG
+literature range is 0.2–0.4) and on the drop height. Both outcomes are plausible
+physics; neither is calibrated.
+
+Renders: `docs/figures/mj_slot_center_5090.png`,
+`docs/figures/mj_slot_offset2mm_5090.png`.
+
+Also observed: releasing from 63 mm tunnelled the tray through the 4.2 mm pocket
+floor in MuJoCo (solver/step size), while 20 mm was stable. Recorded, not hidden.
+
+### Isaac Sim status
+
+Three bounded attempts on the 5090 all ended in SIGSEGV: headless `--version`
+(88 s), `--version` with `DISPLAY=:0` (~6 s, after `app ready`), and a minimal
+`SimulationApp` + `World` scene (0.2 s, fatal in `libcarb.tasking`). Retries
+stopped after the third per the session policy. This is an environment/startup
+stability blocker on the host, not a physics or model failure; no Isaac scene
+ran.
