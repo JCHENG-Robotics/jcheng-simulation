@@ -28,6 +28,10 @@ Everything is confined to ROS domain 43. Nothing opens a device, joins domains
 > offline simulation, not hardware validation.
 > English canonical; the Chinese README is a translation.
 
+## DTC simulation evidence (2026-12-07)
+
+The [DTC report](docs/DTC-20261206-G1-REPORT.md) records measured-geometry models, offline contact experiments and RTX 5090 MuJoCo renders. Isaac Sim startup remains blocked.
+
 ## Scope and boundary
 
 | Item | This repository |

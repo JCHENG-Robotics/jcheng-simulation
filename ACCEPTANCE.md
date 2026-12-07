@@ -15,6 +15,10 @@
 > **No hardware was accessed and no hardware motion was commanded.** L5 is not
 > applicable because this repository has no hardware path.
 
+## DTC simulation evidence (2026-12-07)
+
+The 2026-12-07 [DTC report](docs/DTC-20261206-G1-REPORT.md) records a centered seating baseline and different 2 mm offset outcomes between Gazebo/Bullet and MuJoCo. No Isaac Sim scene ran. The results are simulator-specific and add no hardware acceptance.
+
 ## 1. Gates
 
 | Gate | Command | Level | Result | Evidence |

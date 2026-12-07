@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- The [DTC report](docs/DTC-20261206-G1-REPORT.md) records measured-geometry models, offline contact experiments and RTX 5090 MuJoCo renders. Isaac Sim startup remains blocked.
+
 - DTC measured parameters (2026-12-07, offline): user-provided caliper values
   for finger stroke/pads, tray geometry/mass and insertion slot are recorded as
   MEASURED with provenance. A tray model generated from them settles on the
