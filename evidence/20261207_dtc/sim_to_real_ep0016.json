@@ -1,0 +1,47 @@
+{
+  "command": "recorded measured joint states as FollowJointTrajectory targets",
+  "dataset": "/home/jerichocheng/datasets/jcheng-native/own-real-piper_x-20261129-000004",
+  "episode": "ep_0016",
+  "goal_accepted": true,
+  "goal_time_s": 17.3,
+  "hardware_access": false,
+  "note": "Trajectory-tracking consistency only; not task success, not contact validation, not a hardware experiment.",
+  "offline_only": true,
+  "outcome": "PASS_TRACKING_RECORDED",
+  "per_joint": {
+    "joint1": {
+      "mae_rad": 0.039927,
+      "max_rad": 0.129224,
+      "samples": 174
+    },
+    "joint2": {
+      "mae_rad": 0.028448,
+      "max_rad": 0.113136,
+      "samples": 174
+    },
+    "joint3": {
+      "mae_rad": 0.018497,
+      "max_rad": 0.081562,
+      "samples": 174
+    },
+    "joint4": {
+      "mae_rad": 0.023404,
+      "max_rad": 0.381171,
+      "samples": 174
+    },
+    "joint5": {
+      "mae_rad": 0.026565,
+      "max_rad": 0.065118,
+      "samples": 174
+    },
+    "joint6": {
+      "mae_rad": 0.022896,
+      "max_rad": 0.049121,
+      "samples": 174
+    }
+  },
+  "recorded_points": 174,
+  "sim_samples": 1834,
+  "task": "DTC-20261206-G1",
+  "workstream": "D-sim-to-real"
+}

@@ -226,3 +226,218 @@ Send the values from `FIELD-MEASUREMENT-REQUEST.md` (priority 1: finger, tray
 and slot measurements). With those, the next increment can build the tray and
 fixture in the world and run C2–C5 as genuine contact tests. Without them, any
 grasp success would be tuned fiction.
+
+---
+
+## L. Field measurements integrated (2026-12-07)
+
+The user provided caliper values at the robot (no motion). They are recorded as
+`MEASURED` in `physical_parameters.yaml`:
+
+| Quantity | Measured | Note |
+|---|---|---|
+| Finger stroke | 103.08 mm | exceeds the URDF 100 mm max by **3.08 mm** (recorded, not silently clamped) |
+| Finger pad | 20.85 × 55.25 × 2.68 mm, PETG-HF | friction and corner radius UNKNOWN |
+| Tray | 128 × 86 × 44 mm, wall 5.6 mm | outer dimensions |
+| Tray mass | 69 g | confirmed empty; loaded mass UNKNOWN |
+| Slot | opening 87 mm, depth 4.89 mm, no chamfer | radial clearance UNKNOWN |
+| Slot pose | 145.68 mm from the base front-edge centre, +x | slot_x = 0.18568 m in base_link (base edge mesh-derived) |
+| Slot pose | 145.68 mm | **axis and datum UNKNOWN** |
+| Materials | PETG-HF (finger pad, tray) | friction from literature only |
+| Friction | static/dynamic **0.2–0.4** (sensitivity range) | LITERATURE, not measured; PETG-on-PETG numeric value not found |
+| Fixture plate | internal depth 4.89 mm, overall 9.12 mm | confirmed as the 87 mm opening fixture |
+| Robot base plate | **13 mm** thick | corrected by the user (the 9.12 mm figure belongs to the fixture) |
+| Table layout | usable **730 × 500 mm**, height 749 mm; base back edge **flush** with the table edge | base origin 58.5 mm forward of that edge (mesh-derived) |
+| Clearance | 1 mm radial | measured |
+| Finger corners | sharp (radius 0) | measured |
+| Table | 749 mm; base perpendicular to the edge | extent and edge distance UNKNOWN |
+| Cameras | existing 2026-11-30 calibration: top K/D/T_cell_cam; wrist Orbbec Gemini 305 K/D + TSAI hand-eye; depth ×0.8446 | reused, not re-measured |
+
+### What this enabled
+
+A tray model was generated from the measured geometry (compound 5-collision
+shell + measured mass/inertia). It spawns in the world and settles on the
+ground at its modelled origin with the measured mass:
+`evidence/20261207_dtc/tray_contact.json` → `PASS_TRAY_GEOMETRY_CONTACT`.
+
+This validates **measured geometry, mass, gravity and contact**. It is **not**
+a grasp, placement or insertion result.
+
+### Cell layout sanity (arithmetic, not a physics result)
+
+With the base back edge on the rear table edge and the base origin 58.5 mm
+forward of it, the slot at x = 185.68 mm in base_link lies 244.2 mm from the
+rear edge. The tray (128 mm long) then spans 180.2–308.2 mm from that edge,
+inside the 730 mm usable depth; its 86 mm width is inside the 500 mm width.
+
+### Still blocking C2–C5
+
+1. Friction coefficients for the PETG-HF pad and tray.
+2. Lateral base placement and the fixture's own frame.
+3. Sim-to-real validation still needs a paired real trajectory.
+4. `REAL-ROBOT SAFETY VERIFIED = NO`; no hardware motion was performed.
+
+
+---
+
+## M. Tray identity correction (2026-12-07)
+
+The black part in the `own-real-piper_x` top view is **not** the tray (user
+confirmation). The earlier episode-identification claim is withdrawn.
+
+The labelled `tray_pose_20261202` dataset defines the tray as the **white
+128 × 86 mm** rectangle (90 samples, `height_m: 0.017`). This conflicts with the
+caliper tray height of 44 mm (wall 5.6 mm, 69 g): length and width agree, height
+does not. The `dtc_tray.sdf` currently uses the 44 mm / 69 g values and is
+**not confirmed** to be the tray from the pose dataset.
+
+Resolution needed: is the task tray the white 17 mm part or the 44 mm black
+part (or are they the same part with 17 mm being a top-face height)?
+
+---
+
+## N. 1127-20 insertion frames and one sim-to-real comparison
+
+### 1127-20 (external drive)
+
+Located at
+`/media/.../PiPER-ums-piper-real-machine/datasets/1127-20` (LeRobot v3, 30 fps,
+20 episodes, task `整理桌面`). `scripts/dtc_ums1127_events.py` finds exactly one
+grasp and one release per episode; the **release frame is the placement
+candidate** (e.g. ep0 f380, ep3 f442, ep8 f535; full table in
+`docs/DATASET-EPISODE-IDENTIFICATION.md`). A review mosaic shows the grid tray
+over the black slot in a subset of episodes. This is a kinematic/visual
+candidate, not a certified "fully seated" label.
+
+### Sim-to-real tracking comparison (offline)
+
+`scripts/dtc_sim_to_real.py` replayed `ep_0016` (own-real) as a
+FollowJointTrajectory goal on the Gazebo plant (Bullet Featherstone, domain 43):
+
+- 174 target points at 10 Hz, 17.3 s; goal **accepted and succeeded**
+- 1,834 simulated joint-state samples
+- per-joint MAE / max (rad):
+
+| joint | MAE | max |
+|---|---|---|
+| joint1 | 0.0399 | 0.1292 |
+| joint2 | 0.0284 | 0.1131 |
+| joint3 | 0.0185 | 0.0816 |
+| joint4 | 0.0234 | 0.3812 |
+| joint5 | 0.0266 | 0.0651 |
+| joint6 | 0.0229 | 0.0491 |
+
+Evidence: `evidence/20261207_dtc/sim_to_real_ep0016.json`.
+
+**Interpretation:** this is trajectory-tracking consistency between the
+recorded measured state and the simulated plant. It is **not** task success,
+not contact validation and not a hardware experiment. The command is the
+recorded state, not the recorded action.
+
+
+---
+
+## O. Geometry check corrected (2026-12-07)
+
+An earlier revision claimed the 128 × 86 tray could not enter the 87 mm opening.
+That claim **assumed the plate was 128 × 86**, which was never measured; it was
+the tray's size. With the tray's 86 mm width entering an 87 mm opening the fit
+is 1 mm total (0.5 mm per side), as measured.
+
+Known: tray 128 × 86 × 44, opening width 87, depth 4.89, plate thickness 9.12,
+insertion lateral along the tray length.
+Unknown: plate outer length/width and the opening length.
+
+---
+
+## P. Slot seating test (vertical drop, measured geometry)
+
+Fixture: static plate, opening **129 × 87 mm**, depth **4.89 mm**, thickness
+**9.12 mm** (outer 160 × 125 is an ASSUMED envelope). Tray: 128 × 86 × 44 mm,
+69 g. The tray drops vertically from 63.12 mm.
+
+| Case | Tray z after settling | Outcome |
+|---|---|---|
+| centered | **0.004229 m** (pocket floor 4.23 mm) | `PASS_CENTERED_SEATED` |
+| +2 mm lateral offset | **0.006715 m** (2.49 mm above the floor) | `PASS_OFFSET_BLOCKED` |
+
+The centered tray sits within 1 µm of the modelled pocket floor; a 2 mm offset
+is stopped by the rim, 2.49 mm high, consistent with the measured ~0.5 mm
+per-side clearance. This validates the measured **seat geometry and clearance**
+in contact, not just in arithmetic.
+
+Limitations: vertical drop only (no grasp, no robot motion); the plate outer
+envelope is assumed; 4.89 mm is the seating depth, not a full insertion stroke.
+
+Evidence: `evidence/20261207_dtc/slot_drop_center.json`,
+`evidence/20261207_dtc/slot_drop_offset2mm.json`.
+
+---
+
+## Q. Figures and a Gazebo GUI screenshot
+
+The quantitative figures are diagrams generated from the measured dimensions and
+the recorded simulation settle poses. One **actual Gazebo GUI screenshot** was
+also captured from the running plant on the local X display (only the Gazebo
+window was captured; no other desktop window).
+
+### Gazebo GUI (live plant, piper_x + measured slot plate + tray)
+
+- `docs/figures/gazebo_cell_view.png` — the full Gazebo Sim window: 3D scene,
+  entity tree showing `piper_x`, `dtc_slot_plate`, `dtc_tray`, and the physics
+  engine line `bullet-featherstone`.
+- `docs/figures/gazebo_viewport.png` — the 3D viewport cropped from the same
+  screenshot (the default camera is far, so the model is small).
+
+### Data figures
+
+- `docs/figures/slot_seating.png` — cross-section of the seating test: drop
+  start, centered (4.229 mm), and +2 mm offset blocked by the rim (6.715 mm).
+- `docs/figures/sim_to_real.png` — per-joint tracking error and the recorded
+  goal trajectory (ep_0016).
+- `docs/figures/cell_layout.png` — top view of the measured cell: table
+  730 × 500 mm, base flush at the rear edge, slot at 244.2 mm.
+
+Regenerate with `python3 scripts/dtc_make_figures.py`.
+
+---
+
+## R. Demo chain and the 5090 cross-engine trial
+
+### Gazebo demo chain (synthetic, not a recorded trajectory)
+
+Waypoints solved with the repo's piper_x IK (top-down; reachable band z <= 0.14).
+All nine steps were accepted by the controllers:
+
+`pre_grasp -> grasp -> gripper close -> lift -> above slot -> lower -> release -> retreat`
+
+| Attempt | Grasp z | Result |
+|---|---|---|
+| 1 | 0.045 m | no grasp; tray stayed at x = 0.2996 |
+| 2 | 0.020 m | grasped and transported; placement missed |
+
+Final tray pose (attempt 2): `[0.1723, -0.1010, 0.0061] m`, yaw **-2.30 rad**.
+It was carried from x = 0.30 to x = 0.172 (13 mm from the slot centre) but
+released 101 mm off in y and rotated, so it did **not** seat.
+
+**Outcome: `PARTIAL_GRASP_TRANSPORT_PLACEMENT_FAILED`.** This is a synthetic
+motion demo (IK waypoints, no recorded trajectory, no grasp-force model). It does
+not upgrade GRASP/PLACEMENT/INSERTION VERIFIED, which stay NO.
+
+Screenshots: `docs/figures/demo_00_start.png` … `demo_07_final.png` (the Gazebo
+window only).
+
+### 5090 (192.168.5.37, RTX 5090)
+
+- MuJoCo: `~/miniforge3/envs/mujoco`, Python 3.11, **mujoco 3.17.0**. The Piper X
+  model (`~/rjx/piper_x/mujoco/models/piper_x_gripper.xml`) loads (nq=9, nv=9,
+  18 geoms) and runs **5000 steps in 0.047 s**.
+- MuJoCo rendering: **blocked** in this SSH session — EGL raises an EGLError and
+  OSMesa has no GL context (no display/EGL device).
+- Isaac Sim: installed as `~/miniforge3/envs/isaacsim` (CLI `isaacsim`). A
+  headless `isaacsim --version` bootstraps for ~88 s, logs
+  `No windowing` / `Cannot set window title without a default window`, then
+  exits **139 (SIGSEGV)**. No Isaac Sim simulation ran.
+
+Both remote results are environment-limited (no GPU/display access from the SSH
+session); they are not physics or model failures.

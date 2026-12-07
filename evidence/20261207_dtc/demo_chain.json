@@ -1,0 +1,119 @@
+{
+  "task": "DTC-20261206-G1",
+  "workstream": "C-demo-chain",
+  "offline_only": true,
+  "hardware_access": false,
+  "trajectory_source": "synthetic IK waypoints, not a recorded real trajectory",
+  "waypoints_rad": {
+    "pre_grasp": [
+      3.3113226200632423e-06,
+      1.5279435594279562,
+      -1.3341076281777808,
+      1.4640629356139245,
+      7.080593989708568e-06,
+      -1.5707894994113132
+    ],
+    "grasp": [
+      1.4281411714668183e-10,
+      1.6310526811356898,
+      -0.99744112616946,
+      1.0242767539991813,
+      -2.31375977047843e-14,
+      -1.5707963266520986
+    ],
+    "lift": [
+      4.148199953511489e-15,
+      1.5279500687343963,
+      -1.334103674687165,
+      1.4640419198115466,
+      -7.309757820407452e-20,
+      -1.5707963267948926
+    ],
+    "above_slot": [
+      -7.377757945345151e-17,
+      1.1214624924014014,
+      -0.9739327643584709,
+      1.5103585893865357,
+      5.643485609749327e-19,
+      -1.5707963267948968
+    ],
+    "lower": [
+      -5.304982397349906e-17,
+      1.1471312006610608,
+      -0.7521763131526974,
+      1.2629334324442678,
+      5.637468429275391e-19,
+      -1.5707963267948966
+    ],
+    "retreat": [
+      -7.429201156684298e-17,
+      1.1214969697957446,
+      -0.9739478653013117,
+      1.510339217457707,
+      5.635457659843637e-19,
+      -1.5707963267948968
+    ]
+  },
+  "steps": [
+    {
+      "step": "start",
+      "ok": true
+    },
+    {
+      "step": "pre_grasp",
+      "ok": true
+    },
+    {
+      "step": "grasp_pose",
+      "ok": true
+    },
+    {
+      "step": "gripper_close",
+      "ok": true
+    },
+    {
+      "step": "lift",
+      "ok": true
+    },
+    {
+      "step": "above_slot",
+      "ok": true
+    },
+    {
+      "step": "lower",
+      "ok": true
+    },
+    {
+      "step": "gripper_open",
+      "ok": true
+    },
+    {
+      "step": "retreat",
+      "ok": true
+    }
+  ],
+  "outcome": "PARTIAL_GRASP_TRANSPORT_PLACEMENT_FAILED",
+  "attempts": [
+    {
+      "grasp_z_m": 0.045,
+      "result": "no grasp; tray stayed at x=0.2996"
+    },
+    {
+      "grasp_z_m": 0.02,
+      "result": "grasp and transport; placement missed"
+    }
+  ],
+  "final_tray_pose": {
+    "xyz_m": [
+      0.172269,
+      -0.100975,
+      0.006058
+    ],
+    "rpy_rad": [
+      -0.053008,
+      0.059158,
+      -2.30217
+    ]
+  },
+  "interpretation": "The synthesised chain grasped the tray and carried it from x=0.30 to x=0.172 near the slot, but released 101 mm off in y with -2.30 rad yaw: not seated. Synthetic IK motion, not a recorded trajectory; no grasp-force claim."
+}

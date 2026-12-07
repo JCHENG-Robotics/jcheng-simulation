@@ -40,91 +40,208 @@ parameters:
     validation_requirement: optional weighing of the real links
 
   - name: gripper_opening
-    value: {closed: 0.0, open: 0.1}
+    value: {closed: 0.0, model_open_max: 0.1, measured_stroke: 0.10308}
     unit: m
-    source: MANUFACTURER_SPECIFIED
-    method: prismatic joint range in the pinned URDF
-    uncertainty: "finger tip geometry is mesh-derived"
-    validation_requirement: measure the real finger stroke
+    source: MEASURED
+    method: >
+      tip-to-tip stroke measured by the user with the robot unpowered
+      (2026-12-07); the pinned URDF maximum is 0.1 m
+    uncertainty: "single caliper measurement, ±0.05 mm resolution"
+    validation_requirement: >
+      the measured stroke exceeds the model limit by 3.08 mm; decide whether to
+      widen the URDF limit before commanding full open
 
   - name: finger_contact_geometry
-    value: UNKNOWN
+    value: {length_m: 0.05525, width_m: 0.02085, thickness_m: 0.00268, corner_radius_m: 0.0}
     unit: m
-    source: UNKNOWN
-    method: not measured
-    uncertainty: UNKNOWN
-    validation_requirement: measure finger pad size, radius and material
+    source: MEASURED
+    method: caliper, user-provided 2026-12-07
+    uncertainty: "sharp corners reported by the user (radius 0)"
+    validation_requirement: measure the corner radius only if contact pressure matters
+
+  - name: finger_contact_material
+    value: PETG-HF
+    source: MEASURED
+    method: user-provided 2026-12-07 (filament type)
+    uncertainty: "print settings and surface finish not recorded"
 
   - name: finger_friction
-    value: UNKNOWN
+    value:
+      static_range: [0.2, 0.4]
+      dynamic_range: [0.2, 0.4]
+      petg_on_steel_dry: 0.5
+      petg_on_steel_lubricated: 0.2
+      petg_on_petg: "reported as low friction; no numeric value found"
     unit: dimensionless
-    source: UNKNOWN
-    method: not measured
-    uncertainty: UNKNOWN
-    validation_requirement: measure with the real pad material or a pull test
+    source: LITERATURE
+    method: >
+      public tribology data searched 2026-12-07: dry pin-on-disc PETG on steel
+      about 0.5, lubricated about 0.2 (Jagadeesha et al. 2025, DOI
+      10.1007/s40033-025-00885-y); 3D-printed PETG static/kinetic study
+      (Stoimenov et al. 2024, DOI 10.24874/ti.1546.08.23.10); PETG-on-PETG
+      described as low friction with no numeric value in the accessible text.
+    uncertainty: "high; PETG-on-PETG is not the tested pair in most studies"
+    validation_requirement: >
+      use 0.2-0.4 as a simulation sensitivity range, never as a measured value;
+      replace with a pull test on the real pad/tray
 
   - name: tray_dimensions
-    value: UNKNOWN
+    value:
+      length_m: 0.128
+      width_m: 0.086
+      height_m: 0.044
+      wall_thickness_m: 0.0056
+      inner_face_height_m: 0.017
     unit: m
-    source: UNKNOWN
-    method: not measured
-    uncertainty: UNKNOWN
-    validation_requirement: measure L x W x H and wall thickness
+    source: MEASURED
+    method: caliper/tape, user-provided 2026-12-07
+    uncertainty: >
+      44 mm is the outer height; 17 mm is the inner/top face height that the
+      tray_pose_20261202 labels, confirmed by the user
+    validation_requirement: none; outer and inner heights are confirmed
 
   - name: tray_mass
-    value: UNKNOWN
+    value: {empty_kg: 0.069, loaded_kg: UNKNOWN}
     unit: kg
-    source: UNKNOWN
-    method: not measured
-    uncertainty: UNKNOWN
-    validation_requirement: weigh the tray with its nominal contents
+    source: MEASURED
+    method: scale, user-provided 2026-12-07; confirmed empty
+    uncertainty: "nominal contents not weighed"
+    validation_requirement: weigh the nominal loaded tray if a loaded task is needed
+
+  - name: tray_friction
+    value: {range: [0.2, 0.4]}
+    unit: dimensionless
+    source: LITERATURE
+    method: same literature search as finger_friction; PETG-on-PETG numeric value not found
+    uncertainty: "high; treat as a sensitivity range"
+    validation_requirement: replace with a measured pull/slide test
 
   - name: tray_contact_material
-    value: UNKNOWN
-    source: UNKNOWN
-    method: not measured
-    uncertainty: UNKNOWN
-    validation_requirement: identify material and estimate static/dynamic friction
+    value: PETG-HF
+    source: MEASURED
+    method: user-provided 2026-12-07 (filament type)
+    uncertainty: "print settings and surface finish not recorded; friction not measured"
+    validation_requirement: identify the filament and measure static/dynamic friction
 
   - name: insertion_fixture
     value:
-      opening_dimensions: UNKNOWN
-      clearance: UNKNOWN
-      depth: UNKNOWN
-      chamfer: UNKNOWN
-      pose_relative_to_base: UNKNOWN
+      opening_width_m: 0.087
+      depth_m: 0.00489
+      clearance_m: 0.001
+      overall_thickness_m: 0.00912
+      chamfer: none
+      opening_length_m: 0.129
+      plate_length_m: 0.160
+      plate_width_m: 0.125
+      plate_size_source: ASSUMED envelope; only the opening 129 x 87 and the 9.12 mm thickness are measured
+      insertion_axis: vertical drop into the pocket
+      geometry_note: >
+        opening 129 x 87 mm inner, 4.89 mm deep, 9.12 mm overall. The tray
+        128 x 86 drops vertically with about 0.5 mm per side. The plate outer
+        envelope (160 x 125) is ASSUMED, not measured. An earlier note that the
+        tray could not fit assumed a 128x86 plate; that was wrong and withdrawn.
+      pose_relative_to_base:
+        distance_m: 0.14568
+        frame: base front-edge centre
+        axis: +x forward
+        lateral_offset_m: 0.0
+        lateral_alignment: base and slot share one central axis (confirmed)
+        base_front_edge_x_m: 0.04
+        slot_x_in_base_link_m: 0.18568
     unit: m
-    source: UNKNOWN
-    method: not measured
-    uncertainty: UNKNOWN
+    source: MEASURED
+    method: >
+      caliper/tape, user-provided 2026-12-07; the 145.68 mm is from the base
+      front-edge centre along +x; the user confirmed the base and slot share one
+      central axis, so the lateral offset is 0. The
+      front-edge offset 0.04 m is DERIVED from the pinned base_link mesh bbox
+      (x range -0.0585..0.04 m).
+    uncertainty: >
+      radial clearance not measured; the y offset is assumed 0; the base-edge
+      offset is mesh-derived, not measured on the physical base plate
+    validation_requirement: measure the radial clearance and the base plate depth
     validation_requirement: measure the slot and its pose in the robot base frame
 
   - name: table
-    value: {height_m: 0.0, dimensions: UNKNOWN}
+    value:
+      height_m: 0.749
+      usable_area_m: [0.730, 0.500]
+      base_mounting: perpendicular to the table edge
+      base_back_edge_flush_with_table_edge: true
+      base_distance_from_edge_m: 0.0
     unit: m
-    source: ASSUMED
-    method: the diagnostic world uses a ground plane at z=0; it is not a measured table
-    uncertainty: "table height and extent are not modelled"
-    validation_requirement: measure table height and the robot base mounting pose
+    source: MEASURED
+    method: tape, user-provided 2026-12-07; the base is mounted square to the table edge
+    uncertainty: >
+      usable area measured; the base is flush at its back edge, so the base_link
+      origin sits 0.0585 m forward of that edge (mesh-derived back offset)
+    validation_requirement: none for the area; confirm lateral base placement
 
   - name: camera_top
     value:
-      model: UNKNOWN
-      resolution: "640x480 (from the dataset manifest)"
-      intrinsics: UNKNOWN
-      extrinsics: UNKNOWN
-      depth_scale: UNKNOWN
-    source: UNKNOWN
-    method: resolution read from the recorded dataset; calibration not available here
-    uncertainty: UNKNOWN
-    validation_requirement: provide the calibration file and the mounting pose
+      model: "USB camera CP2C8630023G"
+      resolution: "640x480"
+      K: [366.4823, 369.1516, 322.8107, 249.1101]
+      D: [-0.052735, 0.348364, -0.000487, 0.000589, -1.143536]
+      reprojection_rms_px: 0.1642
+      T_cell_cam: [[0.066616, 0.782414, -0.619186, 0.609462],
+                   [0.997756, -0.056456, 0.036006, 0.0],
+                   [-0.006785, -0.620195, -0.784418, 0.462862],
+                   [0.0, 0.0, 0.0, 1.0]]
+      position_cell_m: [0.609462, 0.0, 0.462862]
+      optical_axis_cell: [-0.619186, 0.036006, -0.784418]
+    source: MEASURED
+    method: >
+      existing 2026-11-30 cell calibration; intrinsics and extrinsics read from
+      jcheng-perception/evidence/calibration_20261130_cell_frame/
+    uncertainty: "cell-frame extrinsic, rms 0.164 px; relocating the camera invalidates it"
+    validation_requirement: none unless the camera is moved
+
+  - name: camera_left_wrist
+    value:
+      model: "Orbbec Gemini 305"
+      resolution: "640x480"
+      K: [369.7321, 369.8799, 319.1875, 240.8746]
+      D: [-0.016654, 0.005412, 0.000403, 0.000673, 0.002887]
+      reprojection_rms_px: 0.1166
+      T_link4_camera:
+        translation_m: [-0.0348, -0.0091, 0.0586]
+        rpy_deg: [0.951, -0.058, -89.789]
+    source: MEASURED
+    method: >
+      existing 2026-11-30 intrinsics plus the TSAI hand-eye documented in
+      jcheng-perception/docs/CALIBRATION.md (14 poses, bus-measured joints)
+    uncertainty: "hand-eye board scatter 2.94 mm / 0.39 deg; held-out 3.29 mm / 0.43 deg"
+    validation_requirement: none unless the camera or mount changes
+
+  - name: depth_scale
+    value: {multiplier: 0.8446, reported_mm_per_unit: 1.0}
+    source: MEASURED
+    method: existing jcheng-perception/docs/DEPTH_TARGET.md calibration
+    uncertainty: "device-reported 1.0 is not used; the 0.8446 multiplier is the measured correction"
+    validation_requirement: none unless the depth stream is reconfigured
+
+  - name: robot_base_plate
+    value: {thickness_m: 0.013}
+    source: MEASURED
+    method: caliper, user-provided 2026-12-07 (corrected)
+    uncertainty: "single measurement"
+    validation_requirement: none unless the mounting changes
 
   - name: workcell_frames
-    value: {base_frame: base_link, table_frame: UNKNOWN, fixture_frame: UNKNOWN}
-    source: UNKNOWN
-    method: not measured
-    uncertainty: UNKNOWN
-    validation_requirement: measure base-to-table and base-to-fixture transforms
+    value:
+      base_frame: base_link
+      table_frame: UNKNOWN
+      fixture_frame: UNKNOWN
+      base_mounting: perpendicular to the table edge
+      base_back_edge_flush_with_table_edge: true
+      base_back_offset_from_link_m: 0.0585
+    source: MEASURED
+    method: >
+      user-provided 2026-12-07; the back offset is DERIVED from the base_link
+      mesh bbox (x range -0.0585..0.04 m)
+    uncertainty: "lateral base placement and the fixture's own frame are not measured"
+    validation_requirement: measure the base-to-table height and base-to-fixture transform
 
   - name: engine_contact_model
     value: "gz-physics-bullet-featherstone"

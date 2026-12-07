@@ -1,0 +1,739 @@
+{
+  "caveat": "image heuristic; no ground-truth outcome labels",
+  "dataset": "/home/jerichocheng/datasets/jcheng-native/own-real-piper_x-20261129-000004",
+  "detected": 51,
+  "episodes": 51,
+  "hardware_access": false,
+  "in_tray_threshold_px": 60.0,
+  "method": "white tray centroid (first frame) vs green product centroid (last frame)",
+  "offline_only": true,
+  "product_in_tray": 0,
+  "results": [
+    {
+      "detected": true,
+      "distance_px": 241.7,
+      "episode_id": "ep_0000",
+      "in_tray": false,
+      "product_centroid_px": [
+        313.3,
+        227.5
+      ],
+      "tray_centroid_px": [
+        555.0,
+        229.0
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 246.9,
+      "episode_id": "ep_0001",
+      "in_tray": false,
+      "product_centroid_px": [
+        308.2,
+        229.4
+      ],
+      "tray_centroid_px": [
+        555.1,
+        229.0
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 247.6,
+      "episode_id": "ep_0002",
+      "in_tray": false,
+      "product_centroid_px": [
+        307.5,
+        232.5
+      ],
+      "tray_centroid_px": [
+        555.0,
+        229.1
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 242.2,
+      "episode_id": "ep_0003",
+      "in_tray": false,
+      "product_centroid_px": [
+        312.8,
+        228.8
+      ],
+      "tray_centroid_px": [
+        555.0,
+        228.7
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 250.7,
+      "episode_id": "ep_0004",
+      "in_tray": false,
+      "product_centroid_px": [
+        304.2,
+        227.8
+      ],
+      "tray_centroid_px": [
+        554.9,
+        229.7
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 248.9,
+      "episode_id": "ep_0005",
+      "in_tray": false,
+      "product_centroid_px": [
+        306.3,
+        226.1
+      ],
+      "tray_centroid_px": [
+        555.1,
+        229.3
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 248.3,
+      "episode_id": "ep_0006",
+      "in_tray": false,
+      "product_centroid_px": [
+        306.8,
+        226.0
+      ],
+      "tray_centroid_px": [
+        555.1,
+        229.2
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 245.2,
+      "episode_id": "ep_0007",
+      "in_tray": false,
+      "product_centroid_px": [
+        309.8,
+        226.9
+      ],
+      "tray_centroid_px": [
+        555.0,
+        229.2
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 251.5,
+      "episode_id": "ep_0008",
+      "in_tray": false,
+      "product_centroid_px": [
+        303.6,
+        228.3
+      ],
+      "tray_centroid_px": [
+        555.1,
+        229.4
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 244.5,
+      "episode_id": "ep_0009",
+      "in_tray": false,
+      "product_centroid_px": [
+        310.6,
+        228.4
+      ],
+      "tray_centroid_px": [
+        555.0,
+        228.8
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 246.0,
+      "episode_id": "ep_0010",
+      "in_tray": false,
+      "product_centroid_px": [
+        309.0,
+        230.1
+      ],
+      "tray_centroid_px": [
+        555.0,
+        228.7
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 248.4,
+      "episode_id": "ep_0011",
+      "in_tray": false,
+      "product_centroid_px": [
+        306.7,
+        232.7
+      ],
+      "tray_centroid_px": [
+        555.0,
+        228.7
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 248.0,
+      "episode_id": "ep_0012",
+      "in_tray": false,
+      "product_centroid_px": [
+        306.9,
+        230.2
+      ],
+      "tray_centroid_px": [
+        554.9,
+        228.8
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 245.5,
+      "episode_id": "ep_0013",
+      "in_tray": false,
+      "product_centroid_px": [
+        309.5,
+        231.9
+      ],
+      "tray_centroid_px": [
+        555.0,
+        228.9
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 252.5,
+      "episode_id": "ep_0014",
+      "in_tray": false,
+      "product_centroid_px": [
+        302.5,
+        227.9
+      ],
+      "tray_centroid_px": [
+        555.0,
+        228.7
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 249.5,
+      "episode_id": "ep_0015",
+      "in_tray": false,
+      "product_centroid_px": [
+        305.5,
+        229.5
+      ],
+      "tray_centroid_px": [
+        555.0,
+        228.8
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 250.1,
+      "episode_id": "ep_0016",
+      "in_tray": false,
+      "product_centroid_px": [
+        304.9,
+        229.1
+      ],
+      "tray_centroid_px": [
+        555.0,
+        229.0
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 247.7,
+      "episode_id": "ep_0017",
+      "in_tray": false,
+      "product_centroid_px": [
+        307.4,
+        229.6
+      ],
+      "tray_centroid_px": [
+        555.1,
+        231.4
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 251.7,
+      "episode_id": "ep_0018",
+      "in_tray": false,
+      "product_centroid_px": [
+        303.4,
+        230.4
+      ],
+      "tray_centroid_px": [
+        555.1,
+        228.9
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 250.5,
+      "episode_id": "ep_0019",
+      "in_tray": false,
+      "product_centroid_px": [
+        304.5,
+        226.9
+      ],
+      "tray_centroid_px": [
+        555.1,
+        228.8
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 249.3,
+      "episode_id": "ep_0020",
+      "in_tray": false,
+      "product_centroid_px": [
+        305.9,
+        237.4
+      ],
+      "tray_centroid_px": [
+        555.1,
+        228.9
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 248.0,
+      "episode_id": "ep_0021",
+      "in_tray": false,
+      "product_centroid_px": [
+        307.1,
+        231.0
+      ],
+      "tray_centroid_px": [
+        555.1,
+        228.8
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 247.0,
+      "episode_id": "ep_0022",
+      "in_tray": false,
+      "product_centroid_px": [
+        308.1,
+        227.3
+      ],
+      "tray_centroid_px": [
+        555.0,
+        228.9
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 243.9,
+      "episode_id": "ep_0023",
+      "in_tray": false,
+      "product_centroid_px": [
+        312.7,
+        231.1
+      ],
+      "tray_centroid_px": [
+        556.6,
+        227.8
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 248.1,
+      "episode_id": "ep_0024",
+      "in_tray": false,
+      "product_centroid_px": [
+        307.2,
+        228.2
+      ],
+      "tray_centroid_px": [
+        555.3,
+        229.8
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 250.5,
+      "episode_id": "ep_0025",
+      "in_tray": false,
+      "product_centroid_px": [
+        305.9,
+        230.9
+      ],
+      "tray_centroid_px": [
+        556.3,
+        229.3
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 247.9,
+      "episode_id": "ep_0026",
+      "in_tray": false,
+      "product_centroid_px": [
+        307.1,
+        234.1
+      ],
+      "tray_centroid_px": [
+        555.0,
+        229.3
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 250.1,
+      "episode_id": "ep_0027",
+      "in_tray": false,
+      "product_centroid_px": [
+        304.9,
+        231.6
+      ],
+      "tray_centroid_px": [
+        555.0,
+        228.8
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 251.6,
+      "episode_id": "ep_0028",
+      "in_tray": false,
+      "product_centroid_px": [
+        303.4,
+        229.2
+      ],
+      "tray_centroid_px": [
+        555.0,
+        229.5
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 247.6,
+      "episode_id": "ep_0029",
+      "in_tray": false,
+      "product_centroid_px": [
+        307.5,
+        228.7
+      ],
+      "tray_centroid_px": [
+        555.1,
+        229.2
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 252.0,
+      "episode_id": "ep_0030",
+      "in_tray": false,
+      "product_centroid_px": [
+        303.3,
+        229.6
+      ],
+      "tray_centroid_px": [
+        555.3,
+        230.0
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 249.8,
+      "episode_id": "ep_0031",
+      "in_tray": false,
+      "product_centroid_px": [
+        305.4,
+        234.2
+      ],
+      "tray_centroid_px": [
+        555.1,
+        228.9
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 248.9,
+      "episode_id": "ep_0032",
+      "in_tray": false,
+      "product_centroid_px": [
+        306.2,
+        227.4
+      ],
+      "tray_centroid_px": [
+        555.1,
+        228.9
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 250.6,
+      "episode_id": "ep_0033",
+      "in_tray": false,
+      "product_centroid_px": [
+        304.5,
+        228.9
+      ],
+      "tray_centroid_px": [
+        555.1,
+        229.0
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 247.1,
+      "episode_id": "ep_0034",
+      "in_tray": false,
+      "product_centroid_px": [
+        308.0,
+        228.7
+      ],
+      "tray_centroid_px": [
+        555.1,
+        228.9
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 253.1,
+      "episode_id": "ep_0035",
+      "in_tray": false,
+      "product_centroid_px": [
+        302.3,
+        229.8
+      ],
+      "tray_centroid_px": [
+        555.3,
+        229.4
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 252.5,
+      "episode_id": "ep_0036",
+      "in_tray": false,
+      "product_centroid_px": [
+        302.7,
+        225.7
+      ],
+      "tray_centroid_px": [
+        555.1,
+        231.7
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 247.8,
+      "episode_id": "ep_0037",
+      "in_tray": false,
+      "product_centroid_px": [
+        307.3,
+        230.4
+      ],
+      "tray_centroid_px": [
+        555.1,
+        230.0
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 251.5,
+      "episode_id": "ep_0038",
+      "in_tray": false,
+      "product_centroid_px": [
+        303.7,
+        230.6
+      ],
+      "tray_centroid_px": [
+        555.2,
+        229.0
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 250.1,
+      "episode_id": "ep_0039",
+      "in_tray": false,
+      "product_centroid_px": [
+        304.9,
+        231.7
+      ],
+      "tray_centroid_px": [
+        555.0,
+        229.0
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 249.2,
+      "episode_id": "ep_0040",
+      "in_tray": false,
+      "product_centroid_px": [
+        306.2,
+        236.1
+      ],
+      "tray_centroid_px": [
+        555.4,
+        231.2
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 248.0,
+      "episode_id": "ep_0041",
+      "in_tray": false,
+      "product_centroid_px": [
+        307.3,
+        228.6
+      ],
+      "tray_centroid_px": [
+        555.3,
+        231.0
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 243.7,
+      "episode_id": "ep_0042",
+      "in_tray": false,
+      "product_centroid_px": [
+        311.3,
+        231.2
+      ],
+      "tray_centroid_px": [
+        555.0,
+        229.0
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 244.7,
+      "episode_id": "ep_0043",
+      "in_tray": false,
+      "product_centroid_px": [
+        310.4,
+        234.0
+      ],
+      "tray_centroid_px": [
+        555.0,
+        231.2
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 252.2,
+      "episode_id": "ep_0044",
+      "in_tray": false,
+      "product_centroid_px": [
+        306.8,
+        231.8
+      ],
+      "tray_centroid_px": [
+        559.1,
+        233.1
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 254.8,
+      "episode_id": "ep_0045",
+      "in_tray": false,
+      "product_centroid_px": [
+        306.9,
+        237.7
+      ],
+      "tray_centroid_px": [
+        561.2,
+        222.3
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 250.9,
+      "episode_id": "ep_0046",
+      "in_tray": false,
+      "product_centroid_px": [
+        304.2,
+        232.0
+      ],
+      "tray_centroid_px": [
+        555.0,
+        229.1
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 257.8,
+      "episode_id": "ep_0047",
+      "in_tray": false,
+      "product_centroid_px": [
+        303.9,
+        235.6
+      ],
+      "tray_centroid_px": [
+        561.3,
+        221.7
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 256.3,
+      "episode_id": "ep_0048",
+      "in_tray": false,
+      "product_centroid_px": [
+        303.3,
+        235.3
+      ],
+      "tray_centroid_px": [
+        559.5,
+        228.5
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 252.3,
+      "episode_id": "ep_0049",
+      "in_tray": false,
+      "product_centroid_px": [
+        302.7,
+        230.1
+      ],
+      "tray_centroid_px": [
+        555.0,
+        229.3
+      ]
+    },
+    {
+      "detected": true,
+      "distance_px": 256.5,
+      "episode_id": "ep_0050",
+      "in_tray": false,
+      "product_centroid_px": [
+        298.7,
+        227.8
+      ],
+      "tray_centroid_px": [
+        555.1,
+        230.4
+      ]
+    }
+  ],
+  "roi_px": {
+    "x": [
+      470,
+      640
+    ],
+    "y": [
+      120,
+      330
+    ]
+  },
+  "task": "DTC-20261206-G1",
+  "workstream": "D-tray-placement-check"
+}

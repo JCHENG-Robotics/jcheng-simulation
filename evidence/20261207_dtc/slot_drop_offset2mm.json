@@ -1,0 +1,21 @@
+{
+  "task": "DTC-20261206-G1",
+  "workstream": "C5-slot-seating",
+  "offline_only": true,
+  "hardware_access": false,
+  "ros_domain": 43,
+  "tray": "128x86x44 mm, 69 g",
+  "slot": "129x87 mm inner, 4.89 mm deep, plate 9.12 mm",
+  "offset_y_m": 0.002,
+  "started_at": "2026-12-07T19:17:24+0800",
+  "controllers_ready": true,
+  "plate_spawned": false,
+  "tray_spawned": false,
+  "plate_present": true,
+  "tray_present": true,
+  "tray_z_m": 0.006715,
+  "seated": false,
+  "expected": "blocked by the rim (z >= ~0.009 m)",
+  "outcome": "PASS_OFFSET_BLOCKED",
+  "note": "Vertical drop only; no robot motion, no grasp. The plate outer envelope (160x125) is an ASSUMED size."
+}

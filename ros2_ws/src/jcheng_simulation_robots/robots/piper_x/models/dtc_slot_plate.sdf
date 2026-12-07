@@ -1,0 +1,61 @@
+<?xml version="1.0" ?>
+<!--
+  DTC measured slot plate (static fixture).
+  Measured: opening 129 x 87 mm inner, depth 4.89 mm, overall thickness 9.12 mm.
+  The tray (128 x 86) drops vertically with ~0.5 mm clearance per side.
+  Outer plate size was NOT measured; 160 x 125 mm is an ASSUMED envelope and is
+  recorded as such in physical_parameters.yaml.
+  Built as floor + four rim walls (no boolean subtraction).
+-->
+<sdf version="1.9">
+  <model name="dtc_slot_plate">
+    <static>true</static>
+    <link name="plate">
+      <!-- floor: 0.160 x 0.125 x 0.00423, top at 4.23 mm -->
+      <collision name="floor">
+        <pose>0 0 0.002115 0 0 0</pose>
+        <geometry><box><size>0.160 0.125 0.00423</size></box></geometry>
+      </collision>
+      <visual name="floor_v">
+        <pose>0 0 0.002115 0 0 0</pose>
+        <geometry><box><size>0.160 0.125 0.00423</size></box></geometry>
+      </visual>
+      <!-- rim wall -x: 0.0155 x 0.125 x 0.00489 at x=-0.07225 -->
+      <collision name="rim_nx">
+        <pose>-0.07225 0 0.006675 0 0 0</pose>
+        <geometry><box><size>0.0155 0.125 0.00489</size></box></geometry>
+      </collision>
+      <visual name="rim_nx_v">
+        <pose>-0.07225 0 0.006675 0 0 0</pose>
+        <geometry><box><size>0.0155 0.125 0.00489</size></box></geometry>
+      </visual>
+      <!-- rim wall +x -->
+      <collision name="rim_px">
+        <pose>0.07225 0 0.006675 0 0 0</pose>
+        <geometry><box><size>0.0155 0.125 0.00489</size></box></geometry>
+      </collision>
+      <visual name="rim_px_v">
+        <pose>0.07225 0 0.006675 0 0 0</pose>
+        <geometry><box><size>0.0155 0.125 0.00489</size></box></geometry>
+      </visual>
+      <!-- rim wall -y: 0.129 x 0.019 x 0.00489 at y=-0.053 -->
+      <collision name="rim_ny">
+        <pose>0 -0.053 0.006675 0 0 0</pose>
+        <geometry><box><size>0.129 0.019 0.00489</size></box></geometry>
+      </collision>
+      <visual name="rim_ny_v">
+        <pose>0 -0.053 0.006675 0 0 0</pose>
+        <geometry><box><size>0.129 0.019 0.00489</size></box></geometry>
+      </visual>
+      <!-- rim wall +y -->
+      <collision name="rim_py">
+        <pose>0 0.053 0.006675 0 0 0</pose>
+        <geometry><box><size>0.129 0.019 0.00489</size></box></geometry>
+      </collision>
+      <visual name="rim_py_v">
+        <pose>0 0.053 0.006675 0 0 0</pose>
+        <geometry><box><size>0.129 0.019 0.00489</size></box></geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>
