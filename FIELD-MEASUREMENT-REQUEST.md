@@ -105,10 +105,17 @@ Recorded in `physical_parameters.yaml` as `MEASURED`:
 - The **robot base plate is 13 mm** (earlier 9.12 mm was a mix-up).
 - Table usable area **730 × 500 mm**; base back edge **flush** with the table edge.
 
+### Fourth round (2026-12-07)
+
+- Base and slot share **one central axis** → lateral offset 0 confirmed.
+- Friction: no numeric PETG-on-PETG value found publicly. Recorded as a
+  **LITERATURE sensitivity range 0.2–0.4** (PETG on steel dry ≈0.5, lubricated
+  ≈0.2), not as a measured value.
+
 ### Still open
 
-- Friction coefficients for PETG-HF pad/tray.
-- Lateral base placement and the fixture's own frame.
+- A pull/slide test to replace the literature friction range.
+- The fixture's own frame (if a separate transform is needed).
 
 ### What was verified with these values
 

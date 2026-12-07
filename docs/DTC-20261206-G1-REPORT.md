@@ -243,7 +243,8 @@ The user provided caliper values at the robot (no motion). They are recorded as
 | Slot | opening 87 mm, depth 4.89 mm, no chamfer | radial clearance UNKNOWN |
 | Slot pose | 145.68 mm from the base front-edge centre, +x | slot_x = 0.18568 m in base_link (base edge mesh-derived) |
 | Slot pose | 145.68 mm | **axis and datum UNKNOWN** |
-| Materials | PETG-HF (finger pad, tray) | friction not measured |
+| Materials | PETG-HF (finger pad, tray) | friction from literature only |
+| Friction | static/dynamic **0.2–0.4** (sensitivity range) | LITERATURE, not measured; PETG-on-PETG numeric value not found |
 | Fixture plate | internal depth 4.89 mm, overall 9.12 mm | confirmed as the 87 mm opening fixture |
 | Robot base plate | **13 mm** thick | corrected by the user (the 9.12 mm figure belongs to the fixture) |
 | Table layout | usable **730 × 500 mm**, height 749 mm; base back edge **flush** with the table edge | base origin 58.5 mm forward of that edge (mesh-derived) |

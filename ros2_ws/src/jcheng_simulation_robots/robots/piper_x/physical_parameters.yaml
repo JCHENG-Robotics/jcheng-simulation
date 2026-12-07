@@ -66,12 +66,24 @@ parameters:
     uncertainty: "print settings and surface finish not recorded"
 
   - name: finger_friction
-    value: UNKNOWN
+    value:
+      static_range: [0.2, 0.4]
+      dynamic_range: [0.2, 0.4]
+      petg_on_steel_dry: 0.5
+      petg_on_steel_lubricated: 0.2
+      petg_on_petg: "reported as low friction; no numeric value found"
     unit: dimensionless
-    source: UNKNOWN
-    method: not measured (material known, coefficient not)
-    uncertainty: UNKNOWN
-    validation_requirement: pull test with a known mass, or vendor data for the filament
+    source: LITERATURE
+    method: >
+      public tribology data searched 2026-12-07: dry pin-on-disc PETG on steel
+      about 0.5, lubricated about 0.2 (Jagadeesha et al. 2025, DOI
+      10.1007/s40033-025-00885-y); 3D-printed PETG static/kinetic study
+      (Stoimenov et al. 2024, DOI 10.24874/ti.1546.08.23.10); PETG-on-PETG
+      described as low friction with no numeric value in the accessible text.
+    uncertainty: "high; PETG-on-PETG is not the tested pair in most studies"
+    validation_requirement: >
+      use 0.2-0.4 as a simulation sensitivity range, never as a measured value;
+      replace with a pull test on the real pad/tray
 
   - name: tray_dimensions
     value: {length_m: 0.128, width_m: 0.086, height_m: 0.044, wall_thickness_m: 0.0056}
@@ -88,6 +100,14 @@ parameters:
     method: scale, user-provided 2026-12-07; confirmed empty
     uncertainty: "nominal contents not weighed"
     validation_requirement: weigh the nominal loaded tray if a loaded task is needed
+
+  - name: tray_friction
+    value: {range: [0.2, 0.4]}
+    unit: dimensionless
+    source: LITERATURE
+    method: same literature search as finger_friction; PETG-on-PETG numeric value not found
+    uncertainty: "high; treat as a sensitivity range"
+    validation_requirement: replace with a measured pull/slide test
 
   - name: tray_contact_material
     value: PETG-HF
@@ -108,13 +128,15 @@ parameters:
         frame: base front-edge centre
         axis: +x forward
         lateral_offset_m: 0.0
+        lateral_alignment: base and slot share one central axis (confirmed)
         base_front_edge_x_m: 0.04
         slot_x_in_base_link_m: 0.18568
     unit: m
     source: MEASURED
     method: >
       caliper/tape, user-provided 2026-12-07; the 145.68 mm is from the base
-      front-edge centre along +x, assumed centred laterally (y = 0). The
+      front-edge centre along +x; the user confirmed the base and slot share one
+      central axis, so the lateral offset is 0. The
       front-edge offset 0.04 m is DERIVED from the pinned base_link mesh bbox
       (x range -0.0585..0.04 m).
     uncertainty: >

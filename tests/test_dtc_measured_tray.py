@@ -46,6 +46,7 @@ def test_measured_values_are_recorded_with_provenance() -> None:
     assert pose["frame"] == "base front-edge centre"
     assert pose["axis"] == "+x forward"
     assert pose["lateral_offset_m"] == 0.0
+    assert "central axis" in pose["lateral_alignment"]
     assert pose["base_front_edge_x_m"] == 0.04
     assert pose["slot_x_in_base_link_m"] == 0.18568
     assert params["finger_contact_geometry"]["value"]["thickness_m"] == 0.00268
@@ -58,7 +59,9 @@ def test_measured_values_are_recorded_with_provenance() -> None:
 
 def test_unknowns_are_not_invented() -> None:
     params = _params()
-    assert params["finger_friction"]["source"] == "UNKNOWN"
+    assert params["finger_friction"]["source"] == "LITERATURE"
+    assert params["finger_friction"]["value"]["static_range"] == [0.2, 0.4]
+    assert params["tray_friction"]["source"] == "LITERATURE"
     assert params["workcell_frames"]["value"]["fixture_frame"] == "UNKNOWN"
     assert params["robot_base_plate"]["value"] == {"thickness_m": 0.013}
     table = params["table"]["value"]
