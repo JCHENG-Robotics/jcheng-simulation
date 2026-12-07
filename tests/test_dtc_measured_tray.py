@@ -42,8 +42,9 @@ def test_measured_values_are_recorded_with_provenance() -> None:
     assert fixture["clearance_m"] == 0.001
     assert fixture["overall_thickness_m"] == 0.00912
     assert fixture["chamfer"] == "none"
-    assert fixture["insertion_axis"] == "lateral along the tray length"
-    assert fixture["plate_length_m"] == "UNKNOWN"
+    assert fixture["insertion_axis"] == "vertical drop into the pocket"
+    assert fixture["opening_length_m"] == 0.129
+    assert fixture["plate_size_source"].startswith("ASSUMED")
     assert 0.086 < fixture["opening_width_m"]
     pose = fixture["pose_relative_to_base"]
     assert pose["distance_m"] == 0.14568
@@ -134,3 +135,17 @@ def test_ums1127_release_poses_form_one_cluster() -> None:
     assert cluster is not None
     assert cluster["rms_deg_max"] < 10.0
     assert len(cluster["median_release_pose_deg"]) == 6
+
+
+def test_slot_seating_center_and_offset() -> None:
+    center = json.loads(
+        (ROOT / "evidence/20261207_dtc/slot_drop_center.json").read_text(encoding="utf-8")
+    )
+    offset = json.loads(
+        (ROOT / "evidence/20261207_dtc/slot_drop_offset2mm.json").read_text(encoding="utf-8")
+    )
+    assert center["outcome"] == "PASS_CENTERED_SEATED"
+    assert abs(center["tray_z_m"] - 0.00423) <= 0.0008
+    assert offset["outcome"] == "PASS_OFFSET_BLOCKED"
+    assert offset["tray_z_m"] > 0.0055
+    assert center["offline_only"] is True and offset["offline_only"] is True

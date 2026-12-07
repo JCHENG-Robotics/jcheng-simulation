@@ -347,3 +347,27 @@ is 1 mm total (0.5 mm per side), as measured.
 Known: tray 128 × 86 × 44, opening width 87, depth 4.89, plate thickness 9.12,
 insertion lateral along the tray length.
 Unknown: plate outer length/width and the opening length.
+
+---
+
+## P. Slot seating test (vertical drop, measured geometry)
+
+Fixture: static plate, opening **129 × 87 mm**, depth **4.89 mm**, thickness
+**9.12 mm** (outer 160 × 125 is an ASSUMED envelope). Tray: 128 × 86 × 44 mm,
+69 g. The tray drops vertically from 63.12 mm.
+
+| Case | Tray z after settling | Outcome |
+|---|---|---|
+| centered | **0.004229 m** (pocket floor 4.23 mm) | `PASS_CENTERED_SEATED` |
+| +2 mm lateral offset | **0.006715 m** (2.49 mm above the floor) | `PASS_OFFSET_BLOCKED` |
+
+The centered tray sits within 1 µm of the modelled pocket floor; a 2 mm offset
+is stopped by the rim, 2.49 mm high, consistent with the measured ~0.5 mm
+per-side clearance. This validates the measured **seat geometry and clearance**
+in contact, not just in arithmetic.
+
+Limitations: vertical drop only (no grasp, no robot motion); the plate outer
+envelope is assumed; 4.89 mm is the seating depth, not a full insertion stroke.
+
+Evidence: `evidence/20261207_dtc/slot_drop_center.json`,
+`evidence/20261207_dtc/slot_drop_offset2mm.json`.

@@ -130,16 +130,16 @@ parameters:
       clearance_m: 0.001
       overall_thickness_m: 0.00912
       chamfer: none
-      opening_length_m: UNKNOWN
-      plate_length_m: UNKNOWN
-      plate_width_m: UNKNOWN
-      insertion_axis: lateral along the tray length
+      opening_length_m: 0.129
+      plate_length_m: 0.160
+      plate_width_m: 0.125
+      plate_size_source: ASSUMED envelope; only the opening 129 x 87 and the 9.12 mm thickness are measured
+      insertion_axis: vertical drop into the pocket
       geometry_note: >
-        the tray is 128x86; its 86 mm width enters the 87 mm opening with 1 mm
-        total clearance. The plate outer length/width and the opening length
-        were not measured; only the 9.12 mm thickness and 4.89 mm depth are
-        known. An earlier note that the tray could not fit assumed a 128x86
-        plate; that assumption was wrong and is withdrawn.
+        opening 129 x 87 mm inner, 4.89 mm deep, 9.12 mm overall. The tray
+        128 x 86 drops vertically with about 0.5 mm per side. The plate outer
+        envelope (160 x 125) is ASSUMED, not measured. An earlier note that the
+        tray could not fit assumed a 128x86 plate; that was wrong and withdrawn.
       pose_relative_to_base:
         distance_m: 0.14568
         frame: base front-edge centre
