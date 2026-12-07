@@ -399,3 +399,45 @@ window was captured; no other desktop window).
   730 × 500 mm, base flush at the rear edge, slot at 244.2 mm.
 
 Regenerate with `python3 scripts/dtc_make_figures.py`.
+
+---
+
+## R. Demo chain and the 5090 cross-engine trial
+
+### Gazebo demo chain (synthetic, not a recorded trajectory)
+
+Waypoints solved with the repo's piper_x IK (top-down; reachable band z <= 0.14).
+All nine steps were accepted by the controllers:
+
+`pre_grasp -> grasp -> gripper close -> lift -> above slot -> lower -> release -> retreat`
+
+| Attempt | Grasp z | Result |
+|---|---|---|
+| 1 | 0.045 m | no grasp; tray stayed at x = 0.2996 |
+| 2 | 0.020 m | grasped and transported; placement missed |
+
+Final tray pose (attempt 2): `[0.1723, -0.1010, 0.0061] m`, yaw **-2.30 rad**.
+It was carried from x = 0.30 to x = 0.172 (13 mm from the slot centre) but
+released 101 mm off in y and rotated, so it did **not** seat.
+
+**Outcome: `PARTIAL_GRASP_TRANSPORT_PLACEMENT_FAILED`.** This is a synthetic
+motion demo (IK waypoints, no recorded trajectory, no grasp-force model). It does
+not upgrade GRASP/PLACEMENT/INSERTION VERIFIED, which stay NO.
+
+Screenshots: `docs/figures/demo_00_start.png` … `demo_07_final.png` (the Gazebo
+window only).
+
+### 5090 (192.168.5.37, RTX 5090)
+
+- MuJoCo: `~/miniforge3/envs/mujoco`, Python 3.11, **mujoco 3.17.0**. The Piper X
+  model (`~/rjx/piper_x/mujoco/models/piper_x_gripper.xml`) loads (nq=9, nv=9,
+  18 geoms) and runs **5000 steps in 0.047 s**.
+- MuJoCo rendering: **blocked** in this SSH session — EGL raises an EGLError and
+  OSMesa has no GL context (no display/EGL device).
+- Isaac Sim: installed as `~/miniforge3/envs/isaacsim` (CLI `isaacsim`). A
+  headless `isaacsim --version` bootstraps for ~88 s, logs
+  `No windowing` / `Cannot set window title without a default window`, then
+  exits **139 (SIGSEGV)**. No Isaac Sim simulation ran.
+
+Both remote results are environment-limited (no GPU/display access from the SSH
+session); they are not physics or model failures.
