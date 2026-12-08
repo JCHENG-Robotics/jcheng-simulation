@@ -23,6 +23,12 @@ CANDIDATES = {
     "east_high": ((0.660, 0.075, 0.530), TARGET),
     "east_south": ((0.600, -0.350, 0.480), TARGET),
     "east_north": ((0.570, 0.360, 0.440), TARGET),
+    "south_east": ((0.430, -0.600, 0.400), TARGET),
+    "south_east_low": ((0.480, -0.540, 0.310), TARGET),
+    "south_east_high": ((0.440, -0.560, 0.530), TARGET),
+    "south_east_far": ((0.520, -0.520, 0.460), TARGET),
+    "south_west": ((0.010, -0.550, 0.390), TARGET),
+    "south_west_low": ((0.030, -0.560, 0.310), TARGET),
 }
 SCREEN = ("center_step",)
 HOLDOUT = ("y_pos", "held_view_xy")
