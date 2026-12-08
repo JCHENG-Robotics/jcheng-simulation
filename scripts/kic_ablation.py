@@ -75,7 +75,12 @@ def _map(values: np.ndarray, candidate: dict[str, object], *, signs=None, offset
     return np.column_stack([arm, grip])
 
 
-def _metrics(chain: KicChain, canonical: np.ndarray, tcp_offset: float = 0.0) -> dict[str, object]:
+def _metrics(
+    chain: KicChain,
+    canonical: np.ndarray,
+    tcp_offset: float = 0.0,
+    episodes: np.ndarray | None = None,
+) -> dict[str, object]:
     firmware_violations = 0
     urdf_violations = 0
     below = 0
@@ -85,13 +90,24 @@ def _metrics(chain: KicChain, canonical: np.ndarray, tcp_offset: float = 0.0) ->
     tcp_z_max = -1e9
     path = 0.0
     previous = None
-    for row in canonical:
+    previous_episode = None
+    for index_row, row in enumerate(canonical):
         q = row[:6]
+        firmware_row = False
+        urdf_row = False
         for index, name in enumerate(JOINTS):
             lower, upper = FIRMWARE[name]
-            firmware_violations += int(q[index] < lower - 1e-9 or q[index] > upper + 1e-9)
+            firmware_row = firmware_row or bool(
+                q[index] < lower - 1e-9 or q[index] > upper + 1e-9
+            )
             joint = chain.joints[name]
-            urdf_violations += int(q[index] < joint.lower - 1e-9 or q[index] > joint.upper + 1e-9)
+            urdf_row = urdf_row or bool(
+                q[index] < joint.lower - 1e-9 or q[index] > joint.upper + 1e-9
+            )
+        # The exported fields are frame counts: a frame with several
+        # violating joints still counts once.
+        firmware_violations += int(firmware_row)
+        urdf_violations += int(urdf_row)
         values = {name: float(q[index]) for index, name in enumerate(JOINTS)}
         values["gripper"] = float(row[6])
         poses = chain.forward(values)
@@ -103,9 +119,13 @@ def _metrics(chain: KicChain, canonical: np.ndarray, tcp_offset: float = 0.0) ->
         tcp = link6[:3, 3] + link6[:3, :3] @ np.asarray([0.0, 0.0, tcp_offset])
         tcp_z_min = min(tcp_z_min, float(tcp[2]))
         tcp_z_max = max(tcp_z_max, float(tcp[2]))
-        if previous is not None:
+        episode = None if episodes is None else episodes[index_row]
+        if previous is not None and episode == previous_episode:
+            # A jump between the last sample of one episode and the first of
+            # the next is not recorded motion; do not add it to the path.
             path += float(np.linalg.norm(tcp - previous))
         previous = tcp
+        previous_episode = episode
     return {
         "frames": len(canonical),
         "firmware_violation_frames": firmware_violations,
@@ -131,6 +151,11 @@ def main() -> int:
     data_path = root / "data/chunk-000/file-000.parquet"
     table = pq.read_table(data_path).to_pydict()
     raw = np.asarray(table["observation.state"], dtype=np.float64)[:: args.stride]
+    episodes = (
+        np.asarray(table["episode_index"])[:: args.stride]
+        if "episode_index" in table
+        else None
+    )
     arm, gripper = _assets()
     chain = KicChain.from_urdf(arm, gripper)
     groups: dict[str, object] = {}
@@ -141,7 +166,7 @@ def main() -> int:
         ("K1_unit_normalized", normalized),
         ("K1b_unit_degrees", candidate_map["raw_degrees_hypothesis"]),
     ):
-        groups[name] = _metrics(chain, _map(raw, candidate))
+        groups[name] = _metrics(chain, _map(raw, candidate), episodes=episodes)
     groups["K2_ordering"] = {
         "status": "NOT_APPLICABLE",
         "reason": "Field names joint1..joint6 are explicit; no permutation candidate is supported by the recorder metadata.",
@@ -152,29 +177,29 @@ def main() -> int:
         ("K3c_sign_flip_j4", (1, 1, 1, -1, 1, 1)),
         ("K3d_sign_flip_j1_j4_j5_j6", (-1, 1, 1, -1, -1, -1)),
     ):
-        groups[name] = _metrics(chain, _map(raw, normalized, signs=signs))
+        groups[name] = _metrics(chain, _map(raw, normalized, signs=signs), episodes=episodes)
     for name, offsets in (
         ("K4_zero_offsets", (0.0,) * 6),
         ("K4b_j4_minus_5deg", (0.0, 0.0, 0.0, math.radians(-5.0), 0.0, 0.0)),
         ("K4c_j4_minus_1deg", (0.0, 0.0, 0.0, math.radians(-1.0), 0.0, 0.0)),
     ):
-        groups[name] = _metrics(chain, _map(raw, normalized, offsets_rad=offsets))
+        groups[name] = _metrics(chain, _map(raw, normalized, offsets_rad=offsets), episodes=episodes)
     canonical_normal = _map(raw, normalized)
     canonical_inverted = _map(raw, inverted)
     groups["K6_gripper_normal"] = {
         "opening_min_m": float(canonical_normal[:, 6].min()),
         "opening_max_m": float(canonical_normal[:, 6].max()),
-        "arm_metrics": _metrics(chain, canonical_normal),
+        "arm_metrics": _metrics(chain, canonical_normal, episodes=episodes),
     }
     groups["K6b_gripper_inverted"] = {
         "opening_min_m": float(canonical_inverted[:, 6].min()),
         "opening_max_m": float(canonical_inverted[:, 6].max()),
-        "arm_metrics": _metrics(chain, canonical_inverted),
+        "arm_metrics": _metrics(chain, canonical_inverted, episodes=episodes),
         "grasp_raw_max_opening_m": float(canonical_inverted[:, 6][np.argmax(raw[:, 6])]),
     }
     tcp_candidates = {}
     for label, offset in (("flange", 0.0), ("gripper_base", 0.0045), ("tool_150mm", 0.15)):
-        tcp_candidates[label] = _metrics(chain, canonical_inverted, tcp_offset=offset)
+        tcp_candidates[label] = _metrics(chain, canonical_inverted, tcp_offset=offset, episodes=episodes)
     groups["K5_frame_candidates"] = {
         "status": "NOT_IDENTIFIABLE_WITHOUT_INDEPENDENT_POSE",
         "candidates": tcp_candidates,
