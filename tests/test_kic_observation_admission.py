@@ -11,8 +11,11 @@ from pathlib import Path
 import pytest
 
 from jcheng_simulation_robots.kic_observation_admission import ARTIFACTS, BUNDLE_SCHEMA, assess_bundle
+from jcheng_simulation_robots.kic_observation_bundle import MEASUREMENT_SCHEMA, SELECTION_SCHEMA, STATE_SCHEMA
 
-CLI = Path(__file__).resolve().parents[1] / "scripts" / "kic_admit_observations.py"
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+CLI = SCRIPTS / "kic_admit_observations.py"
+BUILDER = SCRIPTS / "kic_build_observation_bundle.py"
 
 
 @pytest.fixture
@@ -158,3 +161,131 @@ def test_cli_refuses_ambiguous_or_nonfinite_json(tmp_path, text):
     manifest = tmp_path / "bundle.json"
     manifest.write_text(text, encoding="utf-8")
     assert _run(manifest).returncode == 2
+
+
+def _save_export(tmp_path, artifacts, name, export):
+    file = tmp_path / artifacts[name]["path"]
+    content = json.dumps(export).encode()
+    file.write_bytes(content)
+    artifacts[name]["sha256"] = f"sha256:{hashlib.sha256(content).hexdigest()}"
+
+
+@pytest.fixture
+def source_selection(bundle, tmp_path):
+    session = bundle["session"]
+    common = {key: session[key] for key in ("session_id", "clock_domain")}
+    states = {
+        "schema": STATE_SCHEMA, **common, "robot_identity": session["robot_identity"],
+        "recorder_version": session["recorder_version"], "samples": [],
+    }
+    measurements = {
+        "schema": MEASUREMENT_SCHEMA, **common,
+        **{key: session[key] for key in ("measurement_device", "frame_id", "calibration_id", "calibration_revision")},
+        "samples": [],
+    }
+    pairs = []
+    for i, observation in enumerate(bundle["observations"]):
+        measurement_index = 500 + 2 * i
+        state_index = 100 + 3 * i
+        states["samples"].append({"index": state_index, "timestamp_ns": observation["robot_state_reference"]["timestamp_ns"]})
+        measurements["samples"].append({
+            "index": measurement_index, "timestamp_ns": observation["timestamp_ns"],
+            **{key: observation[key] for key in (
+                "independence_class", "quality_flags", "observed_position_m", "observed_orientation",
+                "position_covariance_m2", "orientation_covariance_rad2",
+            )},
+        })
+        pairs.append({
+            **{key: observation[key] for key in ("observation_id", "pose_group_id", "synchronization_uncertainty_ns")},
+            "partition": "fit" if i < 20 else "held_out", "measurement_index": measurement_index,
+            "robot_state_index": state_index,
+        })
+    for name, export in (("robot_states", states), ("independent_measurements", measurements)):
+        export["samples"].reverse()
+        _save_export(tmp_path, bundle["artifacts"], name, export)
+    return {
+        "schema": SELECTION_SCHEMA, "dataset_id": bundle["dataset_id"], "session": session,
+        "artifacts": bundle["artifacts"], "pairs": pairs,
+    }
+
+
+def _build(tmp_path, selection):
+    manifest = tmp_path / "selection.json"
+    manifest.write_text(json.dumps(selection), encoding="utf-8")
+    return subprocess.run([sys.executable, str(BUILDER), str(manifest)], capture_output=True, text=True)
+
+
+def test_builder_copies_actual_indexed_samples_and_round_trips(source_selection, tmp_path):
+    completed = _build(tmp_path, source_selection)
+    assert completed.returncode == 0, completed.stderr
+    bundle = json.loads(completed.stdout)
+    observation = bundle["observations"][20]
+    assert observation["measurement_index"] == 540
+    assert observation["timestamp_ns"] == 20_002_000
+    assert observation["observed_position_m"] == [0.4, 0.1, 0.2]
+    assert observation["robot_state_reference"] == {"index": 160, "timestamp_ns": 20_000_000}
+    assert bundle["split"]["held_out"] == [f"obs-{i}" for i in range(20, 25)]
+    manifest = tmp_path / "bundle.json"
+    manifest.write_text(completed.stdout, encoding="utf-8")
+    admission = _run(manifest)
+    assert admission.returncode == 0, admission.stderr
+    report = json.loads(admission.stdout)
+    assert report["eligible_split_counts"] == {"fit": 20, "held_out": 5}
+    assert report["physical_calibration"] == "NO"
+    assert _run(manifest, "--expect-freeze", report["freeze_sha256"]).returncode == 0
+
+
+@pytest.mark.parametrize(("field", "value", "reason"), [
+    ("measurement_index", 501, "measurement_index does not identify"),
+    ("robot_state_index", 161, "robot_state_index does not identify"),
+    ("measurement_index", True, "measurement_index does not identify"),
+    ("observed_position_m", [0, 0, 0], "only selection metadata"),
+    ("partition", "validation", "partition must be"),
+])
+def test_builder_rejects_bad_selection(source_selection, tmp_path, field, value, reason):
+    source_selection["pairs"][20][field] = value
+    blocked = _build(tmp_path, source_selection)
+    assert blocked.returncode == 1
+    assert blocked.stdout == ""
+    assert reason in blocked.stderr
+
+
+@pytest.mark.parametrize(("change", "reason"), [
+    ("other clock", "clock_domain does not match"),
+    ("other frame", "frame_id does not match"),
+    ("other calibration", "calibration_revision does not match"),
+    ("duplicate index", "duplicate source index"),
+    ("late sample", "pairing tolerance"),
+    ("uncleared sample", "quality_flags"),
+])
+def test_builder_cannot_admit_incorrect_source_data(source_selection, tmp_path, change, reason):
+    artifacts = source_selection["artifacts"]
+    source = tmp_path / artifacts["independent_measurements"]["path"]
+    measurements = json.loads(source.read_bytes())
+    sample = next(sample for sample in measurements["samples"] if sample["index"] == 540)
+    if change == "other clock":
+        measurements["clock_domain"] = "unpaired-clock"
+    elif change == "other frame":
+        measurements["frame_id"] = "different-frame"
+    elif change == "other calibration":
+        measurements["calibration_revision"] = "r2"
+    elif change == "duplicate index":
+        measurements["samples"].append(sample)
+    elif change == "late sample":
+        sample["timestamp_ns"] += 10_000
+    elif change == "uncleared sample":
+        sample["quality_flags"] = ["occlusion"]
+    _save_export(tmp_path, artifacts, "independent_measurements", measurements)
+    blocked = _build(tmp_path, source_selection)
+    assert blocked.returncode == 1
+    assert blocked.stdout == ""
+    assert reason in blocked.stderr
+
+
+def test_builder_rejects_changed_source_bytes(source_selection, tmp_path):
+    source = tmp_path / source_selection["artifacts"]["robot_states"]["path"]
+    source.write_bytes(source.read_bytes() + b"\n")
+    blocked = _build(tmp_path, source_selection)
+    assert blocked.returncode == 1
+    assert blocked.stdout == ""
+    assert "does not match its SHA-256" in blocked.stderr

@@ -9,6 +9,10 @@ uncertainty. Both partitions use the same uncertainty bounds of 0.5 mm and
 
 ## Assemble a submission
 
+When the aligned sample exports are available, use the
+[source bundle builder](KIC-G2-OBSERVATION-SOURCES.md) to select records by
+index and copy their measurement values into the bundle.
+
 Place the JSON bundle alongside its evidence files. The top-level
 `schema` is `jcheng.kic.observation_bundle.v1`.
 

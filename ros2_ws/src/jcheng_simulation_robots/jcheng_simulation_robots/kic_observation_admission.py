@@ -33,8 +33,27 @@ def _text(value: Any) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
-def _nonnegative_int(value: Any) -> bool:
+def is_nonnegative_int(value: Any) -> bool:
     return type(value) is int and value >= 0
+
+
+def parse_evidence_json(text: str) -> Any:
+    """Read unambiguous JSON before validating an evidence record."""
+
+    def unique_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"duplicate JSON key {key!r}")
+            result[key] = value
+        return result
+
+    def finite_number(value: str) -> float:
+        return _number(float(value))
+
+    return json.loads(
+        text, object_pairs_hook=unique_keys, parse_float=finite_number, parse_constant=finite_number
+    )
 
 
 def _number(value: Any) -> float:
@@ -100,7 +119,7 @@ def _check_covariance(value: Any, limit: float, field: str) -> None:
         raise ValueError(f"{field} exceeds the standard 1σ limit")
 
 
-def _artifact_digest(root: Path, reference: Any) -> str:
+def artifact_location(root: Path, reference: Any) -> tuple[Path, str]:
     if not isinstance(reference, dict):
         raise ValueError("missing artifact reference")
     path_text, expected = reference.get("path"), reference.get("sha256")
@@ -109,10 +128,19 @@ def _artifact_digest(root: Path, reference: Any) -> str:
     relative = Path(path_text)
     if relative.is_absolute():
         raise ValueError("artifact path must be relative to the bundle")
+    root = root.resolve()
     try:
         path = (root / relative).resolve(strict=True)
         if not path.is_relative_to(root) or not path.is_file():
             raise ValueError("artifact must be a regular file inside the bundle directory")
+    except (OSError, RuntimeError) as exc:
+        raise ValueError("artifact is missing or unreadable") from exc
+    return path, expected
+
+
+def _artifact_digest(root: Path, reference: Any) -> str:
+    path, expected = artifact_location(root, reference)
+    try:
         digest = hashlib.sha256()
         with path.open("rb") as handle:
             for block in iter(lambda: handle.read(1024 * 1024), b""):
@@ -134,14 +162,14 @@ def _observation_keys(record: Any, pair_limit: int | None) -> dict[str, str | in
         raise ValueError("observation must be classified as independent")
     if record.get("quality_flags") != []:
         raise ValueError("quality_flags must be an empty list after quality review")
-    if not _nonnegative_int(record.get("measurement_index")):
+    if not is_nonnegative_int(record.get("measurement_index")):
         raise ValueError("measurement_index must be a nonnegative integer")
     state = record.get("robot_state_reference")
-    if not isinstance(state, dict) or not _nonnegative_int(state.get("index")):
+    if not isinstance(state, dict) or not is_nonnegative_int(state.get("index")):
         raise ValueError("robot_state_reference needs a canonical state index")
     observed_time, state_time = record.get("timestamp_ns"), state.get("timestamp_ns")
     uncertainty = record.get("synchronization_uncertainty_ns")
-    if not all(_nonnegative_int(item) for item in (observed_time, state_time, uncertainty)):
+    if not all(is_nonnegative_int(item) for item in (observed_time, state_time, uncertainty)):
         raise ValueError("sample timestamps and synchronization uncertainty must be nonnegative integer nanoseconds")
     if pair_limit is not None and abs(observed_time - state_time) + uncertainty > pair_limit:
         raise ValueError("sample separation plus synchronization uncertainty exceeds the declared pairing tolerance")
@@ -208,13 +236,12 @@ def assess_bundle(bundle: Any, root: Path, expected_freeze: str | None = None) -
         if not _text(session.get(field)):
             blockers.append(f"session.{field}: required")
     pair_limit = session.get("pairing_tolerance_ns")
-    if not _nonnegative_int(pair_limit):
+    if not is_nonnegative_int(pair_limit):
         blockers.append("session.pairing_tolerance_ns: expected a nonnegative integer")
         pair_limit = None
     artifacts = bundle.get("artifacts")
     artifacts = artifacts if isinstance(artifacts, dict) else {}
     digests = {}
-    root = root.resolve()
     for name in ARTIFACTS:
         try:
             digests[name] = _artifact_digest(root, artifacts.get(name))
