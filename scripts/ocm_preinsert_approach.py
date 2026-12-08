@@ -131,8 +131,8 @@ def approach(plant, camera, arm, hover_windows=None, *, on_station=None):
                 break
             if gap <= stage + STATION_TOL_M:
                 stations.append({"target_gap_mm": stage * 1000, "record_index": len(records) - 1})
-                if on_station is not None:
-                    on_station(stage, record)
+                if on_station is not None and on_station(stage, record):
+                    records.append(leveling.sample(plant, camera, "station_reobserve"))
                 if arm == "occluded" and stage == FAULT_STATION_M:
                     records.append(leveling.sample(plant, camera, "occlusion_injected", fault="occluded"))
                 continue
