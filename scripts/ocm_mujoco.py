@@ -306,18 +306,21 @@ class Camera:
     def close(self):
         self.renderer.close()
 
+    def render_rgbd(self, state, view):
+        self.renderer.update_scene(state, camera=view)
+        rgb = self.renderer.render()
+        self.renderer.enable_depth_rendering()
+        try:
+            return rgb, self.renderer.render()
+        finally:
+            self.renderer.disable_depth_rendering()
+
     def observe(self, state, fault, snapshot=None, *, require_common_view=False, calibration=None):
         started = time.perf_counter()
         tray, slot = {}, {}
         views = CALIBRATION if calibration is None else calibration
         for name, (transform, _) in views.items():
-            self.renderer.update_scene(state, camera=name)
-            rgb = self.renderer.render()
-            self.renderer.enable_depth_rendering()
-            try:
-                depth = self.renderer.render()
-            finally:
-                self.renderer.disable_depth_rendering()
+            rgb, depth = self.render_rgbd(state, name)
             if fault == "occluded":
                 rgb[:] = 0
             if fault == "depth_bias":
