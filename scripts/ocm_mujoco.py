@@ -24,7 +24,7 @@ from ocm_rgbd import Intrinsics, MARKERS, RADIUS_M, estimate
 
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "ocm-g1.1"
+VERSION = "ocm-g1.2"
 ORACLE = "SIMULATION_GROUND_TRUTH"
 VISION = "RENDERED_IMAGE_ESTIMATE"
 PREDICTION = "KINEMATIC_PREDICTION"
@@ -498,9 +498,14 @@ def transport_episode(plant, controller, camera, snapshot):
         # Equal clock budget across arms. After unsafe grasp/contact, end the episode.
         if terminal in {"GRASP_NOT_RETAINED", "CONTACT_OR_GRASP_LOSS", "UNEXPECTED_FIXTURE_CONTACT"}:
             break
-        plant.drive(plant.data.ctrl[:6].copy(), scenario.close, CORRECTION_STEPS, "budget_hold")
+        hold_stop = plant.drive(plant.data.ctrl[:6].copy(), scenario.close, CORRECTION_STEPS,
+                                "budget_hold", protect=True)
+        if hold_stop is not None:
+            terminal = hold_stop
+            break
     final = plant.trajectory[-1]
     retained = bool(final["grasp_bilateral"] and final["T_B_O_truth"][2][3] > 0.04)
+    safe_alignment = retained and terminal not in {"CONTACT_OR_GRASP_LOSS", "UNEXPECTED_FIXTURE_CONTACT"}
     return {
         "controller": controller, "terminal": terminal, "retained": retained,
         "before": before, "final": final, "held": held, "held_observation": reference,
@@ -508,7 +513,9 @@ def transport_episode(plant, controller, camera, snapshot):
             np.asarray(final["T_B_O_truth"])[:2, 3] - np.asarray(held["T_B_O_truth"])[:2, 3])),
         "max_relative_slip_mm": 1000 * float(plant.max_slip),
         "flange_xy_error_mm": 1000 * float(np.linalg.norm(np.asarray(final["T_B_E"])[:2, 3] - p_goal[:2])),
-        "c4_levels": {level: retained and final["xy_error_mm"] <= bound for level, bound in LEVELS_MM.items()},
+        "c4_levels": {
+            level: safe_alignment and final["xy_error_mm"] <= bound for level, bound in LEVELS_MM.items()
+        },
         "observations": observations, "corrections": corrections, "reobservations": reobservations,
     }
 
