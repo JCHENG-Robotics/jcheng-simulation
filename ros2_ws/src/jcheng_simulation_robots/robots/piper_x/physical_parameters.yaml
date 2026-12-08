@@ -160,7 +160,6 @@ parameters:
       radial clearance not measured; the y offset is assumed 0; the base-edge
       offset is mesh-derived, not measured on the physical base plate
     validation_requirement: measure the radial clearance and the base plate depth
-    validation_requirement: measure the slot and its pose in the robot base frame
 
   - name: table
     value:
@@ -249,3 +248,144 @@ parameters:
     method: selected to support STL collision meshes; default dartsim cannot build them
     uncertainty: "contact stiffness/damping are engine defaults, not calibrated"
     validation_requirement: calibrate contact parameters against a measured drop/press test
+
+# DTC-CRM Generation-1 audit (2026-12-08).
+#
+# This section does not introduce a second source of truth: it annotates the
+# parameters above with an ID, a semantic definition, a validation status and
+# the stages each parameter can block. AMBIGUOUS means the number is recorded
+# but its definition is not confirmed, so it must not be promoted to a model
+# input without the clarification named here.
+crm_audit:
+  schema: jcheng.simulation.parameter_audit.v1
+  updated_at: "2026-12-08T12:00:00+00:00"
+  parameter_status:
+    - id: PARAM-GRIP-STROKE
+      parameter: gripper_opening
+      semantic: >
+        user caliper value 103.08 mm (tip-to-tip at full open, robot unpowered);
+        whether this is the inner gap, outer gap, total stroke or a per-finger
+        value is NOT confirmed, and the URDF models a single prismatic joint
+        with a 0.1 m limit plus mimic fingers
+      validation_status: AMBIGUOUS
+      confidence: medium
+      affected_stages: [C2, C3]
+      note: >
+        the model limit stays 0.1 m; 0.10308 is recorded but not applied to any
+        joint limit or command range
+
+    - id: PARAM-PAD-GEOM
+      parameter: finger_contact_geometry
+      semantic: pad length 55.25 mm, width 20.85 mm, thickness 2.68 mm, sharp
+      validation_status: CONFIRMED
+      confidence: high
+      affected_stages: [C2, C3]
+
+    - id: PARAM-PAD-MATERIAL
+      parameter: finger_contact_material
+      semantic: user-declared PETG-HF filament; print profile and surface finish unknown
+      validation_status: DECLARED
+      confidence: medium
+      affected_stages: [C2, C3]
+      note: material identity does not imply a friction coefficient
+
+    - id: PARAM-PAD-FRICTION
+      parameter: finger_friction
+      semantic: literature PETG-on-steel 0.2-0.5; PETG-on-PETG numeric value not found
+      validation_status: LITERATURE_ONLY
+      confidence: low
+      affected_stages: [C2, C3, C4, C5]
+      note: use 0.2-0.4 only as a sensitivity sweep, never as a measured value
+
+    - id: PARAM-TRAY-GEOM
+      parameter: tray_dimensions
+      semantic: outer 128 x 86 x 44 mm, wall 5.6 mm, inner/top face at 17 mm
+      validation_status: CONFIRMED
+      confidence: high
+      affected_stages: [C2, C3, C4, C5]
+
+    - id: PARAM-TRAY-MASS
+      parameter: tray_mass
+      semantic: 69 g, user-confirmed empty tray on 2026-12-07; loaded mass unknown
+      validation_status: CONFIRMED_EMPTY
+      confidence: high
+      affected_stages: [C3, C4, C5]
+
+    - id: PARAM-TRAY-FRICTION
+      parameter: tray_friction
+      semantic: literature range 0.2-0.4; not measured for the printed tray
+      validation_status: LITERATURE_ONLY
+      confidence: low
+      affected_stages: [C2, C3, C5]
+
+    - id: PARAM-SLOT-GEOM
+      parameter: insertion_fixture
+      semantic: >
+        opening 129 x 87 mm inner, depth 4.89 mm, plate thickness 9.12 mm, no
+        chamfer; total clearance 1 mm (0.5 mm per side) derived from 87-86
+      validation_status: CONFIRMED_GEOMETRY
+      confidence: medium
+      affected_stages: [C5]
+      note: the plate outer envelope 160 x 125 is ASSUMED and does not affect the pocket
+
+    - id: PARAM-SLOT-POSE
+      parameter: insertion_fixture.pose_relative_to_base
+      semantic: >
+        145.68 mm from the base front-edge centre along +x, centred laterally;
+        base front edge at x=0.04 m (mesh-derived) gives slot_x=0.18568 m
+      validation_status: CONFIRMED_AXIS
+      confidence: medium
+      affected_stages: [C5]
+      note: the 0.04 m offset is mesh-derived, not calipered on the plate
+
+    - id: PARAM-TABLE
+      parameter: table
+      semantic: 749 mm high, usable 730 x 500 mm, base back edge flush with the table edge
+      validation_status: CONFIRMED
+      confidence: high
+      affected_stages: [C4, C5]
+
+    - id: PARAM-CONTACT-STIFFNESS
+      parameter: null
+      semantic: contact stiffness and damping are engine defaults, not measured
+      validation_status: UNKNOWN
+      confidence: none
+      affected_stages: [C2, C3, C5]
+
+    - id: PARAM-PLATE-ENVELOPE
+      parameter: insertion_fixture.plate_length_m / plate_width_m
+      semantic: 160 x 125 mm envelope chosen to hold the measured pocket
+      validation_status: ASSUMED
+      confidence: none
+      affected_stages: [C5]
+      note: >
+        layout constraint found in simulation: with a 160 mm envelope centred on
+        the slot the tray centre must be >= 134 mm from the slot centre, otherwise
+        the tray sits on the rim and cannot be picked
+
+    - id: PARAM-PAD-CONTACT-GEOM
+      parameter: finger_contact_geometry_in_model
+      semantic: >
+        the checked-in MuJoCo/URDF gripper collides through two 13.5 x 10 x 1.5 mm
+        boxes per finger; the measured 55.25 x 20.85 x 2.68 mm pad is visual only
+      validation_status: MODEL_LIMITATION
+      confidence: high
+      affected_stages: [C2, C3, C4, C5]
+      note: >
+        contact therefore happens at small pad patches, not over the measured pad
+        face; C2-C5 results inherit this modelling choice
+
+    - id: PARAM-GRASP-RIGIDITY
+      parameter: grasp_stiffness
+      semantic: >
+        measured in simulation only: the tray slips 7.12 mm in x over a 154 mm
+        carry and is decoupled from small arm corrections (a -3 mm arm shift moved
+        the tray 0.005 mm); vertical hold slip is 0.50 mm over 0.5 s
+      validation_status: OBSERVED_IN_SIMULATION
+      confidence: medium
+      affected_stages: [C4, C5]
+      note: >
+        with the same pads no closure command met the 0.4 mm alignment that the
+        0.5 mm/side clearance allows (0.4 enters, 0.5 jams), and a 27-scenario
+        ensemble over friction/closure/mass never beat 4.98 mm; this is a
+        model-level finding, not a measurement of the physical gripper

@@ -1,0 +1,69 @@
+{
+  "task": "DTC-CRM-20261208-G1",
+  "workstream": "C2-C3",
+  "offline_only": true,
+  "hardware_access": false,
+  "parameter_profile": "measured-plus-assumptions",
+  "friction_assumption": 0.3,
+  "trajectory_source": "synthetic IK waypoints",
+  "controllers_ready": true,
+  "tray_start": [
+    0.300205,
+    -0.000161,
+    -0.003869
+  ],
+  "steps": [
+    [
+      "pre_grasp",
+      true
+    ],
+    [
+      "grasp_pose",
+      true
+    ],
+    [
+      "gripper_close",
+      true
+    ],
+    [
+      "lift",
+      true
+    ],
+    [
+      "gripper_open",
+      true
+    ],
+    [
+      "retreat",
+      true
+    ]
+  ],
+  "tray_after_close": [
+    0.27414,
+    -0.00793,
+    0.015449
+  ],
+  "tray_hold_start": [
+    0.098937,
+    0.354699,
+    -0.0
+  ],
+  "tray_hold_end": [
+    0.098937,
+    0.354699,
+    -0.0
+  ],
+  "tray_after_release": [
+    0.098937,
+    0.354699,
+    -0.0
+  ],
+  "contact_events": [],
+  "c2_contact_pairs": 0,
+  "c2": "NO_CONTACT",
+  "lift_m": -0.0154,
+  "hold_slip_m": 0.0,
+  "c3": "GRASP_FAILED",
+  "c3_hold": "STABLE",
+  "outcome": "C2_NO_CONTACT_C3_GRASP_FAILED"
+}

@@ -1,0 +1,76 @@
+{
+  "task": "DTC-CRM-20261208-G1",
+  "workstream": "C2-C3",
+  "offline_only": true,
+  "hardware_access": false,
+  "parameter_profile": "measured-plus-assumptions",
+  "friction_assumption": 0.3,
+  "trajectory_source": "synthetic IK waypoints",
+  "controllers_ready": true,
+  "tray_start": [
+    0.34,
+    0.0,
+    -0.0
+  ],
+  "steps": [
+    [
+      "pre_grasp",
+      true
+    ],
+    [
+      "grasp_pose",
+      true
+    ],
+    [
+      "gripper_close",
+      true
+    ],
+    [
+      "lift",
+      true
+    ],
+    [
+      "gripper_open",
+      true
+    ],
+    [
+      "retreat",
+      true
+    ]
+  ],
+  "tray_after_close": [
+    0.339935,
+    0.01182,
+    0.001256
+  ],
+  "tray_hold_start": [
+    0.576233,
+    -0.183667,
+    -0.0
+  ],
+  "tray_hold_end": [
+    0.576233,
+    -0.183667,
+    -0.0
+  ],
+  "tray_after_release": [
+    0.576233,
+    -0.183667,
+    -0.0
+  ],
+  "contact_events": [],
+  "c2_contact_pairs": 0,
+  "c2": "NO_CONTACT",
+  "lift_m": -0.0013,
+  "hold_slip_m": 0.0,
+  "c3": "GRASP_FAILED",
+  "c3_hold": "STABLE",
+  "outcome": "C2_NO_CONTACT_C3_GRASP_FAILED",
+  "capture": {
+    "host": "workstation (local)",
+    "engine": "Gazebo Sim 8.15 + bullet-featherstone",
+    "captured_at": "2026-12-08",
+    "ros_domain": 43,
+    "script": "scripts/dtc_crm_c2c3.py"
+  }
+}

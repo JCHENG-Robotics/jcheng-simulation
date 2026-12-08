@@ -1,0 +1,439 @@
+{
+  "task": "DTC-CRM-20261208-G1",
+  "workstream": "E-parameter-sensitivity",
+  "engine": "MuJoCo 3.17.0",
+  "offline_only": true,
+  "hardware_access": false,
+  "grid": {
+    "friction": [
+      0.2,
+      0.3,
+      0.4
+    ],
+    "closure": [
+      0.0,
+      0.02,
+      0.04
+    ],
+    "mass_kg": [
+      0.069,
+      0.12,
+      0.2
+    ]
+  },
+  "provenance": {
+    "friction": "bracket only; PETG-HF pair value not measured",
+    "closure": "gripper command; finger stroke semantics unresolved",
+    "mass": "0.069 kg measured empty; loaded mass unknown"
+  },
+  "alignment_requirement_mm": 0.25,
+  "scenarios": [
+    {
+      "friction": 0.2,
+      "mass_kg": 0.069,
+      "close_cmd": 0.0,
+      "gripper_qpos_after_close": 0.05477,
+      "lift_mm": 116.26,
+      "transport_error_mm": 15.642,
+      "peak_grip_force_N": 2.935,
+      "grasp_retained": true,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.2,
+      "mass_kg": 0.069,
+      "close_cmd": 0.02,
+      "gripper_qpos_after_close": 0.05532,
+      "lift_mm": 115.26,
+      "transport_error_mm": 26.87,
+      "peak_grip_force_N": 2.531,
+      "grasp_retained": false,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.2,
+      "mass_kg": 0.069,
+      "close_cmd": 0.04,
+      "gripper_qpos_after_close": 0.0561,
+      "lift_mm": 0.06,
+      "transport_error_mm": 167.515,
+      "peak_grip_force_N": 1.928,
+      "grasp_retained": false,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.2,
+      "mass_kg": 0.12,
+      "close_cmd": 0.0,
+      "gripper_qpos_after_close": 0.0549,
+      "lift_mm": 112.95,
+      "transport_error_mm": 34.192,
+      "peak_grip_force_N": 3.429,
+      "grasp_retained": false,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.2,
+      "mass_kg": 0.12,
+      "close_cmd": 0.02,
+      "gripper_qpos_after_close": 0.05542,
+      "lift_mm": 103.99,
+      "transport_error_mm": 39.851,
+      "peak_grip_force_N": 3.745,
+      "grasp_retained": false,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.2,
+      "mass_kg": 0.12,
+      "close_cmd": 0.04,
+      "gripper_qpos_after_close": 0.05615,
+      "lift_mm": 0.04,
+      "transport_error_mm": 155.926,
+      "peak_grip_force_N": 2.286,
+      "grasp_retained": false,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.2,
+      "mass_kg": 0.2,
+      "close_cmd": 0.0,
+      "gripper_qpos_after_close": 0.05498,
+      "lift_mm": 0.02,
+      "transport_error_mm": 186.53,
+      "peak_grip_force_N": 3.829,
+      "grasp_retained": false,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.2,
+      "mass_kg": 0.2,
+      "close_cmd": 0.02,
+      "gripper_qpos_after_close": 0.05547,
+      "lift_mm": 0.02,
+      "transport_error_mm": 159.47,
+      "peak_grip_force_N": 3.341,
+      "grasp_retained": false,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.2,
+      "mass_kg": 0.2,
+      "close_cmd": 0.04,
+      "gripper_qpos_after_close": 0.05617,
+      "lift_mm": 0.02,
+      "transport_error_mm": 154.946,
+      "peak_grip_force_N": 2.53,
+      "grasp_retained": false,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.3,
+      "mass_kg": 0.069,
+      "close_cmd": 0.0,
+      "gripper_qpos_after_close": 0.05477,
+      "lift_mm": 116.68,
+      "transport_error_mm": 7.117,
+      "peak_grip_force_N": 3.528,
+      "grasp_retained": true,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.3,
+      "mass_kg": 0.069,
+      "close_cmd": 0.02,
+      "gripper_qpos_after_close": 0.05532,
+      "lift_mm": 116.21,
+      "transport_error_mm": 13.57,
+      "peak_grip_force_N": 3.159,
+      "grasp_retained": true,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.3,
+      "mass_kg": 0.069,
+      "close_cmd": 0.04,
+      "gripper_qpos_after_close": 0.0561,
+      "lift_mm": 108.34,
+      "transport_error_mm": 60.402,
+      "peak_grip_force_N": 3.806,
+      "grasp_retained": false,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.3,
+      "mass_kg": 0.12,
+      "close_cmd": 0.0,
+      "gripper_qpos_after_close": 0.0549,
+      "lift_mm": 115.17,
+      "transport_error_mm": 18.804,
+      "peak_grip_force_N": 4.343,
+      "grasp_retained": true,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.3,
+      "mass_kg": 0.12,
+      "close_cmd": 0.02,
+      "gripper_qpos_after_close": 0.05542,
+      "lift_mm": 113.52,
+      "transport_error_mm": 30.862,
+      "peak_grip_force_N": 3.828,
+      "grasp_retained": false,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.3,
+      "mass_kg": 0.12,
+      "close_cmd": 0.04,
+      "gripper_qpos_after_close": 0.05615,
+      "lift_mm": 0.04,
+      "transport_error_mm": 162.784,
+      "peak_grip_force_N": 3.126,
+      "grasp_retained": false,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.3,
+      "mass_kg": 0.2,
+      "close_cmd": 0.0,
+      "gripper_qpos_after_close": 0.05498,
+      "lift_mm": 110.1,
+      "transport_error_mm": 30.304,
+      "peak_grip_force_N": 4.921,
+      "grasp_retained": false,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.3,
+      "mass_kg": 0.2,
+      "close_cmd": 0.02,
+      "gripper_qpos_after_close": 0.05547,
+      "lift_mm": 0.02,
+      "transport_error_mm": 214.562,
+      "peak_grip_force_N": 4.367,
+      "grasp_retained": false,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.3,
+      "mass_kg": 0.2,
+      "close_cmd": 0.04,
+      "gripper_qpos_after_close": 0.05617,
+      "lift_mm": 0.02,
+      "transport_error_mm": 156.286,
+      "peak_grip_force_N": 3.526,
+      "grasp_retained": false,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.4,
+      "mass_kg": 0.069,
+      "close_cmd": 0.0,
+      "gripper_qpos_after_close": 0.05477,
+      "lift_mm": 116.88,
+      "transport_error_mm": 4.981,
+      "peak_grip_force_N": 3.834,
+      "grasp_retained": true,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.4,
+      "mass_kg": 0.069,
+      "close_cmd": 0.02,
+      "gripper_qpos_after_close": 0.05532,
+      "lift_mm": 116.48,
+      "transport_error_mm": 7.919,
+      "peak_grip_force_N": 3.503,
+      "grasp_retained": true,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.4,
+      "mass_kg": 0.069,
+      "close_cmd": 0.04,
+      "gripper_qpos_after_close": 0.0561,
+      "lift_mm": 113.89,
+      "transport_error_mm": 29.257,
+      "peak_grip_force_N": 3.059,
+      "grasp_retained": false,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.4,
+      "mass_kg": 0.12,
+      "close_cmd": 0.0,
+      "gripper_qpos_after_close": 0.0549,
+      "lift_mm": 115.55,
+      "transport_error_mm": 10.947,
+      "peak_grip_force_N": 4.931,
+      "grasp_retained": true,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.4,
+      "mass_kg": 0.12,
+      "close_cmd": 0.02,
+      "gripper_qpos_after_close": 0.05542,
+      "lift_mm": 114.92,
+      "transport_error_mm": 20.252,
+      "peak_grip_force_N": 4.503,
+      "grasp_retained": false,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.4,
+      "mass_kg": 0.12,
+      "close_cmd": 0.04,
+      "gripper_qpos_after_close": 0.05615,
+      "lift_mm": 0.04,
+      "transport_error_mm": 191.445,
+      "peak_grip_force_N": 3.9,
+      "grasp_retained": false,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.4,
+      "mass_kg": 0.2,
+      "close_cmd": 0.0,
+      "gripper_qpos_after_close": 0.05498,
+      "lift_mm": 112.63,
+      "transport_error_mm": 24.642,
+      "peak_grip_force_N": 5.82,
+      "grasp_retained": false,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.4,
+      "mass_kg": 0.2,
+      "close_cmd": 0.02,
+      "gripper_qpos_after_close": 0.05547,
+      "lift_mm": 109.15,
+      "transport_error_mm": 27.741,
+      "peak_grip_force_N": 5.317,
+      "grasp_retained": false,
+      "meets_025mm": false
+    },
+    {
+      "friction": 0.4,
+      "mass_kg": 0.2,
+      "close_cmd": 0.04,
+      "gripper_qpos_after_close": 0.05617,
+      "lift_mm": 0.02,
+      "transport_error_mm": 158.057,
+      "peak_grip_force_N": 4.488,
+      "grasp_retained": false,
+      "meets_025mm": false
+    }
+  ],
+  "clearance_probe": [
+    {
+      "friction": 0.2,
+      "offset_mm": 0.2,
+      "entered": true,
+      "jam_force_N": 0.3341
+    },
+    {
+      "friction": 0.2,
+      "offset_mm": 0.25,
+      "entered": true,
+      "jam_force_N": 0.3341
+    },
+    {
+      "friction": 0.2,
+      "offset_mm": 0.3,
+      "entered": true,
+      "jam_force_N": 0.3341
+    },
+    {
+      "friction": 0.2,
+      "offset_mm": 0.4,
+      "entered": true,
+      "jam_force_N": 0.3341
+    },
+    {
+      "friction": 0.2,
+      "offset_mm": 0.5,
+      "entered": false,
+      "jam_force_N": 2.1486
+    },
+    {
+      "friction": 0.3,
+      "offset_mm": 0.2,
+      "entered": true,
+      "jam_force_N": 0.3341
+    },
+    {
+      "friction": 0.3,
+      "offset_mm": 0.25,
+      "entered": true,
+      "jam_force_N": 0.3341
+    },
+    {
+      "friction": 0.3,
+      "offset_mm": 0.3,
+      "entered": true,
+      "jam_force_N": 0.3341
+    },
+    {
+      "friction": 0.3,
+      "offset_mm": 0.4,
+      "entered": true,
+      "jam_force_N": 0.3341
+    },
+    {
+      "friction": 0.3,
+      "offset_mm": 0.5,
+      "entered": false,
+      "jam_force_N": 2.1486
+    },
+    {
+      "friction": 0.4,
+      "offset_mm": 0.2,
+      "entered": true,
+      "jam_force_N": 0.3341
+    },
+    {
+      "friction": 0.4,
+      "offset_mm": 0.25,
+      "entered": true,
+      "jam_force_N": 0.3341
+    },
+    {
+      "friction": 0.4,
+      "offset_mm": 0.3,
+      "entered": true,
+      "jam_force_N": 0.3341
+    },
+    {
+      "friction": 0.4,
+      "offset_mm": 0.4,
+      "entered": true,
+      "jam_force_N": 0.3341
+    },
+    {
+      "friction": 0.4,
+      "offset_mm": 0.5,
+      "entered": false,
+      "jam_force_N": 2.1486
+    }
+  ],
+  "summary": {
+    "scenarios": 27,
+    "grasp_retained": 7,
+    "meets_alignment": 0,
+    "best_transport_error_mm": 4.981,
+    "median_transport_error_mm": 10.947,
+    "clearance_passes_at_025mm": 3,
+    "clearance_runs_at_025mm": 3
+  },
+  "outcome": "NO_PARAMETER_COMBINATION_MEETS_ALIGNMENT",
+  "claims_allowed": [
+    "the negative C4/C5 result holds across the open friction/closure/mass box",
+    "the 0.25 mm alignment requirement is not sensitive to friction in 0.2-0.4"
+  ],
+  "claims_forbidden": [
+    "any of these parameter values being the real ones",
+    "real-robot reliability across the box"
+  ]
+}

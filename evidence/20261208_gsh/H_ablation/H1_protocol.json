@@ -1,0 +1,130 @@
+{
+  "task": "GSH-20261208-G1",
+  "protocol_version": "gsh-g1-confirmatory-1",
+  "research_questions": [
+    "Does the measured pad face change grasp stability versus the original collision primitives?",
+    "Does initial grasp offset measurably change static and dynamic slip?",
+    "Do transport acceleration and jerk change object pose stability?",
+    "Does a virtual self-centering geometry reduce initial centering error?",
+    "Do geometry and control changes interact?",
+    "Does reducing end-effector tracking error necessarily reduce object pose error?"
+  ],
+  "hypotheses": {
+    "H1": "measured pad face improves model-internal grasp stability",
+    "H2": "initial grasp offset measurably affects static and dynamic slip",
+    "H3": "transport acceleration and jerk measurably affect relative pose stability",
+    "H4": "self-centering geometry reduces initial grasp offset",
+    "H5": "geometry and control improvements interact",
+    "H6": "lower end-effector error is not equivalent to lower object error"
+  },
+  "primary_metric": "transport_final_translation_error_mm",
+  "success_threshold_mm": 0.4,
+  "secondary_metrics": [
+    "object_to_gripper_relative_drift_mm",
+    "grasp_success_rate",
+    "rotation_drift_deg",
+    "static_hold_slip_mm",
+    "contact_force_balance",
+    "task_completion_time_s",
+    "object_drop"
+  ],
+  "levels_mm": {
+    "A": 5.0,
+    "B": 2.0,
+    "C": 1.0,
+    "D": 0.4
+  },
+  "groups": {
+    "B0_original": {
+      "geom": "G0",
+      "trajectory": "step",
+      "correction": false,
+      "effort": 20.0
+    },
+    "B1_geometry": {
+      "geom": "G1",
+      "trajectory": "step",
+      "correction": false,
+      "effort": 20.0
+    },
+    "B2_centering": {
+      "geom": "G0",
+      "trajectory": "step",
+      "correction": true,
+      "effort": 20.0
+    },
+    "B3_gripper_effort": {
+      "geom": "G0",
+      "trajectory": "step",
+      "correction": false,
+      "effort": 40.0
+    },
+    "B4_transport_only": {
+      "geom": "G0",
+      "trajectory": "minjerk_transport",
+      "correction": false,
+      "effort": 20.0
+    },
+    "B5_selfcentering": {
+      "geom": "V20",
+      "trajectory": "step",
+      "correction": false,
+      "effort": 20.0
+    },
+    "B6_combined": {
+      "geom": "G1",
+      "trajectory": "minjerk",
+      "correction": false,
+      "effort": 20.0
+    },
+    "B7_oracle": {
+      "geom": "G1",
+      "trajectory": "minjerk",
+      "correction": true,
+      "effort": 20.0
+    }
+  },
+  "dev_scenarios": {
+    "x_mm": [
+      -2.0,
+      -1.0,
+      0.0,
+      1.0,
+      2.0
+    ],
+    "y_mm": [
+      0.0,
+      0.5
+    ],
+    "friction": [
+      0.2,
+      0.3,
+      0.4
+    ],
+    "n": 240
+  },
+  "held_out_scenarios": {
+    "x_mm": [
+      -1.5,
+      -0.5,
+      0.75,
+      1.75
+    ],
+    "y_mm": [
+      0.25,
+      0.4
+    ],
+    "friction": [
+      0.25,
+      0.35
+    ],
+    "n": 32
+  },
+  "selection_rule": "Among groups with grasp success >= 0.90 on the development set, choose the lowest median transport error; break ties by the lower mean end-effector path speed. The rule is applied once, to the development set only.",
+  "exclusion_criteria": [
+    "a run is excluded only if the simulator reports a solver warning or the scene fails to compile; exclusions are counted and reported"
+  ],
+  "statistics_plan": "Paired differences per scenario; report n, mean, median, sd, IQR, bootstrap 95% CI of the median and Cliff's delta for each group against B0; failures are reported as a separate rate and never silently dropped from the error statistics.",
+  "replication_note": "The simulation is deterministic for a fixed scene, so repeated runs of one scenario are not independent samples. The independent unit is the scenario. Seed variation is not claimed as replication.",
+  "protocol_sha256": "8f972d87ee35e810036ce02ff9233eb7ffff936184c7211df35693447c95aa9e"
+}

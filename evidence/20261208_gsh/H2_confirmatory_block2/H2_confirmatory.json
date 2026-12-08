@@ -1,0 +1,1476 @@
+{
+  "manifest": {
+    "python": "3.12.3",
+    "mujoco": "3.3.7",
+    "numpy": "2.5.5",
+    "offline_only": true,
+    "real_robot_access": false,
+    "real_robot_safety_verified": "NO",
+    "functional_safety_certified": "NO",
+    "deployment_ready": "NO",
+    "task": "GSH-20261208-G1",
+    "workstreams": [
+      "H1",
+      "H3",
+      "H5",
+      "H8"
+    ],
+    "block": 2
+  },
+  "protocol": {
+    "task": "GSH-20261208-G1",
+    "protocol_version": "gsh-g1-confirmatory-2",
+    "supersedes_nothing": true,
+    "reason_for_block_2": "Block 1 registered B7 (oracle pre-grasp centering) and never registered the deployable G0+minimum-jerk configuration, so its selection rule could only return a non-deployable group. Block 2 registers the deployable candidates on a disjoint scenario set. Block 1 results are not re-used for selection here.",
+    "groups": {
+      "B0_original": {
+        "geom": "G0",
+        "trajectory": "step",
+        "correction": false
+      },
+      "B8_smooth_only": {
+        "geom": "G0",
+        "trajectory": "minjerk",
+        "correction": false
+      },
+      "B9_selfcentering_smooth": {
+        "geom": "V20",
+        "trajectory": "minjerk",
+        "correction": false
+      },
+      "B10_oracle_bound": {
+        "geom": "G0",
+        "trajectory": "minjerk",
+        "correction": true
+      }
+    },
+    "scenarios": {
+      "x_mm": [
+        -1.6,
+        -0.6,
+        0.6,
+        1.6
+      ],
+      "y_mm": [
+        0.3,
+        0.45
+      ],
+      "friction": [
+        0.22,
+        0.38
+      ],
+      "n": 64
+    },
+    "primary_metric": "transport_final_translation_error_mm",
+    "success_threshold_mm": 0.4,
+    "selection_rule": "Among groups with grasp success >= 0.90 on this scenario set and that do not use simulator ground truth for the grasp pose, choose the lowest median transport error; break ties by the lower mean peak end-effector speed.",
+    "deployability_filter": "groups with correction=True are excluded from selection",
+    "statistics_plan": "Paired differences per scenario against B0; n, mean, median, sd, IQR, bootstrap 95% CI of the median, Cliff's delta; failures reported as a separate rate.",
+    "replication_note": "Deterministic engine: one run per scenario; the scenario is the independent unit and repeated runs are not independent samples.",
+    "protocol_sha256": "74c4289c15d88259bdc22ba698eb6971ba0ed0152f665d6b6e9d3df3d4ed9e16"
+  },
+  "rows": [
+    {
+      "group": "B0_original",
+      "x_mm": -1.6,
+      "y_mm": 0.3,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 116.7156,
+      "transport_error_mm": 12.5296,
+      "transport_drift_mm": 8.0973,
+      "rotation_drift_deg": 4.2574,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0041,
+      "peak_speed_mm_s": null,
+      "hold_slip_mm": 0.104
+    },
+    {
+      "group": "B0_original",
+      "x_mm": -1.6,
+      "y_mm": 0.45,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 116.7479,
+      "transport_error_mm": 12.8647,
+      "transport_drift_mm": 8.2978,
+      "rotation_drift_deg": 4.3443,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0037,
+      "peak_speed_mm_s": null,
+      "hold_slip_mm": 0.1041
+    },
+    {
+      "group": "B0_original",
+      "x_mm": -0.6,
+      "y_mm": 0.3,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 116.6942,
+      "transport_error_mm": 12.1304,
+      "transport_drift_mm": 8.5807,
+      "rotation_drift_deg": 4.5075,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0043,
+      "peak_speed_mm_s": null,
+      "hold_slip_mm": 0.1052
+    },
+    {
+      "group": "B0_original",
+      "x_mm": -0.6,
+      "y_mm": 0.45,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 116.7335,
+      "transport_error_mm": 11.8131,
+      "transport_drift_mm": 8.2573,
+      "rotation_drift_deg": 4.1087,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0044,
+      "peak_speed_mm_s": null,
+      "hold_slip_mm": 0.1054
+    },
+    {
+      "group": "B0_original",
+      "x_mm": 0.6,
+      "y_mm": 0.3,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 116.6716,
+      "transport_error_mm": 10.8376,
+      "transport_drift_mm": 8.5399,
+      "rotation_drift_deg": 4.3954,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0052,
+      "peak_speed_mm_s": null,
+      "hold_slip_mm": 0.1066
+    },
+    {
+      "group": "B0_original",
+      "x_mm": 0.6,
+      "y_mm": 0.45,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 116.7014,
+      "transport_error_mm": 10.7716,
+      "transport_drift_mm": 8.4566,
+      "rotation_drift_deg": 4.2868,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0053,
+      "peak_speed_mm_s": null,
+      "hold_slip_mm": 0.1067
+    },
+    {
+      "group": "B0_original",
+      "x_mm": 1.6,
+      "y_mm": 0.3,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 116.6448,
+      "transport_error_mm": 10.3325,
+      "transport_drift_mm": 8.9839,
+      "rotation_drift_deg": 4.7252,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0054,
+      "peak_speed_mm_s": null,
+      "hold_slip_mm": 0.1078
+    },
+    {
+      "group": "B0_original",
+      "x_mm": 1.6,
+      "y_mm": 0.45,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 116.679,
+      "transport_error_mm": 10.3497,
+      "transport_drift_mm": 8.9757,
+      "rotation_drift_deg": 4.7166,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0053,
+      "peak_speed_mm_s": null,
+      "hold_slip_mm": 0.108
+    },
+    {
+      "group": "B0_original",
+      "x_mm": -1.6,
+      "y_mm": 0.3,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.2265,
+      "transport_error_mm": 4.3951,
+      "transport_drift_mm": 2.1702,
+      "rotation_drift_deg": 0.2292,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0122,
+      "peak_speed_mm_s": null,
+      "hold_slip_mm": 0.1044
+    },
+    {
+      "group": "B0_original",
+      "x_mm": -1.6,
+      "y_mm": 0.45,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.2259,
+      "transport_error_mm": 4.395,
+      "transport_drift_mm": 2.1702,
+      "rotation_drift_deg": 0.2294,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0121,
+      "peak_speed_mm_s": null,
+      "hold_slip_mm": 0.1046
+    },
+    {
+      "group": "B0_original",
+      "x_mm": -0.6,
+      "y_mm": 0.3,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.1975,
+      "transport_error_mm": 3.4605,
+      "transport_drift_mm": 2.2063,
+      "rotation_drift_deg": 0.271,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0129,
+      "peak_speed_mm_s": null,
+      "hold_slip_mm": 0.1054
+    },
+    {
+      "group": "B0_original",
+      "x_mm": -0.6,
+      "y_mm": 0.45,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.2106,
+      "transport_error_mm": 3.4586,
+      "transport_drift_mm": 2.2064,
+      "rotation_drift_deg": 0.2712,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0129,
+      "peak_speed_mm_s": null,
+      "hold_slip_mm": 0.1056
+    },
+    {
+      "group": "B0_original",
+      "x_mm": 0.6,
+      "y_mm": 0.3,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.1786,
+      "transport_error_mm": 2.3379,
+      "transport_drift_mm": 2.2498,
+      "rotation_drift_deg": 0.3219,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0138,
+      "peak_speed_mm_s": null,
+      "hold_slip_mm": 0.1065
+    },
+    {
+      "group": "B0_original",
+      "x_mm": 0.6,
+      "y_mm": 0.45,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.1911,
+      "transport_error_mm": 2.3353,
+      "transport_drift_mm": 2.2496,
+      "rotation_drift_deg": 0.3214,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0138,
+      "peak_speed_mm_s": null,
+      "hold_slip_mm": 0.1067
+    },
+    {
+      "group": "B0_original",
+      "x_mm": 1.6,
+      "y_mm": 0.3,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.1744,
+      "transport_error_mm": 1.4059,
+      "transport_drift_mm": 2.2871,
+      "rotation_drift_deg": 0.3689,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0143,
+      "peak_speed_mm_s": null,
+      "hold_slip_mm": 0.1074
+    },
+    {
+      "group": "B0_original",
+      "x_mm": 1.6,
+      "y_mm": 0.45,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.1742,
+      "transport_error_mm": 1.4064,
+      "transport_drift_mm": 2.2871,
+      "rotation_drift_deg": 0.3691,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0143,
+      "peak_speed_mm_s": null,
+      "hold_slip_mm": 0.1077
+    },
+    {
+      "group": "B8_smooth_only",
+      "x_mm": -1.6,
+      "y_mm": 0.3,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.8865,
+      "transport_error_mm": 1.6006,
+      "transport_drift_mm": 0.2537,
+      "rotation_drift_deg": 0.0167,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.2751,
+      "peak_speed_mm_s": 211.056,
+      "hold_slip_mm": 0.0886
+    },
+    {
+      "group": "B8_smooth_only",
+      "x_mm": -1.6,
+      "y_mm": 0.45,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.887,
+      "transport_error_mm": 1.6012,
+      "transport_drift_mm": 0.2538,
+      "rotation_drift_deg": 0.0167,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.2751,
+      "peak_speed_mm_s": 211.056,
+      "hold_slip_mm": 0.089
+    },
+    {
+      "group": "B8_smooth_only",
+      "x_mm": -0.6,
+      "y_mm": 0.3,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.8874,
+      "transport_error_mm": 0.6181,
+      "transport_drift_mm": 0.259,
+      "rotation_drift_deg": 0.0075,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": false
+      },
+      "ee_error_x_mm": 0.276,
+      "peak_speed_mm_s": 212.579,
+      "hold_slip_mm": 0.0885
+    },
+    {
+      "group": "B8_smooth_only",
+      "x_mm": -0.6,
+      "y_mm": 0.45,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.8882,
+      "transport_error_mm": 0.6191,
+      "transport_drift_mm": 0.259,
+      "rotation_drift_deg": 0.0075,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": false
+      },
+      "ee_error_x_mm": 0.276,
+      "peak_speed_mm_s": 212.579,
+      "hold_slip_mm": 0.0889
+    },
+    {
+      "group": "B8_smooth_only",
+      "x_mm": 0.6,
+      "y_mm": 0.3,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.8879,
+      "transport_error_mm": 0.5623,
+      "transport_drift_mm": 0.2652,
+      "rotation_drift_deg": 0.0056,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": false
+      },
+      "ee_error_x_mm": 0.2771,
+      "peak_speed_mm_s": 214.41,
+      "hold_slip_mm": 0.0885
+    },
+    {
+      "group": "B8_smooth_only",
+      "x_mm": 0.6,
+      "y_mm": 0.45,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.8889,
+      "transport_error_mm": 0.5627,
+      "transport_drift_mm": 0.2652,
+      "rotation_drift_deg": 0.0057,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": false
+      },
+      "ee_error_x_mm": 0.2771,
+      "peak_speed_mm_s": 214.41,
+      "hold_slip_mm": 0.0886
+    },
+    {
+      "group": "B8_smooth_only",
+      "x_mm": 1.6,
+      "y_mm": 0.3,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.8879,
+      "transport_error_mm": 1.5452,
+      "transport_drift_mm": 0.2703,
+      "rotation_drift_deg": 0.0146,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.278,
+      "peak_speed_mm_s": 215.94,
+      "hold_slip_mm": 0.0883
+    },
+    {
+      "group": "B8_smooth_only",
+      "x_mm": 1.6,
+      "y_mm": 0.45,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.889,
+      "transport_error_mm": 1.545,
+      "transport_drift_mm": 0.2703,
+      "rotation_drift_deg": 0.0147,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.278,
+      "peak_speed_mm_s": 215.941,
+      "hold_slip_mm": 0.0885
+    },
+    {
+      "group": "B8_smooth_only",
+      "x_mm": -1.6,
+      "y_mm": 0.3,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.8859,
+      "transport_error_mm": 1.5874,
+      "transport_drift_mm": 0.254,
+      "rotation_drift_deg": 0.0272,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.2751,
+      "peak_speed_mm_s": 211.056,
+      "hold_slip_mm": 0.0884
+    },
+    {
+      "group": "B8_smooth_only",
+      "x_mm": -1.6,
+      "y_mm": 0.45,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.8854,
+      "transport_error_mm": 1.587,
+      "transport_drift_mm": 0.254,
+      "rotation_drift_deg": 0.0272,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.2751,
+      "peak_speed_mm_s": 211.056,
+      "hold_slip_mm": 0.0886
+    },
+    {
+      "group": "B8_smooth_only",
+      "x_mm": -0.6,
+      "y_mm": 0.3,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.8868,
+      "transport_error_mm": 0.613,
+      "transport_drift_mm": 0.2591,
+      "rotation_drift_deg": 0.0122,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": false
+      },
+      "ee_error_x_mm": 0.276,
+      "peak_speed_mm_s": 212.579,
+      "hold_slip_mm": 0.0886
+    },
+    {
+      "group": "B8_smooth_only",
+      "x_mm": -0.6,
+      "y_mm": 0.45,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.8867,
+      "transport_error_mm": 0.6131,
+      "transport_drift_mm": 0.2591,
+      "rotation_drift_deg": 0.0122,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": false
+      },
+      "ee_error_x_mm": 0.276,
+      "peak_speed_mm_s": 212.579,
+      "hold_slip_mm": 0.0889
+    },
+    {
+      "group": "B8_smooth_only",
+      "x_mm": 0.6,
+      "y_mm": 0.3,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.8875,
+      "transport_error_mm": 0.5577,
+      "transport_drift_mm": 0.2652,
+      "rotation_drift_deg": 0.0072,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": false
+      },
+      "ee_error_x_mm": 0.2771,
+      "peak_speed_mm_s": 214.41,
+      "hold_slip_mm": 0.0886
+    },
+    {
+      "group": "B8_smooth_only",
+      "x_mm": 0.6,
+      "y_mm": 0.45,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.8872,
+      "transport_error_mm": 0.5591,
+      "transport_drift_mm": 0.2652,
+      "rotation_drift_deg": 0.0072,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": false
+      },
+      "ee_error_x_mm": 0.2771,
+      "peak_speed_mm_s": 214.41,
+      "hold_slip_mm": 0.0888
+    },
+    {
+      "group": "B8_smooth_only",
+      "x_mm": 1.6,
+      "y_mm": 0.3,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.8873,
+      "transport_error_mm": 1.5323,
+      "transport_drift_mm": 0.2702,
+      "rotation_drift_deg": 0.022,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.278,
+      "peak_speed_mm_s": 215.941,
+      "hold_slip_mm": 0.0887
+    },
+    {
+      "group": "B8_smooth_only",
+      "x_mm": 1.6,
+      "y_mm": 0.45,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.887,
+      "transport_error_mm": 1.5332,
+      "transport_drift_mm": 0.2702,
+      "rotation_drift_deg": 0.022,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.278,
+      "peak_speed_mm_s": 215.941,
+      "hold_slip_mm": 0.089
+    },
+    {
+      "group": "B9_selfcentering_smooth",
+      "x_mm": -1.6,
+      "y_mm": 0.3,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.6821,
+      "transport_error_mm": 1.5856,
+      "transport_drift_mm": 0.1336,
+      "rotation_drift_deg": 0.019,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.2751,
+      "peak_speed_mm_s": 211.055,
+      "hold_slip_mm": 0.0673
+    },
+    {
+      "group": "B9_selfcentering_smooth",
+      "x_mm": -1.6,
+      "y_mm": 0.45,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.9939,
+      "transport_error_mm": 3.4841,
+      "transport_drift_mm": 0.1946,
+      "rotation_drift_deg": 0.0261,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0195,
+      "peak_speed_mm_s": 211.222,
+      "hold_slip_mm": 0.0186
+    },
+    {
+      "group": "B9_selfcentering_smooth",
+      "x_mm": -0.6,
+      "y_mm": 0.3,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.6833,
+      "transport_error_mm": 0.6046,
+      "transport_drift_mm": 0.1384,
+      "rotation_drift_deg": 0.008,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": false
+      },
+      "ee_error_x_mm": 0.276,
+      "peak_speed_mm_s": 212.577,
+      "hold_slip_mm": 0.0679
+    },
+    {
+      "group": "B9_selfcentering_smooth",
+      "x_mm": -0.6,
+      "y_mm": 0.45,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.9918,
+      "transport_error_mm": 3.2929,
+      "transport_drift_mm": 0.3047,
+      "rotation_drift_deg": 0.0571,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0209,
+      "peak_speed_mm_s": 212.746,
+      "hold_slip_mm": 0.0186
+    },
+    {
+      "group": "B9_selfcentering_smooth",
+      "x_mm": 0.6,
+      "y_mm": 0.3,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.6846,
+      "transport_error_mm": 0.5737,
+      "transport_drift_mm": 0.1443,
+      "rotation_drift_deg": 0.0052,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": false
+      },
+      "ee_error_x_mm": 0.2771,
+      "peak_speed_mm_s": 214.408,
+      "hold_slip_mm": 0.0681
+    },
+    {
+      "group": "B9_selfcentering_smooth",
+      "x_mm": 0.6,
+      "y_mm": 0.45,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.994,
+      "transport_error_mm": 3.434,
+      "transport_drift_mm": 0.2969,
+      "rotation_drift_deg": 0.0872,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0225,
+      "peak_speed_mm_s": 214.579,
+      "hold_slip_mm": 0.0187
+    },
+    {
+      "group": "B9_selfcentering_smooth",
+      "x_mm": 1.6,
+      "y_mm": 0.3,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.6849,
+      "transport_error_mm": 1.5542,
+      "transport_drift_mm": 0.1494,
+      "rotation_drift_deg": 0.0162,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.278,
+      "peak_speed_mm_s": 215.939,
+      "hold_slip_mm": 0.0682
+    },
+    {
+      "group": "B9_selfcentering_smooth",
+      "x_mm": 1.6,
+      "y_mm": 0.45,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.9854,
+      "transport_error_mm": 3.8258,
+      "transport_drift_mm": 0.2924,
+      "rotation_drift_deg": 0.1122,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0238,
+      "peak_speed_mm_s": 216.11,
+      "hold_slip_mm": 0.0187
+    },
+    {
+      "group": "B9_selfcentering_smooth",
+      "x_mm": -1.6,
+      "y_mm": 0.3,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.6805,
+      "transport_error_mm": 1.5763,
+      "transport_drift_mm": 0.134,
+      "rotation_drift_deg": 0.0263,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.2751,
+      "peak_speed_mm_s": 211.055,
+      "hold_slip_mm": 0.0672
+    },
+    {
+      "group": "B9_selfcentering_smooth",
+      "x_mm": -1.6,
+      "y_mm": 0.45,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.8404,
+      "transport_error_mm": 3.4819,
+      "transport_drift_mm": 0.3079,
+      "rotation_drift_deg": 0.0447,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0196,
+      "peak_speed_mm_s": 211.222,
+      "hold_slip_mm": 0.0185
+    },
+    {
+      "group": "B9_selfcentering_smooth",
+      "x_mm": -0.6,
+      "y_mm": 0.3,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.6825,
+      "transport_error_mm": 0.6005,
+      "transport_drift_mm": 0.1384,
+      "rotation_drift_deg": 0.0114,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": false
+      },
+      "ee_error_x_mm": 0.276,
+      "peak_speed_mm_s": 212.578,
+      "hold_slip_mm": 0.0678
+    },
+    {
+      "group": "B9_selfcentering_smooth",
+      "x_mm": -0.6,
+      "y_mm": 0.45,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.8809,
+      "transport_error_mm": 3.298,
+      "transport_drift_mm": 0.3006,
+      "rotation_drift_deg": 0.076,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0209,
+      "peak_speed_mm_s": 212.747,
+      "hold_slip_mm": 0.0185
+    },
+    {
+      "group": "B9_selfcentering_smooth",
+      "x_mm": 0.6,
+      "y_mm": 0.3,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.6815,
+      "transport_error_mm": 0.5711,
+      "transport_drift_mm": 0.1441,
+      "rotation_drift_deg": 0.0065,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": false
+      },
+      "ee_error_x_mm": 0.2771,
+      "peak_speed_mm_s": 214.409,
+      "hold_slip_mm": 0.0679
+    },
+    {
+      "group": "B9_selfcentering_smooth",
+      "x_mm": 0.6,
+      "y_mm": 0.45,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.8274,
+      "transport_error_mm": 3.4301,
+      "transport_drift_mm": 0.2936,
+      "rotation_drift_deg": 0.1153,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0225,
+      "peak_speed_mm_s": 214.578,
+      "hold_slip_mm": 0.0186
+    },
+    {
+      "group": "B9_selfcentering_smooth",
+      "x_mm": 1.6,
+      "y_mm": 0.3,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.6829,
+      "transport_error_mm": 1.5466,
+      "transport_drift_mm": 0.1492,
+      "rotation_drift_deg": 0.0215,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.278,
+      "peak_speed_mm_s": 215.939,
+      "hold_slip_mm": 0.0681
+    },
+    {
+      "group": "B9_selfcentering_smooth",
+      "x_mm": 1.6,
+      "y_mm": 0.45,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.8153,
+      "transport_error_mm": 3.8118,
+      "transport_drift_mm": 0.2915,
+      "rotation_drift_deg": 0.1476,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "ee_error_x_mm": 0.0238,
+      "peak_speed_mm_s": 216.11,
+      "hold_slip_mm": 0.0186
+    },
+    {
+      "group": "B10_oracle_bound",
+      "x_mm": -1.6,
+      "y_mm": 0.3,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.8884,
+      "transport_error_mm": 0.028,
+      "transport_drift_mm": 0.2621,
+      "rotation_drift_deg": 0.0031,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true
+      },
+      "ee_error_x_mm": 0.2765,
+      "peak_speed_mm_s": 213.493,
+      "hold_slip_mm": 0.0885
+    },
+    {
+      "group": "B10_oracle_bound",
+      "x_mm": -1.6,
+      "y_mm": 0.45,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.8884,
+      "transport_error_mm": 0.028,
+      "transport_drift_mm": 0.2621,
+      "rotation_drift_deg": 0.0031,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true
+      },
+      "ee_error_x_mm": 0.2765,
+      "peak_speed_mm_s": 213.493,
+      "hold_slip_mm": 0.0885
+    },
+    {
+      "group": "B10_oracle_bound",
+      "x_mm": -0.6,
+      "y_mm": 0.3,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.8884,
+      "transport_error_mm": 0.028,
+      "transport_drift_mm": 0.2621,
+      "rotation_drift_deg": 0.0031,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true
+      },
+      "ee_error_x_mm": 0.2765,
+      "peak_speed_mm_s": 213.493,
+      "hold_slip_mm": 0.0885
+    },
+    {
+      "group": "B10_oracle_bound",
+      "x_mm": -0.6,
+      "y_mm": 0.45,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.8884,
+      "transport_error_mm": 0.028,
+      "transport_drift_mm": 0.2621,
+      "rotation_drift_deg": 0.0031,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true
+      },
+      "ee_error_x_mm": 0.2765,
+      "peak_speed_mm_s": 213.493,
+      "hold_slip_mm": 0.0885
+    },
+    {
+      "group": "B10_oracle_bound",
+      "x_mm": 0.6,
+      "y_mm": 0.3,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.8884,
+      "transport_error_mm": 0.028,
+      "transport_drift_mm": 0.2621,
+      "rotation_drift_deg": 0.0031,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true
+      },
+      "ee_error_x_mm": 0.2765,
+      "peak_speed_mm_s": 213.493,
+      "hold_slip_mm": 0.0885
+    },
+    {
+      "group": "B10_oracle_bound",
+      "x_mm": 0.6,
+      "y_mm": 0.45,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.8884,
+      "transport_error_mm": 0.028,
+      "transport_drift_mm": 0.2621,
+      "rotation_drift_deg": 0.0031,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true
+      },
+      "ee_error_x_mm": 0.2765,
+      "peak_speed_mm_s": 213.493,
+      "hold_slip_mm": 0.0885
+    },
+    {
+      "group": "B10_oracle_bound",
+      "x_mm": 1.6,
+      "y_mm": 0.3,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.8884,
+      "transport_error_mm": 0.028,
+      "transport_drift_mm": 0.2621,
+      "rotation_drift_deg": 0.0031,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true
+      },
+      "ee_error_x_mm": 0.2765,
+      "peak_speed_mm_s": 213.493,
+      "hold_slip_mm": 0.0885
+    },
+    {
+      "group": "B10_oracle_bound",
+      "x_mm": 1.6,
+      "y_mm": 0.45,
+      "friction": 0.22,
+      "grasp_present": true,
+      "lift_height_mm": 117.8884,
+      "transport_error_mm": 0.028,
+      "transport_drift_mm": 0.2621,
+      "rotation_drift_deg": 0.0031,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true
+      },
+      "ee_error_x_mm": 0.2765,
+      "peak_speed_mm_s": 213.493,
+      "hold_slip_mm": 0.0885
+    },
+    {
+      "group": "B10_oracle_bound",
+      "x_mm": -1.6,
+      "y_mm": 0.3,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.8872,
+      "transport_error_mm": 0.0282,
+      "transport_drift_mm": 0.2621,
+      "rotation_drift_deg": 0.004,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true
+      },
+      "ee_error_x_mm": 0.2765,
+      "peak_speed_mm_s": 213.493,
+      "hold_slip_mm": 0.0884
+    },
+    {
+      "group": "B10_oracle_bound",
+      "x_mm": -1.6,
+      "y_mm": 0.45,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.8872,
+      "transport_error_mm": 0.0282,
+      "transport_drift_mm": 0.2621,
+      "rotation_drift_deg": 0.004,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true
+      },
+      "ee_error_x_mm": 0.2765,
+      "peak_speed_mm_s": 213.493,
+      "hold_slip_mm": 0.0884
+    },
+    {
+      "group": "B10_oracle_bound",
+      "x_mm": -0.6,
+      "y_mm": 0.3,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.8872,
+      "transport_error_mm": 0.0282,
+      "transport_drift_mm": 0.2621,
+      "rotation_drift_deg": 0.004,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true
+      },
+      "ee_error_x_mm": 0.2765,
+      "peak_speed_mm_s": 213.493,
+      "hold_slip_mm": 0.0884
+    },
+    {
+      "group": "B10_oracle_bound",
+      "x_mm": -0.6,
+      "y_mm": 0.45,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.8872,
+      "transport_error_mm": 0.0282,
+      "transport_drift_mm": 0.2621,
+      "rotation_drift_deg": 0.004,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true
+      },
+      "ee_error_x_mm": 0.2765,
+      "peak_speed_mm_s": 213.493,
+      "hold_slip_mm": 0.0884
+    },
+    {
+      "group": "B10_oracle_bound",
+      "x_mm": 0.6,
+      "y_mm": 0.3,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.8872,
+      "transport_error_mm": 0.0282,
+      "transport_drift_mm": 0.2621,
+      "rotation_drift_deg": 0.004,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true
+      },
+      "ee_error_x_mm": 0.2765,
+      "peak_speed_mm_s": 213.493,
+      "hold_slip_mm": 0.0884
+    },
+    {
+      "group": "B10_oracle_bound",
+      "x_mm": 0.6,
+      "y_mm": 0.45,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.8872,
+      "transport_error_mm": 0.0282,
+      "transport_drift_mm": 0.2621,
+      "rotation_drift_deg": 0.004,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true
+      },
+      "ee_error_x_mm": 0.2765,
+      "peak_speed_mm_s": 213.493,
+      "hold_slip_mm": 0.0884
+    },
+    {
+      "group": "B10_oracle_bound",
+      "x_mm": 1.6,
+      "y_mm": 0.3,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.8872,
+      "transport_error_mm": 0.0282,
+      "transport_drift_mm": 0.2621,
+      "rotation_drift_deg": 0.004,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true
+      },
+      "ee_error_x_mm": 0.2765,
+      "peak_speed_mm_s": 213.493,
+      "hold_slip_mm": 0.0884
+    },
+    {
+      "group": "B10_oracle_bound",
+      "x_mm": 1.6,
+      "y_mm": 0.45,
+      "friction": 0.38,
+      "grasp_present": true,
+      "lift_height_mm": 117.8872,
+      "transport_error_mm": 0.0282,
+      "transport_drift_mm": 0.2621,
+      "rotation_drift_deg": 0.004,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true
+      },
+      "ee_error_x_mm": 0.2765,
+      "peak_speed_mm_s": 213.493,
+      "hold_slip_mm": 0.0884
+    }
+  ],
+  "stats": {
+    "B0_original": {
+      "n_scenarios": 16,
+      "n_success": 16,
+      "drop_rate": 0.0,
+      "mean_mm": 7.1765,
+      "median_mm": 7.3638,
+      "sd_mm": 4.5457,
+      "iqr_mm": [
+        3.1784,
+        11.0815
+      ],
+      "max_mm": 12.8647,
+      "pass_level_D": 0.0,
+      "deployable": true,
+      "mean_peak_speed": 0.0,
+      "paired_vs_B0": {
+        "n_pairs": 16,
+        "median_diff_mm": 0.0,
+        "mean_diff_mm": 0.0,
+        "ci95_median_mm": [
+          0.0,
+          0.0
+        ],
+        "cliffs_delta": 0.0
+      }
+    },
+    "B8_smooth_only": {
+      "n_scenarios": 16,
+      "n_success": 16,
+      "drop_rate": 0.0,
+      "mean_mm": 1.0773,
+      "median_mm": 1.0757,
+      "sd_mm": 0.506,
+      "iqr_mm": [
+        0.6004,
+        1.5556
+      ],
+      "max_mm": 1.6012,
+      "pass_level_D": 0.0,
+      "deployable": true,
+      "mean_peak_speed": 213.4964,
+      "paired_vs_B0": {
+        "n_pairs": 16,
+        "median_diff_mm": -5.8174,
+        "mean_diff_mm": -6.0992,
+        "ci95_median_mm": [
+          -10.569,
+          -2.3129
+        ],
+        "cliffs_delta": -0.75
+      }
+    },
+    "B9_selfcentering_smooth": {
+      "n_scenarios": 16,
+      "n_success": 16,
+      "drop_rate": 0.0,
+      "mean_mm": 2.2919,
+      "median_mm": 2.4392,
+      "sd_mm": 1.3127,
+      "iqr_mm": [
+        1.3111,
+        3.446
+      ],
+      "max_mm": 3.8258,
+      "pass_level_D": 0.0,
+      "deployable": true,
+      "mean_peak_speed": 213.5796,
+      "paired_vs_B0": {
+        "n_pairs": 16,
+        "median_diff_mm": -4.692,
+        "mean_diff_mm": -4.8845,
+        "ci95_median_mm": [
+          -8.7783,
+          -0.9131
+        ],
+        "cliffs_delta": -0.625
+      }
+    },
+    "B10_oracle_bound": {
+      "n_scenarios": 16,
+      "n_success": 16,
+      "drop_rate": 0.0,
+      "mean_mm": 0.0281,
+      "median_mm": 0.0281,
+      "sd_mm": 0.0001,
+      "iqr_mm": [
+        0.028,
+        0.0282
+      ],
+      "max_mm": 0.0282,
+      "pass_level_D": 1.0,
+      "deployable": false,
+      "mean_peak_speed": 213.493,
+      "paired_vs_B0": {
+        "n_pairs": 16,
+        "median_diff_mm": -7.3357,
+        "mean_diff_mm": -7.1484,
+        "ci95_median_mm": [
+          -11.0448,
+          -3.3383
+        ],
+        "cliffs_delta": -1.0
+      }
+    }
+  },
+  "selection": {
+    "eligible": [
+      "B0_original",
+      "B8_smooth_only",
+      "B9_selfcentering_smooth"
+    ],
+    "chosen": "B8_smooth_only",
+    "rule": "Among groups with grasp success >= 0.90 on this scenario set and that do not use simulator ground truth for the grasp pose, choose the lowest median transport error; break ties by the lower mean peak end-effector speed."
+  },
+  "residual_vs_offset": {
+    "n": 16,
+    "median_abs_offset_mm": 1.1,
+    "median_residual_mm": 1.0757,
+    "corr": 0.9984,
+    "note": "under a rigid grasp the transport residual should track the pre-grasp offset, not the motion"
+  }
+}
