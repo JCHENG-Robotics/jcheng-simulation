@@ -87,7 +87,7 @@ def vertical_command(plant, observation, step_m):
     return q
 
 
-def approach(plant, camera, arm, hover_windows=None, *, on_station=None):
+def approach(plant, camera, arm, hover_windows=None, *, on_station=None, on_physics_step=None):
     prior = leveling.attempt(plant, camera, "backoff")
     rim = fixture_top_m(plant)
     start = prior["records"][-1]
@@ -96,6 +96,8 @@ def approach(plant, camera, arm, hover_windows=None, *, on_station=None):
 
     def check_air_floor():
         nonlocal minimum_gap
+        if on_physics_step is not None:
+            on_physics_step(plant.data)
         plant.mj.mj_kinematics(plant.model, plant.data)
         truth = ocm.rel_pose(plant.body_pose("slot_plate"), plant.body_pose("dtc_tray"))
         gap = leveling.bottom_z_m(truth) - rim
