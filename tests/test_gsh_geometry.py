@@ -11,7 +11,11 @@ from pathlib import Path
 import re
 import sys
 
-import numpy as np
+import pytest
+
+# The contract CI job does not install numpy; MuJoCo and numpy are only needed
+# for the physical probes, not for the geometry helpers under test.
+np = pytest.importorskip("numpy")
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
