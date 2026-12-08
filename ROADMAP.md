@@ -12,6 +12,10 @@
 > mobile base, the second gripper finger, the external camera model and the
 > contract revision are not started.
 
+## DTC simulation evidence (2026-12-07)
+
+The [DTC report](docs/DTC-20261206-G1-REPORT.md) records measured-geometry models, offline contact experiments and RTX 5090 MuJoCo renders. Isaac Sim startup remains blocked. The Gazebo/Bullet and MuJoCo 2 mm offset seating outcomes disagree. Contact-model transfer and physical acceptance remain open.
+
 ## Current state
 
 | Item | State | Evidence |
