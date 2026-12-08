@@ -119,37 +119,19 @@ def force_chain(close_cmds, *, friction=0.30, pad=None, out_dir: Path) -> list[d
             mujoco.mj_step(model, data)
         pre = data.xpos[fr.tray].copy()
         data.ctrl[6] = cmd
-        peak = {"act": 0.0, "nrm": 0.0, "tan": 0.0, "pen": 0.0, "pairs": 0,
-                "max_single": 0.0}
+        transient = {"act": 0.0, "nrm": 0.0, "tan": 0.0, "pen": 0.0,
+                     "pairs": 0, "single": 0.0}
         for _ in range(4000):
             mujoco.mj_step(model, data)
-            peak["act"] = max(peak["act"], abs(float(data.actuator_force[6])))
-            nrm = tan = pen = 0.0
-            n = 0
-            mx = 0.0
-            for i in range(data.ncon):
-                c = data.contact[i]
-                b1, b2 = int(model.geom_bodyid[c.geom1]), int(model.geom_bodyid[c.geom2])
-                if fr.tray not in (b1, b2):
-                    continue
-                f = np.zeros(6)
-                mujoco.mj_contactForce(model, data, i, f)
-                if b1 in (fr.ee, ) :
-                    pass
-                name1 = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_BODY, b1) or ""
-                name2 = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_BODY, b2) or ""
-                if name1.startswith("gripper_link") or name2.startswith("gripper_link"):
-                    n += 1
-                    # Contact frame: f[0] normal, f[1:3] friction, f[3:] torque.
-                    nrm += abs(float(f[0]))
-                    tan += float(np.linalg.norm(f[1:3]))
-                    mx = max(mx, abs(float(f[0])))
-                    pen = max(pen, -float(c.dist))
-            peak["nrm"] = max(peak["nrm"], nrm)
-            peak["tan"] = max(peak["tan"], tan)
-            peak["pen"] = max(peak["pen"], pen)
-            peak["pairs"] = max(peak["pairs"], n)
-            peak["max_single"] = max(peak["max_single"], mx)
+            lab._merge_max(transient, lab.force_stats(model, data, mujoco, fr))
+        # Equilibrium: the closure transient is over, so the reported
+        # force chain belongs to the settled aperture, not to the servo's
+        # initial demand.
+        settled = {"act": 0.0, "nrm": 0.0, "tan": 0.0, "pen": 0.0,
+                   "pairs": 0, "single": 0.0}
+        for _ in range(600):
+            mujoco.mj_step(model, data)
+            lab._merge_max(settled, lab.force_stats(model, data, mujoco, fr))
         post = data.xpos[fr.tray].copy()
         gap = float(data.qpos[6]) * 1000.0
         rows.append({
@@ -157,15 +139,17 @@ def force_chain(close_cmds, *, friction=0.30, pad=None, out_dir: Path) -> list[d
             "commanded_aperture_mm": round(cmd * 1000.0, 3),
             "achieved_aperture_mm": round(gap, 3),
             "overclosure_mm": round(lab.TRAY_DIMS_MM[1] - gap, 3),
-            "actuator_force_N": round(peak["act"], 4),
-            "contact_manifold_points": peak["pairs"],
-            "physical_contacts_est": peak["pairs"] // 4,
-            "sum_normal_force_N": round(peak["nrm"], 4),
-            "sum_tangential_force_N": round(peak["tan"], 4),
-            "max_single_point_normal_N": round(peak["max_single"], 4),
-            "max_penetration_mm": round(peak["pen"] * 1000.0, 4),
+            "actuator_force_N": round(settled["act"], 4),
+            "contact_manifold_points": settled["pairs"],
+            "physical_contacts_est": settled["pairs"] // 4,
+            "sum_normal_force_N": round(settled["nrm"], 4),
+            "sum_tangential_force_N": round(settled["tan"], 4),
+            "max_single_point_normal_N": round(settled["single"], 4),
+            "max_penetration_mm": round(settled["pen"] * 1000.0, 4),
+            "transient_peak_actuator_force_N": round(transient["act"], 4),
+            "transient_peak_normal_force_N": round(transient["nrm"], 4),
             "tray_disp_during_close_mm": round(float(np.linalg.norm(post - pre)) * 1000.0, 4),
-            "grasp_present": bool(peak["nrm"] > 0.0),
+            "grasp_present": bool(settled["nrm"] > 0.0),
         })
     return rows
 

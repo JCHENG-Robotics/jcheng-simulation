@@ -208,12 +208,15 @@ def stats_block(rows: list[dict], baseline: str) -> dict:
     base = by.get(baseline, {})
     out = {}
     for g, d in by.items():
+        # Registered statistics are unconditional: a failed grasp is part of
+        # the transport-error distribution, never silently dropped.
         ok = [r["transport_error_mm"] for r in d.values() if r["grasp_present"]]
+        arr = np.array([r["transport_error_mm"] for r in d.values()])
+        ok_arr = np.array(ok) if ok else np.array([])
         drops = sum(1 for r in d.values() if not r["grasp_present"])
-        arr = np.array(ok) if ok else np.array([])
         paired = []
         for key, r in d.items():
-            if key in base and r["grasp_present"] and base[key]["grasp_present"]:
+            if key in base:
                 paired.append(r["transport_error_mm"] - base[key]["transport_error_mm"])
         entry = {
             "n_scenarios": len(d),
@@ -226,6 +229,13 @@ def stats_block(rows: list[dict], baseline: str) -> dict:
                        round(float(np.percentile(arr, 75)), 4)] if len(arr) else None,
             "max_mm": round(float(arr.max()), 4) if len(arr) else None,
             "pass_level_D": round(float((arr <= SUCCESS_LEVEL_MM).mean()), 4) if len(arr) else None,
+            "success_only": {
+                "mean_mm": round(float(ok_arr.mean()), 4) if len(ok_arr) else None,
+                "median_mm": round(float(np.median(ok_arr)), 4) if len(ok_arr) else None,
+                "max_mm": round(float(ok_arr.max()), 4) if len(ok_arr) else None,
+                "pass_level_D": round(float((ok_arr <= SUCCESS_LEVEL_MM).mean()), 4)
+                if len(ok_arr) else None,
+            },
         }
         if paired:
             p = np.array(paired)

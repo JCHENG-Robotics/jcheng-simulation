@@ -42,11 +42,14 @@ orders of magnitude.
 |---|---|---|
 | lift | 2.63 mm | 0.16 mm |
 | transport | 3.16 mm | 0.26 mm |
-| static hold, 10 s | 0.03 mm | 0.03 mm |
+| static hold, 10 s | 0.564 mm | 0.550 mm |
 
-Static slip is not a blocker. The transport slip of 0.26 mm is at the same order
-as the 0.4 mm allowance and is therefore *not* negligible in the worst case — it
-consumes most of the budget on its own if the centering offset is also present.
+Static slip **is** a blocker for long holds. It accumulates at ≈56 µm/s, so
+0.55–0.56 mm after 10 s exceeds the 0.4 mm placement allowance after roughly
+7 s. The transport slip of 0.26 mm is also at the same order as the allowance
+and is not negligible in the worst case: it consumes most of the budget on its
+own if the centering offset is also present. Centering alone therefore does not
+preserve the insertion tolerance across a long static hold.
 
 ## 4. Parameter uncertainty
 
@@ -94,7 +97,7 @@ Measured failure map:
 
 | condition | arm-motion recovery |
 |---|---|
-| slip < 3 mm inside an intact grasp | possible **if** the offset is observed; arm authority is real (T_E_O constant to 0.03 mm, EE accurate to 0.02–0.28 mm) |
+| slip < 3 mm inside an intact grasp | possible **if** the offset is observed; arm authority is real (T_E_O drifts ≈56 µm/s in a static hold, EE accurate to 0.02–0.28 mm) |
 | one finger missed the object at closure | **not possible** — the tray has been pushed 38–45 mm; the grasp must be re-established |
 | object in rim contact before seating | **not possible** until the object is clear; this is the DTC-CRM "−3 mm moved 0.005 mm" case |
 

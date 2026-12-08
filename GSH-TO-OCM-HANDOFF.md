@@ -88,7 +88,7 @@ then static. That gives one evidence-based statement:
 > a few hundred milliseconds.
 
 There is **no experimental basis** for a rate requirement in the static regime:
-static slip is below 0.3 mm over 10 s, so any rate above ~1 Hz is sufficient
+static slip reaches 0.55–0.56 mm over 10 s (≈56 µm/s), so a long hold needs either a shorter hold or a re-seat; any observation rate above ~1 Hz is still sufficient to detect it
 there. No number is claimed beyond this.
 
 ## 5. Unobservable or uncertain states
@@ -112,7 +112,7 @@ labelled **ORACLE_DRIFT_SIGNAL** and must not be read as a perception result.
 The key distinction OCM must carry:
 
 * **Authority is high when the grasp is intact.** With a stable grasp, T_E_O is
-  constant to ~0.03 mm under static conditions, so a commanded end-effector
+  drifting by ≈56 µm/s under static conditions, so a commanded end-effector
   delta is transmitted to the object essentially 1:1. Measured end-effector
   horizontal accuracy is 0.02–0.28 mm.
 * **Authority is zero for a slip already taken.** Slip is a permanent offset in
