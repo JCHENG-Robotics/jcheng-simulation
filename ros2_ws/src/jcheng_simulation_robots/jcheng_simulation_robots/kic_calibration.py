@@ -59,8 +59,18 @@ def so3_log(rotation: np.ndarray) -> np.ndarray:
         ]
     )
     norm = float(np.linalg.norm(axis))
-    if norm == 0.0:
-        return np.zeros(3)
+    if norm < 1e-9:
+        # Near an exact half-turn the antisymmetric part vanishes but the
+        # rotation is not identity. Recover the axis from the symmetric part:
+        # R = 2 a a^T - I at pi, so (R + R^T)/2 + I = 2 a a^T.
+        symmetric = (rotation + rotation.T) / 2.0
+        outer = (symmetric + np.eye(3)) / 2.0
+        index = int(np.argmax(np.diag(outer)))
+        candidate = outer[:, index] / math.sqrt(max(outer[index, index], 1e-15))
+        length = float(np.linalg.norm(candidate))
+        if length < 1e-9:
+            return np.zeros(3)
+        return candidate / length * angle
     return axis / norm * angle
 
 
@@ -211,11 +221,12 @@ def fit_calibration(
     covariance = None
     dof = max(1, jacobian.shape[0] - jacobian.shape[1])
     residual_norm = float(np.sum(solution.fun**2))
-    if jacobian.shape[0] > jacobian.shape[1]:
+    if jacobian.shape[0] > jacobian.shape[1] and rank == count:
+        # Gate on the reported identifiable rank: a machine-precision inverse
+        # of an unobservable direction would fabricate a finite covariance.
         normal = normalized.T @ normalized
-        if np.linalg.matrix_rank(normal) == count:
-            normalized_cov = np.linalg.inv(normal) * (residual_norm / dof)
-            covariance = normalized_cov / np.outer(column_norm, column_norm)
+        normalized_cov = np.linalg.inv(normal) * (residual_norm / dof)
+        covariance = normalized_cov / np.outer(column_norm, column_norm)
     names = PARAMETER_NAMES if estimate_base else PARAMETER_NAMES[:6] + PARAMETER_NAMES[9:]
     return CalibrationResult(
         parameters=solution.x,

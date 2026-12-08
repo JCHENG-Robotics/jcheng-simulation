@@ -28,6 +28,9 @@ class ObservationProtocol:
     orientation_sigma_rad: float
     use_position: bool = True
     use_orientation: bool = True
+    #: Nominal tool translation used by the calibration model; the information
+    #: matrix must differentiate the same TCP, including its rotational lever.
+    tcp_offset_m: float = 0.15
 
 
 def _candidate_poses(chain: KicChain, poses: int, span: float, seed: int) -> list[np.ndarray]:
@@ -46,6 +49,28 @@ def _candidate_poses(chain: KicChain, poses: int, span: float, seed: int) -> lis
     return result
 
 
+def _tcp_position(chain: KicChain, q: Sequence[float], tcp_offset_m: float) -> np.ndarray:
+    pose = chain.forward({name: float(q[index]) for index, name in enumerate(JOINTS)})["link6"]
+    return pose[:3, 3] + pose[:3, :3] @ np.array([0.0, 0.0, tcp_offset_m])
+
+
+def _tcp_jacobian(chain: KicChain, q: Sequence[float], tcp_offset_m: float) -> np.ndarray:
+    """6x6 Jacobian of the TCP pose (linear rows in m/rad, angular in rad/rad)."""
+
+    jac = pose_jacobian(chain, q)
+    eps = 1e-6
+    for index, name in enumerate(JOINTS):
+        plus = [float(value) for value in q]
+        minus = [float(value) for value in q]
+        plus[index] += eps
+        minus[index] -= eps
+        jac[:3, index] = (
+            _tcp_position(chain, plus, tcp_offset_m)
+            - _tcp_position(chain, minus, tcp_offset_m)
+        ) / (2 * eps)
+    return jac
+
+
 def information_matrix(
     chain: KicChain,
     poses: Sequence[np.ndarray],
@@ -54,12 +79,18 @@ def information_matrix(
     orientation_sigma_rad: float = 2e-3,
     use_position: bool = True,
     use_orientation: bool = True,
+    tcp_offset_m: float = 0.15,
 ) -> np.ndarray:
-    """Weighted information matrix for six zero offsets and three TCP offsets."""
+    """Weighted information matrix for six zero offsets and three TCP offsets.
+
+    The joint columns differentiate the nominal TCP position (link6 origin plus
+    the rotated tool translation), matching the calibration model, so the tool's
+    rotational lever arm is not omitted.
+    """
 
     rows: list[np.ndarray] = []
     for q in poses:
-        jac = pose_jacobian(chain, q)
+        jac = _tcp_jacobian(chain, q, tcp_offset_m)
         pose = chain.forward({name: float(q[index]) for index, name in enumerate(JOINTS)})["link6"]
         tcp = np.zeros((3, 3))
         # Tool-frame translation columns: d position / d tcp = R_link6.
@@ -96,6 +127,7 @@ def assess_protocol(chain: KicChain, protocol: ObservationProtocol, seed: int) -
         orientation_sigma_rad=protocol.orientation_sigma_rad,
         use_position=protocol.use_position,
         use_orientation=protocol.use_orientation,
+        tcp_offset_m=protocol.tcp_offset_m,
     )
     column_norm = np.sqrt(np.diag(information))
     column_norm = np.maximum(column_norm, 1e-15)

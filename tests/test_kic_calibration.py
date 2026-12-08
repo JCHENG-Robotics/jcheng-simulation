@@ -81,3 +81,25 @@ def test_sign_search_prefers_the_injected_positive_convention(chain):
     ranking = sign_search(observations, chain, estimate_base=False, masks=range(8))
     assert ranking[0]["signs"] == [1, 1, 1, 1, 1, 1]
     assert ranking[0]["cost"] <= ranking[1]["cost"]
+
+
+def test_so3_log_recovers_an_exact_half_turn():
+    from jcheng_simulation_robots.kic_calibration import so3_log
+
+    half_turn = np.diag([-1.0, -1.0, 1.0])  # pi about z, symmetric
+    vector = so3_log(half_turn)
+    assert np.linalg.norm(vector) == pytest.approx(np.pi)
+    assert abs(vector[2]) == pytest.approx(np.pi)
+
+
+def test_observation_information_uses_the_nominal_tcp():
+    from jcheng_simulation_robots.kic_observation_design import _tcp_jacobian
+
+    assets = _asset_paths()
+    assert assets is not None
+    chain = KicChain.from_urdf(*assets)
+    zero = [0.0] * 6 + [0.05]
+    link6 = _tcp_jacobian(chain, zero, tcp_offset_m=0.0)
+    tool = _tcp_jacobian(chain, zero, tcp_offset_m=0.15)
+    # A 150 mm tool adds the rotational lever arm, so the linear rows differ.
+    assert np.linalg.norm(tool[:3, :] - link6[:3, :]) > 1e-3
