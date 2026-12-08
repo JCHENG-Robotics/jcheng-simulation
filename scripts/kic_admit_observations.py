@@ -5,30 +5,15 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "ros2_ws" / "src" / "jcheng_simulation_robots"))
 
-from jcheng_simulation_robots.kic_observation_admission import DIGEST, assess_bundle  # noqa: E402
-
-
-def _unique_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError(f"duplicate JSON key {key!r}")
-        result[key] = value
-    return result
-
-
-def _finite_float(text: str) -> float:
-    value = float(text)
-    if not math.isfinite(value):
-        raise ValueError("JSON numbers must be finite")
-    return value
+from jcheng_simulation_robots.kic_observation_admission import (  # noqa: E402
+    DIGEST, assess_bundle, parse_evidence_json,
+)
 
 
 def main() -> int:
@@ -39,10 +24,7 @@ def main() -> int:
     if args.expect_freeze is not None and not DIGEST.fullmatch(args.expect_freeze):
         parser.error("--expect-freeze requires sha256:<64 lowercase hexadecimal digits>")
     try:
-        bundle = json.loads(
-            args.bundle.read_text(encoding="utf-8"), object_pairs_hook=_unique_keys,
-            parse_float=_finite_float, parse_constant=_finite_float,
-        )
+        bundle = parse_evidence_json(args.bundle.read_text(encoding="utf-8"))
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
     result = assess_bundle(bundle, args.bundle.parent, args.expect_freeze)
