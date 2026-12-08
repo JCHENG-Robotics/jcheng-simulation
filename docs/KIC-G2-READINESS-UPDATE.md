@@ -15,7 +15,7 @@ Status: **G2 OFFLINE READINESS = PARTIAL; physical calibration NOT authorized.**
 | Observation protocols | Minimal joint σ 0.0228 rad / TCP σ 3.91 mm; standard 0.0025 rad / 0.496 mm; high 0.000475 rad / 0.091 mm |
 | Gazebo | Still BLOCKED; no joint setter/topic, mimic unsupported |
 | Studio | Stable CLI/API diagnostic ready; production UI integration pending |
-| Integration | Benchmark/ops merged; simulation/learning/research KIC PRs still open |
+| Integration | Simulation G1/G1.1 and benchmark/ops merged; learning G1 merged, G1.1 #73 and research #54/#56 still open |
 
 ## 2. G2 admission criteria — current state
 
