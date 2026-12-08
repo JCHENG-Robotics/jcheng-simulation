@@ -1,0 +1,220 @@
+{
+  "task": "GSH-20261208-G1",
+  "title": "Grasp Stability Hardening, Generation 1",
+  "classification": {
+    "offline_only": true,
+    "simulation_only": true,
+    "real_robot_access": false,
+    "real_robot_safety_verified": "NO",
+    "functional_safety_certified": "NO",
+    "deployment_ready": "NO",
+    "delivery_status": "PRE-MERGE (stacked on unmerged DTC-CRM branches)"
+  },
+  "engine": {
+    "primary": "mujoco",
+    "version": "3.3.7",
+    "numpy": "2.5.5",
+    "timestep_s": 0.001,
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": 10.0
+  },
+  "model": {
+    "path": "pipelines/piper_x_mujoco/rjx/mujoco/models/piper_x_gripper.xml",
+    "mesh_overlay": "agx_arm_urdf_v1_1 (symlinked outside git)",
+    "scene_naming": "scene_<SceneConfig.fingerprint()>.xml, regenerated on demand",
+    "gripper_actuator": {
+      "type": "position",
+      "kp_N_per_m": 200.0,
+      "kv": 5.0,
+      "ctrlrange_m": [
+        0.0,
+        0.1
+      ],
+      "forcerange_N": [
+        -20.0,
+        20.0
+      ]
+    },
+    "pad_G0_mm": [
+      54.0,
+      20.0,
+      3.0
+    ],
+    "pad_G1_measured_face_mm": [
+      55.25,
+      20.85
+    ],
+    "pad_thickness_provenance": "ASSUMED from v1.1 pad STL, not measured"
+  },
+  "parameters": {
+    "tray_mass_kg": 0.069,
+    "tray_dims_mm": [
+      128.0,
+      86.0,
+      44.0
+    ],
+    "tray_wall_mm": 5.6,
+    "friction_dev": [
+      0.2,
+      0.3,
+      0.4
+    ],
+    "friction_heldout_block1": [
+      0.25,
+      0.35
+    ],
+    "friction_heldout_block2": [
+      0.22,
+      0.38
+    ],
+    "levels_mm": {
+      "A": 5.0,
+      "B": 2.0,
+      "C": 1.0,
+      "D": 0.4
+    },
+    "pick_x_m": 0.34,
+    "slot_x_m": 0.18568,
+    "transport_mm": 154.0
+  },
+  "protocols": {
+    "H_ablation/H1_protocol.json": {
+      "protocol_version": "gsh-g1-confirmatory-1",
+      "protocol_sha256": "8f972d87ee35e810036ce02ff9233eb7ffff936184c7211df35693447c95aa9e",
+      "scenario_count": 240
+    },
+    "H2_confirmatory_block2/H2_protocol.json": {
+      "protocol_version": "gsh-g1-confirmatory-2",
+      "protocol_sha256": "74c4289c15d88259bdc22ba698eb6971ba0ed0152f665d6b6e9d3df3d4ed9e16",
+      "scenario_count": 64
+    }
+  },
+  "repositories": {
+    "jcheng-simulation": {
+      "branch": "gsh/g1-grasp-stability-20261208",
+      "head_sha": "83b72449c6a091a666156a71a354d0bf50e993c4",
+      "base_sha_at_task_start": "5ed09b3"
+    },
+    "jcheng-benchmark": {
+      "branch": "gsh/g1-grasp-stability-20261208",
+      "head_sha": "e3c432e4181ba02b44e4d55716228950e76f3d55",
+      "base_sha_at_task_start": "4ef2eb5"
+    },
+    "jcheng-research": {
+      "branch": "gsh/g1-grasp-stability-20261208",
+      "head_sha": "adaefb13d6c65c7d8de3ebb12ddddcb11f6cdb84",
+      "base_sha_at_task_start": "8de7942"
+    },
+    "jcheng-ops": {
+      "branch": "gsh/g1-grasp-stability-20261208",
+      "head_sha": "133a7a5d64478c0ba848a76426f885e41c22e796",
+      "base_sha_at_task_start": "572d6b5"
+    }
+  },
+  "run_counts": {
+    "A_baseline": 6,
+    "C_gripper": 14,
+    "E_static": 33,
+    "F_transport": 5,
+    "BD_geometry_centering": 27,
+    "G_selfcentering": 22,
+    "H_ablation_block1": 272,
+    "H2_confirmatory_block2": 64
+  },
+  "run_id_mapping": "per-run identifiers are the run directory plus the scenario coordinates recorded in each row (x_mm, y_mm, friction, group); the campaign-level identifier is the task id above",
+  "artifacts": {
+    "A_baseline/A_baseline.json": {
+      "sha256": "7027cc6d9b2f82e184af93bb760a406c95d143fdbb1c47e3e7f2362a82df979a",
+      "bytes": 92942
+    },
+    "A_baseline/log_mu0.20_close0.00.json.gz": {
+      "sha256": "985764e0b67c2a1dd6f61b85c43b72ae329b7c55a4995376b549d4cef6a7f151",
+      "bytes": 85268
+    },
+    "A_baseline/log_mu0.20_close0.04.json.gz": {
+      "sha256": "1a06b731a4032c2c92608fdfc44554eb05851bbcec25baa0f84023b7da577fb7",
+      "bytes": 87012
+    },
+    "A_baseline/log_mu0.30_close0.00.json.gz": {
+      "sha256": "4974b42e70bad50565611b9f0fb92576c431ffa49c75546b2371a46834c16c18",
+      "bytes": 84766
+    },
+    "A_baseline/log_mu0.30_close0.04.json.gz": {
+      "sha256": "dfcc645fbbe3911ee14bae48df801231fcac6f08bb859e8744a66a3b41e4c1ec",
+      "bytes": 85544
+    },
+    "A_baseline/log_mu0.40_close0.00.json.gz": {
+      "sha256": "aa9d28765450786dd4fbde8722ee0a9238e0e0f688bc4b3e182de87c714ff8ff",
+      "bytes": 82944
+    },
+    "A_baseline/log_mu0.40_close0.04.json.gz": {
+      "sha256": "eff028aa67b5f6b7d4b0fa3e878aadc3d22f2e7811caacca88a725613254769c",
+      "bytes": 83454
+    },
+    "BD_geometry_centering/BD_geometry_centering.json": {
+      "sha256": "c5bd12ad1b79f83dee13cc9f4b50d8f5229caaf5783d0b7092f9444761eb5b7c",
+      "bytes": 32232
+    },
+    "C_gripper/C_gripper.json": {
+      "sha256": "fd1d4b13c6c7859fa8d2fb6f8bec7863f3969431420eb4d5f6670e057280c57d",
+      "bytes": 10297
+    },
+    "E_static/E_static.json": {
+      "sha256": "6086322e683befb693ea434e4f5d72d91150d9452230a4323b60e5b4b739680a",
+      "bytes": 16402
+    },
+    "F_transport/F_transport.json": {
+      "sha256": "4e1507c75f37389335c2f8924c1e76459b8d52dde370febff3846d3f8b22eb63",
+      "bytes": 74955
+    },
+    "F_transport/log_T0.json.gz": {
+      "sha256": "06257de62838762ab46b523bfd645e6eb191e32a241d3b8276656c643995ae1f",
+      "bytes": 84752
+    },
+    "F_transport/log_T2.json.gz": {
+      "sha256": "6d7ded05fa0fae5baf858928d06ad2c9e3379fa448ac54af2b03f0e6e8dac33c",
+      "bytes": 108749
+    },
+    "F_transport/log_T3.json.gz": {
+      "sha256": "7d73a2fa97e196dc3e6cf9ee89697fa60b9ca84e4313288d22bb298c9b8a1e07",
+      "bytes": 99490
+    },
+    "F_transport/log_T3_smooth_lift.json.gz": {
+      "sha256": "0eb4fffbee26912f8c2b09031113040edfa1fb86b3550c4fc428953184e553ef",
+      "bytes": 101580
+    },
+    "F_transport/log_T4.json.gz": {
+      "sha256": "c0b99d3850a28a21a6e3e76eaa0a2e5ecc13f5659eb8f5dddb7b0e8f397c614b",
+      "bytes": 109942
+    },
+    "G_selfcentering/G_selfcentering.json": {
+      "sha256": "4f531f6d502a047d49f060a4b3a1625cb00b94e462483c5046c289a8f19149df",
+      "bytes": 12465
+    },
+    "H2_confirmatory_block2/H2_confirmatory.json": {
+      "sha256": "c31f23a5a3652463f66b0c2d399ba15bb0ce3d44175f816028b8328997aaaa89",
+      "bytes": 35986
+    },
+    "H2_confirmatory_block2/H2_protocol.json": {
+      "sha256": "ba10d36dd289c221e5e493fbf4712059ed11d035187d34b1c78e7a70eeaff2a2",
+      "bytes": 1928
+    },
+    "H_ablation/H1_protocol.json": {
+      "sha256": "5c2ada9e7789c7af9bbb559c5cdeeaed970bb00eba4fbd9ee9913601ba377dac",
+      "bytes": 3864
+    },
+    "H_ablation/H_ablation.json": {
+      "sha256": "6fc3683d41901643e156c9b684b9ca408cb7c9854d8dbea72ccf97691d49ab92",
+      "bytes": 180697
+    }
+  },
+  "artifact_count": 21,
+  "integrity_note": "checksums are over the committed bytes; the two protocol files hash their own content, so 'protocol predates the runs' is checkable",
+  "corrections_made": [
+    "tray wall thickness was initially applied as a half-extent (11.2 mm walls); fixed to 5.6 mm and all results re-run",
+    "phase convergence originally required the gripper to reach its command, which a contact-blocked gripper cannot; changed to reached-or-stationary",
+    "acceleration and jerk are low-passed at 100 ms before being quoted",
+    "confirmatory block 1 group set could only select a non-deployable group; disclosed and answered by a separately registered block 2"
+  ]
+}
