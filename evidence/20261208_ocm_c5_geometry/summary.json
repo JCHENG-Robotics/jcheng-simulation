@@ -1,0 +1,1496 @@
+{
+  "actuated": false,
+  "added_angle_sensitivity_deg": 0.1,
+  "analysis_source_sha256": "eef432b3cc5756f292736d67898b1352c510f3735435e34196fbcd220595a532",
+  "base_git_head": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+  "checks": {
+    "all_completed_endpoints_match_legacy_projection": true,
+    "model_centered_level_margin_below_current_reserve": true,
+    "original_c5_gate_reproduces_on_completed_endpoints": true
+  },
+  "compiled_geometry": {
+    "level_centered_nominal_per_side_mm": [
+      0.5000000000000004,
+      0.5000000000000004
+    ],
+    "pocket_depth_mm": 4.89,
+    "slot_center_in_base_m": [
+      0.18568,
+      0.0,
+      0.0
+    ],
+    "slot_collision_geoms": [
+      "plate_base",
+      "plate_rim_nx",
+      "plate_rim_ny",
+      "plate_rim_px",
+      "plate_rim_py"
+    ],
+    "slot_floor_mm": 4.23,
+    "slot_opening_mm": [
+      129.0,
+      87.0
+    ],
+    "slot_rim_mm": 9.12,
+    "tray_collision_geoms": [
+      "tray_floor",
+      "tray_wall_nx",
+      "tray_wall_ny",
+      "tray_wall_px",
+      "tray_wall_py"
+    ],
+    "tray_floor_and_xy_wall_thickness_mm": [
+      5.6,
+      5.6,
+      5.6
+    ],
+    "tray_model_mass_g": 69.0,
+    "tray_outer_mm": [
+      128.0,
+      86.0,
+      44.0
+    ]
+  },
+  "completed_air_endpoints": 8,
+  "engine": "3.17.0",
+  "episode_count": 13,
+  "insert_commands": 0,
+  "profile_total_delta_mm_slot_then_tray": {
+    "modeled": [
+      0.0,
+      0.0
+    ],
+    "slot_narrower_tray_wider": [
+      -0.2,
+      0.2
+    ],
+    "slot_wider": [
+      1.0,
+      0.0
+    ]
+  },
+  "replay_input_manifests": {
+    "center_step": [
+      {
+        "arms": [
+          "mapped"
+        ],
+        "artifacts": {
+          "mapped.json": "da1e72f8deca8b1951ca39aa7b29ef88555a18eca64d4187e5930556dda08ef9"
+        },
+        "base_git_head": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+        "campaign": "ocm-device-clock-bounds",
+        "case": "center_step",
+        "channels": {
+          "hardware_access": false,
+          "insertion_path": false,
+          "motion": "RENDERED_IMAGE_ESTIMATE",
+          "physics_safety": "SIMULATION_GROUND_TRUTH"
+        },
+        "engine": {
+          "mujoco": "3.17.0",
+          "numpy": "2.5.5"
+        },
+        "source_sha256": {
+          "dtc_crm_mujoco_c4c5.py": "5e5daa0059832f4efae3d60d447305a9799f3aad82b546be176c1923a9e5a150",
+          "gsh_lab.py": "caa42c57da0cbc84e6e8308b979afbf8eeeca9cdeb9e0c9609367e146c649cad",
+          "ocm_async_vision.py": "bdbf82bacbd7f6dd8f8796612fb6dfb39f9d07091331c1461b7c8ca85ded18fc",
+          "ocm_clock_bounds.py": "9d9bbdd3a46b465bb212a5a5a7dd978c284e493bb50e25ad2da72c8e17d2c900",
+          "ocm_dual_view.py": "3b4a4568e3f70f43978650c29152593d2f472a863c86ec25b0c19b378b36d365",
+          "ocm_fixture_reference.py": "6f68dbbf719c741857ddb42d0e6270dee8449a373b1326b96f1c5ec338c80012",
+          "ocm_leveling.py": "437e3002aa5722e835f610b126ed57a91e12ef6a69e48278dd6e485516135f02",
+          "ocm_mujoco.py": "0cc6dc674e3971dd27fa209fc94e400f0aa440d0693b078a6130cbb25016eef7",
+          "ocm_preinsert_approach.py": "def3161bbf5e232b44cda82a63396190dddb5243a06e22a5ae1c2ee5b8687730",
+          "ocm_rgbd.py": "6421a0534a3c60c72abddb3c94a9ee9e29c9e66bbeb4fef126950db1fe9dc924",
+          "ocm_same_view.py": "8f2ba668ab70c41c33f1f877da5728c1ba85c10b176ef94186ec9acde30dd0f0",
+          "ocm_view_handover.py": "0eefd37c50f159d662d74f4c90f495e4a3fb1dbc74fbe2ed8c8b611a4f710f55"
+        },
+        "timing": {
+          "clock_certificate_ttl_s": 0.8,
+          "max_drift_ppm": 250.0,
+          "max_image_age_s": 0.2,
+          "max_image_span_s": 0.05,
+          "max_rtt_s": 0.02,
+          "model_offset_s_skew_ppm_sync_out_ms_in_ms": {
+            "side_oblique": [
+              0.085,
+              140,
+              2,
+              6
+            ],
+            "south_east_high": [
+              -0.07,
+              -180,
+              7,
+              3
+            ],
+            "south_low": [
+              0.035,
+              90,
+              3,
+              9
+            ]
+          },
+          "queue_jitter_ms": [
+            0,
+            3,
+            1,
+            4
+          ]
+        }
+      },
+      {
+        "arms": [
+          "primary_jump"
+        ],
+        "artifacts": {
+          "primary_jump.json": "691b5360a64d5e095c18739cdf71821861211eaa029d7efbae59125577e6711a"
+        },
+        "base_git_head": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+        "campaign": "ocm-device-clock-bounds",
+        "case": "center_step",
+        "channels": {
+          "hardware_access": false,
+          "insertion_path": false,
+          "motion": "RENDERED_IMAGE_ESTIMATE",
+          "physics_safety": "SIMULATION_GROUND_TRUTH"
+        },
+        "engine": {
+          "mujoco": "3.17.0",
+          "numpy": "2.5.5"
+        },
+        "source_sha256": {
+          "dtc_crm_mujoco_c4c5.py": "5e5daa0059832f4efae3d60d447305a9799f3aad82b546be176c1923a9e5a150",
+          "gsh_lab.py": "caa42c57da0cbc84e6e8308b979afbf8eeeca9cdeb9e0c9609367e146c649cad",
+          "ocm_async_vision.py": "bdbf82bacbd7f6dd8f8796612fb6dfb39f9d07091331c1461b7c8ca85ded18fc",
+          "ocm_clock_bounds.py": "9d9bbdd3a46b465bb212a5a5a7dd978c284e493bb50e25ad2da72c8e17d2c900",
+          "ocm_dual_view.py": "3b4a4568e3f70f43978650c29152593d2f472a863c86ec25b0c19b378b36d365",
+          "ocm_fixture_reference.py": "6f68dbbf719c741857ddb42d0e6270dee8449a373b1326b96f1c5ec338c80012",
+          "ocm_leveling.py": "437e3002aa5722e835f610b126ed57a91e12ef6a69e48278dd6e485516135f02",
+          "ocm_mujoco.py": "0cc6dc674e3971dd27fa209fc94e400f0aa440d0693b078a6130cbb25016eef7",
+          "ocm_preinsert_approach.py": "def3161bbf5e232b44cda82a63396190dddb5243a06e22a5ae1c2ee5b8687730",
+          "ocm_rgbd.py": "6421a0534a3c60c72abddb3c94a9ee9e29c9e66bbeb4fef126950db1fe9dc924",
+          "ocm_same_view.py": "8f2ba668ab70c41c33f1f877da5728c1ba85c10b176ef94186ec9acde30dd0f0",
+          "ocm_view_handover.py": "0eefd37c50f159d662d74f4c90f495e4a3fb1dbc74fbe2ed8c8b611a4f710f55"
+        },
+        "timing": {
+          "clock_certificate_ttl_s": 0.8,
+          "max_drift_ppm": 250.0,
+          "max_image_age_s": 0.2,
+          "max_image_span_s": 0.05,
+          "max_rtt_s": 0.02,
+          "model_offset_s_skew_ppm_sync_out_ms_in_ms": {
+            "side_oblique": [
+              0.085,
+              140,
+              2,
+              6
+            ],
+            "south_east_high": [
+              -0.07,
+              -180,
+              7,
+              3
+            ],
+            "south_low": [
+              0.035,
+              90,
+              3,
+              9
+            ]
+          },
+          "queue_jitter_ms": [
+            0,
+            3,
+            1,
+            4
+          ]
+        }
+      },
+      {
+        "arms": [
+          "queue_primary"
+        ],
+        "artifacts": {
+          "queue_primary.json": "9e3aa3425a0660264412248b9b0c066723b1616aa2832ce051890f60581f5d4d"
+        },
+        "base_git_head": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+        "campaign": "ocm-device-clock-bounds",
+        "case": "center_step",
+        "channels": {
+          "hardware_access": false,
+          "insertion_path": false,
+          "motion": "RENDERED_IMAGE_ESTIMATE",
+          "physics_safety": "SIMULATION_GROUND_TRUTH"
+        },
+        "engine": {
+          "mujoco": "3.17.0",
+          "numpy": "2.5.5"
+        },
+        "source_sha256": {
+          "dtc_crm_mujoco_c4c5.py": "5e5daa0059832f4efae3d60d447305a9799f3aad82b546be176c1923a9e5a150",
+          "gsh_lab.py": "caa42c57da0cbc84e6e8308b979afbf8eeeca9cdeb9e0c9609367e146c649cad",
+          "ocm_async_vision.py": "bdbf82bacbd7f6dd8f8796612fb6dfb39f9d07091331c1461b7c8ca85ded18fc",
+          "ocm_clock_bounds.py": "9d9bbdd3a46b465bb212a5a5a7dd978c284e493bb50e25ad2da72c8e17d2c900",
+          "ocm_dual_view.py": "3b4a4568e3f70f43978650c29152593d2f472a863c86ec25b0c19b378b36d365",
+          "ocm_fixture_reference.py": "6f68dbbf719c741857ddb42d0e6270dee8449a373b1326b96f1c5ec338c80012",
+          "ocm_leveling.py": "437e3002aa5722e835f610b126ed57a91e12ef6a69e48278dd6e485516135f02",
+          "ocm_mujoco.py": "0cc6dc674e3971dd27fa209fc94e400f0aa440d0693b078a6130cbb25016eef7",
+          "ocm_preinsert_approach.py": "def3161bbf5e232b44cda82a63396190dddb5243a06e22a5ae1c2ee5b8687730",
+          "ocm_rgbd.py": "6421a0534a3c60c72abddb3c94a9ee9e29c9e66bbeb4fef126950db1fe9dc924",
+          "ocm_same_view.py": "8f2ba668ab70c41c33f1f877da5728c1ba85c10b176ef94186ec9acde30dd0f0",
+          "ocm_view_handover.py": "0eefd37c50f159d662d74f4c90f495e4a3fb1dbc74fbe2ed8c8b611a4f710f55"
+        },
+        "timing": {
+          "clock_certificate_ttl_s": 0.8,
+          "max_drift_ppm": 250.0,
+          "max_image_age_s": 0.2,
+          "max_image_span_s": 0.05,
+          "max_rtt_s": 0.02,
+          "model_offset_s_skew_ppm_sync_out_ms_in_ms": {
+            "side_oblique": [
+              0.085,
+              140,
+              2,
+              6
+            ],
+            "south_east_high": [
+              -0.07,
+              -180,
+              7,
+              3
+            ],
+            "south_low": [
+              0.035,
+              90,
+              3,
+              9
+            ]
+          },
+          "queue_jitter_ms": [
+            0,
+            3,
+            1,
+            4
+          ]
+        }
+      },
+      {
+        "arms": [
+          "raw_local"
+        ],
+        "artifacts": {
+          "raw_local.json": "db0c1f212e2cf333e715704343cf9324d9eb7cc7bfa34e3e4f25e8c00592b589"
+        },
+        "base_git_head": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+        "campaign": "ocm-device-clock-bounds",
+        "case": "center_step",
+        "channels": {
+          "hardware_access": false,
+          "insertion_path": false,
+          "motion": "RENDERED_IMAGE_ESTIMATE",
+          "physics_safety": "SIMULATION_GROUND_TRUTH"
+        },
+        "engine": {
+          "mujoco": "3.17.0",
+          "numpy": "2.5.5"
+        },
+        "source_sha256": {
+          "dtc_crm_mujoco_c4c5.py": "5e5daa0059832f4efae3d60d447305a9799f3aad82b546be176c1923a9e5a150",
+          "gsh_lab.py": "caa42c57da0cbc84e6e8308b979afbf8eeeca9cdeb9e0c9609367e146c649cad",
+          "ocm_async_vision.py": "bdbf82bacbd7f6dd8f8796612fb6dfb39f9d07091331c1461b7c8ca85ded18fc",
+          "ocm_clock_bounds.py": "9d9bbdd3a46b465bb212a5a5a7dd978c284e493bb50e25ad2da72c8e17d2c900",
+          "ocm_dual_view.py": "3b4a4568e3f70f43978650c29152593d2f472a863c86ec25b0c19b378b36d365",
+          "ocm_fixture_reference.py": "6f68dbbf719c741857ddb42d0e6270dee8449a373b1326b96f1c5ec338c80012",
+          "ocm_leveling.py": "437e3002aa5722e835f610b126ed57a91e12ef6a69e48278dd6e485516135f02",
+          "ocm_mujoco.py": "0cc6dc674e3971dd27fa209fc94e400f0aa440d0693b078a6130cbb25016eef7",
+          "ocm_preinsert_approach.py": "def3161bbf5e232b44cda82a63396190dddb5243a06e22a5ae1c2ee5b8687730",
+          "ocm_rgbd.py": "6421a0534a3c60c72abddb3c94a9ee9e29c9e66bbeb4fef126950db1fe9dc924",
+          "ocm_same_view.py": "8f2ba668ab70c41c33f1f877da5728c1ba85c10b176ef94186ec9acde30dd0f0",
+          "ocm_view_handover.py": "0eefd37c50f159d662d74f4c90f495e4a3fb1dbc74fbe2ed8c8b611a4f710f55"
+        },
+        "timing": {
+          "clock_certificate_ttl_s": 0.8,
+          "max_drift_ppm": 250.0,
+          "max_image_age_s": 0.2,
+          "max_image_span_s": 0.05,
+          "max_rtt_s": 0.02,
+          "model_offset_s_skew_ppm_sync_out_ms_in_ms": {
+            "side_oblique": [
+              0.085,
+              140,
+              2,
+              6
+            ],
+            "south_east_high": [
+              -0.07,
+              -180,
+              7,
+              3
+            ],
+            "south_low": [
+              0.035,
+              90,
+              3,
+              9
+            ]
+          },
+          "queue_jitter_ms": [
+            0,
+            3,
+            1,
+            4
+          ]
+        }
+      },
+      {
+        "arms": [
+          "reordered"
+        ],
+        "artifacts": {
+          "reordered.json": "1b1f7bff576828dfeba056fc210bee04a923c1327230aeb76d02b3182848159c"
+        },
+        "base_git_head": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+        "campaign": "ocm-device-clock-bounds",
+        "case": "center_step",
+        "channels": {
+          "hardware_access": false,
+          "insertion_path": false,
+          "motion": "RENDERED_IMAGE_ESTIMATE",
+          "physics_safety": "SIMULATION_GROUND_TRUTH"
+        },
+        "engine": {
+          "mujoco": "3.17.0",
+          "numpy": "2.5.5"
+        },
+        "source_sha256": {
+          "dtc_crm_mujoco_c4c5.py": "5e5daa0059832f4efae3d60d447305a9799f3aad82b546be176c1923a9e5a150",
+          "gsh_lab.py": "caa42c57da0cbc84e6e8308b979afbf8eeeca9cdeb9e0c9609367e146c649cad",
+          "ocm_async_vision.py": "bdbf82bacbd7f6dd8f8796612fb6dfb39f9d07091331c1461b7c8ca85ded18fc",
+          "ocm_clock_bounds.py": "9d9bbdd3a46b465bb212a5a5a7dd978c284e493bb50e25ad2da72c8e17d2c900",
+          "ocm_dual_view.py": "3b4a4568e3f70f43978650c29152593d2f472a863c86ec25b0c19b378b36d365",
+          "ocm_fixture_reference.py": "6f68dbbf719c741857ddb42d0e6270dee8449a373b1326b96f1c5ec338c80012",
+          "ocm_leveling.py": "437e3002aa5722e835f610b126ed57a91e12ef6a69e48278dd6e485516135f02",
+          "ocm_mujoco.py": "0cc6dc674e3971dd27fa209fc94e400f0aa440d0693b078a6130cbb25016eef7",
+          "ocm_preinsert_approach.py": "def3161bbf5e232b44cda82a63396190dddb5243a06e22a5ae1c2ee5b8687730",
+          "ocm_rgbd.py": "6421a0534a3c60c72abddb3c94a9ee9e29c9e66bbeb4fef126950db1fe9dc924",
+          "ocm_same_view.py": "8f2ba668ab70c41c33f1f877da5728c1ba85c10b176ef94186ec9acde30dd0f0",
+          "ocm_view_handover.py": "0eefd37c50f159d662d74f4c90f495e4a3fb1dbc74fbe2ed8c8b611a4f710f55"
+        },
+        "timing": {
+          "clock_certificate_ttl_s": 0.8,
+          "max_drift_ppm": 250.0,
+          "max_image_age_s": 0.2,
+          "max_image_span_s": 0.05,
+          "max_rtt_s": 0.02,
+          "model_offset_s_skew_ppm_sync_out_ms_in_ms": {
+            "side_oblique": [
+              0.085,
+              140,
+              2,
+              6
+            ],
+            "south_east_high": [
+              -0.07,
+              -180,
+              7,
+              3
+            ],
+            "south_low": [
+              0.035,
+              90,
+              3,
+              9
+            ]
+          },
+          "queue_jitter_ms": [
+            0,
+            3,
+            1,
+            4
+          ]
+        }
+      },
+      {
+        "arms": [
+          "witness_jump"
+        ],
+        "artifacts": {
+          "witness_jump.json": "604fbeba2f4b4a846768704ef1d0fc86d6f52a8bd3c6fef6f90f3b7fd172015e"
+        },
+        "base_git_head": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+        "campaign": "ocm-device-clock-bounds",
+        "case": "center_step",
+        "channels": {
+          "hardware_access": false,
+          "insertion_path": false,
+          "motion": "RENDERED_IMAGE_ESTIMATE",
+          "physics_safety": "SIMULATION_GROUND_TRUTH"
+        },
+        "engine": {
+          "mujoco": "3.17.0",
+          "numpy": "2.5.5"
+        },
+        "source_sha256": {
+          "dtc_crm_mujoco_c4c5.py": "5e5daa0059832f4efae3d60d447305a9799f3aad82b546be176c1923a9e5a150",
+          "gsh_lab.py": "caa42c57da0cbc84e6e8308b979afbf8eeeca9cdeb9e0c9609367e146c649cad",
+          "ocm_async_vision.py": "bdbf82bacbd7f6dd8f8796612fb6dfb39f9d07091331c1461b7c8ca85ded18fc",
+          "ocm_clock_bounds.py": "9d9bbdd3a46b465bb212a5a5a7dd978c284e493bb50e25ad2da72c8e17d2c900",
+          "ocm_dual_view.py": "3b4a4568e3f70f43978650c29152593d2f472a863c86ec25b0c19b378b36d365",
+          "ocm_fixture_reference.py": "6f68dbbf719c741857ddb42d0e6270dee8449a373b1326b96f1c5ec338c80012",
+          "ocm_leveling.py": "437e3002aa5722e835f610b126ed57a91e12ef6a69e48278dd6e485516135f02",
+          "ocm_mujoco.py": "0cc6dc674e3971dd27fa209fc94e400f0aa440d0693b078a6130cbb25016eef7",
+          "ocm_preinsert_approach.py": "def3161bbf5e232b44cda82a63396190dddb5243a06e22a5ae1c2ee5b8687730",
+          "ocm_rgbd.py": "6421a0534a3c60c72abddb3c94a9ee9e29c9e66bbeb4fef126950db1fe9dc924",
+          "ocm_same_view.py": "8f2ba668ab70c41c33f1f877da5728c1ba85c10b176ef94186ec9acde30dd0f0",
+          "ocm_view_handover.py": "0eefd37c50f159d662d74f4c90f495e4a3fb1dbc74fbe2ed8c8b611a4f710f55"
+        },
+        "timing": {
+          "clock_certificate_ttl_s": 0.8,
+          "max_drift_ppm": 250.0,
+          "max_image_age_s": 0.2,
+          "max_image_span_s": 0.05,
+          "max_rtt_s": 0.02,
+          "model_offset_s_skew_ppm_sync_out_ms_in_ms": {
+            "side_oblique": [
+              0.085,
+              140,
+              2,
+              6
+            ],
+            "south_east_high": [
+              -0.07,
+              -180,
+              7,
+              3
+            ],
+            "south_low": [
+              0.035,
+              90,
+              3,
+              9
+            ]
+          },
+          "queue_jitter_ms": [
+            0,
+            3,
+            1,
+            4
+          ]
+        }
+      },
+      {
+        "arms": [
+          "witness_sync_loss"
+        ],
+        "artifacts": {
+          "witness_sync_loss.json": "3457c24a6cd8bb9e195761350bc5fcf045fb688ab9da83806f8d9d5c64325a47"
+        },
+        "base_git_head": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+        "campaign": "ocm-device-clock-bounds",
+        "case": "center_step",
+        "channels": {
+          "hardware_access": false,
+          "insertion_path": false,
+          "motion": "RENDERED_IMAGE_ESTIMATE",
+          "physics_safety": "SIMULATION_GROUND_TRUTH"
+        },
+        "engine": {
+          "mujoco": "3.17.0",
+          "numpy": "2.5.5"
+        },
+        "source_sha256": {
+          "dtc_crm_mujoco_c4c5.py": "5e5daa0059832f4efae3d60d447305a9799f3aad82b546be176c1923a9e5a150",
+          "gsh_lab.py": "caa42c57da0cbc84e6e8308b979afbf8eeeca9cdeb9e0c9609367e146c649cad",
+          "ocm_async_vision.py": "bdbf82bacbd7f6dd8f8796612fb6dfb39f9d07091331c1461b7c8ca85ded18fc",
+          "ocm_clock_bounds.py": "9d9bbdd3a46b465bb212a5a5a7dd978c284e493bb50e25ad2da72c8e17d2c900",
+          "ocm_dual_view.py": "3b4a4568e3f70f43978650c29152593d2f472a863c86ec25b0c19b378b36d365",
+          "ocm_fixture_reference.py": "6f68dbbf719c741857ddb42d0e6270dee8449a373b1326b96f1c5ec338c80012",
+          "ocm_leveling.py": "437e3002aa5722e835f610b126ed57a91e12ef6a69e48278dd6e485516135f02",
+          "ocm_mujoco.py": "0cc6dc674e3971dd27fa209fc94e400f0aa440d0693b078a6130cbb25016eef7",
+          "ocm_preinsert_approach.py": "def3161bbf5e232b44cda82a63396190dddb5243a06e22a5ae1c2ee5b8687730",
+          "ocm_rgbd.py": "6421a0534a3c60c72abddb3c94a9ee9e29c9e66bbeb4fef126950db1fe9dc924",
+          "ocm_same_view.py": "8f2ba668ab70c41c33f1f877da5728c1ba85c10b176ef94186ec9acde30dd0f0",
+          "ocm_view_handover.py": "0eefd37c50f159d662d74f4c90f495e4a3fb1dbc74fbe2ed8c8b611a4f710f55"
+        },
+        "timing": {
+          "clock_certificate_ttl_s": 0.8,
+          "max_drift_ppm": 250.0,
+          "max_image_age_s": 0.2,
+          "max_image_span_s": 0.05,
+          "max_rtt_s": 0.02,
+          "model_offset_s_skew_ppm_sync_out_ms_in_ms": {
+            "side_oblique": [
+              0.085,
+              140,
+              2,
+              6
+            ],
+            "south_east_high": [
+              -0.07,
+              -180,
+              7,
+              3
+            ],
+            "south_low": [
+              0.035,
+              90,
+              3,
+              9
+            ]
+          },
+          "queue_jitter_ms": [
+            0,
+            3,
+            1,
+            4
+          ]
+        }
+      }
+    ],
+    "held_view_xy": [
+      {
+        "arms": [
+          "mapped",
+          "primary_jump",
+          "witness_sync_loss"
+        ],
+        "artifacts": {
+          "mapped.json": "4eb1e762dee6f688d3af40a0858aa4d1f2da0b7844ec601eaf27fbce618a7546",
+          "primary_jump.json": "187d4bcf5ae6b107c5e3751d2a555cf2842fe7b81d71801329bab50acfc22678",
+          "witness_sync_loss.json": "654d41c0137ec1fad019ebf544ed37a005abf5509f99f663c74707bff9be5d35"
+        },
+        "base_git_head": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+        "campaign": "ocm-device-clock-bounds",
+        "case": "held_view_xy",
+        "channels": {
+          "hardware_access": false,
+          "insertion_path": false,
+          "motion": "RENDERED_IMAGE_ESTIMATE",
+          "physics_safety": "SIMULATION_GROUND_TRUTH"
+        },
+        "engine": {
+          "mujoco": "3.17.0",
+          "numpy": "2.5.5"
+        },
+        "source_sha256": {
+          "dtc_crm_mujoco_c4c5.py": "5e5daa0059832f4efae3d60d447305a9799f3aad82b546be176c1923a9e5a150",
+          "gsh_lab.py": "caa42c57da0cbc84e6e8308b979afbf8eeeca9cdeb9e0c9609367e146c649cad",
+          "ocm_async_vision.py": "bdbf82bacbd7f6dd8f8796612fb6dfb39f9d07091331c1461b7c8ca85ded18fc",
+          "ocm_clock_bounds.py": "9d9bbdd3a46b465bb212a5a5a7dd978c284e493bb50e25ad2da72c8e17d2c900",
+          "ocm_dual_view.py": "3b4a4568e3f70f43978650c29152593d2f472a863c86ec25b0c19b378b36d365",
+          "ocm_fixture_reference.py": "6f68dbbf719c741857ddb42d0e6270dee8449a373b1326b96f1c5ec338c80012",
+          "ocm_leveling.py": "437e3002aa5722e835f610b126ed57a91e12ef6a69e48278dd6e485516135f02",
+          "ocm_mujoco.py": "0cc6dc674e3971dd27fa209fc94e400f0aa440d0693b078a6130cbb25016eef7",
+          "ocm_preinsert_approach.py": "def3161bbf5e232b44cda82a63396190dddb5243a06e22a5ae1c2ee5b8687730",
+          "ocm_rgbd.py": "6421a0534a3c60c72abddb3c94a9ee9e29c9e66bbeb4fef126950db1fe9dc924",
+          "ocm_same_view.py": "8f2ba668ab70c41c33f1f877da5728c1ba85c10b176ef94186ec9acde30dd0f0",
+          "ocm_view_handover.py": "0eefd37c50f159d662d74f4c90f495e4a3fb1dbc74fbe2ed8c8b611a4f710f55"
+        },
+        "timing": {
+          "clock_certificate_ttl_s": 0.8,
+          "max_drift_ppm": 250.0,
+          "max_image_age_s": 0.2,
+          "max_image_span_s": 0.05,
+          "max_rtt_s": 0.02,
+          "model_offset_s_skew_ppm_sync_out_ms_in_ms": {
+            "side_oblique": [
+              0.085,
+              140,
+              2,
+              6
+            ],
+            "south_east_high": [
+              -0.07,
+              -180,
+              7,
+              3
+            ],
+            "south_low": [
+              0.035,
+              90,
+              3,
+              9
+            ]
+          },
+          "queue_jitter_ms": [
+            0,
+            3,
+            1,
+            4
+          ]
+        }
+      }
+    ],
+    "y_pos": [
+      {
+        "arms": [
+          "mapped",
+          "queue_primary",
+          "witness_jump"
+        ],
+        "artifacts": {
+          "mapped.json": "e37a3c009a1631a0198a30613d2ecf84ecb8d2e483489a0468e33b0e1a5e8ba6",
+          "queue_primary.json": "ad390f556b47e940c25b4c1ea2ce2fc8d08e260dfd43abe32940bad6012e8daf",
+          "witness_jump.json": "e24d0f5e95075eecac37234d73835836a8228848ead62ce8e42adff8f6a74f4a"
+        },
+        "base_git_head": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+        "campaign": "ocm-device-clock-bounds",
+        "case": "y_pos",
+        "channels": {
+          "hardware_access": false,
+          "insertion_path": false,
+          "motion": "RENDERED_IMAGE_ESTIMATE",
+          "physics_safety": "SIMULATION_GROUND_TRUTH"
+        },
+        "engine": {
+          "mujoco": "3.17.0",
+          "numpy": "2.5.5"
+        },
+        "source_sha256": {
+          "dtc_crm_mujoco_c4c5.py": "5e5daa0059832f4efae3d60d447305a9799f3aad82b546be176c1923a9e5a150",
+          "gsh_lab.py": "caa42c57da0cbc84e6e8308b979afbf8eeeca9cdeb9e0c9609367e146c649cad",
+          "ocm_async_vision.py": "bdbf82bacbd7f6dd8f8796612fb6dfb39f9d07091331c1461b7c8ca85ded18fc",
+          "ocm_clock_bounds.py": "9d9bbdd3a46b465bb212a5a5a7dd978c284e493bb50e25ad2da72c8e17d2c900",
+          "ocm_dual_view.py": "3b4a4568e3f70f43978650c29152593d2f472a863c86ec25b0c19b378b36d365",
+          "ocm_fixture_reference.py": "6f68dbbf719c741857ddb42d0e6270dee8449a373b1326b96f1c5ec338c80012",
+          "ocm_leveling.py": "437e3002aa5722e835f610b126ed57a91e12ef6a69e48278dd6e485516135f02",
+          "ocm_mujoco.py": "0cc6dc674e3971dd27fa209fc94e400f0aa440d0693b078a6130cbb25016eef7",
+          "ocm_preinsert_approach.py": "def3161bbf5e232b44cda82a63396190dddb5243a06e22a5ae1c2ee5b8687730",
+          "ocm_rgbd.py": "6421a0534a3c60c72abddb3c94a9ee9e29c9e66bbeb4fef126950db1fe9dc924",
+          "ocm_same_view.py": "8f2ba668ab70c41c33f1f877da5728c1ba85c10b176ef94186ec9acde30dd0f0",
+          "ocm_view_handover.py": "0eefd37c50f159d662d74f4c90f495e4a3fb1dbc74fbe2ed8c8b611a4f710f55"
+        },
+        "timing": {
+          "clock_certificate_ttl_s": 0.8,
+          "max_drift_ppm": 250.0,
+          "max_image_age_s": 0.2,
+          "max_image_span_s": 0.05,
+          "max_rtt_s": 0.02,
+          "model_offset_s_skew_ppm_sync_out_ms_in_ms": {
+            "side_oblique": [
+              0.085,
+              140,
+              2,
+              6
+            ],
+            "south_east_high": [
+              -0.07,
+              -180,
+              7,
+              3
+            ],
+            "south_low": [
+              0.035,
+              90,
+              3,
+              9
+            ]
+          },
+          "queue_jitter_ms": [
+            0,
+            3,
+            1,
+            4
+          ]
+        }
+      }
+    ]
+  },
+  "scenarios": {
+    "center_step": {
+      "mapped": {
+        "c5_reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+        "level_centered_gap_after_original_reserve_mm": [
+          -0.23804253143023935,
+          -0.23804253143023935
+        ],
+        "max_wall_overstatement_mm": 0.06392296825619148,
+        "minimum_original_budgeted_gap_mm": [
+          -0.5554038245923055,
+          -0.24203155746854568
+        ],
+        "profiles": {
+          "modeled": {
+            "added_angle_displacement_bound_mm": 0.15494157853620658,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.7103454031285121,
+              -0.39697313600475226
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              -0.5554038245923055,
+              -0.24203155746854568
+            ],
+            "nominal_axis_gap_mm": [
+              0.18263870683793426,
+              0.49601097396169413
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              1.110807649184611,
+              0.48406311493709137
+            ]
+          },
+          "slot_narrower_tray_wider": {
+            "added_angle_displacement_bound_mm": 0.15515199577848313,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.9105544372364651,
+              -0.5971855726984254
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              -0.755402441457982,
+              -0.4420335769199423
+            ],
+            "nominal_axis_gap_mm": [
+              -0.017359910027742176,
+              0.2960089545102976
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              1.510804882915964,
+              0.8840671538398845
+            ]
+          },
+          "slot_wider": {
+            "added_angle_displacement_bound_mm": 0.15494157853620658,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.2103454031285117,
+              0.10302686399524816
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              -0.05540382459230512,
+              0.25796844253145473
+            ],
+            "nominal_axis_gap_mm": [
+              0.6826387068379347,
+              0.9960109739616946
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              0.11080764918461024,
+              0.0
+            ]
+          }
+        },
+        "recorded_original_gate": "NO_POSITIVE_ALIGNMENT_MARGIN",
+        "reserve_mm": 0.7380425314302398,
+        "same_legacy_projection": true,
+        "same_original_margin": true,
+        "trajectory_terminal": "STATIONS_COMPLETE",
+        "true_wall_gap_mm": [
+          [
+            0.25815342000271024,
+            0.4813257598142162
+          ],
+          [
+            0.38828691672773696,
+            0.5071263645235469
+          ]
+        ],
+        "wall_gap_mm": [
+          [
+            0.18263870683793426,
+            0.49662259879872106
+          ],
+          [
+            0.45220988498392845,
+            0.49601097396169413
+          ]
+        ]
+      },
+      "primary_jump": {
+        "c5_reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+        "level_centered_gap_after_original_reserve_mm": [
+          -0.2277029521635695,
+          -0.2277029521635695
+        ],
+        "max_wall_overstatement_mm": 0.06289333854382628,
+        "minimum_original_budgeted_gap_mm": [
+          -0.5235486560849519,
+          -0.2426431063382822
+        ],
+        "profiles": {
+          "modeled": {
+            "added_angle_displacement_bound_mm": 0.15494157853620658,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.6784902346211585,
+              -0.3975846848744888
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              -0.5235486560849519,
+              -0.2426431063382822
+            ],
+            "nominal_axis_gap_mm": [
+              0.204154296078618,
+              0.48505984582528777
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              1.0470973121699039,
+              0.4852862126765644
+            ]
+          },
+          "slot_narrower_tray_wider": {
+            "added_angle_displacement_bound_mm": 0.15515199577848313,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.878702792012027,
+              -0.5978008133469335
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              -0.7235507962335438,
+              -0.44264881756845037
+            ],
+            "nominal_axis_gap_mm": [
+              0.004152155930026158,
+              0.28505413459511963
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              1.4471015924670876,
+              0.8852976351369007
+            ]
+          },
+          "slot_wider": {
+            "added_angle_displacement_bound_mm": 0.15494157853620658,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.1784902346211581,
+              0.10241531512551164
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              -0.02354865608495153,
+              0.2573568936617182
+            ],
+            "nominal_axis_gap_mm": [
+              0.7041542960786185,
+              0.9850598458252882
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              0.04709731216990306,
+              0.0
+            ]
+          }
+        },
+        "recorded_original_gate": "NO_POSITIVE_ALIGNMENT_MARGIN",
+        "reserve_mm": 0.72770295216357,
+        "same_legacy_projection": true,
+        "same_original_margin": true,
+        "trajectory_terminal": "STATIONS_COMPLETE",
+        "true_wall_gap_mm": [
+          [
+            0.27603798568161253,
+            0.4783252368295021
+          ],
+          [
+            0.37358559357805743,
+            0.5099599722399941
+          ]
+        ],
+        "wall_gap_mm": [
+          [
+            0.204154296078618,
+            0.48505984582528777
+          ],
+          [
+            0.4364789321218837,
+            0.49423140372353846
+          ]
+        ]
+      },
+      "queue_primary": {
+        "c5_reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+        "level_centered_gap_after_original_reserve_mm": [
+          -0.2277029521635695,
+          -0.2277029521635695
+        ],
+        "max_wall_overstatement_mm": 0.06289333854382628,
+        "minimum_original_budgeted_gap_mm": [
+          -0.5235486560849519,
+          -0.2426431063382822
+        ],
+        "profiles": {
+          "modeled": {
+            "added_angle_displacement_bound_mm": 0.15494157853620658,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.6784902346211585,
+              -0.3975846848744888
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              -0.5235486560849519,
+              -0.2426431063382822
+            ],
+            "nominal_axis_gap_mm": [
+              0.204154296078618,
+              0.48505984582528777
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              1.0470973121699039,
+              0.4852862126765644
+            ]
+          },
+          "slot_narrower_tray_wider": {
+            "added_angle_displacement_bound_mm": 0.15515199577848313,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.878702792012027,
+              -0.5978008133469335
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              -0.7235507962335438,
+              -0.44264881756845037
+            ],
+            "nominal_axis_gap_mm": [
+              0.004152155930026158,
+              0.28505413459511963
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              1.4471015924670876,
+              0.8852976351369007
+            ]
+          },
+          "slot_wider": {
+            "added_angle_displacement_bound_mm": 0.15494157853620658,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.1784902346211581,
+              0.10241531512551164
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              -0.02354865608495153,
+              0.2573568936617182
+            ],
+            "nominal_axis_gap_mm": [
+              0.7041542960786185,
+              0.9850598458252882
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              0.04709731216990306,
+              0.0
+            ]
+          }
+        },
+        "recorded_original_gate": "NO_POSITIVE_ALIGNMENT_MARGIN",
+        "reserve_mm": 0.72770295216357,
+        "same_legacy_projection": true,
+        "same_original_margin": true,
+        "trajectory_terminal": "STATIONS_COMPLETE",
+        "true_wall_gap_mm": [
+          [
+            0.27603798568161253,
+            0.4783252368295021
+          ],
+          [
+            0.37358559357805743,
+            0.5099599722399941
+          ]
+        ],
+        "wall_gap_mm": [
+          [
+            0.204154296078618,
+            0.48505984582528777
+          ],
+          [
+            0.4364789321218837,
+            0.49423140372353846
+          ]
+        ]
+      },
+      "raw_local": {
+        "c5_reason": "C4_LEVEL_D_NOT_MET",
+        "trajectory_terminal": "WITNESS_TIME_OR_VISIBILITY_UNAVAILABLE"
+      },
+      "reordered": {
+        "c5_reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+        "level_centered_gap_after_original_reserve_mm": [
+          -0.2277029521635695,
+          -0.2277029521635695
+        ],
+        "max_wall_overstatement_mm": 0.06289333854382628,
+        "minimum_original_budgeted_gap_mm": [
+          -0.5235486560849519,
+          -0.2426431063382822
+        ],
+        "profiles": {
+          "modeled": {
+            "added_angle_displacement_bound_mm": 0.15494157853620658,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.6784902346211585,
+              -0.3975846848744888
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              -0.5235486560849519,
+              -0.2426431063382822
+            ],
+            "nominal_axis_gap_mm": [
+              0.204154296078618,
+              0.48505984582528777
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              1.0470973121699039,
+              0.4852862126765644
+            ]
+          },
+          "slot_narrower_tray_wider": {
+            "added_angle_displacement_bound_mm": 0.15515199577848313,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.878702792012027,
+              -0.5978008133469335
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              -0.7235507962335438,
+              -0.44264881756845037
+            ],
+            "nominal_axis_gap_mm": [
+              0.004152155930026158,
+              0.28505413459511963
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              1.4471015924670876,
+              0.8852976351369007
+            ]
+          },
+          "slot_wider": {
+            "added_angle_displacement_bound_mm": 0.15494157853620658,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.1784902346211581,
+              0.10241531512551164
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              -0.02354865608495153,
+              0.2573568936617182
+            ],
+            "nominal_axis_gap_mm": [
+              0.7041542960786185,
+              0.9850598458252882
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              0.04709731216990306,
+              0.0
+            ]
+          }
+        },
+        "recorded_original_gate": "NO_POSITIVE_ALIGNMENT_MARGIN",
+        "reserve_mm": 0.72770295216357,
+        "same_legacy_projection": true,
+        "same_original_margin": true,
+        "trajectory_terminal": "STATIONS_COMPLETE",
+        "true_wall_gap_mm": [
+          [
+            0.27603798568161253,
+            0.4783252368295021
+          ],
+          [
+            0.37358559357805743,
+            0.5099599722399941
+          ]
+        ],
+        "wall_gap_mm": [
+          [
+            0.204154296078618,
+            0.48505984582528777
+          ],
+          [
+            0.4364789321218837,
+            0.49423140372353846
+          ]
+        ]
+      },
+      "witness_jump": {
+        "c5_reason": "WITNESS_TIME_OR_VISIBILITY_UNAVAILABLE",
+        "trajectory_terminal": "WITNESS_TIME_OR_VISIBILITY_UNAVAILABLE"
+      },
+      "witness_sync_loss": {
+        "c5_reason": "WITNESS_TIME_OR_VISIBILITY_UNAVAILABLE",
+        "trajectory_terminal": "WITNESS_TIME_OR_VISIBILITY_UNAVAILABLE"
+      }
+    },
+    "held_view_xy": {
+      "mapped": {
+        "c5_reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+        "level_centered_gap_after_original_reserve_mm": [
+          -0.23672254325929565,
+          -0.23672254325929565
+        ],
+        "max_wall_overstatement_mm": 0.04549577402365723,
+        "minimum_original_budgeted_gap_mm": [
+          -0.547221895526725,
+          -0.24355775576135685
+        ],
+        "profiles": {
+          "modeled": {
+            "added_angle_displacement_bound_mm": 0.15494157853620658,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.7021634740629316,
+              -0.39849933429756346
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              -0.547221895526725,
+              -0.24355775576135685
+            ],
+            "nominal_axis_gap_mm": [
+              0.18950064773257114,
+              0.4931647874979392
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              1.09444379105345,
+              0.4871155115227137
+            ]
+          },
+          "slot_narrower_tray_wider": {
+            "added_angle_displacement_bound_mm": 0.15515199577848313,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.9023713020993919,
+              -0.5987113068726805
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              -0.7472193063209087,
+              -0.44355931109419733
+            ],
+            "nominal_axis_gap_mm": [
+              -0.010496763061612624,
+              0.2931632321650987
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              1.4944386126418174,
+              0.8871186221883947
+            ]
+          },
+          "slot_wider": {
+            "added_angle_displacement_bound_mm": 0.15494157853620658,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.20216347406293103,
+              0.10150066570243702
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              -0.047221895526724456,
+              0.2564422442386436
+            ],
+            "nominal_axis_gap_mm": [
+              0.6895006477325716,
+              0.9931647874979397
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              0.09444379105344891,
+              0.0
+            ]
+          }
+        },
+        "recorded_original_gate": "NO_POSITIVE_ALIGNMENT_MARGIN",
+        "reserve_mm": 0.7367225432592961,
+        "same_legacy_projection": true,
+        "same_original_margin": true,
+        "trajectory_terminal": "STATIONS_COMPLETE",
+        "true_wall_gap_mm": [
+          [
+            0.24279117993573907,
+            0.48444916960897755
+          ],
+          [
+            0.37882893012618213,
+            0.510209670582587
+          ]
+        ],
+        "wall_gap_mm": [
+          [
+            0.18950064773257114,
+            0.49401343405469644
+          ],
+          [
+            0.42432470414983936,
+            0.4931647874979392
+          ]
+        ]
+      },
+      "primary_jump": {
+        "c5_reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+        "level_centered_gap_after_original_reserve_mm": [
+          -0.22653761881975987,
+          -0.22653761881975987
+        ],
+        "max_wall_overstatement_mm": 0.07233858011555794,
+        "minimum_original_budgeted_gap_mm": [
+          -0.5554521920016781,
+          -0.23690381190883011
+        ],
+        "profiles": {
+          "modeled": {
+            "added_angle_displacement_bound_mm": 0.15494157853620658,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.7103937705378847,
+              -0.3918453904450367
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              -0.5554521920016781,
+              -0.23690381190883011
+            ],
+            "nominal_axis_gap_mm": [
+              0.17108542681808225,
+              0.48963380691093017
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              1.1109043840033561,
+              0.47380762381766023
+            ]
+          },
+          "slot_narrower_tray_wider": {
+            "added_angle_displacement_bound_mm": 0.15515199577848313,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.9106061825004587,
+              -0.5920616395138754
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              -0.7554541867219755,
+              -0.4369096437353922
+            ],
+            "nominal_axis_gap_mm": [
+              -0.028916567902215196,
+              0.28962797508436805
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              1.510908373443951,
+              0.8738192874707844
+            ]
+          },
+          "slot_wider": {
+            "added_angle_displacement_bound_mm": 0.15494157853620658,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.21039377053788416,
+              0.10815460955496378
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              -0.05545219200167757,
+              0.26309618809117036
+            ],
+            "nominal_axis_gap_mm": [
+              0.6710854268180827,
+              0.9896338069109306
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              0.11090438400335514,
+              0.0
+            ]
+          }
+        },
+        "recorded_original_gate": "NO_POSITIVE_ALIGNMENT_MARGIN",
+        "reserve_mm": 0.7265376188197603,
+        "same_legacy_projection": true,
+        "same_original_margin": true,
+        "trajectory_terminal": "STATIONS_COMPLETE",
+        "true_wall_gap_mm": [
+          [
+            0.2542600386800514,
+            0.4814825636601655
+          ],
+          [
+            0.36948997674143835,
+            0.5130142031191596
+          ]
+        ],
+        "wall_gap_mm": [
+          [
+            0.17108542681808225,
+            0.48963380691093017
+          ],
+          [
+            0.4418285568569963,
+            0.5013486179404475
+          ]
+        ]
+      },
+      "witness_sync_loss": {
+        "c5_reason": "WITNESS_TIME_OR_VISIBILITY_UNAVAILABLE",
+        "trajectory_terminal": "WITNESS_TIME_OR_VISIBILITY_UNAVAILABLE"
+      }
+    },
+    "y_pos": {
+      "mapped": {
+        "c5_reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+        "level_centered_gap_after_original_reserve_mm": [
+          -0.23423008212004603,
+          -0.23423008212004603
+        ],
+        "max_wall_overstatement_mm": 0.04345683930170874,
+        "minimum_original_budgeted_gap_mm": [
+          -0.4811805128196705,
+          -0.24874066423901242
+        ],
+        "profiles": {
+          "modeled": {
+            "added_angle_displacement_bound_mm": 0.15494157853620658,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.636122091355877,
+              -0.403682242775219
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              -0.4811805128196705,
+              -0.24874066423901242
+            ],
+            "nominal_axis_gap_mm": [
+              0.2530495693003759,
+              0.485489417881034
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              0.962361025639341,
+              0.49748132847802484
+            ]
+          },
+          "slot_narrower_tray_wider": {
+            "added_angle_displacement_bound_mm": 0.15515199577848313,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.8363325218608143,
+              -0.6038955832211179
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              -0.6811805260823312,
+              -0.4487435874426348
+            ],
+            "nominal_axis_gap_mm": [
+              0.05304955603771533,
+              0.2854864946774116
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              1.3623610521646623,
+              0.8974871748852696
+            ]
+          },
+          "slot_wider": {
+            "added_angle_displacement_bound_mm": 0.15494157853620658,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.13612209135587666,
+              0.09631775722478145
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              0.018819487180329927,
+              0.251259335760988
+            ],
+            "nominal_axis_gap_mm": [
+              0.7530495693003764,
+              0.9854894178810345
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "recorded_original_gate": "NO_POSITIVE_ALIGNMENT_MARGIN",
+        "reserve_mm": 0.7342300821200465,
+        "same_legacy_projection": true,
+        "same_original_margin": true,
+        "trajectory_terminal": "STATIONS_COMPLETE",
+        "true_wall_gap_mm": [
+          [
+            0.3055362665614625,
+            0.46938494807784864
+          ],
+          [
+            0.35668574681302356,
+            0.5098883239333246
+          ]
+        ],
+        "wall_gap_mm": [
+          [
+            0.2530495693003759,
+            0.485489417881034
+          ],
+          [
+            0.4001425861147323,
+            0.49874598768450545
+          ]
+        ]
+      },
+      "queue_primary": {
+        "c5_reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+        "level_centered_gap_after_original_reserve_mm": [
+          -0.2308744074366229,
+          -0.2308744074366229
+        ],
+        "max_wall_overstatement_mm": 0.07371592298213714,
+        "minimum_original_budgeted_gap_mm": [
+          -0.48648490828791724,
+          -0.25654649755587267
+        ],
+        "profiles": {
+          "modeled": {
+            "added_angle_displacement_bound_mm": 0.15494157853620658,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.6414264868241238,
+              -0.41148807609207927
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              -0.48648490828791724,
+              -0.25654649755587267
+            ],
+            "nominal_axis_gap_mm": [
+              0.2443894991487061,
+              0.4743279098807507
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              0.9729698165758345,
+              0.5130929951117453
+            ]
+          },
+          "slot_narrower_tray_wider": {
+            "added_angle_displacement_bound_mm": 0.15515199577848313,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.8416362133158938,
+              -0.6117013164858727
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              -0.6864842175374106,
+              -0.45654932070738957
+            ],
+            "nominal_axis_gap_mm": [
+              0.04439018989921273,
+              0.2743250867292338
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              1.3729684350748212,
+              0.9130986414147791
+            ]
+          },
+          "slot_wider": {
+            "added_angle_displacement_bound_mm": 0.15494157853620658,
+            "axis_gap_after_added_angle_bound_mm": [
+              -0.14142648682412337,
+              0.0885119239079212
+            ],
+            "axis_gap_after_original_reserve_mm": [
+              0.013515091712083208,
+              0.24345350244412778
+            ],
+            "nominal_axis_gap_mm": [
+              0.7443894991487066,
+              0.9743279098807511
+            ],
+            "symmetric_extra_total_opening_to_zero_margin_mm": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "recorded_original_gate": "NO_POSITIVE_ALIGNMENT_MARGIN",
+        "reserve_mm": 0.7308744074366234,
+        "same_legacy_projection": true,
+        "same_original_margin": true,
+        "trajectory_terminal": "STATIONS_COMPLETE",
+        "true_wall_gap_mm": [
+          [
+            0.32892675679255245,
+            0.46639869662840755
+          ],
+          [
+            0.3375089490833538,
+            0.5127100273129224
+          ]
+        ],
+        "wall_gap_mm": [
+          [
+            0.2443894991487061,
+            0.4743279098807507
+          ],
+          [
+            0.41122487206549097,
+            0.4979001657019824
+          ]
+        ]
+      },
+      "witness_jump": {
+        "c5_reason": "WITNESS_TIME_OR_VISIBILITY_UNAVAILABLE",
+        "trajectory_terminal": "WITNESS_TIME_OR_VISIBILITY_UNAVAILABLE"
+      }
+    }
+  }
+}
