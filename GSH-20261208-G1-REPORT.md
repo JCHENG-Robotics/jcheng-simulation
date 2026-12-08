@@ -529,19 +529,24 @@ no literature comparison was performed beyond naming the relevant fields.
 
 | repository | initial SHA | branch | worktree | PR | CI / gate | review | merge |
 |---|---|---|---|---|---|---|---|
-| jcheng-simulation | `5ed09b3` (DTC-CRM PR #23 head, unmerged) | `gsh/g1-grasp-stability-20261208` | `.worktrees/gsh-g1-sim` | opened by this task | local: scripts + suites + `check_repo_gate.sh` | required, not self-approved | **not merged** |
-| jcheng-benchmark | `4ef2eb5` (PR #22 head, unmerged) | `gsh/g1-grasp-stability-20261208` | `.worktrees/gsh-g1-bench` | opened by this task | `check_repo_gate.sh` → OK (75 tests) | required, not self-approved | **not merged** |
-| jcheng-research | `8de7942` (PR #53 head, unmerged) | `gsh/g1-grasp-stability-20261208` | `.worktrees/gsh-g1-research` | opened by this task | docs only | required, not self-approved | **not merged** |
+| jcheng-simulation | `5ed09b3` + `aeb2823` | `gsh/g1-grasp-stability-20261208` | `.worktrees/gsh-g1-sim` | **#25** (base = DTC-CRM #23) | `check_repo_gate.sh` → OK, 137 passed / 8 skipped, 22 docs | `REVIEW_REQUIRED`, not self-approved | **not merged** |
+| jcheng-benchmark | `94c3954` (main) + `e3c432e` | `gsh/g1-grasp-stability-20261208` | `.worktrees/gsh-g1-bench` | **#24** (base = `main`) | `check_repo_gate.sh` → OK; suite validates | `REVIEW_REQUIRED`, not self-approved | **not merged** |
+| jcheng-research | `8de7942` + `adaefb1` | `gsh/g1-grasp-stability-20261208` | `.worktrees/gsh-g1-research` | **#55** (base = DTC-CRM #53) | docs only | `REVIEW_REQUIRED`, not self-approved | **not merged** |
+| jcheng-ops | `572d6b5` (main) + `133a7a5` | `gsh/g1-grasp-stability-20261208` | `.worktrees/gsh-g1-ops` | **#66** (base = `main`) | docs only | `REVIEW_REQUIRED`, not self-approved | **not merged** |
 
-**Dependency status: PRE-MERGE.** All three GSH branches are **stacked** on the
-unmerged DTC-CRM branches, because the GSH work reproduces and audits that
-baseline. This is recorded explicitly so that no GSH result is described as a
+**Dependency status: PRE-MERGE.** The simulation and research branches are
+**stacked** on the unmerged DTC-CRM branches (#23, #53), because the GSH work
+reproduces and audits that baseline. The benchmark PR merged as #22 while this
+task was running, so the benchmark branch was rebuilt on current `main` and its
+PR targets `main` directly; the ops branch has no dependency. This is recorded explicitly so that no GSH result is described as a
 `main`-verified capability. No implementation was copied to bypass review, no
 other task's branch was modified, and no approval was fabricated.
 
 Pre-existing state verified before writing (Phase 0): simulation PR #23 OPEN,
 CI green, `REVIEW_REQUIRED`; benchmark PR #22 OPEN, `CONFLICTING`; research
-PR #53 OPEN, `CONFLICTING`. Local checkouts of those repos were on DTC-CRM
+PR #53 OPEN, `CONFLICTING`. During the task benchmark #22 merged
+(03:31Z) and simulation #22 (an unrelated docs PR) merged, so the benchmark base
+was re-checked and rebuilt rather than assumed. Local checkouts of those repos were on DTC-CRM
 branches; the shared machine also had `dtc/g1-isaac-host-stack-20261208` and
 several OCU worktrees, which were left untouched.
 
