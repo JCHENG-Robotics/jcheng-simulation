@@ -65,3 +65,40 @@ def test_model_resource_is_resolved_locally(runtime, tmp_path):
     assert mesh.as_uri() in world.read_text(encoding="utf-8")
     with pytest.raises(ValueError, match="local"):
         runtime._write_world(model.format("https://example.test/mesh.stl").encode(), tmp_path, resources, world)
+
+
+@pytest.mark.parametrize(("leader", "fingers", "status"), [
+    (0.049999, (0.0249995, -0.0249995), "PASS"),
+    (0.05, (0.0, 0.0), "FAIL"),
+    (0.0, (0.0, 0.0), "BLOCKED"),
+])
+def test_native_mimic_requires_leader_travel_and_follower_agreement(runtime, leader, fingers, status):
+    class TestChain:
+        def resolve_configuration(self, values):
+            position = values["gripper"]
+            return {"gripper_joint1": position / 2, "gripper_joint2": -position / 2}
+
+    case = {
+        "readback": {"gripper": leader, **dict(zip(runtime.GRIPPER_FOLLOWERS, fingers))},
+        "commanded": {"gripper": 0.05, "gripper_joint1": 0.025, "gripper_joint2": -0.025},
+        "max_arm_joint_error_rad": 0.0,
+    }
+    result = runtime._mimic_result({"cases": {"open": case}, "verdict": "PASS"}, TestChain())
+    assert result["native_mimic"] == status
+    assert result["verdict"] == status
+    assert case["commanded"] == {"gripper": 0.05}
+    assert case["expected_follower_positions_m"] == {
+        "gripper_joint1": leader / 2, "gripper_joint2": -leader / 2,
+    }
+
+
+def test_native_probe_rejects_sdf_without_follower_constraints(runtime, tmp_path):
+    world = tmp_path / "world.sdf"
+    sdf = b'<sdf version="1.11"><model name="piper_x"><link name="base_link"/></model></sdf>'
+
+    class TestChain:
+        joints = dict.fromkeys(runtime.GRIPPER_FOLLOWERS)
+
+    with pytest.raises(ValueError, match="SDF mimic for gripper_joint1"):
+        runtime._write_world(sdf, tmp_path, tmp_path, world, mimic_chain=TestChain())
+    assert not world.exists()
