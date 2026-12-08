@@ -212,10 +212,15 @@ def main() -> int:
         time.sleep(1.0)
         evidence["tray_start"] = _pose(env, "dtc_tray")
 
+        # start_new_session so the bridge can be killed with its own process
+        # group: terminating the `ros2 run` wrapper alone leaves the
+        # parameter_bridge child behind (three such orphans were found after
+        # earlier runs).
         bridge = subprocess.Popen(
             ["ros2", "run", "ros_gz_bridge", "parameter_bridge",
              "/world/piper_x_lab/contacts@ros_gz_interfaces/msg/Contacts[gz.msgs.Contacts"],
             stdout=open("/tmp/crm_bridge.log","w"), stderr=subprocess.STDOUT, env=env,
+            start_new_session=True,
         )
         time.sleep(3.0)
 
@@ -276,7 +281,17 @@ def main() -> int:
         return 0
     finally:
         if bridge is not None:
-            bridge.terminate()
+            try:
+                os.killpg(os.getpgid(bridge.pid), signal.SIGINT)
+            except OSError:
+                bridge.terminate()
+            try:
+                bridge.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                try:
+                    os.killpg(os.getpgid(bridge.pid), signal.SIGKILL)
+                except OSError:
+                    pass
         try:
             os.killpg(os.getpgid(proc.pid), signal.SIGINT)
         except OSError:
