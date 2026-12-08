@@ -35,14 +35,14 @@ def load(path):
     return json.loads(path.read_bytes())
 
 
-def read_runs(directory):
+def read_runs(directory, case_map=CASES, campaign="ocm-asynchronous-rgbd-approach"):
     manifests, cases = {}, {}
-    for case, arms in CASES.items():
+    for case, arms in case_map.items():
         manifests[case] = []
         cases[case] = {}
         for path in sorted((directory / case).glob("*/manifest.json")):
             manifest = load(path)
-            if manifest["case"] != case or manifest["campaign"] != "ocm-asynchronous-rgbd-approach":
+            if manifest["case"] != case or manifest["campaign"] != campaign:
                 raise ValueError(f"unexpected manifest: {path}")
             if set(manifest["artifacts"]) != {f"{arm}.json" for arm in manifest["arms"]}:
                 raise ValueError(f"unexpected arm manifest: {path}")
