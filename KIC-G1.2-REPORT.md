@@ -57,7 +57,7 @@ kept the physical/bimanual blockers explicit:
 
 | Repository | G1 | G1.1 | Current KIC state |
 |---|---|---|---|
-| simulation | #24 open, head `e2bbc6b`, CI success | #26 merged into G1 branch | G1+G1.1 still unmerged to main |
+| simulation | #24 **merged to main** (`3d328cd`) | #26 merged before #24 | main has G1+G1.1 |
 | learning | #72 merged | #73 open, head `98aa55b`, CI success | G1.1 awaiting review |
 | benchmark | #23 merged | #25 merged | main has G1+G1.1 |
 | research | #54 open, head `cfc52713` | #56 open, head `8a8bb5a`, stacked | neither merged |
@@ -73,7 +73,7 @@ Post-merge regression:
 | learning main (G1 only) | 403 passed / 11 skipped; gate OK |
 | benchmark main (G1+G1.1) | pytest/gate OK |
 | ops main (G1+G1.1) | 9 tests/gate OK |
-| simulation G1/G1.1 | NOT RUN (not merged) |
+| simulation main (G1+G1.1) | 151 passed / 2 skipped; gate OK |
 | research G1/G1.1 | NOT RUN (not merged) |
 
 ---
@@ -288,8 +288,9 @@ MuJoCo remains the primary kinematic research engine.
 | `kic-calibration-validation-v1` | L1 mock | 7 | PASS |
 | G1/G1.1 suites (regression) | L1/L4 | 5,344 + 20 + 6 + 94 | PASS |
 
-Post-merge regression is PASS for learning main (G1), benchmark main and ops
-main; NOT RUN for unmerged simulation/research KIC.
+Post-merge regression is PASS for simulation main (G1+G1.1), learning main (G1),
+benchmark main and ops main; NOT RUN for unmerged research KIC and the open
+learning G1.1 PR.
 
 ---
 
