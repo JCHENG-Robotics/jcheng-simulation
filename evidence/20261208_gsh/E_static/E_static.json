@@ -1,0 +1,673 @@
+{
+  "manifest": {
+    "python": "3.12.3",
+    "mujoco": "3.3.7",
+    "numpy": "2.5.5",
+    "offline_only": true,
+    "real_robot_access": false,
+    "real_robot_safety_verified": "NO",
+    "functional_safety_certified": "NO",
+    "deployment_ready": "NO",
+    "task": "GSH-20261208-G1",
+    "workstreams": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5"
+    ],
+    "hold_durations_s": [
+      0.5,
+      2.0,
+      5.0,
+      10.0
+    ],
+    "note": "hold durations are a simulation study budget, not hardware capability"
+  },
+  "friction_semantics": {
+    "rows": [
+      {
+        "pad_geom_friction": 0.3,
+        "tray_geom_friction": 0.3,
+        "note": "both equal",
+        "effective_contact_friction": [
+          0.3
+        ],
+        "n_contacts": 14
+      },
+      {
+        "pad_geom_friction": 0.3,
+        "tray_geom_friction": 0.05,
+        "note": "tray lowered, pad priority 1",
+        "effective_contact_friction": [
+          0.3
+        ],
+        "n_contacts": 14
+      },
+      {
+        "pad_geom_friction": 0.3,
+        "tray_geom_friction": 0.9,
+        "note": "tray raised, pad priority 1",
+        "effective_contact_friction": [
+          0.3
+        ],
+        "n_contacts": 14
+      },
+      {
+        "pad_geom_friction": 0.05,
+        "tray_geom_friction": 0.3,
+        "note": "pad lowered, tray 0.30",
+        "effective_contact_friction": [
+          0.05
+        ],
+        "n_contacts": 14
+      },
+      {
+        "pad_geom_friction": 0.9,
+        "tray_geom_friction": 0.3,
+        "note": "pad raised, tray 0.30",
+        "effective_contact_friction": [
+          0.9
+        ],
+        "n_contacts": 14
+      }
+    ],
+    "interpretation": "If the effective coefficient follows the pad value in every row, the pad geom's priority=1 overrides the tray geom and sweeping the tray coefficient alone is not a friction experiment."
+  },
+  "hold_durations": [
+    {
+      "duration_s": 0.5,
+      "slip_mm": 0.1059,
+      "slip_vertical_mm": 0.101,
+      "slip_horizontal_mm": 0.0318,
+      "contact": {
+        "max_sum_normal_N": 20.0237,
+        "median_sum_normal_N": 20.023,
+        "max_sum_tangential_N": 0.0009,
+        "max_penetration_mm": 0.5295,
+        "samples_with_contact": 50,
+        "samples": 50
+      },
+      "grasp_present": true,
+      "hold_s": 0.5,
+      "friction": 0.3,
+      "lift_profile": "step",
+      "lift_height_mm": 117.0153,
+      "transport_error_mm": 4.9662,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "hold_drift_mm": 0.0274,
+      "hold_drift_vec_mm": [
+        -0.0044,
+        -0.002,
+        -0.0269
+      ],
+      "hold_rotation_deg": 0.0,
+      "hold_drift_rate_um_s": 55.8528,
+      "hold_peak_drift_mm": 0.0274,
+      "hold_actual_duration_s": 0.49,
+      "settled_gap": 0.083171
+    },
+    {
+      "duration_s": 2.0,
+      "slip_mm": 0.202,
+      "slip_vertical_mm": 0.1983,
+      "slip_horizontal_mm": 0.0382,
+      "contact": {
+        "max_sum_normal_N": 20.0237,
+        "median_sum_normal_N": 20.0229,
+        "max_sum_tangential_N": 0.0009,
+        "max_penetration_mm": 0.5311,
+        "samples_with_contact": 200,
+        "samples": 200
+      },
+      "grasp_present": true,
+      "hold_s": 2.0,
+      "friction": 0.3,
+      "lift_profile": "step",
+      "lift_height_mm": 117.0153,
+      "transport_error_mm": 4.9678,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "hold_drift_mm": 0.1122,
+      "hold_drift_vec_mm": [
+        -0.0176,
+        -0.002,
+        -0.1108
+      ],
+      "hold_rotation_deg": 0.0261,
+      "hold_drift_rate_um_s": 56.3644,
+      "hold_peak_drift_mm": 0.1122,
+      "hold_actual_duration_s": 1.99,
+      "settled_gap": 0.083171
+    },
+    {
+      "duration_s": 5.0,
+      "slip_mm": 0.115,
+      "slip_vertical_mm": 0.0998,
+      "slip_horizontal_mm": 0.0572,
+      "contact": {
+        "max_sum_normal_N": 20.0237,
+        "median_sum_normal_N": 20.0227,
+        "max_sum_tangential_N": 0.0009,
+        "max_penetration_mm": 0.5315,
+        "samples_with_contact": 500,
+        "samples": 500
+      },
+      "grasp_present": true,
+      "hold_s": 5.0,
+      "friction": 0.3,
+      "lift_profile": "step",
+      "lift_height_mm": 117.0153,
+      "transport_error_mm": 4.9619,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "hold_drift_mm": 0.281,
+      "hold_drift_vec_mm": [
+        -0.045,
+        -0.0031,
+        -0.2774
+      ],
+      "hold_rotation_deg": 0.0645,
+      "hold_drift_rate_um_s": 56.3173,
+      "hold_peak_drift_mm": 0.281,
+      "hold_actual_duration_s": 4.99,
+      "settled_gap": 0.083171
+    },
+    {
+      "duration_s": 10.0,
+      "slip_mm": 0.1999,
+      "slip_vertical_mm": -0.1732,
+      "slip_horizontal_mm": 0.0999,
+      "contact": {
+        "max_sum_normal_N": 20.0237,
+        "median_sum_normal_N": 20.0225,
+        "max_sum_tangential_N": 0.0009,
+        "max_penetration_mm": 0.5322,
+        "samples_with_contact": 1000,
+        "samples": 1000
+      },
+      "grasp_present": true,
+      "hold_s": 10.0,
+      "friction": 0.3,
+      "lift_profile": "step",
+      "lift_height_mm": 117.0153,
+      "transport_error_mm": 4.9555,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "hold_drift_mm": 0.5641,
+      "hold_drift_vec_mm": [
+        -0.0911,
+        -0.0022,
+        -0.5567
+      ],
+      "hold_rotation_deg": 0.1285,
+      "hold_drift_rate_um_s": 56.4707,
+      "hold_peak_drift_mm": 0.5641,
+      "hold_actual_duration_s": 9.99,
+      "settled_gap": 0.083171
+    }
+  ],
+  "hold_durations_smooth_lift": [
+    {
+      "duration_s": 0.5,
+      "slip_mm": 0.0885,
+      "slip_vertical_mm": 0.0829,
+      "slip_horizontal_mm": 0.0309,
+      "contact": {
+        "max_sum_normal_N": 20.0237,
+        "median_sum_normal_N": 20.0231,
+        "max_sum_tangential_N": 0.0002,
+        "max_penetration_mm": 0.5289,
+        "samples_with_contact": 50,
+        "samples": 50
+      },
+      "grasp_present": true,
+      "hold_s": 0.5,
+      "friction": 0.3,
+      "lift_profile": "minjerk",
+      "lift_height_mm": 117.8877,
+      "transport_error_mm": 2.1325,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "hold_drift_mm": 0.027,
+      "hold_drift_vec_mm": [
+        -0.0,
+        -0.0,
+        -0.027
+      ],
+      "hold_rotation_deg": 0.0,
+      "hold_drift_rate_um_s": 55.102,
+      "hold_peak_drift_mm": 0.027,
+      "hold_actual_duration_s": 0.49,
+      "settled_gap": 0.083171
+    },
+    {
+      "duration_s": 2.0,
+      "slip_mm": 0.2065,
+      "slip_vertical_mm": 0.1515,
+      "slip_horizontal_mm": 0.1402,
+      "contact": {
+        "max_sum_normal_N": 20.0237,
+        "median_sum_normal_N": 20.0227,
+        "max_sum_tangential_N": 0.0002,
+        "max_penetration_mm": 0.5295,
+        "samples_with_contact": 200,
+        "samples": 200
+      },
+      "grasp_present": true,
+      "hold_s": 2.0,
+      "friction": 0.3,
+      "lift_profile": "minjerk",
+      "lift_height_mm": 117.8877,
+      "transport_error_mm": 2.1574,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "hold_drift_mm": 0.11,
+      "hold_drift_vec_mm": [
+        -0.0,
+        -0.0,
+        -0.11
+      ],
+      "hold_rotation_deg": 0.0,
+      "hold_drift_rate_um_s": 55.2764,
+      "hold_peak_drift_mm": 0.11,
+      "hold_actual_duration_s": 1.99,
+      "settled_gap": 0.083171
+    },
+    {
+      "duration_s": 5.0,
+      "slip_mm": 0.1896,
+      "slip_vertical_mm": 0.0412,
+      "slip_horizontal_mm": 0.1851,
+      "contact": {
+        "max_sum_normal_N": 20.0237,
+        "median_sum_normal_N": 20.0227,
+        "max_sum_tangential_N": 0.0002,
+        "max_penetration_mm": 0.5308,
+        "samples_with_contact": 500,
+        "samples": 500
+      },
+      "grasp_present": true,
+      "hold_s": 5.0,
+      "friction": 0.3,
+      "lift_profile": "minjerk",
+      "lift_height_mm": 117.8877,
+      "transport_error_mm": 2.178,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "hold_drift_mm": 0.275,
+      "hold_drift_vec_mm": [
+        -0.002,
+        -0.0,
+        -0.275
+      ],
+      "hold_rotation_deg": 0.0,
+      "hold_drift_rate_um_s": 55.1117,
+      "hold_peak_drift_mm": 0.275,
+      "hold_actual_duration_s": 4.99,
+      "settled_gap": 0.083171
+    },
+    {
+      "duration_s": 10.0,
+      "slip_mm": 0.2951,
+      "slip_vertical_mm": -0.2296,
+      "slip_horizontal_mm": 0.1854,
+      "contact": {
+        "max_sum_normal_N": 20.0237,
+        "median_sum_normal_N": 20.0225,
+        "max_sum_tangential_N": 0.0002,
+        "max_penetration_mm": 0.5309,
+        "samples_with_contact": 1000,
+        "samples": 1000
+      },
+      "grasp_present": true,
+      "hold_s": 10.0,
+      "friction": 0.3,
+      "lift_profile": "minjerk",
+      "lift_height_mm": 117.8877,
+      "transport_error_mm": 2.2084,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "hold_drift_mm": 0.55,
+      "hold_drift_vec_mm": [
+        -0.0041,
+        -0.0,
+        -0.55
+      ],
+      "hold_rotation_deg": 0.0,
+      "hold_drift_rate_um_s": 55.0565,
+      "hold_peak_drift_mm": 0.55,
+      "hold_actual_duration_s": 9.99,
+      "settled_gap": 0.083171
+    }
+  ],
+  "friction_sensitivity": [
+    {
+      "friction": 0.15,
+      "hold_slip_mm": 0.2022,
+      "lift_height_mm": 115.9172,
+      "grasp_present": true,
+      "transport_error_mm": 23.1812,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      }
+    },
+    {
+      "friction": 0.2,
+      "hold_slip_mm": 0.2021,
+      "lift_height_mm": 116.5957,
+      "grasp_present": true,
+      "transport_error_mm": 13.5965,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      }
+    },
+    {
+      "friction": 0.3,
+      "hold_slip_mm": 0.202,
+      "lift_height_mm": 117.0153,
+      "grasp_present": true,
+      "transport_error_mm": 4.9678,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      }
+    },
+    {
+      "friction": 0.4,
+      "hold_slip_mm": 0.202,
+      "lift_height_mm": 117.2342,
+      "grasp_present": true,
+      "transport_error_mm": 2.6398,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      }
+    },
+    {
+      "friction": 0.6,
+      "hold_slip_mm": 0.2021,
+      "lift_height_mm": 117.3671,
+      "grasp_present": true,
+      "transport_error_mm": 2.076,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      }
+    }
+  ],
+  "E5_kp_control_check": [
+    {
+      "close_stiffness_N_per_m": 200.0,
+      "lift_height_mm": 117.0153,
+      "hold_slip_mm": 0.202,
+      "max_sum_normal_N": 38.7404,
+      "transport_error_mm": 4.9678
+    },
+    {
+      "close_stiffness_N_per_m": 2000.0,
+      "lift_height_mm": 117.0261,
+      "hold_slip_mm": 0.2021,
+      "max_sum_normal_N": 43.4303,
+      "transport_error_mm": 4.9739
+    },
+    {
+      "close_stiffness_N_per_m": 20000.0,
+      "lift_height_mm": 117.0261,
+      "hold_slip_mm": 0.2021,
+      "max_sum_normal_N": 43.4303,
+      "transport_error_mm": 4.9739
+    }
+  ],
+  "friction_force_grid": [
+    {
+      "friction": 0.15,
+      "close_forcerange_N": 5.0,
+      "hold_slip_mm": 0.0,
+      "hold_drift_mm": 0.2584,
+      "lift_height_mm": 0.0006,
+      "grasp_present": false,
+      "max_sum_normal_N": 25.4569,
+      "median_sum_normal_N": 10.0278,
+      "transport_error_mm": 184.1517,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      }
+    },
+    {
+      "friction": 0.15,
+      "close_forcerange_N": 10.0,
+      "hold_slip_mm": 0.2022,
+      "hold_drift_mm": 0.1115,
+      "lift_height_mm": 115.9172,
+      "grasp_present": true,
+      "max_sum_normal_N": 38.727,
+      "median_sum_normal_N": 20.0224,
+      "transport_error_mm": 23.1812,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      }
+    },
+    {
+      "friction": 0.15,
+      "close_forcerange_N": 20.0,
+      "hold_slip_mm": 0.2022,
+      "hold_drift_mm": 0.1115,
+      "lift_height_mm": 115.9172,
+      "grasp_present": true,
+      "max_sum_normal_N": 38.727,
+      "median_sum_normal_N": 20.0224,
+      "transport_error_mm": 23.1812,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      }
+    },
+    {
+      "friction": 0.15,
+      "close_forcerange_N": 40.0,
+      "hold_slip_mm": 0.2022,
+      "hold_drift_mm": 0.1115,
+      "lift_height_mm": 115.9172,
+      "grasp_present": true,
+      "max_sum_normal_N": 38.727,
+      "median_sum_normal_N": 20.0224,
+      "transport_error_mm": 23.1812,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      }
+    },
+    {
+      "friction": 0.3,
+      "close_forcerange_N": 5.0,
+      "hold_slip_mm": 0.1961,
+      "hold_drift_mm": 0.1454,
+      "lift_height_mm": 115.065,
+      "grasp_present": true,
+      "max_sum_normal_N": 25.4571,
+      "median_sum_normal_N": 10.0275,
+      "transport_error_mm": 25.6422,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      }
+    },
+    {
+      "friction": 0.3,
+      "close_forcerange_N": 10.0,
+      "hold_slip_mm": 0.202,
+      "hold_drift_mm": 0.1122,
+      "lift_height_mm": 117.0153,
+      "grasp_present": true,
+      "max_sum_normal_N": 38.7404,
+      "median_sum_normal_N": 20.0231,
+      "transport_error_mm": 4.9678,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      }
+    },
+    {
+      "friction": 0.3,
+      "close_forcerange_N": 20.0,
+      "hold_slip_mm": 0.202,
+      "hold_drift_mm": 0.1122,
+      "lift_height_mm": 117.0153,
+      "grasp_present": true,
+      "max_sum_normal_N": 38.7404,
+      "median_sum_normal_N": 20.0231,
+      "transport_error_mm": 4.9678,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      }
+    },
+    {
+      "friction": 0.3,
+      "close_forcerange_N": 40.0,
+      "hold_slip_mm": 0.202,
+      "hold_drift_mm": 0.1122,
+      "lift_height_mm": 117.0153,
+      "grasp_present": true,
+      "max_sum_normal_N": 38.7404,
+      "median_sum_normal_N": 20.0231,
+      "transport_error_mm": 4.9678,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      }
+    },
+    {
+      "friction": 0.6,
+      "close_forcerange_N": 5.0,
+      "hold_slip_mm": 0.1899,
+      "hold_drift_mm": 0.1279,
+      "lift_height_mm": 116.6504,
+      "grasp_present": true,
+      "max_sum_normal_N": 25.4572,
+      "median_sum_normal_N": 10.0291,
+      "transport_error_mm": 4.9542,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      }
+    },
+    {
+      "friction": 0.6,
+      "close_forcerange_N": 10.0,
+      "hold_slip_mm": 0.2021,
+      "hold_drift_mm": 0.1125,
+      "lift_height_mm": 117.3671,
+      "grasp_present": true,
+      "max_sum_normal_N": 38.755,
+      "median_sum_normal_N": 20.0232,
+      "transport_error_mm": 2.076,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      }
+    },
+    {
+      "friction": 0.6,
+      "close_forcerange_N": 20.0,
+      "hold_slip_mm": 0.2021,
+      "hold_drift_mm": 0.1125,
+      "lift_height_mm": 117.3671,
+      "grasp_present": true,
+      "max_sum_normal_N": 38.755,
+      "median_sum_normal_N": 20.0232,
+      "transport_error_mm": 2.076,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      }
+    },
+    {
+      "friction": 0.6,
+      "close_forcerange_N": 40.0,
+      "hold_slip_mm": 0.2021,
+      "hold_drift_mm": 0.1125,
+      "lift_height_mm": 117.3671,
+      "grasp_present": true,
+      "max_sum_normal_N": 38.755,
+      "median_sum_normal_N": 20.0232,
+      "transport_error_mm": 2.076,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      }
+    }
+  ]
+}

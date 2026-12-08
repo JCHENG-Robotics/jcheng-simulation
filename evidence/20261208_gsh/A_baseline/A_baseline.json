@@ -1,0 +1,3879 @@
+{
+  "manifest": {
+    "python": "3.12.3",
+    "mujoco": "3.3.7",
+    "numpy": "2.5.5",
+    "offline_only": true,
+    "real_robot_access": false,
+    "real_robot_safety_verified": "NO",
+    "functional_safety_certified": "NO",
+    "deployment_ready": "NO",
+    "task": "GSH-20261208-G1",
+    "workstreams": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "C2",
+      "C3"
+    ],
+    "model": "/home/jerichocheng/01_Projects/jcheng-robotics/.worktrees/gsh-g1-sim/pipelines/piper_x_mujoco/rjx/mujoco/models/piper_x_gripper.xml",
+    "meshdir": "/home/jerichocheng/.local/share/jcheng/assets/piper_x/agx_arm_urdf_v1_1",
+    "measured_pad_face_mm": [
+      55.25,
+      20.85
+    ],
+    "pad_thickness_assumed_mm": 3.0,
+    "finger_stroke_recorded_mm": 103.08,
+    "finger_stroke_model_mm": 100.0,
+    "levels_mm": {
+      "A": 5.0,
+      "B": 2.0,
+      "C": 1.0,
+      "D": 0.4
+    },
+    "baseline_tag": "GSH-B0-CRM-REPRODUCTION"
+  },
+  "grip_response_curve": [
+    {
+      "pad": "G0",
+      "friction": 0.3,
+      "commanded_aperture_mm": 0.0,
+      "achieved_aperture_mm": 83.1708,
+      "overclosure_mm": 2.8292,
+      "actuator_force_N": 20.0,
+      "contact_manifold_points": 14,
+      "physical_contacts_est": 3,
+      "sum_normal_force_N": 38.8117,
+      "sum_tangential_force_N": 0.0514,
+      "max_single_manifold_normal_N": 3.4318,
+      "max_penetration_mm": 3.8464,
+      "tray_disp_during_close_mm": 0.0095,
+      "grasp_present": true,
+      "scene_file": "scene_3dfedda2298cd768.xml"
+    },
+    {
+      "pad": "G0",
+      "friction": 0.3,
+      "commanded_aperture_mm": 20.0,
+      "achieved_aperture_mm": 83.1711,
+      "overclosure_mm": 2.8289,
+      "actuator_force_N": 16.0,
+      "contact_manifold_points": 14,
+      "physical_contacts_est": 3,
+      "sum_normal_force_N": 29.8555,
+      "sum_tangential_force_N": 0.0401,
+      "max_single_manifold_normal_N": 2.65,
+      "max_penetration_mm": 2.9832,
+      "tray_disp_during_close_mm": 0.0076,
+      "grasp_present": true,
+      "scene_file": "scene_b304412c23560d55.xml"
+    },
+    {
+      "pad": "G0",
+      "friction": 0.3,
+      "commanded_aperture_mm": 40.0,
+      "achieved_aperture_mm": 83.4425,
+      "overclosure_mm": 2.5575,
+      "actuator_force_N": 12.0,
+      "contact_manifold_points": 14,
+      "physical_contacts_est": 3,
+      "sum_normal_force_N": 20.9526,
+      "sum_tangential_force_N": 0.0279,
+      "max_single_manifold_normal_N": 1.914,
+      "max_penetration_mm": 2.5993,
+      "tray_disp_during_close_mm": 0.0104,
+      "grasp_present": true,
+      "scene_file": "scene_ed488d58a7e053aa.xml"
+    },
+    {
+      "pad": "G0",
+      "friction": 0.3,
+      "commanded_aperture_mm": 60.0,
+      "achieved_aperture_mm": 84.2513,
+      "overclosure_mm": 1.7487,
+      "actuator_force_N": 8.0,
+      "contact_manifold_points": 14,
+      "physical_contacts_est": 3,
+      "sum_normal_force_N": 12.0343,
+      "sum_tangential_force_N": 0.0064,
+      "max_single_manifold_normal_N": 1.0836,
+      "max_penetration_mm": 1.809,
+      "tray_disp_during_close_mm": 0.0129,
+      "grasp_present": true,
+      "scene_file": "scene_9860f39f4718c855.xml"
+    },
+    {
+      "pad": "G0",
+      "friction": 0.3,
+      "commanded_aperture_mm": 80.0,
+      "achieved_aperture_mm": 85.4458,
+      "overclosure_mm": 0.5542,
+      "actuator_force_N": 4.0,
+      "contact_manifold_points": 14,
+      "physical_contacts_est": 3,
+      "sum_normal_force_N": 3.0196,
+      "sum_tangential_force_N": 0.0014,
+      "max_single_manifold_normal_N": 0.2527,
+      "max_penetration_mm": 0.4717,
+      "tray_disp_during_close_mm": 0.0067,
+      "grasp_present": true,
+      "scene_file": "scene_03df41f7e8b583cb.xml"
+    },
+    {
+      "pad": "G0",
+      "friction": 0.3,
+      "commanded_aperture_mm": 82.0,
+      "achieved_aperture_mm": 85.6224,
+      "overclosure_mm": 0.3776,
+      "actuator_force_N": 3.6,
+      "contact_manifold_points": 14,
+      "physical_contacts_est": 3,
+      "sum_normal_force_N": 2.0445,
+      "sum_tangential_force_N": 0.001,
+      "max_single_manifold_normal_N": 0.1733,
+      "max_penetration_mm": 0.3535,
+      "tray_disp_during_close_mm": 0.007,
+      "grasp_present": true,
+      "scene_file": "scene_89edf4bf4a8adb0f.xml"
+    },
+    {
+      "pad": "G0",
+      "friction": 0.3,
+      "commanded_aperture_mm": 84.0,
+      "achieved_aperture_mm": 85.8085,
+      "overclosure_mm": 0.1915,
+      "actuator_force_N": 3.2,
+      "contact_manifold_points": 14,
+      "physical_contacts_est": 3,
+      "sum_normal_force_N": 1.0408,
+      "sum_tangential_force_N": 0.0006,
+      "max_single_manifold_normal_N": 0.0883,
+      "max_penetration_mm": 0.1833,
+      "tray_disp_during_close_mm": 0.0072,
+      "grasp_present": true,
+      "scene_file": "scene_d98428b6cfbb3cca.xml"
+    },
+    {
+      "pad": "G0",
+      "friction": 0.3,
+      "commanded_aperture_mm": 85.0,
+      "achieved_aperture_mm": 85.9039,
+      "overclosure_mm": 0.0961,
+      "actuator_force_N": 3.0,
+      "contact_manifold_points": 14,
+      "physical_contacts_est": 3,
+      "sum_normal_force_N": 0.5172,
+      "sum_tangential_force_N": 0.0003,
+      "max_single_manifold_normal_N": 0.0643,
+      "max_penetration_mm": 0.0887,
+      "tray_disp_during_close_mm": 0.0074,
+      "grasp_present": true,
+      "scene_file": "scene_8f0ac18768596fba.xml"
+    },
+    {
+      "pad": "G0",
+      "friction": 0.3,
+      "commanded_aperture_mm": 86.0,
+      "achieved_aperture_mm": 86.0,
+      "overclosure_mm": -0.0,
+      "actuator_force_N": 2.8,
+      "contact_manifold_points": 1,
+      "physical_contacts_est": 0,
+      "sum_normal_force_N": 0.0003,
+      "sum_tangential_force_N": 0.0,
+      "max_single_manifold_normal_N": 0.0003,
+      "max_penetration_mm": 0.0,
+      "tray_disp_during_close_mm": 0.0,
+      "grasp_present": true,
+      "scene_file": "scene_450ab2bd059f6ceb.xml"
+    }
+  ],
+  "baseline_grid": [
+    {
+      "scene": "evidence/20261208_gsh/A_baseline/scenes/scene_92dba6d9e23b4cb8.xml",
+      "scene_fingerprint": "92dba6d9e23b4cb8",
+      "spec": {
+        "friction": 0.2,
+        "pad_condim": 6,
+        "pad_solref": "0.01 1",
+        "centering_angle_deg": null,
+        "close_cmd": 0.0,
+        "close_stiffness": null,
+        "close_forcerange": null,
+        "tray_mass": 0.069,
+        "tray_x": 0.34,
+        "tray_y": 0.0,
+        "tray_yaw_deg": 0.0,
+        "grasp_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grasp_yaw_rad": 0.0,
+        "lift_profile": "step",
+        "transport_profile": "step",
+        "lift_s": 1.2,
+        "transport_s": 1.05,
+        "hold_s": 0.5,
+        "hold_settle": true,
+        "include_slot": false,
+        "drift_threshold_mm": 0.2,
+        "settle_timeout": 6000,
+        "weld_grasp": false
+      },
+      "pad": {
+        "key": "G0",
+        "face_mm": [
+          54.0,
+          20.0
+        ],
+        "thickness_mm": 3.0,
+        "provenance": "checked-in pads.xml: two 27x20x3 mm boxes (MuJoCo size is HALF-extent)",
+        "fingerprint": "c0e3a8d4c0362427"
+      },
+      "grasp": {
+        "offset_mm": [
+          0.0448,
+          -0.0009,
+          -170.2609
+        ],
+        "tray_disp_during_close_mm": 0.0223,
+        "teo_after_close": [
+          0.000702,
+          -1.0,
+          -0.0,
+          0.0,
+          -1.0,
+          -0.000702,
+          0.000128,
+          -0.000116,
+          -0.000128,
+          0.0,
+          -1.0,
+          0.170102,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "contact": {
+          "max_sum_normal_N": 38.7315,
+          "median_sum_normal_N": 20.0322,
+          "max_sum_tangential_N": 0.0705,
+          "max_penetration_mm": 3.849,
+          "samples_with_contact": 49,
+          "samples": 50
+        }
+      },
+      "lift": {
+        "height_mm": 116.5957,
+        "ee_height_mm": 119.2667,
+        "contact": {
+          "max_sum_normal_N": 22.4585,
+          "median_sum_normal_N": 20.0231,
+          "max_sum_tangential_N": 0.0347,
+          "max_penetration_mm": 0.6842,
+          "samples_with_contact": 207,
+          "samples": 207
+        }
+      },
+      "hold": {
+        "duration_s": 0.5,
+        "slip_mm": 0.1059,
+        "slip_vertical_mm": 0.1013,
+        "slip_horizontal_mm": 0.0309,
+        "contact": {
+          "max_sum_normal_N": 20.0238,
+          "median_sum_normal_N": 20.0229,
+          "max_sum_tangential_N": 0.0016,
+          "max_penetration_mm": 0.5313,
+          "samples_with_contact": 50,
+          "samples": 50
+        },
+        "grasp_present": true
+      },
+      "transport": {
+        "distance_mm": 143.3221,
+        "error_mm": 14.1805,
+        "dx_mm": 14.1799,
+        "dy_mm": -0.1263,
+        "dz_mm": 3.0983,
+        "levels": {
+          "A": false,
+          "B": false,
+          "C": false,
+          "D": false
+        },
+        "object_drift_mm": 10.917,
+        "object_rotation_deg": 5.4896,
+        "motion": {},
+        "lift_motion": {},
+        "ee_final": [
+          0.185684,
+          4e-06,
+          0.28942
+        ],
+        "ee_error_x_mm": 0.002
+      },
+      "phases": [
+        {
+          "name": "pre_grasp",
+          "steps": 2110,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 3.61,
+          "tray_pos": [
+            0.34,
+            0.0,
+            -0.000108
+          ],
+          "tray_quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teo": [
+            1.4e-05,
+            -1.0,
+            4e-06,
+            4e-06,
+            -0.999998,
+            -1.4e-05,
+            -0.002236,
+            0.000581,
+            0.002236,
+            -4e-06,
+            -0.999998,
+            0.290682,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.339931,
+            5e-06,
+            0.290575
+          ],
+          "max_joint_err": 0.00105,
+          "max_pad_force": 0.1135,
+          "max_penetration_mm": 0.0,
+          "contacts": 4,
+          "grip_cmd": 0.1,
+          "grip_achieved": 0.1,
+          "grip_contact_limited": false
+        },
+        {
+          "name": "descend",
+          "steps": 1920,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 5.53,
+          "tray_pos": [
+            0.34,
+            0.0,
+            -0.000108
+          ],
+          "tray_quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teo": [
+            3e-06,
+            -1.0,
+            1e-06,
+            1e-06,
+            -1.0,
+            -3e-06,
+            -0.000183,
+            -1.4e-05,
+            0.000183,
+            -1e-06,
+            -1.0,
+            0.170261,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.339955,
+            1e-06,
+            0.170153
+          ],
+          "max_joint_err": 0.00041,
+          "max_pad_force": 0.0733,
+          "max_penetration_mm": 0.0,
+          "contacts": 4,
+          "grip_cmd": 0.1,
+          "grip_achieved": 0.1,
+          "grip_contact_limited": false
+        },
+        {
+          "name": "close",
+          "steps": 500,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 6.03,
+          "tray_pos": [
+            0.340022,
+            2e-06,
+            -0.000104
+          ],
+          "tray_quat": [
+            1.0,
+            -1.1e-05,
+            2.5e-05,
+            -0.000212
+          ],
+          "teo": [
+            0.000702,
+            -1.0,
+            -0.0,
+            0.0,
+            -1.0,
+            -0.000702,
+            0.000128,
+            -0.000116,
+            -0.000128,
+            0.0,
+            -1.0,
+            0.170102,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.339936,
+            6e-06,
+            0.169998
+          ],
+          "max_joint_err": 0.00026,
+          "max_pad_force": 16.6519,
+          "max_penetration_mm": 0.6027,
+          "contacts": 18,
+          "grip_cmd": 0.0,
+          "grip_achieved": 0.08318,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "lift",
+          "steps": 1923,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 7.953,
+          "tray_pos": [
+            0.343207,
+            -8e-06,
+            0.11645
+          ],
+          "tray_quat": [
+            0.999979,
+            -1.4e-05,
+            -0.00644,
+            -0.000972
+          ],
+          "teo": [
+            0.001966,
+            -0.999998,
+            -3.8e-05,
+            9e-06,
+            -0.999817,
+            -0.001967,
+            0.019051,
+            -0.003853,
+            -0.019051,
+            0.0,
+            -0.999819,
+            0.171475,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.340412,
+            1e-06,
+            0.287945
+          ],
+          "max_joint_err": 0.00405,
+          "max_pad_force": 16.6466,
+          "max_penetration_mm": 0.6842,
+          "contacts": 14,
+          "grip_cmd": 0.0,
+          "grip_achieved": 0.08317,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "lift_settle",
+          "steps": 150,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 8.103,
+          "tray_pos": [
+            0.343182,
+            -8e-06,
+            0.116491
+          ],
+          "tray_quat": [
+            0.999979,
+            -1.4e-05,
+            -0.006449,
+            -0.000981
+          ],
+          "teo": [
+            0.001981,
+            -0.999998,
+            -3.8e-05,
+            9e-06,
+            -0.999817,
+            -0.001981,
+            0.019024,
+            -0.003852,
+            -0.019024,
+            0.0,
+            -0.999819,
+            0.171483,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.340381,
+            1e-06,
+            0.287995
+          ],
+          "max_joint_err": 0.00392,
+          "max_pad_force": 16.6344,
+          "max_penetration_mm": 0.5295,
+          "contacts": 14,
+          "grip_cmd": 0.0,
+          "grip_achieved": 0.08317,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "hold",
+          "steps": 500,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 8.603,
+          "tray_pos": [
+            0.343151,
+            -9e-06,
+            0.116593
+          ],
+          "tray_quat": [
+            0.999978,
+            -1.3e-05,
+            -0.006519,
+            -0.001003
+          ],
+          "teo": [
+            0.002016,
+            -0.999998,
+            -3.8e-05,
+            9e-06,
+            -0.999819,
+            -0.002016,
+            0.018932,
+            -0.003848,
+            -0.018932,
+            0.0,
+            -0.999821,
+            0.171511,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.340314,
+            1e-06,
+            0.288124
+          ],
+          "max_joint_err": 0.00358,
+          "max_pad_force": 16.6345,
+          "max_penetration_mm": 0.5313,
+          "contacts": 14,
+          "grip_cmd": 0.0,
+          "grip_achieved": 0.08317,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "transport",
+          "steps": 1057,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 9.66,
+          "tray_pos": [
+            0.199896,
+            -0.000127,
+            0.119654
+          ],
+          "tray_quat": [
+            0.998421,
+            -0.000111,
+            -0.056159,
+            -0.001042
+          ],
+          "teo": [
+            0.002049,
+            -0.999998,
+            -0.000492,
+            0.000158,
+            -0.993411,
+            -0.002092,
+            0.114587,
+            -0.014632,
+            -0.114587,
+            0.000254,
+            -0.993413,
+            0.169783,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.185683,
+            5e-06,
+            0.289472
+          ],
+          "max_joint_err": 0.00127,
+          "max_pad_force": 16.6154,
+          "max_penetration_mm": 0.461,
+          "contacts": 14,
+          "grip_cmd": 0.0,
+          "grip_achieved": 0.08307,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "transport_settle",
+          "steps": 150,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 9.81,
+          "tray_pos": [
+            0.19986,
+            -0.000126,
+            0.11959
+          ],
+          "tray_quat": [
+            0.99843,
+            -5.2e-05,
+            -0.056011,
+            -0.001049
+          ],
+          "teo": [
+            0.002072,
+            -0.999998,
+            -0.000355,
+            0.000153,
+            -0.993422,
+            -0.002099,
+            0.114493,
+            -0.014628,
+            -0.114493,
+            0.000115,
+            -0.993424,
+            0.169792,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.185684,
+            4e-06,
+            0.28942
+          ],
+          "max_joint_err": 0.00141,
+          "max_pad_force": 16.6145,
+          "max_penetration_mm": 0.4605,
+          "contacts": 14,
+          "grip_cmd": 0.0,
+          "grip_achieved": 0.08307,
+          "grip_contact_limited": true
+        }
+      ],
+      "relative_motion": {
+        "pre_grasp": {
+          "object_drift_mm": 226.614,
+          "object_drift_vec_mm": [
+            49.2898,
+            0.0157,
+            221.1887
+          ],
+          "object_rotation_deg": 89.9018,
+          "peak_object_drift_mm": 226.614,
+          "samples": 211
+        },
+        "descend": {
+          "object_drift_mm": 118.4871,
+          "object_drift_vec_mm": [
+            3.0985,
+            0.0034,
+            118.4466
+          ],
+          "object_rotation_deg": 0.9725,
+          "peak_object_drift_mm": 140.2475,
+          "samples": 192
+        },
+        "close": {
+          "object_drift_mm": 0.1164,
+          "object_drift_vec_mm": [
+            0.056,
+            0.001,
+            0.102
+          ],
+          "object_rotation_deg": 0.0,
+          "peak_object_drift_mm": 0.2739,
+          "samples": 50
+        },
+        "lift": {
+          "object_drift_mm": 2.8224,
+          "object_drift_vec_mm": [
+            2.642,
+            0.0064,
+            -0.9928
+          ],
+          "object_rotation_deg": 0.449,
+          "peak_object_drift_mm": 2.8224,
+          "samples": 192
+        },
+        "lift_settle": {
+          "object_drift_mm": 0.0081,
+          "object_drift_vec_mm": [
+            -0.0002,
+            -0.001,
+            -0.008
+          ],
+          "object_rotation_deg": 0.0017,
+          "peak_object_drift_mm": 0.0081,
+          "samples": 15
+        },
+        "hold": {
+          "object_drift_mm": 0.0275,
+          "object_drift_vec_mm": [
+            -0.0045,
+            -0.003,
+            -0.0269
+          ],
+          "object_rotation_deg": 0.0,
+          "peak_object_drift_mm": 0.0275,
+          "samples": 50
+        },
+        "transport": {
+          "object_drift_mm": 10.3048,
+          "object_drift_vec_mm": [
+            10.1816,
+            -0.1194,
+            1.5841
+          ],
+          "object_rotation_deg": 5.3174,
+          "peak_object_drift_mm": 10.3323,
+          "samples": 106
+        },
+        "transport_settle": {
+          "object_drift_mm": 0.0107,
+          "object_drift_vec_mm": [
+            -0.004,
+            0.005,
+            -0.0086
+          ],
+          "object_rotation_deg": 0.009,
+          "peak_object_drift_mm": 0.0107,
+          "samples": 15
+        }
+      },
+      "contact_summary": {
+        "max_sum_normal_N": 38.7315,
+        "median_sum_normal_N": 20.023,
+        "max_sum_tangential_N": 0.0705,
+        "max_penetration_mm": 3.849,
+        "samples_with_contact": 427,
+        "samples": 831
+      },
+      "log_rows": 831,
+      "all_phases_converged": true,
+      "label": "mu0.20_close0.00"
+    },
+    {
+      "scene": "evidence/20261208_gsh/A_baseline/scenes/scene_e9c33762d3cb2cee.xml",
+      "scene_fingerprint": "e9c33762d3cb2cee",
+      "spec": {
+        "friction": 0.2,
+        "pad_condim": 6,
+        "pad_solref": "0.01 1",
+        "centering_angle_deg": null,
+        "close_cmd": 0.04,
+        "close_stiffness": null,
+        "close_forcerange": null,
+        "tray_mass": 0.069,
+        "tray_x": 0.34,
+        "tray_y": 0.0,
+        "tray_yaw_deg": 0.0,
+        "grasp_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grasp_yaw_rad": 0.0,
+        "lift_profile": "step",
+        "transport_profile": "step",
+        "lift_s": 1.2,
+        "transport_s": 1.05,
+        "hold_s": 0.5,
+        "hold_settle": true,
+        "include_slot": false,
+        "drift_threshold_mm": 0.2,
+        "settle_timeout": 6000,
+        "weld_grasp": false
+      },
+      "pad": {
+        "key": "G0",
+        "face_mm": [
+          54.0,
+          20.0
+        ],
+        "thickness_mm": 3.0,
+        "provenance": "checked-in pads.xml: two 27x20x3 mm boxes (MuJoCo size is HALF-extent)",
+        "fingerprint": "c0e3a8d4c0362427"
+      },
+      "grasp": {
+        "offset_mm": [
+          0.0448,
+          -0.0009,
+          -170.2609
+        ],
+        "tray_disp_during_close_mm": 0.0286,
+        "teo_after_close": [
+          0.000606,
+          -1.0,
+          1e-06,
+          2e-06,
+          -1.0,
+          -0.000606,
+          4.5e-05,
+          -8.1e-05,
+          -4.5e-05,
+          -1e-06,
+          -1.0,
+          0.170148,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "contact": {
+          "max_sum_normal_N": 20.9879,
+          "median_sum_normal_N": 17.4047,
+          "max_sum_tangential_N": 0.0418,
+          "max_penetration_mm": 2.5946,
+          "samples_with_contact": 49,
+          "samples": 50
+        }
+      },
+      "lift": {
+        "height_mm": 116.3927,
+        "ee_height_mm": 119.2546,
+        "contact": {
+          "max_sum_normal_N": 19.9554,
+          "median_sum_normal_N": 17.4001,
+          "max_sum_tangential_N": 0.0259,
+          "max_penetration_mm": 0.612,
+          "samples_with_contact": 207,
+          "samples": 207
+        }
+      },
+      "hold": {
+        "duration_s": 0.5,
+        "slip_mm": 0.1052,
+        "slip_vertical_mm": 0.1005,
+        "slip_horizontal_mm": 0.0312,
+        "contact": {
+          "max_sum_normal_N": 17.4004,
+          "median_sum_normal_N": 17.3997,
+          "max_sum_tangential_N": 0.0017,
+          "max_penetration_mm": 0.482,
+          "samples_with_contact": 50,
+          "samples": 50
+        },
+        "grasp_present": true
+      },
+      "transport": {
+        "distance_mm": 139.8031,
+        "error_mm": 17.8454,
+        "dx_mm": 17.8454,
+        "dy_mm": -0.0083,
+        "dz_mm": 2.8642,
+        "levels": {
+          "A": false,
+          "B": false,
+          "C": false,
+          "D": false
+        },
+        "object_drift_mm": 14.3988,
+        "object_rotation_deg": 6.956,
+        "motion": {},
+        "lift_motion": {},
+        "ee_final": [
+          0.18568,
+          -1e-06,
+          0.289408
+        ],
+        "ee_error_x_mm": -0.0019
+      },
+      "phases": [
+        {
+          "name": "pre_grasp",
+          "steps": 2110,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 3.61,
+          "tray_pos": [
+            0.34,
+            0.0,
+            -0.000108
+          ],
+          "tray_quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teo": [
+            1.4e-05,
+            -1.0,
+            4e-06,
+            4e-06,
+            -0.999998,
+            -1.4e-05,
+            -0.002236,
+            0.000581,
+            0.002236,
+            -4e-06,
+            -0.999998,
+            0.290682,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.339931,
+            5e-06,
+            0.290575
+          ],
+          "max_joint_err": 0.00105,
+          "max_pad_force": 0.1135,
+          "max_penetration_mm": 0.0,
+          "contacts": 4,
+          "grip_cmd": 0.1,
+          "grip_achieved": 0.1,
+          "grip_contact_limited": false
+        },
+        {
+          "name": "descend",
+          "steps": 1920,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 5.53,
+          "tray_pos": [
+            0.34,
+            0.0,
+            -0.000108
+          ],
+          "tray_quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teo": [
+            3e-06,
+            -1.0,
+            1e-06,
+            1e-06,
+            -1.0,
+            -3e-06,
+            -0.000183,
+            -1.4e-05,
+            0.000183,
+            -1e-06,
+            -1.0,
+            0.170261,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.339955,
+            1e-06,
+            0.170153
+          ],
+          "max_joint_err": 0.00041,
+          "max_pad_force": 0.0733,
+          "max_penetration_mm": 0.0,
+          "contacts": 4,
+          "grip_cmd": 0.1,
+          "grip_achieved": 0.1,
+          "grip_contact_limited": false
+        },
+        {
+          "name": "close",
+          "steps": 500,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 6.03,
+          "tray_pos": [
+            0.340021,
+            2e-05,
+            -0.000109
+          ],
+          "tray_quat": [
+            1.0,
+            2.4e-05,
+            7e-06,
+            -0.000151
+          ],
+          "teo": [
+            0.000606,
+            -1.0,
+            1e-06,
+            2e-06,
+            -1.0,
+            -0.000606,
+            4.5e-05,
+            -8.1e-05,
+            -4.5e-05,
+            -1e-06,
+            -1.0,
+            0.170148,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.33995,
+            1.4e-05,
+            0.170039
+          ],
+          "max_joint_err": 0.00027,
+          "max_pad_force": 8.6975,
+          "max_penetration_mm": 0.5154,
+          "contacts": 18,
+          "grip_cmd": 0.04,
+          "grip_achieved": 0.08345,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "lift",
+          "steps": 1923,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 7.953,
+          "tray_pos": [
+            0.343353,
+            -5e-06,
+            0.116243
+          ],
+          "tray_quat": [
+            0.999976,
+            -1e-05,
+            -0.006804,
+            -0.000918
+          ],
+          "teo": [
+            0.001864,
+            -0.999998,
+            -3.7e-05,
+            8e-06,
+            -0.999803,
+            -0.001864,
+            0.019782,
+            -0.004001,
+            -0.019782,
+            0.0,
+            -0.999804,
+            0.171681,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.340412,
+            2e-06,
+            0.287945
+          ],
+          "max_joint_err": 0.00405,
+          "max_pad_force": 8.6979,
+          "max_penetration_mm": 0.612,
+          "contacts": 14,
+          "grip_cmd": 0.04,
+          "grip_achieved": 0.08344,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "lift_settle",
+          "steps": 150,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 8.103,
+          "tray_pos": [
+            0.343328,
+            -6e-06,
+            0.116284
+          ],
+          "tray_quat": [
+            0.999976,
+            -1e-05,
+            -0.006812,
+            -0.000929
+          ],
+          "teo": [
+            0.001881,
+            -0.999998,
+            -3.7e-05,
+            9e-06,
+            -0.999803,
+            -0.001882,
+            0.019752,
+            -0.004,
+            -0.019752,
+            0.0,
+            -0.999805,
+            0.171689,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.340381,
+            2e-06,
+            0.287995
+          ],
+          "max_joint_err": 0.00392,
+          "max_pad_force": 8.6887,
+          "max_penetration_mm": 0.4802,
+          "contacts": 14,
+          "grip_cmd": 0.04,
+          "grip_achieved": 0.08344,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "hold",
+          "steps": 500,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 8.603,
+          "tray_pos": [
+            0.343297,
+            -8e-06,
+            0.116385
+          ],
+          "tray_quat": [
+            0.999976,
+            -1.1e-05,
+            -0.006879,
+            -0.000956
+          ],
+          "teo": [
+            0.001924,
+            -0.999998,
+            -3.8e-05,
+            1e-05,
+            -0.999805,
+            -0.001925,
+            0.019654,
+            -0.003997,
+            -0.019654,
+            -0.0,
+            -0.999807,
+            0.171718,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.340313,
+            1e-06,
+            0.288123
+          ],
+          "max_joint_err": 0.00358,
+          "max_pad_force": 8.6887,
+          "max_penetration_mm": 0.482,
+          "contacts": 14,
+          "grip_cmd": 0.04,
+          "grip_achieved": 0.08344,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "transport",
+          "steps": 1055,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 9.658,
+          "tray_pos": [
+            0.203564,
+            -3e-06,
+            0.119215
+          ],
+          "tray_quat": [
+            0.997599,
+            1e-06,
+            -0.069254,
+            -0.000182
+          ],
+          "teo": [
+            0.000348,
+            -1.0,
+            -4.9e-05,
+            6e-06,
+            -0.99005,
+            -0.000352,
+            0.140715,
+            -0.018321,
+            -0.140715,
+            -0.0,
+            -0.99005,
+            0.170198,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.185679,
+            -1e-06,
+            0.28946
+          ],
+          "max_joint_err": 0.0013,
+          "max_pad_force": 8.7047,
+          "max_penetration_mm": 0.5846,
+          "contacts": 14,
+          "grip_cmd": 0.04,
+          "grip_achieved": 0.08345,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "transport_settle",
+          "steps": 150,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 9.808,
+          "tray_pos": [
+            0.203525,
+            -8e-06,
+            0.119148
+          ],
+          "tray_quat": [
+            0.997611,
+            -9e-06,
+            -0.069088,
+            -0.000287
+          ],
+          "teo": [
+            0.00056,
+            -1.0,
+            -7.9e-05,
+            1.1e-05,
+            -0.990069,
+            -0.000565,
+            0.140585,
+            -0.018316,
+            -0.140585,
+            0.0,
+            -0.990069,
+            0.170209,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.18568,
+            -1e-06,
+            0.289408
+          ],
+          "max_joint_err": 0.00143,
+          "max_pad_force": 8.6897,
+          "max_penetration_mm": 0.4404,
+          "contacts": 14,
+          "grip_cmd": 0.04,
+          "grip_achieved": 0.08345,
+          "grip_contact_limited": true
+        }
+      ],
+      "relative_motion": {
+        "pre_grasp": {
+          "object_drift_mm": 226.614,
+          "object_drift_vec_mm": [
+            49.2898,
+            0.0157,
+            221.1887
+          ],
+          "object_rotation_deg": 89.9018,
+          "peak_object_drift_mm": 226.614,
+          "samples": 211
+        },
+        "descend": {
+          "object_drift_mm": 118.4871,
+          "object_drift_vec_mm": [
+            3.0985,
+            0.0034,
+            118.4466
+          ],
+          "object_rotation_deg": 0.9725,
+          "peak_object_drift_mm": 140.2475,
+          "samples": 192
+        },
+        "close": {
+          "object_drift_mm": 0.0743,
+          "object_drift_vec_mm": [
+            0.032,
+            -0.001,
+            0.067
+          ],
+          "object_rotation_deg": 0.0,
+          "peak_object_drift_mm": 0.096,
+          "samples": 50
+        },
+        "lift": {
+          "object_drift_mm": 2.8811,
+          "object_drift_vec_mm": [
+            2.687,
+            0.0039,
+            -1.0394
+          ],
+          "object_rotation_deg": 0.4673,
+          "peak_object_drift_mm": 2.8813,
+          "samples": 192
+        },
+        "lift_settle": {
+          "object_drift_mm": 0.0081,
+          "object_drift_vec_mm": [
+            -0.0012,
+            0.001,
+            -0.008
+          ],
+          "object_rotation_deg": 0.0018,
+          "peak_object_drift_mm": 0.0081,
+          "samples": 15
+        },
+        "hold": {
+          "object_drift_mm": 0.0282,
+          "object_drift_vec_mm": [
+            -0.0036,
+            0.001,
+            -0.0279
+          ],
+          "object_rotation_deg": 0.0,
+          "peak_object_drift_mm": 0.0282,
+          "samples": 50
+        },
+        "transport": {
+          "object_drift_mm": 13.7421,
+          "object_drift_vec_mm": [
+            13.6842,
+            0.0351,
+            1.2598
+          ],
+          "object_rotation_deg": 6.7858,
+          "peak_object_drift_mm": 13.7925,
+          "samples": 105
+        },
+        "transport_settle": {
+          "object_drift_mm": 0.0123,
+          "object_drift_vec_mm": [
+            -0.0054,
+            -0.006,
+            -0.0093
+          ],
+          "object_rotation_deg": 0.0,
+          "peak_object_drift_mm": 0.0123,
+          "samples": 15
+        }
+      },
+      "contact_summary": {
+        "max_sum_normal_N": 20.9879,
+        "median_sum_normal_N": 17.4006,
+        "max_sum_tangential_N": 0.0472,
+        "max_penetration_mm": 2.5946,
+        "samples_with_contact": 426,
+        "samples": 830
+      },
+      "log_rows": 830,
+      "all_phases_converged": true,
+      "label": "mu0.20_close0.04"
+    },
+    {
+      "scene": "evidence/20261208_gsh/A_baseline/scenes/scene_3dfedda2298cd768.xml",
+      "scene_fingerprint": "3dfedda2298cd768",
+      "spec": {
+        "friction": 0.3,
+        "pad_condim": 6,
+        "pad_solref": "0.01 1",
+        "centering_angle_deg": null,
+        "close_cmd": 0.0,
+        "close_stiffness": null,
+        "close_forcerange": null,
+        "tray_mass": 0.069,
+        "tray_x": 0.34,
+        "tray_y": 0.0,
+        "tray_yaw_deg": 0.0,
+        "grasp_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grasp_yaw_rad": 0.0,
+        "lift_profile": "step",
+        "transport_profile": "step",
+        "lift_s": 1.2,
+        "transport_s": 1.05,
+        "hold_s": 0.5,
+        "hold_settle": true,
+        "include_slot": false,
+        "drift_threshold_mm": 0.2,
+        "settle_timeout": 6000,
+        "weld_grasp": false
+      },
+      "pad": {
+        "key": "G0",
+        "face_mm": [
+          54.0,
+          20.0
+        ],
+        "thickness_mm": 3.0,
+        "provenance": "checked-in pads.xml: two 27x20x3 mm boxes (MuJoCo size is HALF-extent)",
+        "fingerprint": "c0e3a8d4c0362427"
+      },
+      "grasp": {
+        "offset_mm": [
+          0.0448,
+          -0.0009,
+          -170.2609
+        ],
+        "tray_disp_during_close_mm": 0.0247,
+        "teo_after_close": [
+          0.000701,
+          -1.0,
+          0.0,
+          -1e-06,
+          -1.0,
+          -0.000701,
+          0.000147,
+          -0.000116,
+          -0.000147,
+          -0.0,
+          -1.0,
+          0.170103,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "contact": {
+          "max_sum_normal_N": 38.7404,
+          "median_sum_normal_N": 20.0334,
+          "max_sum_tangential_N": 0.0565,
+          "max_penetration_mm": 3.849,
+          "samples_with_contact": 49,
+          "samples": 50
+        }
+      },
+      "lift": {
+        "height_mm": 117.0153,
+        "ee_height_mm": 119.2964,
+        "contact": {
+          "max_sum_normal_N": 24.1052,
+          "median_sum_normal_N": 20.0232,
+          "max_sum_tangential_N": 0.0379,
+          "max_penetration_mm": 0.6775,
+          "samples_with_contact": 207,
+          "samples": 207
+        }
+      },
+      "hold": {
+        "duration_s": 0.5,
+        "slip_mm": 0.1059,
+        "slip_vertical_mm": 0.101,
+        "slip_horizontal_mm": 0.0318,
+        "contact": {
+          "max_sum_normal_N": 20.0237,
+          "median_sum_normal_N": 20.023,
+          "max_sum_tangential_N": 0.0009,
+          "max_penetration_mm": 0.5295,
+          "samples_with_contact": 50,
+          "samples": 50
+        },
+        "grasp_present": true
+      },
+      "transport": {
+        "distance_mm": 151.7848,
+        "error_mm": 4.9662,
+        "dx_mm": 4.9661,
+        "dy_mm": -0.0171,
+        "dz_mm": 3.6246,
+        "levels": {
+          "A": true,
+          "B": false,
+          "C": false,
+          "D": false
+        },
+        "object_drift_mm": 3.1608,
+        "object_rotation_deg": 1.4898,
+        "motion": {},
+        "lift_motion": {},
+        "ee_final": [
+          0.185693,
+          -0.0,
+          0.28945
+        ],
+        "ee_error_x_mm": 0.0112
+      },
+      "phases": [
+        {
+          "name": "pre_grasp",
+          "steps": 2110,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 3.61,
+          "tray_pos": [
+            0.34,
+            0.0,
+            -0.000108
+          ],
+          "tray_quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teo": [
+            1.4e-05,
+            -1.0,
+            4e-06,
+            4e-06,
+            -0.999998,
+            -1.4e-05,
+            -0.002236,
+            0.000581,
+            0.002236,
+            -4e-06,
+            -0.999998,
+            0.290682,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.339931,
+            5e-06,
+            0.290575
+          ],
+          "max_joint_err": 0.00105,
+          "max_pad_force": 0.1135,
+          "max_penetration_mm": 0.0,
+          "contacts": 4,
+          "grip_cmd": 0.1,
+          "grip_achieved": 0.1,
+          "grip_contact_limited": false
+        },
+        {
+          "name": "descend",
+          "steps": 1920,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 5.53,
+          "tray_pos": [
+            0.34,
+            0.0,
+            -0.000108
+          ],
+          "tray_quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teo": [
+            3e-06,
+            -1.0,
+            1e-06,
+            1e-06,
+            -1.0,
+            -3e-06,
+            -0.000183,
+            -1.4e-05,
+            0.000183,
+            -1e-06,
+            -1.0,
+            0.170261,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.339955,
+            1e-06,
+            0.170153
+          ],
+          "max_joint_err": 0.00041,
+          "max_pad_force": 0.0733,
+          "max_penetration_mm": 0.0,
+          "contacts": 4,
+          "grip_cmd": 0.1,
+          "grip_achieved": 0.1,
+          "grip_contact_limited": false
+        },
+        {
+          "name": "close",
+          "steps": 500,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 6.03,
+          "tray_pos": [
+            0.340022,
+            -1.1e-05,
+            -0.000104
+          ],
+          "tray_quat": [
+            1.0,
+            -3.2e-05,
+            1.6e-05,
+            -0.000229
+          ],
+          "teo": [
+            0.000701,
+            -1.0,
+            0.0,
+            -1e-06,
+            -1.0,
+            -0.000701,
+            0.000147,
+            -0.000116,
+            -0.000147,
+            -0.0,
+            -1.0,
+            0.170103,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.339936,
+            -1e-06,
+            0.169999
+          ],
+          "max_joint_err": 0.00024,
+          "max_pad_force": 16.6553,
+          "max_penetration_mm": 0.7052,
+          "contacts": 18,
+          "grip_cmd": 0.0,
+          "grip_achieved": 0.08318,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "lift",
+          "steps": 1923,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 7.953,
+          "tray_pos": [
+            0.342456,
+            -1.1e-05,
+            0.116869
+          ],
+          "tray_quat": [
+            0.999991,
+            -1.6e-05,
+            -0.004224,
+            -0.000961
+          ],
+          "teo": [
+            0.00194,
+            -0.999998,
+            -2.8e-05,
+            9e-06,
+            -0.999892,
+            -0.00194,
+            0.014595,
+            -0.003094,
+            -0.014595,
+            -0.0,
+            -0.999893,
+            0.171064,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.340413,
+            -0.0,
+            0.287949
+          ],
+          "max_joint_err": 0.00404,
+          "max_pad_force": 16.6456,
+          "max_penetration_mm": 0.6775,
+          "contacts": 14,
+          "grip_cmd": 0.0,
+          "grip_achieved": 0.08317,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "lift_settle",
+          "steps": 150,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 8.103,
+          "tray_pos": [
+            0.342431,
+            -9e-06,
+            0.116911
+          ],
+          "tray_quat": [
+            0.999991,
+            -1.5e-05,
+            -0.004229,
+            -0.000971
+          ],
+          "teo": [
+            0.001958,
+            -0.999998,
+            -2.8e-05,
+            7e-06,
+            -0.999892,
+            -0.001958,
+            0.014562,
+            -0.003093,
+            -0.014562,
+            -0.0,
+            -0.999894,
+            0.171072,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.340382,
+            -0.0,
+            0.287999
+          ],
+          "max_joint_err": 0.00391,
+          "max_pad_force": 16.6344,
+          "max_penetration_mm": 0.5281,
+          "contacts": 14,
+          "grip_cmd": 0.0,
+          "grip_achieved": 0.08317,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "hold",
+          "steps": 500,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 8.603,
+          "tray_pos": [
+            0.342399,
+            -9e-06,
+            0.117012
+          ],
+          "tray_quat": [
+            0.99999,
+            -1.3e-05,
+            -0.00429,
+            -0.000997
+          ],
+          "teo": [
+            0.002002,
+            -0.999998,
+            -2.9e-05,
+            8e-06,
+            -0.999894,
+            -0.002003,
+            0.014451,
+            -0.003089,
+            -0.014451,
+            -0.0,
+            -0.999896,
+            0.1711,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.340315,
+            -0.0,
+            0.288127
+          ],
+          "max_joint_err": 0.00357,
+          "max_pad_force": 16.6343,
+          "max_penetration_mm": 0.5295,
+          "contacts": 14,
+          "grip_cmd": 0.0,
+          "grip_achieved": 0.08317,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "transport",
+          "steps": 1062,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 9.665,
+          "tray_pos": [
+            0.19068,
+            -1.6e-05,
+            0.120597
+          ],
+          "tray_quat": [
+            0.999816,
+            -2.5e-05,
+            -0.019145,
+            -0.00116
+          ],
+          "teo": [
+            0.00232,
+            -0.999997,
+            -9.4e-05,
+            1.6e-05,
+            -0.999177,
+            -0.002322,
+            0.040494,
+            -0.005362,
+            -0.040494,
+            0.0,
+            -0.99918,
+            0.168893,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.185692,
+            -0.0,
+            0.289502
+          ],
+          "max_joint_err": 0.00121,
+          "max_pad_force": 16.645,
+          "max_penetration_mm": 0.7015,
+          "contacts": 14,
+          "grip_cmd": 0.0,
+          "grip_achieved": 0.08317,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "transport_settle",
+          "steps": 150,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 9.815,
+          "tray_pos": [
+            0.190646,
+            -1.7e-05,
+            0.120536
+          ],
+          "tray_quat": [
+            0.999818,
+            -2.5e-05,
+            -0.019019,
+            -0.001143
+          ],
+          "teo": [
+            0.002285,
+            -0.999997,
+            -9.2e-05,
+            1.7e-05,
+            -0.999179,
+            -0.002287,
+            0.04044,
+            -0.00536,
+            -0.04044,
+            -0.0,
+            -0.999182,
+            0.168902,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.185693,
+            -0.0,
+            0.28945
+          ],
+          "max_joint_err": 0.00134,
+          "max_pad_force": 16.6343,
+          "max_penetration_mm": 0.5401,
+          "contacts": 14,
+          "grip_cmd": 0.0,
+          "grip_achieved": 0.08317,
+          "grip_contact_limited": true
+        }
+      ],
+      "relative_motion": {
+        "pre_grasp": {
+          "object_drift_mm": 226.614,
+          "object_drift_vec_mm": [
+            49.2898,
+            0.0157,
+            221.1887
+          ],
+          "object_rotation_deg": 89.9018,
+          "peak_object_drift_mm": 226.614,
+          "samples": 211
+        },
+        "descend": {
+          "object_drift_mm": 118.4871,
+          "object_drift_vec_mm": [
+            3.0985,
+            0.0034,
+            118.4466
+          ],
+          "object_rotation_deg": 0.9725,
+          "peak_object_drift_mm": 140.2475,
+          "samples": 192
+        },
+        "close": {
+          "object_drift_mm": 0.1155,
+          "object_drift_vec_mm": [
+            0.056,
+            0.002,
+            0.101
+          ],
+          "object_rotation_deg": 0.0,
+          "peak_object_drift_mm": 0.4031,
+          "samples": 50
+        },
+        "lift": {
+          "object_drift_mm": 2.6344,
+          "object_drift_vec_mm": [
+            2.4748,
+            -0.0094,
+            -0.903
+          ],
+          "object_rotation_deg": 0.3763,
+          "peak_object_drift_mm": 2.6347,
+          "samples": 192
+        },
+        "lift_settle": {
+          "object_drift_mm": 0.0081,
+          "object_drift_vec_mm": [
+            -0.0011,
+            -0.0,
+            -0.008
+          ],
+          "object_rotation_deg": 0.002,
+          "peak_object_drift_mm": 0.0081,
+          "samples": 15
+        },
+        "hold": {
+          "object_drift_mm": 0.0274,
+          "object_drift_vec_mm": [
+            -0.0044,
+            -0.002,
+            -0.0269
+          ],
+          "object_rotation_deg": 0.0,
+          "peak_object_drift_mm": 0.0274,
+          "samples": 50
+        },
+        "transport": {
+          "object_drift_mm": 2.9034,
+          "object_drift_vec_mm": [
+            1.7565,
+            -0.0166,
+            2.3118
+          ],
+          "object_rotation_deg": 1.3245,
+          "peak_object_drift_mm": 2.9476,
+          "samples": 106
+        },
+        "transport_settle": {
+          "object_drift_mm": 0.0082,
+          "object_drift_vec_mm": [
+            -0.0023,
+            -0.0,
+            -0.0079
+          ],
+          "object_rotation_deg": 0.0035,
+          "peak_object_drift_mm": 0.0083,
+          "samples": 15
+        }
+      },
+      "contact_summary": {
+        "max_sum_normal_N": 38.7404,
+        "median_sum_normal_N": 20.0236,
+        "max_sum_tangential_N": 0.0565,
+        "max_penetration_mm": 3.849,
+        "samples_with_contact": 427,
+        "samples": 831
+      },
+      "log_rows": 831,
+      "all_phases_converged": true,
+      "label": "mu0.30_close0.00"
+    },
+    {
+      "scene": "evidence/20261208_gsh/A_baseline/scenes/scene_ed488d58a7e053aa.xml",
+      "scene_fingerprint": "ed488d58a7e053aa",
+      "spec": {
+        "friction": 0.3,
+        "pad_condim": 6,
+        "pad_solref": "0.01 1",
+        "centering_angle_deg": null,
+        "close_cmd": 0.04,
+        "close_stiffness": null,
+        "close_forcerange": null,
+        "tray_mass": 0.069,
+        "tray_x": 0.34,
+        "tray_y": 0.0,
+        "tray_yaw_deg": 0.0,
+        "grasp_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grasp_yaw_rad": 0.0,
+        "lift_profile": "step",
+        "transport_profile": "step",
+        "lift_s": 1.2,
+        "transport_s": 1.05,
+        "hold_s": 0.5,
+        "hold_settle": true,
+        "include_slot": false,
+        "drift_threshold_mm": 0.2,
+        "settle_timeout": 6000,
+        "weld_grasp": false
+      },
+      "pad": {
+        "key": "G0",
+        "face_mm": [
+          54.0,
+          20.0
+        ],
+        "thickness_mm": 3.0,
+        "provenance": "checked-in pads.xml: two 27x20x3 mm boxes (MuJoCo size is HALF-extent)",
+        "fingerprint": "c0e3a8d4c0362427"
+      },
+      "grasp": {
+        "offset_mm": [
+          0.0448,
+          -0.0009,
+          -170.2609
+        ],
+        "tray_disp_during_close_mm": 0.0234,
+        "teo_after_close": [
+          0.000598,
+          -1.0,
+          -0.0,
+          1e-06,
+          -1.0,
+          -0.000598,
+          2.5e-05,
+          -8e-05,
+          -2.5e-05,
+          0.0,
+          -1.0,
+          0.170148,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "contact": {
+          "max_sum_normal_N": 20.9961,
+          "median_sum_normal_N": 17.4054,
+          "max_sum_tangential_N": 0.0302,
+          "max_penetration_mm": 2.5946,
+          "samples_with_contact": 49,
+          "samples": 50
+        }
+      },
+      "lift": {
+        "height_mm": 116.8925,
+        "ee_height_mm": 119.2895,
+        "contact": {
+          "max_sum_normal_N": 21.6665,
+          "median_sum_normal_N": 17.4001,
+          "max_sum_tangential_N": 0.0366,
+          "max_penetration_mm": 0.6152,
+          "samples_with_contact": 207,
+          "samples": 207
+        }
+      },
+      "hold": {
+        "duration_s": 0.5,
+        "slip_mm": 0.1053,
+        "slip_vertical_mm": 0.1003,
+        "slip_horizontal_mm": 0.0321,
+        "contact": {
+          "max_sum_normal_N": 17.4004,
+          "median_sum_normal_N": 17.3999,
+          "max_sum_tangential_N": 0.001,
+          "max_penetration_mm": 0.4817,
+          "samples_with_contact": 50,
+          "samples": 50
+        },
+        "grasp_present": true
+      },
+      "transport": {
+        "distance_mm": 149.6282,
+        "error_mm": 7.2377,
+        "dx_mm": 7.2377,
+        "dy_mm": 0.0028,
+        "dz_mm": 3.6917,
+        "levels": {
+          "A": false,
+          "B": false,
+          "C": false,
+          "D": false
+        },
+        "object_drift_mm": 4.989,
+        "object_rotation_deg": 2.8393,
+        "motion": {},
+        "lift_motion": {},
+        "ee_final": [
+          0.185691,
+          -0.0,
+          0.289443
+        ],
+        "ee_error_x_mm": 0.0092
+      },
+      "phases": [
+        {
+          "name": "pre_grasp",
+          "steps": 2110,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 3.61,
+          "tray_pos": [
+            0.34,
+            0.0,
+            -0.000108
+          ],
+          "tray_quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teo": [
+            1.4e-05,
+            -1.0,
+            4e-06,
+            4e-06,
+            -0.999998,
+            -1.4e-05,
+            -0.002236,
+            0.000581,
+            0.002236,
+            -4e-06,
+            -0.999998,
+            0.290682,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.339931,
+            5e-06,
+            0.290575
+          ],
+          "max_joint_err": 0.00105,
+          "max_pad_force": 0.1135,
+          "max_penetration_mm": 0.0,
+          "contacts": 4,
+          "grip_cmd": 0.1,
+          "grip_achieved": 0.1,
+          "grip_contact_limited": false
+        },
+        {
+          "name": "descend",
+          "steps": 1920,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 5.53,
+          "tray_pos": [
+            0.34,
+            0.0,
+            -0.000108
+          ],
+          "tray_quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teo": [
+            3e-06,
+            -1.0,
+            1e-06,
+            1e-06,
+            -1.0,
+            -3e-06,
+            -0.000183,
+            -1.4e-05,
+            0.000183,
+            -1e-06,
+            -1.0,
+            0.170261,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.339955,
+            1e-06,
+            0.170153
+          ],
+          "max_joint_err": 0.00041,
+          "max_pad_force": 0.0733,
+          "max_penetration_mm": 0.0,
+          "contacts": 4,
+          "grip_cmd": 0.1,
+          "grip_achieved": 0.1,
+          "grip_contact_limited": false
+        },
+        {
+          "name": "close",
+          "steps": 500,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 6.03,
+          "tray_pos": [
+            0.340021,
+            1e-05,
+            -0.000109
+          ],
+          "tray_quat": [
+            1.0,
+            5e-06,
+            1.4e-05,
+            -0.000137
+          ],
+          "teo": [
+            0.000598,
+            -1.0,
+            -0.0,
+            1e-06,
+            -1.0,
+            -0.000598,
+            2.5e-05,
+            -8e-05,
+            -2.5e-05,
+            0.0,
+            -1.0,
+            0.170148,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.33995,
+            9e-06,
+            0.170039
+          ],
+          "max_joint_err": 0.0003,
+          "max_pad_force": 8.6968,
+          "max_penetration_mm": 0.5203,
+          "contacts": 18,
+          "grip_cmd": 0.04,
+          "grip_achieved": 0.08345,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "lift",
+          "steps": 1923,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 7.953,
+          "tray_pos": [
+            0.342571,
+            -4e-06,
+            0.116743
+          ],
+          "tray_quat": [
+            0.999988,
+            -9e-06,
+            -0.004775,
+            -0.000934
+          ],
+          "teo": [
+            0.001896,
+            -0.999998,
+            -3e-05,
+            7e-06,
+            -0.999875,
+            -0.001896,
+            0.015699,
+            -0.003211,
+            -0.015699,
+            0.0,
+            -0.999877,
+            0.17119,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.340413,
+            2e-06,
+            0.287949
+          ],
+          "max_joint_err": 0.00404,
+          "max_pad_force": 8.6975,
+          "max_penetration_mm": 0.6152,
+          "contacts": 14,
+          "grip_cmd": 0.04,
+          "grip_achieved": 0.08344,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "lift_settle",
+          "steps": 150,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 8.103,
+          "tray_pos": [
+            0.342546,
+            -5e-06,
+            0.116784
+          ],
+          "tray_quat": [
+            0.999988,
+            -1e-05,
+            -0.004779,
+            -0.000943
+          ],
+          "teo": [
+            0.001909,
+            -0.999998,
+            -3e-05,
+            7e-06,
+            -0.999875,
+            -0.001909,
+            0.015664,
+            -0.003209,
+            -0.015664,
+            -0.0,
+            -0.999877,
+            0.171198,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.340382,
+            2e-06,
+            0.287999
+          ],
+          "max_joint_err": 0.00391,
+          "max_pad_force": 8.6886,
+          "max_penetration_mm": 0.48,
+          "contacts": 14,
+          "grip_cmd": 0.04,
+          "grip_achieved": 0.08344,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "hold",
+          "steps": 500,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 8.603,
+          "tray_pos": [
+            0.342514,
+            -7e-06,
+            0.116884
+          ],
+          "tray_quat": [
+            0.999988,
+            -1e-05,
+            -0.004836,
+            -0.000965
+          ],
+          "teo": [
+            0.001942,
+            -0.999998,
+            -3e-05,
+            8e-06,
+            -0.999877,
+            -0.001942,
+            0.015545,
+            -0.003205,
+            -0.015545,
+            -0.0,
+            -0.999879,
+            0.171227,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.340314,
+            1e-06,
+            0.288127
+          ],
+          "max_joint_err": 0.00357,
+          "max_pad_force": 8.6886,
+          "max_penetration_mm": 0.4817,
+          "contacts": 14,
+          "grip_cmd": 0.04,
+          "grip_achieved": 0.08344,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "transport",
+          "steps": 1061,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 9.664,
+          "tray_pos": [
+            0.192953,
+            5e-06,
+            0.120538
+          ],
+          "tray_quat": [
+            0.999506,
+            5e-06,
+            -0.031433,
+            0.000106
+          ],
+          "teo": [
+            -0.000211,
+            -1.0,
+            1.4e-05,
+            -5e-06,
+            -0.997879,
+            0.000212,
+            0.065101,
+            -0.007647,
+            -0.065101,
+            -0.0,
+            -0.997879,
+            0.16894,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.18569,
+            -0.0,
+            0.289495
+          ],
+          "max_joint_err": 0.00122,
+          "max_pad_force": 8.7056,
+          "max_penetration_mm": 0.6165,
+          "contacts": 14,
+          "grip_cmd": 0.04,
+          "grip_achieved": 0.08345,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "transport_settle",
+          "steps": 150,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 9.814,
+          "tray_pos": [
+            0.192918,
+            3e-06,
+            0.120476
+          ],
+          "tray_quat": [
+            0.99951,
+            -1e-06,
+            -0.031293,
+            -3.8e-05
+          ],
+          "teo": [
+            7.5e-05,
+            -1.0,
+            -5e-06,
+            -3e-06,
+            -0.997884,
+            -7.5e-05,
+            0.06502,
+            -0.007644,
+            -0.06502,
+            0.0,
+            -0.997884,
+            0.168949,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.185691,
+            -0.0,
+            0.289443
+          ],
+          "max_joint_err": 0.00136,
+          "max_pad_force": 8.6903,
+          "max_penetration_mm": 0.4281,
+          "contacts": 14,
+          "grip_cmd": 0.04,
+          "grip_achieved": 0.08345,
+          "grip_contact_limited": true
+        }
+      ],
+      "relative_motion": {
+        "pre_grasp": {
+          "object_drift_mm": 226.614,
+          "object_drift_vec_mm": [
+            49.2898,
+            0.0157,
+            221.1887
+          ],
+          "object_rotation_deg": 89.9018,
+          "peak_object_drift_mm": 226.614,
+          "samples": 211
+        },
+        "descend": {
+          "object_drift_mm": 118.4871,
+          "object_drift_vec_mm": [
+            3.0985,
+            0.0034,
+            118.4466
+          ],
+          "object_rotation_deg": 0.9725,
+          "peak_object_drift_mm": 140.2475,
+          "samples": 192
+        },
+        "close": {
+          "object_drift_mm": 0.0738,
+          "object_drift_vec_mm": [
+            0.031,
+            0.0,
+            0.067
+          ],
+          "object_rotation_deg": 0.0,
+          "peak_object_drift_mm": 0.0872,
+          "samples": 50
+        },
+        "lift": {
+          "object_drift_mm": 2.669,
+          "object_drift_vec_mm": [
+            2.5049,
+            -0.0032,
+            -0.9214
+          ],
+          "object_rotation_deg": 0.3911,
+          "peak_object_drift_mm": 2.669,
+          "samples": 192
+        },
+        "lift_settle": {
+          "object_drift_mm": 0.0082,
+          "object_drift_vec_mm": [
+            -0.0021,
+            -0.0,
+            -0.008
+          ],
+          "object_rotation_deg": 0.0021,
+          "peak_object_drift_mm": 0.0083,
+          "samples": 15
+        },
+        "hold": {
+          "object_drift_mm": 0.0283,
+          "object_drift_vec_mm": [
+            -0.0044,
+            -0.001,
+            -0.0279
+          ],
+          "object_rotation_deg": 0.007,
+          "peak_object_drift_mm": 0.0283,
+          "samples": 50
+        },
+        "transport": {
+          "object_drift_mm": 4.5507,
+          "object_drift_vec_mm": [
+            3.9014,
+            0.0269,
+            2.3425
+          ],
+          "object_rotation_deg": 2.6644,
+          "peak_object_drift_mm": 4.5839,
+          "samples": 106
+        },
+        "transport_settle": {
+          "object_drift_mm": 0.0088,
+          "object_drift_vec_mm": [
+            -0.0035,
+            -0.002,
+            -0.0078
+          ],
+          "object_rotation_deg": 0.016,
+          "peak_object_drift_mm": 0.0094,
+          "samples": 15
+        }
+      },
+      "contact_summary": {
+        "max_sum_normal_N": 21.6665,
+        "median_sum_normal_N": 17.4006,
+        "max_sum_tangential_N": 0.0474,
+        "max_penetration_mm": 2.5946,
+        "samples_with_contact": 427,
+        "samples": 831
+      },
+      "log_rows": 831,
+      "all_phases_converged": true,
+      "label": "mu0.30_close0.04"
+    },
+    {
+      "scene": "evidence/20261208_gsh/A_baseline/scenes/scene_da7b9b607b8fdbcf.xml",
+      "scene_fingerprint": "da7b9b607b8fdbcf",
+      "spec": {
+        "friction": 0.4,
+        "pad_condim": 6,
+        "pad_solref": "0.01 1",
+        "centering_angle_deg": null,
+        "close_cmd": 0.0,
+        "close_stiffness": null,
+        "close_forcerange": null,
+        "tray_mass": 0.069,
+        "tray_x": 0.34,
+        "tray_y": 0.0,
+        "tray_yaw_deg": 0.0,
+        "grasp_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grasp_yaw_rad": 0.0,
+        "lift_profile": "step",
+        "transport_profile": "step",
+        "lift_s": 1.2,
+        "transport_s": 1.05,
+        "hold_s": 0.5,
+        "hold_settle": true,
+        "include_slot": false,
+        "drift_threshold_mm": 0.2,
+        "settle_timeout": 6000,
+        "weld_grasp": false
+      },
+      "pad": {
+        "key": "G0",
+        "face_mm": [
+          54.0,
+          20.0
+        ],
+        "thickness_mm": 3.0,
+        "provenance": "checked-in pads.xml: two 27x20x3 mm boxes (MuJoCo size is HALF-extent)",
+        "fingerprint": "c0e3a8d4c0362427"
+      },
+      "grasp": {
+        "offset_mm": [
+          0.0448,
+          -0.0009,
+          -170.2609
+        ],
+        "tray_disp_during_close_mm": 0.023,
+        "teo_after_close": [
+          0.000688,
+          -1.0,
+          -0.0,
+          -1e-06,
+          -1.0,
+          -0.000688,
+          0.000152,
+          -0.000117,
+          -0.000152,
+          0.0,
+          -1.0,
+          0.170104,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "contact": {
+          "max_sum_normal_N": 38.7472,
+          "median_sum_normal_N": 20.031,
+          "max_sum_tangential_N": 0.0419,
+          "max_penetration_mm": 3.849,
+          "samples_with_contact": 49,
+          "samples": 50
+        }
+      },
+      "lift": {
+        "height_mm": 117.2342,
+        "ee_height_mm": 119.3033,
+        "contact": {
+          "max_sum_normal_N": 25.3152,
+          "median_sum_normal_N": 20.0233,
+          "max_sum_tangential_N": 0.0402,
+          "max_penetration_mm": 0.6566,
+          "samples_with_contact": 207,
+          "samples": 207
+        }
+      },
+      "hold": {
+        "duration_s": 0.5,
+        "slip_mm": 0.1059,
+        "slip_vertical_mm": 0.101,
+        "slip_horizontal_mm": 0.0321,
+        "contact": {
+          "max_sum_normal_N": 20.0237,
+          "median_sum_normal_N": 20.023,
+          "max_sum_tangential_N": 0.0005,
+          "max_penetration_mm": 0.5293,
+          "samples_with_contact": 50,
+          "samples": 50
+        },
+        "grasp_present": true
+      },
+      "transport": {
+        "distance_mm": 153.6998,
+        "error_mm": 2.6531,
+        "dx_mm": 2.6531,
+        "dy_mm": -0.0072,
+        "dz_mm": 3.5957,
+        "levels": {
+          "A": true,
+          "B": false,
+          "C": false,
+          "D": false
+        },
+        "object_drift_mm": 2.1889,
+        "object_rotation_deg": 0.1545,
+        "motion": {},
+        "lift_motion": {},
+        "ee_final": [
+          0.185696,
+          -0.0,
+          0.289456
+        ],
+        "ee_error_x_mm": 0.0136
+      },
+      "phases": [
+        {
+          "name": "pre_grasp",
+          "steps": 2110,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 3.61,
+          "tray_pos": [
+            0.34,
+            0.0,
+            -0.000108
+          ],
+          "tray_quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teo": [
+            1.4e-05,
+            -1.0,
+            4e-06,
+            4e-06,
+            -0.999998,
+            -1.4e-05,
+            -0.002236,
+            0.000581,
+            0.002236,
+            -4e-06,
+            -0.999998,
+            0.290682,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.339931,
+            5e-06,
+            0.290575
+          ],
+          "max_joint_err": 0.00105,
+          "max_pad_force": 0.1135,
+          "max_penetration_mm": 0.0,
+          "contacts": 4,
+          "grip_cmd": 0.1,
+          "grip_achieved": 0.1,
+          "grip_contact_limited": false
+        },
+        {
+          "name": "descend",
+          "steps": 1920,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 5.53,
+          "tray_pos": [
+            0.34,
+            0.0,
+            -0.000108
+          ],
+          "tray_quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teo": [
+            3e-06,
+            -1.0,
+            1e-06,
+            1e-06,
+            -1.0,
+            -3e-06,
+            -0.000183,
+            -1.4e-05,
+            0.000183,
+            -1e-06,
+            -1.0,
+            0.170261,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.339955,
+            1e-06,
+            0.170153
+          ],
+          "max_joint_err": 0.00041,
+          "max_pad_force": 0.0733,
+          "max_penetration_mm": 0.0,
+          "contacts": 4,
+          "grip_cmd": 0.1,
+          "grip_achieved": 0.1,
+          "grip_contact_limited": false
+        },
+        {
+          "name": "close",
+          "steps": 500,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 6.03,
+          "tray_pos": [
+            0.340023,
+            -2e-06,
+            -0.000105
+          ],
+          "tray_quat": [
+            1.0,
+            -1.7e-05,
+            1.3e-05,
+            -0.000208
+          ],
+          "teo": [
+            0.000688,
+            -1.0,
+            -0.0,
+            -1e-06,
+            -1.0,
+            -0.000688,
+            0.000152,
+            -0.000117,
+            -0.000152,
+            0.0,
+            -1.0,
+            0.170104,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.339936,
+            3e-06,
+            0.169999
+          ],
+          "max_joint_err": 0.00026,
+          "max_pad_force": 16.6496,
+          "max_penetration_mm": 0.5748,
+          "contacts": 18,
+          "grip_cmd": 0.0,
+          "grip_achieved": 0.08318,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "lift",
+          "steps": 1923,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 7.953,
+          "tray_pos": [
+            0.342058,
+            -7e-06,
+            0.117088
+          ],
+          "tray_quat": [
+            0.999995,
+            -1.1e-05,
+            -0.003112,
+            -0.000964
+          ],
+          "teo": [
+            0.00195,
+            -0.999998,
+            -2.4e-05,
+            7e-06,
+            -0.999922,
+            -0.00195,
+            0.012359,
+            -0.002692,
+            -0.012359,
+            -0.0,
+            -0.999924,
+            0.170849,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.340414,
+            1e-06,
+            0.287951
+          ],
+          "max_joint_err": 0.00404,
+          "max_pad_force": 16.6416,
+          "max_penetration_mm": 0.6566,
+          "contacts": 14,
+          "grip_cmd": 0.0,
+          "grip_achieved": 0.08317,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "lift_settle",
+          "steps": 150,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 8.103,
+          "tray_pos": [
+            0.342033,
+            -6e-06,
+            0.11713
+          ],
+          "tray_quat": [
+            0.999995,
+            -1e-05,
+            -0.003116,
+            -0.000974
+          ],
+          "teo": [
+            0.001967,
+            -0.999998,
+            -2.4e-05,
+            6e-06,
+            -0.999922,
+            -0.001967,
+            0.012324,
+            -0.002691,
+            -0.012324,
+            -0.0,
+            -0.999924,
+            0.170858,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.340382,
+            1e-06,
+            0.288001
+          ],
+          "max_joint_err": 0.00391,
+          "max_pad_force": 16.6343,
+          "max_penetration_mm": 0.5276,
+          "contacts": 14,
+          "grip_cmd": 0.0,
+          "grip_achieved": 0.08317,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "hold",
+          "steps": 500,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 8.603,
+          "tray_pos": [
+            0.342001,
+            -6e-06,
+            0.117231
+          ],
+          "tray_quat": [
+            0.999994,
+            -1e-05,
+            -0.003173,
+            -0.000999
+          ],
+          "teo": [
+            0.002008,
+            -0.999998,
+            -2.4e-05,
+            7e-06,
+            -0.999923,
+            -0.002008,
+            0.012206,
+            -0.002687,
+            -0.012206,
+            -0.0,
+            -0.999926,
+            0.170886,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.340315,
+            1e-06,
+            0.288129
+          ],
+          "max_joint_err": 0.00357,
+          "max_pad_force": 16.6343,
+          "max_penetration_mm": 0.5293,
+          "contacts": 14,
+          "grip_cmd": 0.0,
+          "grip_achieved": 0.08317,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "transport",
+          "steps": 1063,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 9.666,
+          "tray_pos": [
+            0.188367,
+            -8e-06,
+            0.120786
+          ],
+          "tray_quat": [
+            0.999979,
+            -9e-06,
+            -0.006395,
+            -0.001033
+          ],
+          "teo": [
+            0.002067,
+            -0.999998,
+            -3.1e-05,
+            8e-06,
+            -0.999886,
+            -0.002067,
+            0.014942,
+            -0.003035,
+            -0.014942,
+            -0.0,
+            -0.999888,
+            0.168716,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.185694,
+            -0.0,
+            0.289509
+          ],
+          "max_joint_err": 0.00119,
+          "max_pad_force": 16.6348,
+          "max_penetration_mm": 0.5341,
+          "contacts": 14,
+          "grip_cmd": 0.0,
+          "grip_achieved": 0.08317,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "transport_settle",
+          "steps": 150,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 9.816,
+          "tray_pos": [
+            0.188333,
+            -7e-06,
+            0.120725
+          ],
+          "tray_quat": [
+            0.99998,
+            -9e-06,
+            -0.006276,
+            -0.001033
+          ],
+          "teo": [
+            0.002067,
+            -0.999998,
+            -3.1e-05,
+            7e-06,
+            -0.999887,
+            -0.002068,
+            0.014902,
+            -0.003034,
+            -0.014902,
+            -0.0,
+            -0.999889,
+            0.168724,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.185696,
+            -0.0,
+            0.289456
+          ],
+          "max_joint_err": 0.00133,
+          "max_pad_force": 16.6342,
+          "max_penetration_mm": 0.5303,
+          "contacts": 14,
+          "grip_cmd": 0.0,
+          "grip_achieved": 0.08317,
+          "grip_contact_limited": true
+        }
+      ],
+      "relative_motion": {
+        "pre_grasp": {
+          "object_drift_mm": 226.614,
+          "object_drift_vec_mm": [
+            49.2898,
+            0.0157,
+            221.1887
+          ],
+          "object_rotation_deg": 89.9018,
+          "peak_object_drift_mm": 226.614,
+          "samples": 211
+        },
+        "descend": {
+          "object_drift_mm": 118.4871,
+          "object_drift_vec_mm": [
+            3.0985,
+            0.0034,
+            118.4466
+          ],
+          "object_rotation_deg": 0.9725,
+          "peak_object_drift_mm": 140.2475,
+          "samples": 192
+        },
+        "close": {
+          "object_drift_mm": 0.1151,
+          "object_drift_vec_mm": [
+            0.057,
+            0.002,
+            0.1
+          ],
+          "object_rotation_deg": 0.0,
+          "peak_object_drift_mm": 0.193,
+          "samples": 50
+        },
+        "lift": {
+          "object_drift_mm": 2.5581,
+          "object_drift_vec_mm": [
+            2.4066,
+            0.0119,
+            -0.8672
+          ],
+          "object_rotation_deg": 0.3491,
+          "peak_object_drift_mm": 2.5581,
+          "samples": 192
+        },
+        "lift_settle": {
+          "object_drift_mm": 0.0081,
+          "object_drift_vec_mm": [
+            -0.0011,
+            -0.0,
+            -0.008
+          ],
+          "object_rotation_deg": 0.0021,
+          "peak_object_drift_mm": 0.0081,
+          "samples": 15
+        },
+        "hold": {
+          "object_drift_mm": 0.0273,
+          "object_drift_vec_mm": [
+            -0.0043,
+            0.001,
+            -0.0269
+          ],
+          "object_rotation_deg": 0.007,
+          "peak_object_drift_mm": 0.0273,
+          "samples": 50
+        },
+        "transport": {
+          "object_drift_mm": 2.3259,
+          "object_drift_vec_mm": [
+            -0.1443,
+            -0.0124,
+            2.3214
+          ],
+          "object_rotation_deg": 0.0,
+          "peak_object_drift_mm": 2.3739,
+          "samples": 106
+        },
+        "transport_settle": {
+          "object_drift_mm": 0.0081,
+          "object_drift_vec_mm": [
+            -0.0011,
+            -0.0,
+            -0.008
+          ],
+          "object_rotation_deg": 0.0,
+          "peak_object_drift_mm": 0.0081,
+          "samples": 15
+        }
+      },
+      "contact_summary": {
+        "max_sum_normal_N": 38.7472,
+        "median_sum_normal_N": 20.0236,
+        "max_sum_tangential_N": 0.0419,
+        "max_penetration_mm": 3.849,
+        "samples_with_contact": 427,
+        "samples": 831
+      },
+      "log_rows": 831,
+      "all_phases_converged": true,
+      "label": "mu0.40_close0.00"
+    },
+    {
+      "scene": "evidence/20261208_gsh/A_baseline/scenes/scene_bd47416263722bce.xml",
+      "scene_fingerprint": "bd47416263722bce",
+      "spec": {
+        "friction": 0.4,
+        "pad_condim": 6,
+        "pad_solref": "0.01 1",
+        "centering_angle_deg": null,
+        "close_cmd": 0.04,
+        "close_stiffness": null,
+        "close_forcerange": null,
+        "tray_mass": 0.069,
+        "tray_x": 0.34,
+        "tray_y": 0.0,
+        "tray_yaw_deg": 0.0,
+        "grasp_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grasp_yaw_rad": 0.0,
+        "lift_profile": "step",
+        "transport_profile": "step",
+        "lift_s": 1.2,
+        "transport_s": 1.05,
+        "hold_s": 0.5,
+        "hold_settle": true,
+        "include_slot": false,
+        "drift_threshold_mm": 0.2,
+        "settle_timeout": 6000,
+        "weld_grasp": false
+      },
+      "pad": {
+        "key": "G0",
+        "face_mm": [
+          54.0,
+          20.0
+        ],
+        "thickness_mm": 3.0,
+        "provenance": "checked-in pads.xml: two 27x20x3 mm boxes (MuJoCo size is HALF-extent)",
+        "fingerprint": "c0e3a8d4c0362427"
+      },
+      "grasp": {
+        "offset_mm": [
+          0.0448,
+          -0.0009,
+          -170.2609
+        ],
+        "tray_disp_during_close_mm": 0.0296,
+        "teo_after_close": [
+          0.000605,
+          -1.0,
+          1e-06,
+          2e-06,
+          -1.0,
+          -0.000605,
+          1.9e-05,
+          -8e-05,
+          -1.9e-05,
+          -1e-06,
+          -1.0,
+          0.170148,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "contact": {
+          "max_sum_normal_N": 21.0028,
+          "median_sum_normal_N": 17.4054,
+          "max_sum_tangential_N": 0.0214,
+          "max_penetration_mm": 2.5946,
+          "samples_with_contact": 49,
+          "samples": 50
+        }
+      },
+      "lift": {
+        "height_mm": 117.1181,
+        "ee_height_mm": 119.3013,
+        "contact": {
+          "max_sum_normal_N": 23.0994,
+          "median_sum_normal_N": 17.4004,
+          "max_sum_tangential_N": 0.0335,
+          "max_penetration_mm": 0.6098,
+          "samples_with_contact": 207,
+          "samples": 207
+        }
+      },
+      "hold": {
+        "duration_s": 0.5,
+        "slip_mm": 0.1053,
+        "slip_vertical_mm": 0.1001,
+        "slip_horizontal_mm": 0.0324,
+        "contact": {
+          "max_sum_normal_N": 17.4006,
+          "median_sum_normal_N": 17.4,
+          "max_sum_tangential_N": 0.0006,
+          "max_penetration_mm": 0.4807,
+          "samples_with_contact": 50,
+          "samples": 50
+        },
+        "grasp_present": true
+      },
+      "transport": {
+        "distance_mm": 153.0921,
+        "error_mm": 3.358,
+        "dx_mm": 3.358,
+        "dy_mm": -0.0104,
+        "dz_mm": 3.6069,
+        "levels": {
+          "A": true,
+          "B": false,
+          "C": false,
+          "D": false
+        },
+        "object_drift_mm": 2.3777,
+        "object_rotation_deg": 0.6415,
+        "motion": {},
+        "lift_motion": {},
+        "ee_final": [
+          0.185695,
+          0.0,
+          0.289454
+        ],
+        "ee_error_x_mm": 0.0129
+      },
+      "phases": [
+        {
+          "name": "pre_grasp",
+          "steps": 2110,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 3.61,
+          "tray_pos": [
+            0.34,
+            0.0,
+            -0.000108
+          ],
+          "tray_quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teo": [
+            1.4e-05,
+            -1.0,
+            4e-06,
+            4e-06,
+            -0.999998,
+            -1.4e-05,
+            -0.002236,
+            0.000581,
+            0.002236,
+            -4e-06,
+            -0.999998,
+            0.290682,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.339931,
+            5e-06,
+            0.290575
+          ],
+          "max_joint_err": 0.00105,
+          "max_pad_force": 0.1135,
+          "max_penetration_mm": 0.0,
+          "contacts": 4,
+          "grip_cmd": 0.1,
+          "grip_achieved": 0.1,
+          "grip_contact_limited": false
+        },
+        {
+          "name": "descend",
+          "steps": 1920,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 5.53,
+          "tray_pos": [
+            0.34,
+            0.0,
+            -0.000108
+          ],
+          "tray_quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teo": [
+            3e-06,
+            -1.0,
+            1e-06,
+            1e-06,
+            -1.0,
+            -3e-06,
+            -0.000183,
+            -1.4e-05,
+            0.000183,
+            -1e-06,
+            -1.0,
+            0.170261,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.339955,
+            1e-06,
+            0.170153
+          ],
+          "max_joint_err": 0.00041,
+          "max_pad_force": 0.0733,
+          "max_penetration_mm": 0.0,
+          "contacts": 4,
+          "grip_cmd": 0.1,
+          "grip_achieved": 0.1,
+          "grip_contact_limited": false
+        },
+        {
+          "name": "close",
+          "steps": 500,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 6.03,
+          "tray_pos": [
+            0.340021,
+            2.1e-05,
+            -0.000109
+          ],
+          "tray_quat": [
+            1.0,
+            2.8e-05,
+            1.7e-05,
+            -0.000148
+          ],
+          "teo": [
+            0.000605,
+            -1.0,
+            1e-06,
+            2e-06,
+            -1.0,
+            -0.000605,
+            1.9e-05,
+            -8e-05,
+            -1.9e-05,
+            -1e-06,
+            -1.0,
+            0.170148,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.33995,
+            1.4e-05,
+            0.170039
+          ],
+          "max_joint_err": 0.00027,
+          "max_pad_force": 8.6978,
+          "max_penetration_mm": 0.5198,
+          "contacts": 18,
+          "grip_cmd": 0.04,
+          "grip_achieved": 0.08345,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "lift",
+          "steps": 1923,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 7.953,
+          "tray_pos": [
+            0.342155,
+            -2e-06,
+            0.116968
+          ],
+          "tray_quat": [
+            0.999994,
+            -7e-06,
+            -0.003487,
+            -0.000916
+          ],
+          "teo": [
+            0.001859,
+            -0.999998,
+            -2.5e-05,
+            5e-06,
+            -0.999912,
+            -0.001859,
+            0.013111,
+            -0.002791,
+            -0.013111,
+            0.0,
+            -0.999914,
+            0.170969,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.340413,
+            2e-06,
+            0.287951
+          ],
+          "max_joint_err": 0.00404,
+          "max_pad_force": 8.6994,
+          "max_penetration_mm": 0.6098,
+          "contacts": 14,
+          "grip_cmd": 0.04,
+          "grip_achieved": 0.08344,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "lift_settle",
+          "steps": 150,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 8.103,
+          "tray_pos": [
+            0.34213,
+            -3e-06,
+            0.11701
+          ],
+          "tray_quat": [
+            0.999993,
+            -7e-06,
+            -0.00349,
+            -0.000927
+          ],
+          "teo": [
+            0.001877,
+            -0.999998,
+            -2.4e-05,
+            6e-06,
+            -0.999913,
+            -0.001877,
+            0.013073,
+            -0.00279,
+            -0.013073,
+            -0.0,
+            -0.999915,
+            0.170977,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.340382,
+            2e-06,
+            0.288001
+          ],
+          "max_joint_err": 0.00391,
+          "max_pad_force": 8.6886,
+          "max_penetration_mm": 0.4796,
+          "contacts": 14,
+          "grip_cmd": 0.04,
+          "grip_achieved": 0.08344,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "hold",
+          "steps": 500,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 8.603,
+          "tray_pos": [
+            0.342098,
+            -3e-06,
+            0.11711
+          ],
+          "tray_quat": [
+            0.999993,
+            -8e-06,
+            -0.003543,
+            -0.000955
+          ],
+          "teo": [
+            0.001922,
+            -0.999998,
+            -2.5e-05,
+            5e-06,
+            -0.999914,
+            -0.001922,
+            0.012947,
+            -0.002785,
+            -0.012947,
+            0.0,
+            -0.999916,
+            0.171006,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.340315,
+            1e-06,
+            0.288129
+          ],
+          "max_joint_err": 0.00357,
+          "max_pad_force": 8.6886,
+          "max_penetration_mm": 0.4807,
+          "contacts": 14,
+          "grip_cmd": 0.04,
+          "grip_achieved": 0.08344,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "transport",
+          "steps": 1063,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 9.666,
+          "tray_pos": [
+            0.189072,
+            -9e-06,
+            0.120678
+          ],
+          "tray_quat": [
+            0.999939,
+            -1.3e-05,
+            -0.011011,
+            -0.001042
+          ],
+          "teo": [
+            0.002086,
+            -0.999998,
+            -5e-05,
+            9e-06,
+            -0.999705,
+            -0.002086,
+            0.02419,
+            -0.003745,
+            -0.02419,
+            -0.0,
+            -0.999707,
+            0.168821,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.185693,
+            0.0,
+            0.289507
+          ],
+          "max_joint_err": 0.0012,
+          "max_pad_force": 8.6889,
+          "max_penetration_mm": 0.5141,
+          "contacts": 14,
+          "grip_cmd": 0.04,
+          "grip_achieved": 0.08344,
+          "grip_contact_limited": true
+        },
+        {
+          "name": "transport_settle",
+          "steps": 150,
+          "converged": true,
+          "reason": "converged",
+          "duration_s": 9.816,
+          "tray_pos": [
+            0.189038,
+            -1e-05,
+            0.120616
+          ],
+          "tray_quat": [
+            0.99994,
+            -1.3e-05,
+            -0.010888,
+            -0.001036
+          ],
+          "teo": [
+            0.002074,
+            -0.999998,
+            -5e-05,
+            1.1e-05,
+            -0.999706,
+            -0.002075,
+            0.024141,
+            -0.003743,
+            -0.024141,
+            -1e-06,
+            -0.999709,
+            0.16883,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ee_pos": [
+            0.185695,
+            0.0,
+            0.289454
+          ],
+          "max_joint_err": 0.00133,
+          "max_pad_force": 8.6886,
+          "max_penetration_mm": 0.4862,
+          "contacts": 14,
+          "grip_cmd": 0.04,
+          "grip_achieved": 0.08344,
+          "grip_contact_limited": true
+        }
+      ],
+      "relative_motion": {
+        "pre_grasp": {
+          "object_drift_mm": 226.614,
+          "object_drift_vec_mm": [
+            49.2898,
+            0.0157,
+            221.1887
+          ],
+          "object_rotation_deg": 89.9018,
+          "peak_object_drift_mm": 226.614,
+          "samples": 211
+        },
+        "descend": {
+          "object_drift_mm": 118.4871,
+          "object_drift_vec_mm": [
+            3.0985,
+            0.0034,
+            118.4466
+          ],
+          "object_rotation_deg": 0.9725,
+          "peak_object_drift_mm": 140.2475,
+          "samples": 192
+        },
+        "close": {
+          "object_drift_mm": 0.0738,
+          "object_drift_vec_mm": [
+            0.031,
+            -0.001,
+            0.067
+          ],
+          "object_rotation_deg": 0.0,
+          "peak_object_drift_mm": 0.107,
+          "samples": 50
+        },
+        "lift": {
+          "object_drift_mm": 2.5803,
+          "object_drift_vec_mm": [
+            2.4249,
+            -0.0056,
+            -0.8819
+          ],
+          "object_rotation_deg": 0.3561,
+          "peak_object_drift_mm": 2.5803,
+          "samples": 192
+        },
+        "lift_settle": {
+          "object_drift_mm": 0.0081,
+          "object_drift_vec_mm": [
+            -0.0011,
+            -0.0,
+            -0.008
+          ],
+          "object_rotation_deg": 0.0,
+          "peak_object_drift_mm": 0.0083,
+          "samples": 15
+        },
+        "hold": {
+          "object_drift_mm": 0.0284,
+          "object_drift_vec_mm": [
+            -0.0054,
+            -0.0,
+            -0.0279
+          ],
+          "object_rotation_deg": 0.0075,
+          "peak_object_drift_mm": 0.0284,
+          "samples": 50
+        },
+        "transport": {
+          "object_drift_mm": 2.3687,
+          "object_drift_vec_mm": [
+            0.452,
+            -0.0072,
+            2.3251
+          ],
+          "object_rotation_deg": 0.4754,
+          "peak_object_drift_mm": 2.4188,
+          "samples": 106
+        },
+        "transport_settle": {
+          "object_drift_mm": 0.0083,
+          "object_drift_vec_mm": [
+            -0.0022,
+            0.001,
+            -0.0079
+          ],
+          "object_rotation_deg": 0.0,
+          "peak_object_drift_mm": 0.0083,
+          "samples": 15
+        }
+      },
+      "contact_summary": {
+        "max_sum_normal_N": 23.0994,
+        "median_sum_normal_N": 17.4008,
+        "max_sum_tangential_N": 0.0455,
+        "max_penetration_mm": 2.5946,
+        "samples_with_contact": 427,
+        "samples": 831
+      },
+      "log_rows": 831,
+      "all_phases_converged": true,
+      "label": "mu0.40_close0.04"
+    }
+  ]
+}
