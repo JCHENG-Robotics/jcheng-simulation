@@ -294,6 +294,9 @@ class SceneConfig:
     tray_yaw_deg: float = 0.0
     close_cmd: float = GRIPPER_CLOSE
     include_slot: bool = False
+    #: False for the unloaded aperture audit: no tray means no grasp contact,
+    #: so the measured gap is pure kinematics.
+    include_tray: bool = True
     gravity: float = 9.81
     timestep: float = 0.001
     #: Optional self-centering insert geometry (Workstream G).
@@ -319,6 +322,7 @@ class SceneConfig:
                 "tray_yaw_deg": self.tray_yaw_deg,
                 "close_cmd": self.close_cmd,
                 "include_slot": self.include_slot,
+                "include_tray": self.include_tray,
                 "gravity": self.gravity,
                 "timestep": self.timestep,
                 "centering_angle_deg": self.centering_angle_deg,
@@ -371,8 +375,12 @@ def build_model_text(cfg: SceneConfig) -> str:
         insert_at = text.index("</body>", text.index('mesh="finger_pad"', start))
         text = text[:insert_at] + pad_lines + "\n" + text[insert_at:]
 
-    tray = tray_xml(mu=mu_tray, mass=cfg.tray_mass, x=cfg.tray_x, y=cfg.tray_y,
-                    yaw_deg=cfg.tray_yaw_deg)
+    tray = (
+        tray_xml(mu=mu_tray, mass=cfg.tray_mass, x=cfg.tray_x, y=cfg.tray_y,
+                 yaw_deg=cfg.tray_yaw_deg)
+        if cfg.include_tray
+        else ""
+    )
     extra = tray + (slot_xml() if cfg.include_slot else "")
     text = text.replace("</worldbody>", extra + "</worldbody>")
     if cfg.close_forcerange is not None:
@@ -428,8 +436,12 @@ def load_model(cfg: SceneConfig, out_dir: Path) -> tuple[object, Path]:
 
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"scene_{cfg.fingerprint()}.xml"
-    if not path.exists():
-        path.write_text(build_model_text(cfg))
+    # Always regenerate: the fingerprint hashes configuration values, not the
+    # scene builder or the base model, so a cached XML would silently outlive
+    # a geometry or clamp-limit correction.
+    text = build_model_text(cfg)
+    if not path.exists() or path.read_text(encoding="utf-8") != text:
+        path.write_text(text, encoding="utf-8")
     model = mujoco.MjModel.from_xml_path(str(path))
     return model, path
 
@@ -664,6 +676,8 @@ def drive(
     cfg: DriverConfig | None = None,
     min_steps: int = 100,
     mode: str = "settle",
+    trace: list | None = None,
+    trace_every: int = 5,
 ) -> PhaseResult:
     """Drive the arm to `targets` and the gripper to `gripper`.
 
@@ -686,10 +700,25 @@ def drive(
     max_force = 0.0
     max_pen = 0.0
     contacts = 0
+    trace_ee = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "link6")
+    trace_tray = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "dtc_tray")
     for step in range(limit):
         mujoco.mj_step(model, data)
         if logger is not None:
             logger.step(phase)
+        if trace is not None and step % trace_every == 0:
+            # Same realised-motion record as execute_targets, so the step
+            # baseline is measurable and comparable with the smooth profiles.
+            res = np.zeros(6)
+            mujoco.mj_objectVelocity(model, data, mujoco.mjtObj.mjOBJ_BODY, trace_ee, res, 0)
+            trace.append({
+                "k": step,
+                "t": round(float(data.time), 6),
+                "ee_pos": [round(float(v), 6) for v in data.xpos[trace_ee]],
+                "ee_lin_vel": [round(float(v), 6) for v in res[3:]],
+                "ee_ang_vel": [round(float(v), 6) for v in res[:3]],
+                "tray_pos": [round(float(v), 6) for v in data.xpos[trace_tray]],
+            })
         if step >= min_steps:
             max_force = max(max_force, abs(float(data.actuator_force[6])))
             contacts = max(contacts, data.ncon)
@@ -913,7 +942,15 @@ def motion_stats(trace: list, trace_dt: float, smooth_ms: float = 100.0) -> dict
     win = max(int(round(smooth_ms / 1000.0 / dt)), 1)
     if win > 1 and len(v) > win:
         ker = np.ones(win) / win
-        v_s = np.array([np.convolve(v[:, i], ker, mode="same") for i in range(3)]).T
+        # Edge padding, not the zero padding of mode="same": a nonzero boundary
+        # velocity would otherwise acquire a fake ramp, contaminating peak
+        # acceleration and jerk.
+        pad = win // 2
+        smoothed = []
+        for i in range(3):
+            padded = np.pad(v[:, i], (pad, win - 1 - pad), mode="edge")
+            smoothed.append(np.convolve(padded, ker, mode="valid"))
+        v_s = np.array(smoothed).T
     else:
         v_s = v
     a_s = np.gradient(v_s, dt, axis=0)
@@ -1167,7 +1204,8 @@ def run_episode(spec: EpisodeSpec, out_dir: Path, *, decimate: int = 10,
     settle_target = list(WAYPOINTS["above_slot"])
     if spec.transport_profile == "step":
         phases.append(drive(model, data, mujoco, WAYPOINTS["above_slot"], spec.close_cmd,
-                            nominal_steps=5000, phase="transport", logger=log))
+                            nominal_steps=5000, phase="transport", logger=log,
+                            trace=xport_tr))
     elif spec.transport_profile == "adaptive":
         ph, settle_target = _adaptive_transport(
             model, data, mujoco, fr, kin, p_slot, R_slot, spec.close_cmd,

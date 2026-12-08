@@ -41,7 +41,7 @@ import mujoco  # noqa: E402
 
 def mapping_audit(out_dir: Path) -> dict:
     """Pad-face gap vs commanded aperture, with no object present."""
-    cfg = lab.SceneConfig(pad=lab.G0_ORIGINAL, friction=0.30)
+    cfg = lab.SceneConfig(pad=lab.G0_ORIGINAL, friction=0.30, include_tray=False)
     model, path = lab.load_model(cfg, out_dir / "scenes")
     data = mujoco.MjData(model)
     b1 = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "gripper_link1")

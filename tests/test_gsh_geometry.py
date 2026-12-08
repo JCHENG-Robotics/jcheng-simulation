@@ -86,3 +86,21 @@ def test_clamp_force_override_changes_the_joint_side_limit_too():
     actuator = re.search(r'<position name="act_gripper"[^>]*forcerange="([^"]+)"', text)
     assert actuator is not None
     assert actuator.group(1) == "-40.0 40.0"
+
+
+def test_unloaded_scene_omits_the_tray():
+    loaded = gsh_lab.build_model_text(gsh_lab.SceneConfig())
+    unloaded = gsh_lab.build_model_text(gsh_lab.SceneConfig(include_tray=False))
+    assert 'body name="dtc_tray"' in loaded
+    assert 'body name="dtc_tray"' not in unloaded
+
+
+def test_motion_smoothing_does_not_invent_acceleration():
+    # Constant velocity must stay constant: zero padding would add a ramp.
+    trace = [
+        {"ee_lin_vel": [0.1, 0.0, 0.0], "ee_pos": [0.001 * k, 0.0, 0.0], "t": 0.001 * k}
+        for k in range(400)
+    ]
+    stats = gsh_lab.motion_stats(trace, 0.001, smooth_ms=50.0)
+    assert stats["peak_accel_mm_s2"] < 1.0
+    assert stats["peak_jerk_mm_s3"] < 100.0

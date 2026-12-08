@@ -26,9 +26,11 @@ Every use of simulator ground truth is labelled `ORACLE_*`.
 > the clamp-force ablation raises the joint-side `actuatorfrcrange` as well as
 > the actuator range. The committed JSON predates all of these, so its
 > self-centering, contact-force, profile, yaw-perturbation and clamp-ceiling
-> numbers must be regenerated on the 5090 host before being cited. The
-> static-hold table in Section F **was** re-derived from the committed
-> `E_static.json` (`hold_durations*`) and is current.
+> numbers must be regenerated on the 5090 host before being cited. This also
+> covers the C1 aperture audit, which now runs without the tray (pure
+> kinematics), and the step-profile motion trace, which is now captured instead
+> of being empty. The static-hold table in Section F **was** re-derived from the
+> committed `E_static.json` (`hold_durations*`) and is current.
 
 ---
 
