@@ -1,6 +1,7 @@
 """Synthetic calibration tests for KIC G1.1/G2R."""
 
 from __future__ import annotations
+import math
 
 import os
 from pathlib import Path
@@ -120,3 +121,14 @@ def test_stacked_poses_raise_the_base_tcp_rank():
     stacked_rank = base_tcp_coupling_rank(chain, diverse)["rank"]
     assert fixed_rank == 3
     assert stacked_rank > fixed_rank
+
+
+def test_so3_log_keeps_tiny_rotations():
+    from jcheng_simulation_robots.kic_calibration import so3_log
+
+    tiny = 2.0 ** -26
+    c, s = math.cos(tiny), math.sin(tiny)
+    rotation = np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
+    vector = so3_log(rotation)
+    assert np.linalg.norm(vector) > 0.0
+    assert vector[2] == pytest.approx(tiny, rel=1e-6)

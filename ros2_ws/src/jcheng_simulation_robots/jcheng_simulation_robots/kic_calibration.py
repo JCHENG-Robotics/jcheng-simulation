@@ -49,8 +49,6 @@ def so3_log(rotation: np.ndarray) -> np.ndarray:
 
     value = (float(np.trace(rotation)) - 1.0) / 2.0
     angle = math.acos(max(-1.0, min(1.0, value)))
-    if angle < 1e-12:
-        return np.zeros(3)
     axis = np.array(
         [
             rotation[2, 1] - rotation[1, 2],
@@ -58,6 +56,12 @@ def so3_log(rotation: np.ndarray) -> np.ndarray:
             rotation[1, 0] - rotation[0, 1],
         ]
     )
+    if angle < 1e-9:
+        # The trace rounds to exactly 3 for rotations below the double
+        # precision of acos, but the antisymmetric part still carries the
+        # angle. log(R) ~= vee((R - R^T)/2) for small angles; returning zero
+        # here would erase finite-difference orientation derivatives.
+        return 0.5 * axis
     norm = float(np.linalg.norm(axis))
     if norm < 1e-9:
         # Near an exact half-turn the antisymmetric part vanishes but the
