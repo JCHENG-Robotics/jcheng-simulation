@@ -371,8 +371,13 @@ def observe(plant, source, camera=None, fault="none", snapshot=None):
             return None, {"source": source, "stamp_s": t, **meta}
         O, S = poses
     age = 0.35 if fault == "stale" else 0.0
+    stamp = t - age
+    if "capture_stamp_s" in meta:
+        stamp = meta["capture_stamp_s"]
+        age = t - stamp
+        E = meta.pop("flange_at_capture")
     inhand, relative = rel_pose(E, O), rel_pose(S, O)
-    meta.update(source=source, stamp_s=t - age, age_s=age, T_B_O=O.tolist(),
+    meta.update(source=source, stamp_s=stamp, age_s=age, T_B_O=O.tolist(),
                 T_B_S=S.tolist(), T_E_O=inhand.tolist(), T_S_O=relative.tolist())
     error = O[:2, 3] - S[:2, 3]
     return error, meta
@@ -381,6 +386,8 @@ def observe(plant, source, camera=None, fault="none", snapshot=None):
 def data_quality(meta):
     if not meta["valid"]:
         return meta["reason"]
+    if not math.isfinite(meta["age_s"]) or meta["age_s"] < 0:
+        return "INVALID_OBSERVATION_TIMESTAMP"
     if meta["age_s"] > MAX_AGE_S:
         return "STALE_OBSERVATION"
     if meta["uncertainty_m"] > 0.002:
