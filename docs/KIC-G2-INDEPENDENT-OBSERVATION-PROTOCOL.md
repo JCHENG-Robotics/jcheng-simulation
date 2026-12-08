@@ -95,6 +95,9 @@ Interpretation:
 
 ## 5. Calibration / validation separation
 
+Use the [offline intake](KIC-G2-OBSERVATION-INTAKE.md) to check and freeze the
+standard protocol's fit and held-out membership before fitting.
+
 - Fit only on the declared calibration poses.
 - Freeze the candidate parameter vector and its covariance.
 - Evaluate on held-out poses without refitting.

@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "ros2_ws" / "src" / "jcheng_simulation_robots"))
 from jcheng_simulation_robots.kic_kinematics import KicChain  # noqa: E402
 from jcheng_simulation_robots.kic_observation_design import (  # noqa: E402
     ObservationProtocol,
+    STANDARD_PROTOCOL,
     assess_protocol,
 )
 
@@ -33,7 +34,7 @@ def main() -> int:
     chain = KicChain.from_urdf(arm, gripper)
     protocols = [
         ObservationProtocol("minimal", 6, 0.15, 1e-3, 5e-3),
-        ObservationProtocol("standard", 20, 0.30, 5e-4, 2e-3),
+        STANDARD_PROTOCOL,
         ObservationProtocol("high_confidence", 50, 0.40, 2e-4, 1e-3),
         ObservationProtocol("minimal_position_only", 6, 0.15, 1e-3, 5e-3, use_orientation=False),
         ObservationProtocol("minimal_orientation_only", 6, 0.15, 1e-3, 5e-3, use_position=False),
