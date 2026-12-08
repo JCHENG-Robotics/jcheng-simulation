@@ -230,7 +230,7 @@ class Plant:
         self.trajectory.append(state)
         return state
 
-    def drive(self, target, grip, steps, phase, smooth=False, protect=False, settle=False):
+    def drive(self, target, grip, steps, phase, smooth=False, protect=False, settle=False, *, guard=None):
         start = self.data.ctrl[:6].copy()
         target = np.asarray(target)
         self.data.ctrl[6] = grip
@@ -242,9 +242,12 @@ class Plant:
             if protect:
                 contacts = self.contacts()
                 if "slot_plate" in contacts or "world" in contacts or not self.bilateral(contacts):
-                    self.data.ctrl[:6] = self.data.qpos[:6]
                     stopped = "CONTACT_OR_GRASP_LOSS"
-                    break
+            if stopped is None and guard is not None:
+                stopped = guard()
+            if stopped is not None:
+                self.data.ctrl[:6] = self.data.qpos[:6]
+                break
             if step % 25 == 0:
                 self.sample(phase)
             if settle and step >= 200 and step % 5 == 0:
