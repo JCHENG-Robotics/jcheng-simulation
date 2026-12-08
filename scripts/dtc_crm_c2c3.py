@@ -57,8 +57,12 @@ LIMITS = {
     "joint6": (-2.88, 2.88),
 }
 SLOT_X = 0.18568
-TRAY_X = 0.30
-DOWN = np.array([[1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, -1.0]])
+TRAY_X = 0.34
+# joint6 = 0 branch: fingers close across y so the 86 mm walls are pinched. The
+# other IK branch (joint6 = -1.5708) closes across x, where the tray is 122 mm
+# wide outer-to-outer and cannot be pinched by a 100 mm opening - that branch
+# produced the first, invalid no-grasp Gazebo run.
+DOWN = np.array([[0.0, -1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, -1.0]])
 DOMAIN = "43"
 PARTITION = "jcheng-sim"
 

@@ -218,12 +218,46 @@ Caveat: none of these parameter values is known to be the real one, and the pad
 contact surface is a model limitation (§2, PARAM-PAD-CONTACT-GEOM). The ensemble
 brackets the open parameters; it does not measure them.
 
-## 6. Cross-engine status
+## 6. Cross-engine status: one paired scenario, and the engines disagree
 
-Gazebo could not produce contact-level evidence (§1). The paired-scenario
-disagreement register therefore remains **open and empty**: no Gazebo↔MuJoCo
-comparison is claimed. Gazebo still carries the collision/geometry and
+The same pick/lift sequence was run in Gazebo on the same joint6 = 0 branch, same
+pick point (0.34 m), same measured tray. All six action steps returned success in
+Gazebo.
+
+| | Gazebo (bullet-featherstone) | MuJoCo 3.17 |
+|---|---|---|
+| contact events | none published (system defect, §1) | 16 pairs |
+| tray after close | pushed to y = +11.8 mm, z = +1.3 mm | held at (0.340, 0.000, 0.000) |
+| tray after lift | **flung to (0.576, −0.184, 0.000)** | lifted 116.7 mm |
+| lift | −1.3 mm | 116.7 mm |
+| outcome | `C2_NO_CONTACT_C3_GRASP_FAILED` | `C2_CONTACT_DETECTED_C3_LIFTED` |
+
+Evidence: `evidence/20261208_crm/gazebo_c2c3_joint6zero.json`,
+`evidence/20261208_crm/mujoco_c2c3.json`.
+
+So the engines disagree on the central question of C3. **Neither is declared
+correct.** The candidates, in the order they can be checked:
+
+1. **Collision geometry differs.** Gazebo collides the finger meshes; MuJoCo
+   collides two 13.5 × 10 × 1.5 mm boxes per finger (PARAM-PAD-CONTACT-GEOM). A
+   larger Gazebo sweep volume would explain a tray pushed 11.8 mm sideways and
+   then flung.
+2. **Contact stiffness/friction** are engine defaults on both sides, not matched.
+3. **Mimic response** was checked and is not the cause: the upstream URDF has
+   `0.5` and `−0.5` multipliers with opposite axes, which is symmetric.
+
+Until item 1 is equalised the pair is not a fair comparison, and the disagreement
+register below stays open. Gazebo still carries the collision/geometry and
 batch-replay evidence from DTC-20261206-G1; those results are unchanged.
+
+### Disagreement register (open)
+
+| id | topic | Gazebo | MuJoCo | status |
+|---|---|---|---|---|
+| X-001 | gripper–tray contact events | none published | 16 pairs | open, Gazebo system defect |
+| X-002 | grasp outcome on the 86 mm walls | tray displaced, no lift | lifted 117 mm | **open, unexplained** |
+| X-003 | finger collision surface | mesh | 2 boxes per finger | open, suspected cause of X-002 |
+| X-004 | contact stiffness / friction | gz defaults | mj defaults | open, not matched |
 
 ## 7. Failure taxonomy observed
 
