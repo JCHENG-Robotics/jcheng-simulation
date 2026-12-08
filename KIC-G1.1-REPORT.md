@@ -203,7 +203,7 @@ controller. The gauge case is deliberately preserved as a failure example.
   not unique.
 - 26 zero-offset alternatives plausible; J4 −5° counterexample not adopted.
 - Historical 6×6 Jacobian rank 6 at 300 states.
-- Position-only base/TCP rank 3; fixed-pose synthetic rank 6 with condition
+- Position-only base/TCP rank 3 at fixed orientation (stacked diverse poses can reach 6); fixed-pose synthetic rank 6 with condition
   6.1e15; full-orientation synthetic rank 12 with condition 74.
 - TCP candidate separations: 7.5 mm, 36.0 mm, 43.5 mm; orientation-only cannot
   distinguish them.

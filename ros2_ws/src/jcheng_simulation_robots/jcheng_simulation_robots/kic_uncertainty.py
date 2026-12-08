@@ -51,27 +51,38 @@ def pose_jacobian(chain: KicChain, q: Sequence[float]) -> np.ndarray:
     return jac
 
 
-def base_tcp_coupling_rank(chain: KicChain, q: Sequence[float], tcp_offset: float = 0.15) -> dict[str, object]:
-    """Rank of the joint/base/TCP position sensitivity matrix.
+def base_tcp_coupling_rank(chain: KicChain, poses, tcp_offset: float = 0.15) -> dict[str, object]:
+    """Rank of the stacked joint/base/TCP position sensitivity matrix.
 
-    The columns are six joint offsets, three base translations and three TCP
-    translations.  With position-only observations, base and TCP translation
-    columns are both pure translations; their sum is the only observable
-    combination, so the rank is at most 3 for those six columns.
+    ``poses`` is one configuration (array) or a sequence of configurations.  The
+    columns are six joint offsets, three base translations and three TCP
+    translations.  At a *fixed* orientation the translation blocks are
+    ``[R, I]`` and only three combinations are observable; stacking poses with
+    different orientations raises that toward six, so the gauge conclusion is
+    restricted to fixed-orientation observations.
     """
 
-    jac = pose_jacobian(chain, q)
-    base = np.zeros((3, 3))
-    base[:3, :3] = np.eye(3)
-    tcp = np.zeros((3, 3))
-    tcp[:3, :3] = chain.forward({name: float(q[index]) for index, name in enumerate(JOINTS)})["link6"][:3, :3]
-    combined = np.hstack([jac[:3, :], base, tcp])
+    if isinstance(poses, np.ndarray) and poses.ndim == 1:
+        poses = [poses]
+    blocks = []
+    for q in poses:
+        jac = pose_jacobian(chain, q)
+        base = np.eye(3)
+        tcp = chain.forward({name: float(q[index]) for index, name in enumerate(JOINTS)})["link6"][:3, :3]
+        blocks.append(np.hstack([jac[:3, :], base, tcp]))
+    combined = np.vstack(blocks)
     singular = np.linalg.svd(combined, compute_uv=False)
+    rank = int(np.sum(singular > max(singular[0], 1.0) * 1e-8))
     return {
+        "poses": int(len(blocks)),
         "position_jacobian_shape": list(combined.shape),
-        "rank": int(np.sum(singular > max(singular[0], 1.0) * 1e-8)),
+        "rank": rank,
         "singular_values": singular.tolist(),
-        "interpretation": "Base and TCP translation are gauge-coupled in position-only observations.",
+        "interpretation": (
+            "Fixed-orientation position-only observations gauge-couple base and TCP "
+            "translation (rank 3); orientation diversity can raise the stacked rank "
+            "toward 6."
+        ),
     }
 
 

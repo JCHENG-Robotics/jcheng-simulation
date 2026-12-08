@@ -103,3 +103,20 @@ def test_observation_information_uses_the_nominal_tcp():
     tool = _tcp_jacobian(chain, zero, tcp_offset_m=0.15)
     # A 150 mm tool adds the rotational lever arm, so the linear rows differ.
     assert np.linalg.norm(tool[:3, :] - link6[:3, :]) > 1e-3
+
+
+def test_stacked_poses_raise_the_base_tcp_rank():
+    from jcheng_simulation_robots.kic_uncertainty import base_tcp_coupling_rank
+
+    assets = _asset_paths()
+    assert assets is not None
+    chain = KicChain.from_urdf(*assets)
+    fixed = [np.array([0.0, 0.2, -0.2, 0.0, 0.1, 0.0, 0.05])]
+    diverse = [
+        np.array([j * 0.15, 0.2 + j * 0.05, -0.2, 0.1 * (-1) ** j, 0.1, j * 0.1, 0.05])
+        for j in range(6)
+    ]
+    fixed_rank = base_tcp_coupling_rank(chain, fixed)["rank"]
+    stacked_rank = base_tcp_coupling_rank(chain, diverse)["rank"]
+    assert fixed_rank == 3
+    assert stacked_rank > fixed_rank

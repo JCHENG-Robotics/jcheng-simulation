@@ -16,7 +16,9 @@ Offline only. No device, robot DDS, CAN, serial or real motion.
 > `parameter_sigma` entries are still valid inputs, so the doc tables were
 > re-derived from them (joint σ 0.0228/0.00248/0.00047 rad; TCP σ
 > 3.91/0.493/0.090 mm), but both JSON files must be regenerated before the new
-> fields are cited.
+> fields are cited. The base/TCP rank in `uncertainty.json` was also computed at
+> a single pose; it is now stacked over the sampled poses, so the committed rank
+> 3 describes fixed orientation only.
 
 ## Reproduce
 

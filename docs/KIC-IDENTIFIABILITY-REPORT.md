@@ -53,9 +53,13 @@ not a calibrated covariance.
 
 ## 3. Gauge freedoms and coupling
 
-- Position-only base/TCP translation: rank **3**; only the sum of base and TCP
-  translation is observable. Base and tool translation cannot be separated
-  without orientation or an external base reference.
+- Position-only base/TCP translation at a **fixed orientation**: rank **3**;
+  only the sum of base and TCP translation is observable there. This is not a
+  universal statement: stacking poses with different flange orientations raises
+  the stacked rank toward **6** (the translation blocks become `[R_i, I]`), so
+  the gauge conclusion is restricted to fixed-orientation observations.
+  Separating base and TCP otherwise needs orientation diversity or an external
+  base reference.
 - Synthetic fixed-pose 6D calibration: rank **6**, condition **6.1e15**; the
   low residual is a gauge artifact.
 - Synthetic full-orientation 6D calibration: rank **12**, condition **74**;
@@ -63,7 +67,7 @@ not a calibrated covariance.
 - The calibration engine's TCP offset is applied in the `link6` frame; a
   world-frame TCP offset would be a different, non-physical parameterization.
 
-**Verdict:** base/TCP coupling is structural, not a solver bug.
+**Verdict:** base/TCP coupling is structural for fixed-orientation position-only observations, not a solver bug.
 
 ## 4. TCP candidate discrimination
 

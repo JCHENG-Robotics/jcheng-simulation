@@ -66,7 +66,7 @@ def main() -> int:
         rotation_norms.append(np.linalg.norm(jac[3:, :], axis=0).tolist())
     translation_norms = np.asarray(translation_norms)
     rotation_norms = np.asarray(rotation_norms)
-    coupling = base_tcp_coupling_rank(chain, sampled[0], tcp_offset=0.15)
+    coupling = base_tcp_coupling_rank(chain, sampled, tcp_offset=0.15)
     monte_carlo = {
         f"{sigma_deg:g}deg": monte_carlo_tcp(
             chain,
