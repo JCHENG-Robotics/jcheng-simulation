@@ -1,0 +1,145 @@
+{
+  "admission": {
+    "high_confidence": "same, intended for held-out validation and independent physical calibration",
+    "minimal": "rank 9 and condition < 1e6 and max parameter sigma below the declared decision tolerance",
+    "standard": "same, with tighter noise and pose diversity"
+  },
+  "model_fingerprint": "sha256:004c8d1277ce20288011eabf36111fb6c259ebe5aff96eedf08d51e3f473e80a",
+  "notes": [
+    "Synthetic candidate poses are not safe executable trajectories.",
+    "Information rank is necessary but not sufficient for physical calibration.",
+    "The minimal protocols are expected to expose missing position or orientation information."
+  ],
+  "parameter_count": 9,
+  "protocols": [
+    {
+      "condition_number": 3276.5582840260436,
+      "interpretation": "Synthetic information only. Rank<9 or condition>1e6 means the protocol does not identify all nine parameters; a low residual is not calibration.",
+      "joint_span_rad": 0.15,
+      "logdet_normalized_information": -15.852364827366216,
+      "max_parameter_sigma": 0.022784094880899452,
+      "orientation_sigma_rad": 0.005,
+      "parameter_sigma": {
+        "tcp_x": 0.0028303003643087685,
+        "tcp_y": 0.0038180541404832097,
+        "tcp_z": 0.003913990117027618,
+        "zero_joint1": 0.007495330305666918,
+        "zero_joint2": 0.014157002622020748,
+        "zero_joint3": 0.022784094880899452,
+        "zero_joint4": 0.014699460901416415,
+        "zero_joint5": 0.0077386945836816325,
+        "zero_joint6": 0.002111811200695272
+      },
+      "poses": 6,
+      "position_sigma_m": 0.001,
+      "protocol_id": "minimal",
+      "rank": 9,
+      "use_orientation": true,
+      "use_position": true
+    },
+    {
+      "condition_number": 524.9153375006534,
+      "interpretation": "Synthetic information only. Rank<9 or condition>1e6 means the protocol does not identify all nine parameters; a low residual is not calibration.",
+      "joint_span_rad": 0.3,
+      "logdet_normalized_information": -11.050797150031944,
+      "max_parameter_sigma": 0.0024848045294740416,
+      "orientation_sigma_rad": 0.002,
+      "parameter_sigma": {
+        "tcp_x": 0.0003497902295342512,
+        "tcp_y": 0.0004931444325758029,
+        "tcp_z": 0.0004415219313288871,
+        "zero_joint1": 0.0009396879321045578,
+        "zero_joint2": 0.0015312016579479557,
+        "zero_joint3": 0.0024848045294740416,
+        "zero_joint4": 0.0018962058265385114,
+        "zero_joint5": 0.001011947071893159,
+        "zero_joint6": 0.00045132209715034185
+      },
+      "poses": 20,
+      "position_sigma_m": 0.0005,
+      "protocol_id": "standard",
+      "rank": 9,
+      "use_orientation": true,
+      "use_position": true
+    },
+    {
+      "condition_number": 260.74318509868766,
+      "interpretation": "Synthetic information only. Rank<9 or condition>1e6 means the protocol does not identify all nine parameters; a low residual is not calibration.",
+      "joint_span_rad": 0.4,
+      "logdet_normalized_information": -9.059541751623218,
+      "max_parameter_sigma": 0.0004702589111018398,
+      "orientation_sigma_rad": 0.001,
+      "parameter_sigma": {
+        "tcp_x": 7.075276566300881e-05,
+        "tcp_y": 9.020730563766973e-05,
+        "tcp_z": 7.768902445073809e-05,
+        "zero_joint1": 0.00018500688385634357,
+        "zero_joint2": 0.0002762648804451353,
+        "zero_joint3": 0.0004702589111018398,
+        "zero_joint4": 0.00037621216044481115,
+        "zero_joint5": 0.00022542588315486086,
+        "zero_joint6": 0.00014245620034383647
+      },
+      "poses": 50,
+      "position_sigma_m": 0.0002,
+      "protocol_id": "high_confidence",
+      "rank": 9,
+      "use_orientation": true,
+      "use_position": true
+    },
+    {
+      "condition_number": 8.625038780847105e+20,
+      "interpretation": "Synthetic information only. Rank<9 or condition>1e6 means the protocol does not identify all nine parameters; a low residual is not calibration.",
+      "joint_span_rad": 0.15,
+      "logdet_normalized_information": -73.85434413904754,
+      "max_parameter_sigma": null,
+      "orientation_sigma_rad": 0.005,
+      "parameter_sigma": {
+        "tcp_x": null,
+        "tcp_y": null,
+        "tcp_z": null,
+        "zero_joint1": null,
+        "zero_joint2": null,
+        "zero_joint3": null,
+        "zero_joint4": null,
+        "zero_joint5": null,
+        "zero_joint6": null
+      },
+      "poses": 6,
+      "position_sigma_m": 0.001,
+      "protocol_id": "minimal_position_only",
+      "rank": 8,
+      "use_orientation": false,
+      "use_position": true
+    },
+    {
+      "condition_number": null,
+      "interpretation": "Synthetic information only. Rank<9 or condition>1e6 means the protocol does not identify all nine parameters; a low residual is not calibration.",
+      "joint_span_rad": 0.15,
+      "logdet_normalized_information": -253.26154346906995,
+      "max_parameter_sigma": null,
+      "orientation_sigma_rad": 0.005,
+      "parameter_sigma": {
+        "tcp_x": null,
+        "tcp_y": null,
+        "tcp_z": null,
+        "zero_joint1": null,
+        "zero_joint2": null,
+        "zero_joint3": null,
+        "zero_joint4": null,
+        "zero_joint5": null,
+        "zero_joint6": null
+      },
+      "poses": 6,
+      "position_sigma_m": 0.001,
+      "protocol_id": "minimal_orientation_only",
+      "rank": 4,
+      "use_orientation": true,
+      "use_position": false
+    }
+  ],
+  "real_observation": false,
+  "schema": "jcheng.kic.observation_protocol.v1",
+  "synthetic_only": true,
+  "task": "KIC-20261208-G1.1"
+}
