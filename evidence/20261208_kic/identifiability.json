@@ -1,0 +1,1680 @@
+{
+  "dataset_fingerprint": "sha256:9d28574ba57ea12c5abe6709c73914288460e4e6bcf9580cccff7b29bf33bdee",
+  "hardware_access": false,
+  "jacobian": {
+    "column_norm_median": [
+      1.0301483750899925,
+      1.033492799187583,
+      1.0531402231105869,
+      1.006037389119381,
+      1.0006567346411444,
+      1.0000444493034668
+    ],
+    "note": "6x6 geometric Jacobian of link6 (linear and angular); singular values are not a calibration.",
+    "rank_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 300
+    },
+    "samples": 300,
+    "singular_value_max_median": 1.7658795413631962,
+    "singular_value_min_median": 0.16160593456515013
+  },
+  "limitations": [
+    "No independent historical pose observation is available.",
+    "The plausibility test uses the URDF limits and z>=0 only.",
+    "The canonical states themselves are derived with the inferred mapping."
+  ],
+  "mapping_fingerprint": "sha256:0321c056a93f0276c6c7cba07bdb631287729b45afed8529a55d7febdcb5bf4c",
+  "motion_authority": "none",
+  "offline_only": true,
+  "required_observations": [
+    "Recorder manifest/version and MotorCalibration for 1127-20",
+    "One independent end-effector or object pose with a known frame and time sync",
+    "A physical zero-pose measurement or a known reference posture",
+    "A gripper video/force observation that resolves open/closed direction",
+    "A measured TCP and base-to-cell transform"
+  ],
+  "schema": "jcheng.kic.identifiability.v1",
+  "sign_candidates": {
+    "all": [
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.394267950552305,
+        "link6_z_min_m": 0.15426668811294852,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.394267950552305,
+        "link6_z_min_m": 0.15426668811294852,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          -1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 899,
+        "link6_z_max_m": 0.3438119982270776,
+        "link6_z_min_m": -0.21938197095890377,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 25,
+        "signs": [
+          1,
+          -1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "urdf_violations": 905
+      },
+      {
+        "firmware_violations": 899,
+        "link6_z_max_m": 0.3438119982270776,
+        "link6_z_min_m": -0.21938197095890377,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 25,
+        "signs": [
+          -1,
+          -1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "urdf_violations": 905
+      },
+      {
+        "firmware_violations": 890,
+        "link6_z_max_m": 0.5555825532697626,
+        "link6_z_min_m": -0.03635867822005839,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 4,
+        "signs": [
+          1,
+          1,
+          -1,
+          1,
+          1,
+          1
+        ],
+        "urdf_violations": 896
+      },
+      {
+        "firmware_violations": 890,
+        "link6_z_max_m": 0.5555825532697626,
+        "link6_z_min_m": -0.03635867822005839,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 4,
+        "signs": [
+          -1,
+          1,
+          -1,
+          1,
+          1,
+          1
+        ],
+        "urdf_violations": 896
+      },
+      {
+        "firmware_violations": 1789,
+        "link6_z_max_m": 0.2358263807952278,
+        "link6_z_min_m": -0.2256456751328159,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 51,
+        "signs": [
+          1,
+          -1,
+          -1,
+          1,
+          1,
+          1
+        ],
+        "urdf_violations": 1795
+      },
+      {
+        "firmware_violations": 1789,
+        "link6_z_max_m": 0.2358263807952278,
+        "link6_z_min_m": -0.2256456751328159,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 51,
+        "signs": [
+          -1,
+          -1,
+          -1,
+          1,
+          1,
+          1
+        ],
+        "urdf_violations": 1795
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.579169459208214,
+        "link6_z_min_m": 0.19747672355616647,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          1,
+          1,
+          1,
+          -1,
+          1,
+          1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.579169459208214,
+        "link6_z_min_m": 0.19747672355616647,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          -1,
+          1,
+          1,
+          -1,
+          1,
+          1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 899,
+        "link6_z_max_m": 0.4229230648413978,
+        "link6_z_min_m": -0.40937009919546397,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 62,
+        "signs": [
+          1,
+          -1,
+          1,
+          -1,
+          1,
+          1
+        ],
+        "urdf_violations": 905
+      },
+      {
+        "firmware_violations": 899,
+        "link6_z_max_m": 0.4229230648413978,
+        "link6_z_min_m": -0.40937009919546397,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 62,
+        "signs": [
+          -1,
+          -1,
+          1,
+          -1,
+          1,
+          1
+        ],
+        "urdf_violations": 905
+      },
+      {
+        "firmware_violations": 890,
+        "link6_z_max_m": 0.3495368576406955,
+        "link6_z_min_m": 0.0033109984677755187,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 0,
+        "signs": [
+          1,
+          1,
+          -1,
+          -1,
+          1,
+          1
+        ],
+        "urdf_violations": 896
+      },
+      {
+        "firmware_violations": 890,
+        "link6_z_max_m": 0.3495368576406955,
+        "link6_z_min_m": 0.0033109984677755187,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 0,
+        "signs": [
+          -1,
+          1,
+          -1,
+          -1,
+          1,
+          1
+        ],
+        "urdf_violations": 896
+      },
+      {
+        "firmware_violations": 1789,
+        "link6_z_max_m": 0.2454608630762359,
+        "link6_z_min_m": -0.0068955191257772455,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 1,
+        "signs": [
+          1,
+          -1,
+          -1,
+          -1,
+          1,
+          1
+        ],
+        "urdf_violations": 1795
+      },
+      {
+        "firmware_violations": 1789,
+        "link6_z_max_m": 0.2454608630762359,
+        "link6_z_min_m": -0.0068955191257772455,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 1,
+        "signs": [
+          -1,
+          -1,
+          -1,
+          -1,
+          1,
+          1
+        ],
+        "urdf_violations": 1795
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.39426795055918173,
+        "link6_z_min_m": 0.15426668811226604,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          1,
+          1,
+          1,
+          1,
+          -1,
+          1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.39426795055918173,
+        "link6_z_min_m": 0.15426668811226604,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          -1,
+          1,
+          1,
+          1,
+          -1,
+          1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 899,
+        "link6_z_max_m": 0.3438119980381351,
+        "link6_z_min_m": -0.21938197095890377,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 25,
+        "signs": [
+          1,
+          -1,
+          1,
+          1,
+          -1,
+          1
+        ],
+        "urdf_violations": 905
+      },
+      {
+        "firmware_violations": 899,
+        "link6_z_max_m": 0.3438119980381351,
+        "link6_z_min_m": -0.21938197095890377,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 25,
+        "signs": [
+          -1,
+          -1,
+          1,
+          1,
+          -1,
+          1
+        ],
+        "urdf_violations": 905
+      },
+      {
+        "firmware_violations": 890,
+        "link6_z_max_m": 0.5555825532697626,
+        "link6_z_min_m": -0.03635867821949535,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 4,
+        "signs": [
+          1,
+          1,
+          -1,
+          1,
+          -1,
+          1
+        ],
+        "urdf_violations": 896
+      },
+      {
+        "firmware_violations": 890,
+        "link6_z_max_m": 0.5555825532697626,
+        "link6_z_min_m": -0.03635867821949535,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 4,
+        "signs": [
+          -1,
+          1,
+          -1,
+          1,
+          -1,
+          1
+        ],
+        "urdf_violations": 896
+      },
+      {
+        "firmware_violations": 1789,
+        "link6_z_max_m": 0.2358263806720258,
+        "link6_z_min_m": -0.22564567513240336,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 51,
+        "signs": [
+          1,
+          -1,
+          -1,
+          1,
+          -1,
+          1
+        ],
+        "urdf_violations": 1795
+      },
+      {
+        "firmware_violations": 1789,
+        "link6_z_max_m": 0.2358263806720258,
+        "link6_z_min_m": -0.22564567513240336,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 51,
+        "signs": [
+          -1,
+          -1,
+          -1,
+          1,
+          -1,
+          1
+        ],
+        "urdf_violations": 1795
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.5791694592555647,
+        "link6_z_min_m": 0.19747672346745657,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.5791694592555647,
+        "link6_z_min_m": 0.19747672346745657,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          -1,
+          1,
+          1,
+          -1,
+          -1,
+          1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 899,
+        "link6_z_max_m": 0.4229230649826895,
+        "link6_z_min_m": -0.40937009919546397,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 62,
+        "signs": [
+          1,
+          -1,
+          1,
+          -1,
+          -1,
+          1
+        ],
+        "urdf_violations": 905
+      },
+      {
+        "firmware_violations": 899,
+        "link6_z_max_m": 0.4229230649826895,
+        "link6_z_min_m": -0.40937009919546397,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 62,
+        "signs": [
+          -1,
+          -1,
+          1,
+          -1,
+          -1,
+          1
+        ],
+        "urdf_violations": 905
+      },
+      {
+        "firmware_violations": 890,
+        "link6_z_max_m": 0.3495368576406955,
+        "link6_z_min_m": 0.0033109984677755187,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 0,
+        "signs": [
+          1,
+          1,
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "urdf_violations": 896
+      },
+      {
+        "firmware_violations": 890,
+        "link6_z_max_m": 0.3495368576406955,
+        "link6_z_min_m": 0.0033109984677755187,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 0,
+        "signs": [
+          -1,
+          1,
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "urdf_violations": 896
+      },
+      {
+        "firmware_violations": 1789,
+        "link6_z_max_m": 0.24546086299931125,
+        "link6_z_min_m": -0.006895519298915444,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 1,
+        "signs": [
+          1,
+          -1,
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "urdf_violations": 1795
+      },
+      {
+        "firmware_violations": 1789,
+        "link6_z_max_m": 0.24546086299931125,
+        "link6_z_min_m": -0.006895519298915444,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 1,
+        "signs": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "urdf_violations": 1795
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.394267950552305,
+        "link6_z_min_m": 0.15426668811294852,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          -1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.394267950552305,
+        "link6_z_min_m": 0.15426668811294852,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          -1,
+          1,
+          1,
+          1,
+          1,
+          -1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 899,
+        "link6_z_max_m": 0.3438119982270776,
+        "link6_z_min_m": -0.21938197095890377,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 25,
+        "signs": [
+          1,
+          -1,
+          1,
+          1,
+          1,
+          -1
+        ],
+        "urdf_violations": 905
+      },
+      {
+        "firmware_violations": 899,
+        "link6_z_max_m": 0.3438119982270776,
+        "link6_z_min_m": -0.21938197095890377,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 25,
+        "signs": [
+          -1,
+          -1,
+          1,
+          1,
+          1,
+          -1
+        ],
+        "urdf_violations": 905
+      },
+      {
+        "firmware_violations": 890,
+        "link6_z_max_m": 0.5555825532697626,
+        "link6_z_min_m": -0.03635867822005839,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 4,
+        "signs": [
+          1,
+          1,
+          -1,
+          1,
+          1,
+          -1
+        ],
+        "urdf_violations": 896
+      },
+      {
+        "firmware_violations": 890,
+        "link6_z_max_m": 0.5555825532697626,
+        "link6_z_min_m": -0.03635867822005839,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 4,
+        "signs": [
+          -1,
+          1,
+          -1,
+          1,
+          1,
+          -1
+        ],
+        "urdf_violations": 896
+      },
+      {
+        "firmware_violations": 1789,
+        "link6_z_max_m": 0.2358263807952278,
+        "link6_z_min_m": -0.2256456751328159,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 51,
+        "signs": [
+          1,
+          -1,
+          -1,
+          1,
+          1,
+          -1
+        ],
+        "urdf_violations": 1795
+      },
+      {
+        "firmware_violations": 1789,
+        "link6_z_max_m": 0.2358263807952278,
+        "link6_z_min_m": -0.2256456751328159,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 51,
+        "signs": [
+          -1,
+          -1,
+          -1,
+          1,
+          1,
+          -1
+        ],
+        "urdf_violations": 1795
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.579169459208214,
+        "link6_z_min_m": 0.19747672355616647,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          1,
+          1,
+          1,
+          -1,
+          1,
+          -1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.579169459208214,
+        "link6_z_min_m": 0.19747672355616647,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          -1,
+          1,
+          1,
+          -1,
+          1,
+          -1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 899,
+        "link6_z_max_m": 0.4229230648413978,
+        "link6_z_min_m": -0.40937009919546397,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 62,
+        "signs": [
+          1,
+          -1,
+          1,
+          -1,
+          1,
+          -1
+        ],
+        "urdf_violations": 905
+      },
+      {
+        "firmware_violations": 899,
+        "link6_z_max_m": 0.4229230648413978,
+        "link6_z_min_m": -0.40937009919546397,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 62,
+        "signs": [
+          -1,
+          -1,
+          1,
+          -1,
+          1,
+          -1
+        ],
+        "urdf_violations": 905
+      },
+      {
+        "firmware_violations": 890,
+        "link6_z_max_m": 0.3495368576406955,
+        "link6_z_min_m": 0.0033109984677755187,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 0,
+        "signs": [
+          1,
+          1,
+          -1,
+          -1,
+          1,
+          -1
+        ],
+        "urdf_violations": 896
+      },
+      {
+        "firmware_violations": 890,
+        "link6_z_max_m": 0.3495368576406955,
+        "link6_z_min_m": 0.0033109984677755187,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 0,
+        "signs": [
+          -1,
+          1,
+          -1,
+          -1,
+          1,
+          -1
+        ],
+        "urdf_violations": 896
+      },
+      {
+        "firmware_violations": 1789,
+        "link6_z_max_m": 0.2454608630762359,
+        "link6_z_min_m": -0.0068955191257772455,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 1,
+        "signs": [
+          1,
+          -1,
+          -1,
+          -1,
+          1,
+          -1
+        ],
+        "urdf_violations": 1795
+      },
+      {
+        "firmware_violations": 1789,
+        "link6_z_max_m": 0.2454608630762359,
+        "link6_z_min_m": -0.0068955191257772455,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 1,
+        "signs": [
+          -1,
+          -1,
+          -1,
+          -1,
+          1,
+          -1
+        ],
+        "urdf_violations": 1795
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.39426795055918173,
+        "link6_z_min_m": 0.15426668811226604,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          1,
+          1,
+          1,
+          1,
+          -1,
+          -1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.39426795055918173,
+        "link6_z_min_m": 0.15426668811226604,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          -1,
+          1,
+          1,
+          1,
+          -1,
+          -1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 899,
+        "link6_z_max_m": 0.3438119980381351,
+        "link6_z_min_m": -0.21938197095890377,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 25,
+        "signs": [
+          1,
+          -1,
+          1,
+          1,
+          -1,
+          -1
+        ],
+        "urdf_violations": 905
+      },
+      {
+        "firmware_violations": 899,
+        "link6_z_max_m": 0.3438119980381351,
+        "link6_z_min_m": -0.21938197095890377,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 25,
+        "signs": [
+          -1,
+          -1,
+          1,
+          1,
+          -1,
+          -1
+        ],
+        "urdf_violations": 905
+      },
+      {
+        "firmware_violations": 890,
+        "link6_z_max_m": 0.5555825532697626,
+        "link6_z_min_m": -0.03635867821949535,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 4,
+        "signs": [
+          1,
+          1,
+          -1,
+          1,
+          -1,
+          -1
+        ],
+        "urdf_violations": 896
+      },
+      {
+        "firmware_violations": 890,
+        "link6_z_max_m": 0.5555825532697626,
+        "link6_z_min_m": -0.03635867821949535,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 4,
+        "signs": [
+          -1,
+          1,
+          -1,
+          1,
+          -1,
+          -1
+        ],
+        "urdf_violations": 896
+      },
+      {
+        "firmware_violations": 1789,
+        "link6_z_max_m": 0.2358263806720258,
+        "link6_z_min_m": -0.22564567513240336,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 51,
+        "signs": [
+          1,
+          -1,
+          -1,
+          1,
+          -1,
+          -1
+        ],
+        "urdf_violations": 1795
+      },
+      {
+        "firmware_violations": 1789,
+        "link6_z_max_m": 0.2358263806720258,
+        "link6_z_min_m": -0.22564567513240336,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 51,
+        "signs": [
+          -1,
+          -1,
+          -1,
+          1,
+          -1,
+          -1
+        ],
+        "urdf_violations": 1795
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.5791694592555647,
+        "link6_z_min_m": 0.19747672346745657,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.5791694592555647,
+        "link6_z_min_m": 0.19747672346745657,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          -1,
+          1,
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 899,
+        "link6_z_max_m": 0.4229230649826895,
+        "link6_z_min_m": -0.40937009919546397,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 62,
+        "signs": [
+          1,
+          -1,
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        "urdf_violations": 905
+      },
+      {
+        "firmware_violations": 899,
+        "link6_z_max_m": 0.4229230649826895,
+        "link6_z_min_m": -0.40937009919546397,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 62,
+        "signs": [
+          -1,
+          -1,
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        "urdf_violations": 905
+      },
+      {
+        "firmware_violations": 890,
+        "link6_z_max_m": 0.3495368576406955,
+        "link6_z_min_m": 0.0033109984677755187,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 0,
+        "signs": [
+          1,
+          1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "urdf_violations": 896
+      },
+      {
+        "firmware_violations": 890,
+        "link6_z_max_m": 0.3495368576406955,
+        "link6_z_min_m": 0.0033109984677755187,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 0,
+        "signs": [
+          -1,
+          1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "urdf_violations": 896
+      },
+      {
+        "firmware_violations": 1789,
+        "link6_z_max_m": 0.24546086299931125,
+        "link6_z_min_m": -0.006895519298915444,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 1,
+        "signs": [
+          1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "urdf_violations": 1795
+      },
+      {
+        "firmware_violations": 1789,
+        "link6_z_max_m": 0.24546086299931125,
+        "link6_z_min_m": -0.006895519298915444,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": false,
+        "samples_below_base": 1,
+        "signs": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "urdf_violations": 1795
+      }
+    ],
+    "evaluated": 64,
+    "interpretation": "Plausibility under declared limits and z>=0 is a necessary condition, not an independent observation. More than one candidate means the signs are not identifiable from this data alone.",
+    "plausible_count_firmware_and_base": 16,
+    "plausible_count_including_urdf": 0,
+    "plausible_firmware_and_base": [
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.394267950552305,
+        "link6_z_min_m": 0.15426668811294852,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.394267950552305,
+        "link6_z_min_m": 0.15426668811294852,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          -1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.579169459208214,
+        "link6_z_min_m": 0.19747672355616647,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          1,
+          1,
+          1,
+          -1,
+          1,
+          1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.579169459208214,
+        "link6_z_min_m": 0.19747672355616647,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          -1,
+          1,
+          1,
+          -1,
+          1,
+          1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.39426795055918173,
+        "link6_z_min_m": 0.15426668811226604,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          1,
+          1,
+          1,
+          1,
+          -1,
+          1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.39426795055918173,
+        "link6_z_min_m": 0.15426668811226604,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          -1,
+          1,
+          1,
+          1,
+          -1,
+          1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.5791694592555647,
+        "link6_z_min_m": 0.19747672346745657,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.5791694592555647,
+        "link6_z_min_m": 0.19747672346745657,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          -1,
+          1,
+          1,
+          -1,
+          -1,
+          1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.394267950552305,
+        "link6_z_min_m": 0.15426668811294852,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          -1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.394267950552305,
+        "link6_z_min_m": 0.15426668811294852,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          -1,
+          1,
+          1,
+          1,
+          1,
+          -1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.579169459208214,
+        "link6_z_min_m": 0.19747672355616647,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          1,
+          1,
+          1,
+          -1,
+          1,
+          -1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.579169459208214,
+        "link6_z_min_m": 0.19747672355616647,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          -1,
+          1,
+          1,
+          -1,
+          1,
+          -1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.39426795055918173,
+        "link6_z_min_m": 0.15426668811226604,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          1,
+          1,
+          1,
+          1,
+          -1,
+          -1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.39426795055918173,
+        "link6_z_min_m": 0.15426668811226604,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          -1,
+          1,
+          1,
+          1,
+          -1,
+          -1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.5791694592555647,
+        "link6_z_min_m": 0.19747672346745657,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        "urdf_violations": 6
+      },
+      {
+        "firmware_violations": 0,
+        "link6_z_max_m": 0.5791694592555647,
+        "link6_z_min_m": 0.19747672346745657,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "signs": [
+          -1,
+          1,
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        "urdf_violations": 6
+      }
+    ],
+    "plausible_including_urdf": []
+  },
+  "states_sampled_for_signs": 960,
+  "task": "KIC-20261208-G1",
+  "verdicts": {
+    "base_frame": "NOT_IDENTIFIABLE_WITHOUT_INDEPENDENT_POSE",
+    "gripper_direction_1127_20": "INFERRED_FROM_GRIPPER_SEQUENCE; no independent finger observation",
+    "joint_ordering": "DOCUMENTED_BY_EXPLICIT_FIELD_NAMES; physical order not independently observed",
+    "sign_set": "NOT_IDENTIFIABLE_FROM_AVAILABLE_DATA",
+    "tcp": "NOT_IDENTIFIABLE_WITHOUT_INDEPENDENT_POSE",
+    "unit_mapping_1127_20": "INFERRED_FROM_SCHEMA_AND_REFERENCE_RECORDER",
+    "unit_mapping_reference": "VERIFIED_BY_EXACT_FRAME_MATCH",
+    "zero_offsets": "NOT_IDENTIFIABLE_FROM_AVAILABLE_DATA"
+  },
+  "zero_offsets": {
+    "note": "A constant offset that keeps all frames inside limits and above the base plane cannot be excluded without an independent pose.",
+    "plausible_count_firmware_and_base": 26,
+    "plausible_count_including_urdf": 1,
+    "plausible_firmware_and_base": [
+      {
+        "firmware_violations": 0,
+        "joint": "joint1",
+        "offset_deg": -5.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint1",
+        "offset_deg": -1.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint1",
+        "offset_deg": 0.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint1",
+        "offset_deg": 1.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint1",
+        "offset_deg": 5.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint2",
+        "offset_deg": 0.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint2",
+        "offset_deg": 1.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint2",
+        "offset_deg": 5.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint3",
+        "offset_deg": -5.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint3",
+        "offset_deg": -1.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint3",
+        "offset_deg": 0.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint4",
+        "offset_deg": -5.0,
+        "plausible_under_all_including_urdf": true,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 0
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint4",
+        "offset_deg": -1.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint4",
+        "offset_deg": 0.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint4",
+        "offset_deg": 1.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint4",
+        "offset_deg": 5.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 8
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint5",
+        "offset_deg": -5.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint5",
+        "offset_deg": -1.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint5",
+        "offset_deg": 0.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint5",
+        "offset_deg": 1.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint5",
+        "offset_deg": 5.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint6",
+        "offset_deg": -5.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint6",
+        "offset_deg": -1.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint6",
+        "offset_deg": 0.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint6",
+        "offset_deg": 1.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      },
+      {
+        "firmware_violations": 0,
+        "joint": "joint6",
+        "offset_deg": 5.0,
+        "plausible_under_all_including_urdf": false,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 2
+      }
+    ],
+    "plausible_including_urdf": [
+      {
+        "firmware_violations": 0,
+        "joint": "joint4",
+        "offset_deg": -5.0,
+        "plausible_under_all_including_urdf": true,
+        "plausible_under_firmware_and_base": true,
+        "samples_below_base": 0,
+        "urdf_violations": 0
+      }
+    ],
+    "tested": 30,
+    "verdict": "NOT_IDENTIFIABLE_FROM_AVAILABLE_DATA"
+  }
+}

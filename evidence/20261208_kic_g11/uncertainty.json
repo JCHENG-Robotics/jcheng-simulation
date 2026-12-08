@@ -1,0 +1,121 @@
+{
+  "base_tcp_coupling": {
+    "interpretation": "Base and TCP translation are gauge-coupled in position-only observations.",
+    "position_jacobian_shape": [
+      3,
+      12
+    ],
+    "rank": 3,
+    "singular_values": [
+      1.4712247429680854,
+      1.417849191379443,
+      1.4156358832976401
+    ]
+  },
+  "dataset_fingerprint": "sha256:9d28574ba57ea12c5abe6709c73914288460e4e6bcf9580cccff7b29bf33bdee",
+  "jacobian_samples": 200,
+  "joint_sensitivity_per_degree": {
+    "joint1": {
+      "max_translation_m": 0.018898160710280297,
+      "median_translation_m": 0.01797771884566093
+    },
+    "joint2": {
+      "max_translation_m": 0.018911068028523177,
+      "median_translation_m": 0.018043058039132417
+    },
+    "joint3": {
+      "max_translation_m": 0.018693872688329432,
+      "median_translation_m": 0.01837978847337817
+    },
+    "joint4": {
+      "max_translation_m": 0.017561376064246525,
+      "median_translation_m": 0.017558670908123204
+    },
+    "joint5": {
+      "max_translation_m": 0.017467659109743378,
+      "median_translation_m": 0.017464754701743204
+    },
+    "joint6": {
+      "max_translation_m": 0.01745794311372563,
+      "median_translation_m": 0.01745406830663901
+    }
+  },
+  "limitations": [
+    "No physical calibration covariance exists.",
+    "The Monte Carlo scales are declared sensitivity values, not measured distributions.",
+    "The base/TCP gauge result is structural for position-only observations.",
+    "The historical states themselves use an inferred mapping."
+  ],
+  "mapping_applicability": "INFERRED",
+  "mapping_fingerprint": "sha256:0321c056a93f0276c6c7cba07bdb631287729b45afed8529a55d7febdcb5bf4c",
+  "monte_carlo": {
+    "0.25deg": {
+      "interpretation": "Declared sensitivity range, not a calibrated probability model.",
+      "rotation_p95_rad": 0.025088011112117007,
+      "samples_per_state": 300,
+      "sigma_rad": 0.004363323129985824,
+      "states": 40,
+      "translation_max_m": 0.009451876001754678,
+      "translation_p50_m": 0.0024282710735965283,
+      "translation_p95_m": 0.00509947551656353
+    },
+    "0.5deg": {
+      "interpretation": "Declared sensitivity range, not a calibrated probability model.",
+      "rotation_p95_rad": 0.049989053135169464,
+      "samples_per_state": 300,
+      "sigma_rad": 0.008726646259971648,
+      "states": 40,
+      "translation_max_m": 0.024731606026873163,
+      "translation_p50_m": 0.004856736254622917,
+      "translation_p95_m": 0.010273151467478892
+    },
+    "1deg": {
+      "interpretation": "Declared sensitivity range, not a calibrated probability model.",
+      "rotation_p95_rad": 0.09949819130477323,
+      "samples_per_state": 300,
+      "sigma_rad": 0.017453292519943295,
+      "states": 40,
+      "translation_max_m": 0.040594420888427046,
+      "translation_p50_m": 0.009649707188670625,
+      "translation_p95_m": 0.020558603121557713
+    },
+    "2deg": {
+      "interpretation": "Declared sensitivity range, not a calibrated probability model.",
+      "rotation_p95_rad": 0.1999378851966892,
+      "samples_per_state": 300,
+      "sigma_rad": 0.03490658503988659,
+      "states": 40,
+      "translation_max_m": 0.08941316429586312,
+      "translation_p50_m": 0.019225751552097464,
+      "translation_p95_m": 0.04118448845480845
+    }
+  },
+  "probability_model": false,
+  "schema": "jcheng.kic.uncertainty.v1",
+  "state_samples": 9600,
+  "task": "KIC-20261208-G1.1",
+  "tcp_candidates": {
+    "candidates_m": [
+      0.1425,
+      0.15,
+      0.1065
+    ],
+    "interpretation": "Orientation-only observations cannot distinguish these TCP candidates; position-only observations can only if the measurement uncertainty is smaller than the pairwise separation.",
+    "orientation_difference": 0.0,
+    "pairwise_m": {
+      "0.1425_vs_0.1065": {
+        "max": 0.03600000000000004,
+        "median": 0.03599999999999998
+      },
+      "0.1425_vs_0.1500": {
+        "max": 0.007500000000000081,
+        "median": 0.007500000000000008
+      },
+      "0.1500_vs_0.1065": {
+        "max": 0.04350000000000003,
+        "median": 0.04349999999999999
+      }
+    }
+  },
+  "uncertainty_type": "DECLARED_SENSITIVITY_RANGE_AND_GAUGE_ANALYSIS"
+}

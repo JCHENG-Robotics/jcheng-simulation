@@ -1,0 +1,99 @@
+{
+  "blocker": {
+    "code": "NO_ARBITRARY_JOINT_STATE_SETTER",
+    "mimic_log": [
+      "\u001b[1;31m[Err] [Physics.cc:1906] \u001b[0m\u001b[1;31mAttempting to create a mimic constraint for joint [\u001b[0m\u001b[1;31mgripper_joint1\u001b[0m\u001b[1;31m] but the chosen physics engine does not support \u001b[0m\u001b[1;31mmimic constraints, so no constraint will be \u001b[0m\u001b[1;31mcreated.\u001b[0m\u001b[1;31m\u001b[0m"
+    ],
+    "reason": "The server advertises /world/<world>/set_pose for entity poses and /world/<world>/set_physics for physics parameters, but no joint-state setter service or joint command topic for a static kinematic test.",
+    "status": "BLOCKED"
+  },
+  "gazebo_partition": "kic-g1.1-gazebo-3316894",
+  "hardware_access": false,
+  "joint_setter_services": [],
+  "joint_topics": [],
+  "motion_authority": "none",
+  "not_a_verification": [
+    "SDFormat conversion is not a Gazebo runtime test.",
+    "set_pose on a link is not a joint-state setter.",
+    "A mock or static converter result cannot make this gate PASS."
+  ],
+  "observations": {
+    "joint_info": {
+      "command": [
+        "/opt/ros/jazzy/opt/gz_tools_vendor/bin/gz",
+        "model",
+        "-m",
+        "piper_x",
+        "-j",
+        "joint1"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "\nRequesting state for world [kic]...\n\n- Joint [38]\n  - Name: joint1\n  - Parent: piper_x [4]\n  - Type: revolute\n  - Parent Link: base_link [5]\n  - Child Link: link1 [8]\n  - Pose [ XYZ (m) ] [ RPY (rad) ]:\n    [0.000000 0.000000 0.000000]\n    [0.000000 -0.000000 0.000000]\n  - Axis unit vector [ XYZ ]:\n    [0 0 1]\n"
+    },
+    "services": {
+      "command": [
+        "/opt/ros/jazzy/opt/gz_tools_vendor/bin/gz",
+        "service",
+        "-l"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "/gazebo/resource_paths/add\n/gazebo/resource_paths/get\n/gazebo/resource_paths/resolve\n/gazebo/worlds\n/server_control\n/world/kic/control\n/world/kic/control/state\n/world/kic/create\n/world/kic/create/blocking\n/world/kic/create_multiple\n/world/kic/create_multiple/blocking\n/world/kic/declare_parameter\n/world/kic/disable_collision\n/world/kic/disable_collision/blocking\n/world/kic/enable_collision\n/world/kic/enable_collision/blocking\n/world/kic/entity/system/add\n/world/kic/generate_world_sdf\n/world/kic/get_parameter\n/world/kic/gui/info\n/world/kic/level/set_performer\n/world/kic/light_config\n/world/kic/light_config/blocking\n/world/kic/list_parameters\n/world/kic/playback/control\n/world/kic/remove\n/world/kic/remove/blocking\n/world/kic/set_parameter\n/world/kic/set_physics\n/world/kic/set_physics/blocking\n/world/kic/set_pose\n/world/kic/set_pose/blocking\n/world/kic/set_pose_vector\n/world/kic/set_pose_vector/blocking\n/world/kic/set_spherical_coordinates\n/world/kic/set_spherical_coordinates/blocking\n/world/kic/system/info\n/world/kic/visual_config\n/world/kic/visual_config/blocking\n/world/kic/wheel_slip\n/world/kic/wheel_slip/blocking\n"
+    },
+    "set_physics_info": {
+      "command": [
+        "/opt/ros/jazzy/opt/gz_tools_vendor/bin/gz",
+        "service",
+        "-i",
+        "-s",
+        "/world/kic/set_physics"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Service providers [Address, Request Message Type, Response Message Type]:\n  tcp://172.17.0.1:38661, gz.msgs.Physics, gz.msgs.Boolean\n"
+    },
+    "set_pose_info": {
+      "command": [
+        "/opt/ros/jazzy/opt/gz_tools_vendor/bin/gz",
+        "service",
+        "-i",
+        "-s",
+        "/world/kic/set_pose"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Service providers [Address, Request Message Type, Response Message Type]:\n  tcp://172.17.0.1:38661, gz.msgs.Pose, gz.msgs.Boolean\n"
+    },
+    "topics": {
+      "command": [
+        "/opt/ros/jazzy/opt/gz_tools_vendor/bin/gz",
+        "topic",
+        "-l"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "/clock\n/gazebo/resource_paths\n/stats\n/world/kic/clock\n/world/kic/dynamic_pose/info\n/world/kic/pose/info\n/world/kic/scene/deletion\n/world/kic/scene/info\n/world/kic/state\n/world/kic/stats\n/world/kic/light_config\n/world/kic/material_color\n"
+    },
+    "version": {
+      "command": [
+        "/opt/ros/jazzy/opt/gz_tools_vendor/bin/gz",
+        "sim",
+        "--versions"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "8.15.0\n"
+    }
+  },
+  "offline_only": true,
+  "reproduction": [
+    "source /opt/ros/jazzy/setup.bash",
+    "PYTHONPATH=ros2_ws/src/jcheng_simulation_robots python3 scripts/kic_gazebo_runtime_blocker.py --sdf /tmp/kic_gazebo/piper_x.sdf --out ..."
+  ],
+  "schema": "jcheng.kic.gazebo_runtime_blocker.v1",
+  "sdf": "/tmp/kic_gazebo/piper_x.sdf",
+  "task": "KIC-20261208-G1.1",
+  "test_kind": "GAZEBO_RUNTIME_INTERFACE_PROBE",
+  "world": "/tmp/kic_gazebo_runtime_blocker/kic_blocker_world.sdf"
+}

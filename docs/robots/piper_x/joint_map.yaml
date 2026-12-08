@@ -126,12 +126,12 @@ end_effector:
     child: gripper_link
     origin_xyz_m: [0.0, 0.0, 0.0]
     origin_rpy_rad: [0.0, 0.0, 0.0]
-    axis: [1.0, 0.0, 0.0]
+    axis: [0.0, 0.0, 1.0]
     lower_m: 0.0
     upper_m: 0.1
     velocity_m_s: 3.0
     effort_n: 10.0
-    note: "Master joint used by MoveIt and the controller; axis is the URDF default because the xacro omits <axis>."
+    note: "Master joint used by MoveIt and the controller; axis is the explicit <axis xyz=\"0 0 1\"/> in piper_x_with_gripper_description.xacro."
   mimic:
     - name: gripper_joint1
       type: prismatic
@@ -139,7 +139,7 @@ end_effector:
       child: gripper_link1
       origin_xyz_m: [0.0, 0.0, 0.138]
       origin_rpy_rad: [1.5707963, 0.0, 0.0]
-      axis: [1.0, 0.0, 0.0]
+      axis: [0.0, 0.0, 1.0]
       lower_m: 0.0
       upper_m: 0.05
       velocity_m_s: 3.0
@@ -151,7 +151,7 @@ end_effector:
       child: gripper_link2
       origin_xyz_m: [0.0, 0.0, 0.138]
       origin_rpy_rad: [1.5707963, 0.0, -3.1415926]
-      axis: [1.0, 0.0, 0.0]
+      axis: [0.0, 0.0, -1.0]
       lower_m: -0.05
       upper_m: 0.0
       velocity_m_s: 3.0

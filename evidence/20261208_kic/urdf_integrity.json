@@ -1,0 +1,776 @@
+{
+  "frame_checks": {
+    "flange_joint": {
+      "determinant": 1.0,
+      "orthonormal": true
+    },
+    "gripper": {
+      "determinant": 1.0,
+      "orthonormal": true
+    },
+    "gripper_base_joint": {
+      "determinant": 1.0,
+      "orthonormal": true
+    },
+    "gripper_joint1": {
+      "determinant": 1.0,
+      "orthonormal": true
+    },
+    "gripper_joint2": {
+      "determinant": 1.0,
+      "orthonormal": true
+    },
+    "joint1": {
+      "determinant": 0.9999999999999999,
+      "orthonormal": true
+    },
+    "joint2": {
+      "determinant": 0.9999999999999999,
+      "orthonormal": true
+    },
+    "joint3": {
+      "determinant": 0.9999999999999999,
+      "orthonormal": true
+    },
+    "joint4": {
+      "determinant": 0.9999999999999999,
+      "orthonormal": true
+    },
+    "joint5": {
+      "determinant": 1.0,
+      "orthonormal": true
+    },
+    "joint6": {
+      "determinant": 1.0,
+      "orthonormal": true
+    },
+    "world_to_base_link": {
+      "determinant": 1.0,
+      "orthonormal": true
+    }
+  },
+  "frames": {
+    "base_link": "URDF root child through fixed world_to_base_link",
+    "flange_link": "fixed child of link6, origin 0 0 0",
+    "gripper_base": "fixed child of flange_link, origin 0 0 0.0045, yaw +90 deg",
+    "gripper_link1": "left/positive finger, origin 0 0 0.138 in gripper_base",
+    "gripper_link2": "right/negative finger, origin 0 0 0.138 in gripper_base, yaw 180 deg",
+    "link6": "wrist output",
+    "tcp": "UNMEASURED in the model; multiple candidate definitions exist"
+  },
+  "hardware_access": false,
+  "joints": {
+    "flange_joint": {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "child": "flange_link",
+      "effort": null,
+      "lower": null,
+      "mimic": null,
+      "mimic_multiplier": 1.0,
+      "mimic_offset": 0.0,
+      "origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_xyz_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": "link6",
+      "type": "fixed",
+      "upper": null,
+      "velocity": null
+    },
+    "gripper": {
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "child": "gripper_link",
+      "effort": 10.0,
+      "lower": 0.0,
+      "mimic": null,
+      "mimic_multiplier": 1.0,
+      "mimic_offset": 0.0,
+      "origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_xyz_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": "gripper_base",
+      "type": "prismatic",
+      "upper": 0.1,
+      "velocity": 3.0
+    },
+    "gripper_base_joint": {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "child": "gripper_base",
+      "effort": null,
+      "lower": null,
+      "mimic": null,
+      "mimic_multiplier": 1.0,
+      "mimic_offset": 0.0,
+      "origin_rpy_rad": [
+        0.0,
+        0.0,
+        1.5707963
+      ],
+      "origin_xyz_m": [
+        0.0,
+        0.0,
+        0.0045
+      ],
+      "parent": "flange_link",
+      "type": "fixed",
+      "upper": null,
+      "velocity": null
+    },
+    "gripper_joint1": {
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "child": "gripper_link1",
+      "effort": 10.0,
+      "lower": 0.0,
+      "mimic": "gripper",
+      "mimic_multiplier": 0.5,
+      "mimic_offset": 0.0,
+      "origin_rpy_rad": [
+        1.5707963,
+        0.0,
+        0.0
+      ],
+      "origin_xyz_m": [
+        0.0,
+        0.0,
+        0.138
+      ],
+      "parent": "gripper_base",
+      "type": "prismatic",
+      "upper": 0.05,
+      "velocity": 3.0
+    },
+    "gripper_joint2": {
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "child": "gripper_link2",
+      "effort": 10.0,
+      "lower": -0.05,
+      "mimic": "gripper",
+      "mimic_multiplier": -0.5,
+      "mimic_offset": 0.0,
+      "origin_rpy_rad": [
+        1.5707963,
+        0.0,
+        -3.1415926
+      ],
+      "origin_xyz_m": [
+        0.0,
+        0.0,
+        0.138
+      ],
+      "parent": "gripper_base",
+      "type": "prismatic",
+      "upper": 0.0,
+      "velocity": 3.0
+    },
+    "joint1": {
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "child": "link1",
+      "effort": 100.0,
+      "lower": -2.6179938,
+      "mimic": null,
+      "mimic_multiplier": 1.0,
+      "mimic_offset": 0.0,
+      "origin_rpy_rad": [
+        0.0,
+        0.0,
+        3.1415926
+      ],
+      "origin_xyz_m": [
+        0.0,
+        0.0,
+        0.123
+      ],
+      "parent": "base_link",
+      "type": "revolute",
+      "upper": 2.6179938,
+      "velocity": 5.0
+    },
+    "joint2": {
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "child": "link2",
+      "effort": 100.0,
+      "lower": 0.0,
+      "mimic": null,
+      "mimic_multiplier": 1.0,
+      "mimic_offset": 0.0,
+      "origin_rpy_rad": [
+        -1.5707963,
+        -3.005806,
+        -3.1415926
+      ],
+      "origin_xyz_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": "link1",
+      "type": "revolute",
+      "upper": 3.1415926,
+      "velocity": 5.0
+    },
+    "joint3": {
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "child": "link3",
+      "effort": 100.0,
+      "lower": -2.9670597,
+      "mimic": null,
+      "mimic_multiplier": 1.0,
+      "mimic_offset": 0.0,
+      "origin_rpy_rad": [
+        0.0,
+        0.0,
+        2.8380798
+      ],
+      "origin_xyz_m": [
+        0.28503,
+        0.0,
+        0.0
+      ],
+      "parent": "link2",
+      "type": "revolute",
+      "upper": 0.0,
+      "velocity": 5.0
+    },
+    "joint4": {
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "child": "link4",
+      "effort": 100.0,
+      "lower": -1.553343,
+      "mimic": null,
+      "mimic_multiplier": 1.0,
+      "mimic_offset": 0.0,
+      "origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0806342
+      ],
+      "origin_xyz_m": [
+        0.27364,
+        0.0,
+        0.0
+      ],
+      "parent": "link3",
+      "type": "revolute",
+      "upper": 1.553343,
+      "velocity": 5.0
+    },
+    "joint5": {
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "child": "link5",
+      "effort": 100.0,
+      "lower": -1.553343,
+      "mimic": null,
+      "mimic_multiplier": 1.0,
+      "mimic_offset": 0.0,
+      "origin_rpy_rad": [
+        -1.5707963,
+        1.5707963,
+        0.0
+      ],
+      "origin_xyz_m": [
+        0.07466,
+        0.0,
+        0.0
+      ],
+      "parent": "link4",
+      "type": "revolute",
+      "upper": 1.553343,
+      "velocity": 5.0
+    },
+    "joint6": {
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "child": "link6",
+      "effort": 100.0,
+      "lower": -2.9670597,
+      "mimic": null,
+      "mimic_multiplier": 1.0,
+      "mimic_offset": 0.0,
+      "origin_rpy_rad": [
+        1.5707963,
+        0.0,
+        0.0
+      ],
+      "origin_xyz_m": [
+        0.0,
+        -0.035,
+        0.0
+      ],
+      "parent": "link5",
+      "type": "revolute",
+      "upper": 2.9670597,
+      "velocity": 5.0
+    },
+    "world_to_base_link": {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "child": "base_link",
+      "effort": null,
+      "lower": null,
+      "mimic": null,
+      "mimic_multiplier": 1.0,
+      "mimic_offset": 0.0,
+      "origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_xyz_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": "world",
+      "type": "fixed",
+      "upper": null,
+      "velocity": null
+    }
+  },
+  "limitations": [
+    "The URDF is an external pinned asset; no physical dimension was measured in KIC.",
+    "The MJCF/SDF share the upstream geometry; agreement does not validate physical dimensions.",
+    "TCP is not a single definition; no candidate is declared physical truth."
+  ],
+  "model": {
+    "arm_urdf": "/home/jerichocheng/.local/share/jcheng/assets/piper_x/agx_arm_urdf-680fa925/piper_x/urdf/piper_x_description.urdf",
+    "fingerprint": "sha256:004c8d1277ce20288011eabf36111fb6c259ebe5aff96eedf08d51e3f473e80a",
+    "gripper_xacro": "/home/jerichocheng/.local/share/jcheng/assets/piper_x/agx_arm_urdf-680fa925/piper_x/urdf/piper_x_with_gripper_description.xacro",
+    "joint_count": 12,
+    "links": [
+      "base_link",
+      "flange_link",
+      "gripper_base",
+      "gripper_link",
+      "gripper_link1",
+      "gripper_link2",
+      "link1",
+      "link2",
+      "link3",
+      "link4",
+      "link5",
+      "link6",
+      "world"
+    ],
+    "root": "world"
+  },
+  "motion_authority": "none",
+  "offline_only": true,
+  "schema": "jcheng.kic.urdf_integrity.v1",
+  "source_comparisons": {
+    "gazebo_sdf": {
+      "joints": {
+        "gripper": {
+          "axis": "0 0 1",
+          "child": "gripper_link",
+          "lower": "0",
+          "parent": "link6",
+          "pose": "0 0 0.0044999999999999997 0 0 1.5707963000000003",
+          "type": "prismatic",
+          "upper": "0.10000000000000001"
+        },
+        "gripper_joint1": {
+          "axis": "0 0 1",
+          "child": "gripper_link1",
+          "lower": "0",
+          "parent": "link6",
+          "pose": "0 0 0.14249999999999999 1.5707963000000003 5.5511151231257827e-17 1.5707963000000003",
+          "type": "prismatic",
+          "upper": "0.050000000000000003"
+        },
+        "gripper_joint2": {
+          "axis": "0 0 -1",
+          "child": "gripper_link2",
+          "lower": "-0.050000000000000003",
+          "parent": "link6",
+          "pose": "0 0 0.14249999999999999 1.5707963000000003 -2.2204460492503131e-16 -1.5707963000000003",
+          "type": "prismatic",
+          "upper": "0"
+        },
+        "joint1": {
+          "axis": "0 0 1",
+          "child": "link1",
+          "lower": "-2.6179937999999998",
+          "parent": "base_link",
+          "pose": "0 0 0.123 0 0 3.1415926000000001",
+          "type": "revolute",
+          "upper": "2.6179937999999998"
+        },
+        "joint2": {
+          "axis": "0 0 1",
+          "child": "link2",
+          "lower": "0",
+          "parent": "link1",
+          "pose": "0 0 0 1.5707963535897929 -0.13578665358979317 5.3589793172939037e-08",
+          "type": "revolute",
+          "upper": "3.1415926000000001"
+        },
+        "joint3": {
+          "axis": "0 0 1",
+          "child": "link3",
+          "lower": "-2.9670597000000001",
+          "parent": "link2",
+          "pose": "0.28503000000000001 0 0 0 0 2.8380798",
+          "type": "revolute",
+          "upper": "0"
+        },
+        "joint4": {
+          "axis": "0 0 1",
+          "child": "link4",
+          "lower": "-1.5533429999999999",
+          "parent": "link3",
+          "pose": "0.27363999999999999 0 0 0 0 0.080634200000000003",
+          "type": "revolute",
+          "upper": "1.5533429999999999"
+        },
+        "joint5": {
+          "axis": "0 0 1",
+          "child": "link5",
+          "lower": "-1.5533429999999999",
+          "parent": "link4",
+          "pose": "0.074660000000000004 0 0 -1.5707963000000003 1.5707963009853283 0",
+          "type": "revolute",
+          "upper": "1.5533429999999999"
+        },
+        "joint6": {
+          "axis": "0 0 1",
+          "child": "link6",
+          "lower": "-2.9670597000000001",
+          "parent": "link5",
+          "pose": "0 -0.035000000000000003 0 1.5707963000000003 0 0",
+          "type": "revolute",
+          "upper": "2.9670597000000001"
+        },
+        "world_to_base_link": {
+          "axis": null,
+          "child": "base_link",
+          "lower": null,
+          "parent": "world",
+          "pose": "0 0 0 0 0 0",
+          "type": "fixed",
+          "upper": null
+        }
+      },
+      "mimic_preserved": true,
+      "status": "AUDITED"
+    },
+    "joint_map": [],
+    "learning_profile": [
+      {
+        "declared": -1.7453293,
+        "delta_rad": -0.19198630000000017,
+        "field": "lower",
+        "joint": "joint4",
+        "source": "/home/jerichocheng/01_Projects/jcheng-robotics/jcheng-learning/src/jcheng_learning/profiles/piper_x.yaml",
+        "status": "MISMATCH",
+        "urdf": -1.553343
+      },
+      {
+        "declared": 1.7453293,
+        "delta_rad": 0.19198630000000017,
+        "field": "upper",
+        "joint": "joint4",
+        "source": "/home/jerichocheng/01_Projects/jcheng-robotics/jcheng-learning/src/jcheng_learning/profiles/piper_x.yaml",
+        "status": "MISMATCH",
+        "urdf": 1.553343
+      },
+      {
+        "declared": -1.2217305,
+        "delta_rad": 0.33161249999999987,
+        "field": "lower",
+        "joint": "joint5",
+        "source": "/home/jerichocheng/01_Projects/jcheng-robotics/jcheng-learning/src/jcheng_learning/profiles/piper_x.yaml",
+        "status": "MISMATCH",
+        "urdf": -1.553343
+      },
+      {
+        "declared": 1.2217305,
+        "delta_rad": -0.33161249999999987,
+        "field": "upper",
+        "joint": "joint5",
+        "source": "/home/jerichocheng/01_Projects/jcheng-robotics/jcheng-learning/src/jcheng_learning/profiles/piper_x.yaml",
+        "status": "MISMATCH",
+        "urdf": 1.553343
+      },
+      {
+        "declared": -2.0943951,
+        "delta_rad": 0.8726646000000002,
+        "field": "lower",
+        "joint": "joint6",
+        "source": "/home/jerichocheng/01_Projects/jcheng-robotics/jcheng-learning/src/jcheng_learning/profiles/piper_x.yaml",
+        "status": "MISMATCH",
+        "urdf": -2.9670597
+      },
+      {
+        "declared": 2.0943951,
+        "delta_rad": -0.8726646000000002,
+        "field": "upper",
+        "joint": "joint6",
+        "source": "/home/jerichocheng/01_Projects/jcheng-robotics/jcheng-learning/src/jcheng_learning/profiles/piper_x.yaml",
+        "status": "MISMATCH",
+        "urdf": 2.9670597
+      }
+    ],
+    "mjcf": {
+      "joints": {
+        "gripper": {
+          "axis": null,
+          "body": "gripper_link",
+          "damping": "0.6",
+          "range": "0 0.1",
+          "type": "slide"
+        },
+        "gripper_joint1": {
+          "axis": null,
+          "body": "gripper_link1",
+          "damping": "1.0",
+          "range": "0 0.05",
+          "type": "slide"
+        },
+        "gripper_joint2": {
+          "axis": "0 0 -1",
+          "body": "gripper_link2",
+          "damping": "1.0",
+          "range": "-0.05 0",
+          "type": "slide"
+        },
+        "joint1": {
+          "axis": null,
+          "body": "link1",
+          "damping": "0.6",
+          "range": "-2.687807 2.687807",
+          "type": "hinge"
+        },
+        "joint2": {
+          "axis": null,
+          "body": "link2",
+          "damping": "0.6",
+          "range": "0.000000 3.403392",
+          "type": "hinge"
+        },
+        "joint3": {
+          "axis": null,
+          "body": "link3",
+          "damping": "0.6",
+          "range": "-3.054326 0.000000",
+          "type": "hinge"
+        },
+        "joint4": {
+          "axis": null,
+          "body": "link4",
+          "damping": "0.6",
+          "range": "-1.570796 1.570796",
+          "type": "hinge"
+        },
+        "joint5": {
+          "axis": null,
+          "body": "link5",
+          "damping": "0.6",
+          "range": "-1.570796 1.570796",
+          "type": "hinge"
+        },
+        "joint6": {
+          "axis": null,
+          "body": "link6",
+          "damping": "0.6",
+          "range": "-2.879793 2.879793",
+          "type": "hinge"
+        }
+      },
+      "mismatches": [
+        {
+          "field": "range",
+          "joint": "joint1",
+          "mjcf": [
+            -2.687807,
+            2.687807
+          ],
+          "urdf": [
+            -2.6179938,
+            2.6179938
+          ]
+        },
+        {
+          "field": "range",
+          "joint": "joint2",
+          "mjcf": [
+            0.0,
+            3.403392
+          ],
+          "urdf": [
+            0.0,
+            3.1415926
+          ]
+        },
+        {
+          "field": "range",
+          "joint": "joint3",
+          "mjcf": [
+            -3.054326,
+            0.0
+          ],
+          "urdf": [
+            -2.9670597,
+            0.0
+          ]
+        },
+        {
+          "field": "range",
+          "joint": "joint4",
+          "mjcf": [
+            -1.570796,
+            1.570796
+          ],
+          "urdf": [
+            -1.553343,
+            1.553343
+          ]
+        },
+        {
+          "field": "range",
+          "joint": "joint5",
+          "mjcf": [
+            -1.570796,
+            1.570796
+          ],
+          "urdf": [
+            -1.553343,
+            1.553343
+          ]
+        },
+        {
+          "field": "range",
+          "joint": "joint6",
+          "mjcf": [
+            -2.879793,
+            2.879793
+          ],
+          "urdf": [
+            -2.9670597,
+            2.9670597
+          ]
+        }
+      ],
+      "status": "AUDITED"
+    },
+    "simulation_robot_profile": [
+      {
+        "declared": -2.88,
+        "delta_rad": 0.08705970000000018,
+        "field": "lower",
+        "joint": "joint6",
+        "source": "/home/jerichocheng/01_Projects/jcheng-robotics/jcheng-simulation/.worktrees/kic-g1-sim/ros2_ws/src/jcheng_simulation_robots/robots/piper_x/robot.yaml",
+        "status": "MISMATCH",
+        "urdf": -2.9670597
+      },
+      {
+        "declared": 2.88,
+        "delta_rad": -0.08705970000000018,
+        "field": "upper",
+        "joint": "joint6",
+        "source": "/home/jerichocheng/01_Projects/jcheng-robotics/jcheng-simulation/.worktrees/kic-g1-sim/ros2_ws/src/jcheng_simulation_robots/robots/piper_x/robot.yaml",
+        "status": "MISMATCH",
+        "urdf": 2.9670597
+      }
+    ],
+    "system_kinematics": [],
+    "system_profile": [
+      {
+        "declared": -2.88,
+        "delta_rad": 0.08705970000000018,
+        "field": "lower",
+        "joint": "joint6",
+        "source": "/home/jerichocheng/01_Projects/jcheng-robotics/jcheng-system/configs/robots/piper_x/profile.yaml",
+        "status": "MISMATCH",
+        "urdf": -2.9670597
+      },
+      {
+        "declared": 2.88,
+        "delta_rad": -0.08705970000000018,
+        "field": "upper",
+        "joint": "joint6",
+        "source": "/home/jerichocheng/01_Projects/jcheng-robotics/jcheng-system/configs/robots/piper_x/profile.yaml",
+        "status": "MISMATCH",
+        "urdf": 2.9670597
+      }
+    ]
+  },
+  "task": "KIC-20261208-G1",
+  "tcp_candidates": [
+    {
+      "source": "AGX standard Piper TCP doc / finger body origin offset 0.0045+0.138",
+      "value_m": 0.1425
+    },
+    {
+      "source": "jcheng-system measured flange-to-fingertip tool (per-cell, not in URDF)",
+      "value_m": 0.15
+    },
+    {
+      "source": "legacy replay_episode.py TCP_Z",
+      "value_m": 0.1065
+    },
+    {
+      "source": "pad-centroid / body-origin midpoint",
+      "value_m": null
+    }
+  ],
+  "verdict": "STRUCTURAL_INTEGRITY_VERIFIED_WITH_RECORDED_DISAGREEMENTS"
+}
