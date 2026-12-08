@@ -72,22 +72,26 @@ class CaptureHistory:
         self.states[tick] = (float(state.time), row)
         self.states.pop(tick - HISTORY_MS, None)
 
+    def restore(self, tick):
+        _, row = self.states[tick]
+        self.mj.mj_setState(self.model, self.clone, row, self.signature)
+        self.mj.mj_forward(self.model, self.clone)
+        return self.clone
+
     def frame(self, view, now, delay_override, timestamp_shift_s):
         period, phase, normal_delay = CLOCKS_MS[view]
         delay = normal_delay if delay_override is None else delay_override
         tick = latest_capture_ms(round(1000 * now), period, phase, delay)
         if tick not in self.states:
             return None, {"issue": "CAPTURE_UNAVAILABLE"}
-        captured, row = self.states[tick]
+        captured, _ = self.states[tick]
         reported = captured + timestamp_shift_s
         trace = {"physical_capture_s": captured, "reported_capture_s": reported,
                  "delivery_s": captured + delay / 1000, "age_s": now - reported}
         issue = ocm.data_quality({"valid": True, "age_s": trace["age_s"], "uncertainty_m": 0.0})
         if issue is not None:
             return None, {**trace, "issue": issue}
-        self.mj.mj_setState(self.model, self.clone, row, self.signature)
-        self.mj.mj_forward(self.model, self.clone)
-        return self.clone, {**trace, "issue": None}
+        return self.restore(tick), {**trace, "issue": None}
 
 
 class AsyncCamera(HandoverCamera):
@@ -99,17 +103,28 @@ class AsyncCamera(HandoverCamera):
         self.witness_transform = ocm.calibration(*WITNESSES[WITNESS])[0]
         self.policy = WitnessHandover()
 
+    def timing_fault_enabled(self, now):
+        return self.profile == "startup_skew" or (self.fault_at is not None and now >= self.fault_at)
+
+    def read_frame(self, view, now, delays, stamp_bias):
+        return self.history.frame(view, now, delays.get(view), stamp_bias)
+
+    def select_controls(self, estimates, frames):
+        stamps = {view: frames[view]["reported_capture_s"] for view in estimates}
+        witness_stamp = frames[WITNESS]["reported_capture_s"]
+        return coherent_controls(stamps, witness_stamp, self.policy.active, self.policy.anchor is not None)
+
     def observe(self, state, fault, snapshot=None):
         if not self.enabled:
             return super().observe(state, fault, snapshot)
         now = float(state.time)
-        injected = self.profile == "startup_skew" or (self.fault_at is not None and now >= self.fault_at)
+        injected = self.timing_fault_enabled(now)
         delays = FAULT_DELAYS_MS.get(self.profile, {}) if injected else {}
         metadata, frames, estimates, flange = {}, {}, {}, {}
         reference = None
         for view in CLOCKS_MS:
             stamp_bias = 0.120 if injected and self.profile == "future_primary" and view == PRIMARY else 0.0
-            sampled, trace = self.history.frame(view, now, delays.get(view), stamp_bias)
+            sampled, trace = self.read_frame(view, now, delays, stamp_bias)
             frames[view] = trace
             if sampled is None:
                 continue
@@ -131,9 +146,7 @@ class AsyncCamera(HandoverCamera):
             return None, {"valid": False, "reason": "WITNESS_TIME_OR_VISIBILITY_UNAVAILABLE", **trace}
         if not estimates:
             return None, {"valid": False, "reason": "CONTROL_FRAMES_UNAVAILABLE", **trace}
-        stamps = {view: frames[view]["reported_capture_s"] for view in estimates}
-        witness_stamp = frames[WITNESS]["reported_capture_s"]
-        accepted, stop = coherent_controls(stamps, witness_stamp, self.policy.active, self.policy.anchor is not None)
+        accepted, stop = self.select_controls(estimates, frames)
         trace["coherent_control_views"] = accepted
         if stop is not None:
             return None, {"valid": False, "reason": stop, **trace}
@@ -144,7 +157,7 @@ class AsyncCamera(HandoverCamera):
         if stop is not None:
             return None, {"valid": False, "reason": stop, **trace}
         return estimates[selected], {
-            **metadata[selected], **trace, "capture_stamp_s": stamps[selected], "flange_at_capture": flange[selected],
+            **metadata[selected], **trace, "capture_stamp_s": frames[selected]["reported_capture_s"], "flange_at_capture": flange[selected],
         }
 
 
