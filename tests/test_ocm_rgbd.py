@@ -24,3 +24,18 @@ def test_registered_depth_is_required_for_pose():
                     camera, MARKERS["tray"]) is None
     assert estimate(np.full((10, 20, 3), 255), np.full((10, 20), np.nan),
                     camera, MARKERS["tray"]) is None
+
+
+def test_shared_camera_uses_joint_residual_and_rejects_split_observations():
+    from types import SimpleNamespace
+
+    from ocm_mujoco import select_view_pair
+
+    def observation(residual):
+        return (np.eye(4), SimpleNamespace(residual_m=residual))
+
+    tray = {"side": observation(0.0003), "top": observation(0.0001)}
+    slot = {"side": observation(0.0001), "top": observation(0.0005)}
+    assert select_view_pair(tray, slot, require_common_view=False) == ("top", "side")
+    assert select_view_pair(tray, slot, require_common_view=True) == ("side", "side")
+    assert select_view_pair({"top": tray["top"]}, {"side": slot["side"]}, require_common_view=True) is None

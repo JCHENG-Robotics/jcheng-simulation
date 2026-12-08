@@ -277,6 +277,18 @@ class Plant:
         return self.trajectory[-1]
 
 
+def select_view_pair(tray, slot, require_common_view):
+    """Choose independent fits, or a common view with the lowest joint residual."""
+    if require_common_view:
+        shared = [view for view in tray if view in slot]
+        if not shared:
+            return None
+        view = min(shared, key=lambda name: tray[name][1].residual_m + slot[name][1].residual_m)
+        return view, view
+    return (min(tray, key=lambda view: tray[view][1].residual_m),
+            min(slot, key=lambda view: slot[view][1].residual_m))
+
+
 class Camera:
     def __init__(self, plant):
         width, height = RENDER_SIZE
@@ -286,10 +298,11 @@ class Camera:
     def close(self):
         self.renderer.close()
 
-    def observe(self, state, fault, snapshot=None):
+    def observe(self, state, fault, snapshot=None, *, require_common_view=False, calibration=None):
         started = time.perf_counter()
         tray, slot = {}, {}
-        for name, (transform, _) in CALIBRATION.items():
+        views = CALIBRATION if calibration is None else calibration
+        for name, (transform, _) in views.items():
             self.renderer.update_scene(state, camera=name)
             rgb = self.renderer.render()
             self.renderer.enable_depth_rendering()
@@ -320,8 +333,10 @@ class Camera:
                 a, b = [item[0] for item in candidates.values()]
                 if np.linalg.norm(a[:3, 3] - b[:3, 3]) > 0.002:
                     return None, {"valid": False, "reason": "VIEW_DISAGREEMENT", "render_estimate_ms": elapsed_ms}
-        tray_view = min(tray, key=lambda view: tray[view][1].residual_m)
-        slot_view = min(slot, key=lambda view: slot[view][1].residual_m)
+        pair = select_view_pair(tray, slot, require_common_view)
+        if pair is None:
+            return None, {"valid": False, "reason": "NO_COMMON_VIEW", "render_estimate_ms": elapsed_ms}
+        tray_view, slot_view = pair
         obj, a = tray[tray_view]
         fixture, b = slot[slot_view]
         return (obj, fixture), {
@@ -599,6 +614,14 @@ def infer_response(trials, site):
             "zero_action_object_drift_mm": (zero_object * 1000).tolist()}
 
 
+def insertion_clearance_m(slot_to_tray):
+    """Per-axis nominal half-clearance of the projected tray in the slot frame."""
+    rotation, position = slot_to_tray[:3, :3], slot_to_tray[:3, 3]
+    tray_mid = rotation @ [0, 0, 0.022] + position
+    projected = np.abs(rotation[:2, :3]) @ [0.064, 0.043, 0.022]
+    return [0.0645, 0.0435] - projected - np.abs(tray_mid[:2])
+
+
 def insertion_preflight(transport):
     """Use a conservative tagged-vision budget to condition C5 admission."""
     last = transport["observations"][-1]
@@ -606,10 +629,7 @@ def insertion_preflight(transport):
         return {"result": "BLOCKED", "reason": "C4_LEVEL_D_NOT_MET", "insert_commands": 0}
     if data_quality(last) is not None:
         return {"result": "BLOCKED", "reason": data_quality(last), "insert_commands": 0}
-    T_S_O = np.asarray(last["T_S_O"])
-    tray_mid = T_S_O[:3, :3] @ [0, 0, 0.022] + T_S_O[:3, 3]
-    projected = np.abs(T_S_O[:2, :3]) @ [0.064, 0.043, 0.022]
-    gap = [0.0645, 0.0435] - projected - np.abs(tray_mid[:2]) - last["uncertainty_m"]
+    gap = insertion_clearance_m(np.asarray(last["T_S_O"])) - last["uncertainty_m"]
     if np.any(gap <= 0):
         return {"result": "BLOCKED", "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
                 "remaining_gap_mm": (gap * 1000).tolist(), "insert_commands": 0}
