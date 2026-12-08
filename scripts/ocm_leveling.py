@@ -19,7 +19,7 @@ from ocm_same_view import ExperimentCamera, c5_budget
 CALIBRATION_CASES = ("center_step", "center_smooth", "y_pos")
 HOLDOUT_CASES = ("held_xy_yaw", "held_yaw_smooth", "x_pos_step", "low_friction")
 PROBES_DEG = {
-    "hold": (0.0, 0.0),
+    "zero": (0.0, 0.0),
     "x_plus": (0.55, 0.0), "x_minus": (-0.55, 0.0),
     "y_plus": (0.0, 0.55), "y_minus": (0.0, -0.55),
 }
@@ -104,7 +104,7 @@ def attempt(plant, camera, policy):
     stop = None
     last_error = None
     stalled = 0
-    ticks = 1 if policy in PROBES_DEG and policy != "hold" else LEVEL_TICKS
+    ticks = 1 if policy in PROBES_DEG else LEVEL_TICKS
 
     for tick in range(ticks):
         current = records[-1]
@@ -208,7 +208,7 @@ def run(args, mujoco):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=(*CALIBRATION_CASES, *HOLDOUT_CASES), required=True)
-    parser.add_argument("--policy", choices=(*PROBES_DEG, "level"))
+    parser.add_argument("--policy", choices=(*PROBES_DEG, "hold", "level"))
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     import mujoco
