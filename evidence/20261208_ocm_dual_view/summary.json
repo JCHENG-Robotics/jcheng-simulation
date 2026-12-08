@@ -1,0 +1,3093 @@
+{
+  "analysis_source_sha256": "4d081a6948711a26e7d7701dbd15582096b89bc93072f4a06c2c425cb4dc1b83",
+  "checks": {
+    "all_reached_cases_cover_declared_stations": true,
+    "both_occluded_is_rejected": true,
+    "both_single_camera_paths_within_pose_limits": true,
+    "clean_pair_and_small_bias_keep_same_camera_pose": true,
+    "declared_independent_holdout_reached": true,
+    "frozen_routes_preserved": true,
+    "large_pair_bias_is_rejected": true,
+    "original_c5_always_blocked": true,
+    "positive_air_floor_all_routes": true
+  },
+  "confirmation_cases": {
+    "center_step": {
+      "minimum_physics_gap_mm": 30.727366868216208,
+      "route_final_c5": {
+        "assumed_differential_translation_reserve_mm": 0.0,
+        "insert_commands": 0,
+        "nominal_axis_clearances_mm": [
+          0.2566035352049154,
+          0.49667681840124517
+        ],
+        "observation_reserve_mm": 0.7383108355000809,
+        "positive_margin_with_reserves": false,
+        "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+        "remaining_axis_clearances_with_reserves_mm": [
+          -0.4817073002951655,
+          -0.2416340170988358
+        ],
+        "remaining_gap_mm": [
+          -0.4817073002951655,
+          -0.2416340170988358
+        ],
+        "result": "BLOCKED"
+      },
+      "stations": [
+        {
+          "metrics": {
+            "backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  -0.22027656034473192,
+                  0.46713986333654184
+                ],
+                "observation_reserve_mm": 0.7334122495908377,
+                "positive_margin_with_reserves": false,
+                "reason": "C4_LEVEL_D_NOT_MET",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.9536888099355696,
+                  -0.2662723862542959
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.009358751281684957,
+              "relative_error_mm": 0.03093642887989494,
+              "view": "south_east_high"
+            },
+            "both_occluded": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "C4_LEVEL_D_NOT_MET",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "installed_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  -0.22707053296475718,
+                  0.4917466101733854
+                ],
+                "observation_reserve_mm": 0.7509766838480355,
+                "positive_margin_with_reserves": false,
+                "reason": "C4_LEVEL_D_NOT_MET",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.9780472168127927,
+                  -0.25923007367465006
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.005929730451861875,
+              "relative_error_mm": 0.035815035066879684,
+              "view": "side_oblique"
+            },
+            "large_backup_bias": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "C4_LEVEL_D_NOT_MET",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "VIEW_DISAGREEMENT",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "large_bias_backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  -0.22027656034473192,
+                  0.4671398633365418
+                ],
+                "observation_reserve_mm": 0.7334122495908377,
+                "positive_margin_with_reserves": false,
+                "reason": "C4_LEVEL_D_NOT_MET",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.9536888099355696,
+                  -0.26627238625429595
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 3.03594653808468,
+              "issue": null,
+              "relative_angle_error_deg": 0.009358751281684957,
+              "relative_error_mm": 0.030936428879894933,
+              "view": "south_east_high"
+            },
+            "new_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  -0.22027656034473192,
+                  0.46713986333654184
+                ],
+                "observation_reserve_mm": 0.7334122495908377,
+                "positive_margin_with_reserves": false,
+                "reason": "C4_LEVEL_D_NOT_MET",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.9536888099355696,
+                  -0.2662723862542959
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.009358751281684957,
+              "relative_error_mm": 0.03093642887989494,
+              "view": "south_east_high"
+            },
+            "original_top_only": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "C4_LEVEL_D_NOT_MET",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "primary_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  -0.22707053296475718,
+                  0.4917466101733854
+                ],
+                "observation_reserve_mm": 0.7509766838480355,
+                "positive_margin_with_reserves": false,
+                "reason": "C4_LEVEL_D_NOT_MET",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.9780472168127927,
+                  -0.25923007367465006
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.005929730451861875,
+              "relative_error_mm": 0.035815035066879684,
+              "view": "side_oblique"
+            },
+            "small_backup_bias": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  -0.22027656034473192,
+                  0.4671398633365418
+                ],
+                "observation_reserve_mm": 0.7334122495908377,
+                "positive_margin_with_reserves": false,
+                "reason": "C4_LEVEL_D_NOT_MET",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.9536888099355696,
+                  -0.26627238625429595
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.6204219747676629,
+              "issue": null,
+              "relative_angle_error_deg": 0.009358751281684957,
+              "relative_error_mm": 0.030936428879907617,
+              "view": "south_east_high"
+            }
+          },
+          "station_mm": 80.0,
+          "xy_mm": 0.591567532410603
+        },
+        {
+          "metrics": {
+            "backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.19752534020017787,
+                  0.47736433346872276
+                ],
+                "observation_reserve_mm": 0.729017143657353,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.5314918034571752,
+                  -0.2516528101886303
+                ],
+                "remaining_gap_mm": [
+                  -0.5314918034571752,
+                  -0.2516528101886303
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.0036100134422147757,
+              "relative_error_mm": 0.027108681213327736,
+              "view": "south_east_high"
+            },
+            "both_occluded": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "MARKERS_UNAVAILABLE",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "installed_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.2076763967356423,
+                  0.4932427024064153
+                ],
+                "observation_reserve_mm": 0.737975252139988,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.5302988554043456,
+                  -0.2447325497335727
+                ],
+                "remaining_gap_mm": [
+                  -0.5302988554043456,
+                  -0.2447325497335727
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.008971160573408627,
+              "relative_error_mm": 0.02646436797809427,
+              "view": "side_oblique"
+            },
+            "large_backup_bias": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "VIEW_DISAGREEMENT",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "VIEW_DISAGREEMENT",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "large_bias_backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.19752534020017787,
+                  0.47736433346872276
+                ],
+                "observation_reserve_mm": 0.729017143657353,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.5314918034571752,
+                  -0.2516528101886303
+                ],
+                "remaining_gap_mm": [
+                  -0.5314918034571752,
+                  -0.2516528101886303
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 3.03594653808468,
+              "issue": null,
+              "relative_angle_error_deg": 0.0036100134422147757,
+              "relative_error_mm": 0.02710868121332773,
+              "view": "south_east_high"
+            },
+            "new_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.19752534020017787,
+                  0.47736433346872276
+                ],
+                "observation_reserve_mm": 0.729017143657353,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.5314918034571752,
+                  -0.2516528101886303
+                ],
+                "remaining_gap_mm": [
+                  -0.5314918034571752,
+                  -0.2516528101886303
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.0036100134422147757,
+              "relative_error_mm": 0.027108681213327736,
+              "view": "south_east_high"
+            },
+            "original_top_only": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "MARKERS_UNAVAILABLE",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "primary_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.2076763967356423,
+                  0.4932427024064153
+                ],
+                "observation_reserve_mm": 0.737975252139988,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.5302988554043456,
+                  -0.2447325497335727
+                ],
+                "remaining_gap_mm": [
+                  -0.5302988554043456,
+                  -0.2447325497335727
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.008971160573408627,
+              "relative_error_mm": 0.02646436797809427,
+              "view": "side_oblique"
+            },
+            "small_backup_bias": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.19752534020020562,
+                  0.47736433346872276
+                ],
+                "observation_reserve_mm": 0.729017143657353,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.5314918034571474,
+                  -0.2516528101886303
+                ],
+                "remaining_gap_mm": [
+                  -0.5314918034571474,
+                  -0.2516528101886303
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.6204219747676629,
+              "issue": null,
+              "relative_angle_error_deg": 0.0036100134422147757,
+              "relative_error_mm": 0.027108681213310584,
+              "view": "south_east_high"
+            }
+          },
+          "station_mm": 60.0,
+          "xy_mm": 0.28686303297008264
+        },
+        {
+          "metrics": {
+            "backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.26608061579361597,
+                  0.48242379449029776
+                ],
+                "observation_reserve_mm": 0.7368112631922369,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.47073064739862086,
+                  -0.25438746870193907
+                ],
+                "remaining_gap_mm": [
+                  -0.47073064739862086,
+                  -0.25438746870193907
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.007874119167830339,
+              "relative_error_mm": 0.022113948873475592,
+              "view": "south_east_high"
+            },
+            "both_occluded": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "MARKERS_UNAVAILABLE",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "installed_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.27880012161778456,
+                  0.49509378223756045
+                ],
+                "observation_reserve_mm": 0.7445252688421937,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.46572514722440916,
+                  -0.24943148660463327
+                ],
+                "remaining_gap_mm": [
+                  -0.46572514722440916,
+                  -0.24943148660463327
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.007141709233373879,
+              "relative_error_mm": 0.020876617455338628,
+              "view": "side_oblique"
+            },
+            "large_backup_bias": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "VIEW_DISAGREEMENT",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "VIEW_DISAGREEMENT",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "large_bias_backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.26608061579361597,
+                  0.48242379449029776
+                ],
+                "observation_reserve_mm": 0.7368112631922369,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.47073064739862086,
+                  -0.25438746870193907
+                ],
+                "remaining_gap_mm": [
+                  -0.47073064739862086,
+                  -0.25438746870193907
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 3.03594653808468,
+              "issue": null,
+              "relative_angle_error_deg": 0.007874119167830339,
+              "relative_error_mm": 0.022113948873475592,
+              "view": "south_east_high"
+            },
+            "new_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.26608061579361597,
+                  0.48242379449029776
+                ],
+                "observation_reserve_mm": 0.7368112631922369,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.47073064739862086,
+                  -0.25438746870193907
+                ],
+                "remaining_gap_mm": [
+                  -0.47073064739862086,
+                  -0.25438746870193907
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.007874119167830339,
+              "relative_error_mm": 0.022113948873475592,
+              "view": "south_east_high"
+            },
+            "original_top_only": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "MARKERS_UNAVAILABLE",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "primary_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.27880012161778456,
+                  0.49509378223756045
+                ],
+                "observation_reserve_mm": 0.7445252688421937,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.46572514722440916,
+                  -0.24943148660463327
+                ],
+                "remaining_gap_mm": [
+                  -0.46572514722440916,
+                  -0.24943148660463327
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.007141709233373879,
+              "relative_error_mm": 0.020876617455338628,
+              "view": "side_oblique"
+            },
+            "small_backup_bias": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.26608061579361597,
+                  0.48242379449029776
+                ],
+                "observation_reserve_mm": 0.7368112631922369,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.47073064739862086,
+                  -0.25438746870193907
+                ],
+                "remaining_gap_mm": [
+                  -0.47073064739862086,
+                  -0.25438746870193907
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.6204219747676629,
+              "issue": null,
+              "relative_angle_error_deg": 0.007874119167830339,
+              "relative_error_mm": 0.022113948873479634,
+              "view": "south_east_high"
+            }
+          },
+          "station_mm": 40.0,
+          "xy_mm": 0.22040376196372496
+        },
+        {
+          "metrics": {
+            "backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.2512320238357332,
+                  0.4917458591881565
+                ],
+                "observation_reserve_mm": 0.7350761685861725,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.48384414475043935,
+                  -0.24333030939801603
+                ],
+                "remaining_gap_mm": [
+                  -0.48384414475043935,
+                  -0.24333030939801603
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.0064598215766628825,
+              "relative_error_mm": 0.018989339602330197,
+              "view": "south_east_high"
+            },
+            "both_occluded": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "MARKERS_UNAVAILABLE",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "installed_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.2566035352049154,
+                  0.49667681840124517
+                ],
+                "observation_reserve_mm": 0.7383108355000809,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.4817073002951655,
+                  -0.2416340170988358
+                ],
+                "remaining_gap_mm": [
+                  -0.4817073002951655,
+                  -0.2416340170988358
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.011195122442653702,
+              "relative_error_mm": 0.018735156469716196,
+              "view": "side_oblique"
+            },
+            "large_backup_bias": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "VIEW_DISAGREEMENT",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "VIEW_DISAGREEMENT",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "large_bias_backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.2512320238357054,
+                  0.4917458591881565
+                ],
+                "observation_reserve_mm": 0.7350761685861725,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.4838441447504671,
+                  -0.24333030939801603
+                ],
+                "remaining_gap_mm": [
+                  -0.4838441447504671,
+                  -0.24333030939801603
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 3.03594653808468,
+              "issue": null,
+              "relative_angle_error_deg": 0.0064598215766628825,
+              "relative_error_mm": 0.018989339602342465,
+              "view": "south_east_high"
+            },
+            "new_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.2512320238357332,
+                  0.4917458591881565
+                ],
+                "observation_reserve_mm": 0.7350761685861725,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.48384414475043935,
+                  -0.24333030939801603
+                ],
+                "remaining_gap_mm": [
+                  -0.48384414475043935,
+                  -0.24333030939801603
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.0064598215766628825,
+              "relative_error_mm": 0.018989339602330197,
+              "view": "south_east_high"
+            },
+            "original_top_only": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "MARKERS_UNAVAILABLE",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "primary_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.2566035352049154,
+                  0.49667681840124517
+                ],
+                "observation_reserve_mm": 0.7383108355000809,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.4817073002951655,
+                  -0.2416340170988358
+                ],
+                "remaining_gap_mm": [
+                  -0.4817073002951655,
+                  -0.2416340170988358
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.011195122442653702,
+              "relative_error_mm": 0.018735156469716196,
+              "view": "side_oblique"
+            },
+            "small_backup_bias": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.2512320238357332,
+                  0.4917458591881565
+                ],
+                "observation_reserve_mm": 0.7350761685861725,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.48384414475043935,
+                  -0.24333030939801603
+                ],
+                "remaining_gap_mm": [
+                  -0.48384414475043935,
+                  -0.24333030939801603
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.6204219747676629,
+              "issue": null,
+              "relative_angle_error_deg": 0.0064598215766628825,
+              "relative_error_mm": 0.01898933960233303,
+              "view": "south_east_high"
+            }
+          },
+          "station_mm": 30.0,
+          "xy_mm": 0.24246773866492805
+        }
+      ],
+      "terminal": "STATIONS_COMPLETE"
+    },
+    "held_view_xy": {
+      "minimum_physics_gap_mm": 30.73757249435287,
+      "route_final_c5": {
+        "assumed_differential_translation_reserve_mm": 0.0,
+        "insert_commands": 0,
+        "nominal_axis_clearances_mm": [
+          0.2364293364314068,
+          0.4903838663615496
+        ],
+        "observation_reserve_mm": 0.7381675723081105,
+        "positive_margin_with_reserves": false,
+        "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+        "remaining_axis_clearances_with_reserves_mm": [
+          -0.5017382358767036,
+          -0.24778370594656088
+        ],
+        "remaining_gap_mm": [
+          -0.5017382358767036,
+          -0.24778370594656088
+        ],
+        "result": "BLOCKED"
+      },
+      "stations": [
+        {
+          "metrics": {
+            "backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  -0.1216112562183138,
+                  0.4711662251220929
+                ],
+                "observation_reserve_mm": 0.7291556224565156,
+                "positive_margin_with_reserves": false,
+                "reason": "C4_LEVEL_D_NOT_MET",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.8507668786748294,
+                  -0.2579893973344227
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.00837099159935523,
+              "relative_error_mm": 0.030176959584477803,
+              "view": "south_east_high"
+            },
+            "both_occluded": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "C4_LEVEL_D_NOT_MET",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "installed_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  -0.13014419281727224,
+                  0.4944327701081174
+                ],
+                "observation_reserve_mm": 0.7447994381009357,
+                "positive_margin_with_reserves": false,
+                "reason": "C4_LEVEL_D_NOT_MET",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.8749436309182079,
+                  -0.2503666679928183
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.004218503449187752,
+              "relative_error_mm": 0.03654936788690399,
+              "view": "side_oblique"
+            },
+            "large_backup_bias": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "C4_LEVEL_D_NOT_MET",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "VIEW_DISAGREEMENT",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "large_bias_backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  -0.1216112562183138,
+                  0.4711662251220929
+                ],
+                "observation_reserve_mm": 0.7291556224565156,
+                "positive_margin_with_reserves": false,
+                "reason": "C4_LEVEL_D_NOT_MET",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.8507668786748294,
+                  -0.2579893973344227
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 3.03594653808468,
+              "issue": null,
+              "relative_angle_error_deg": 0.00837099159935523,
+              "relative_error_mm": 0.030176959584477796,
+              "view": "south_east_high"
+            },
+            "new_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  -0.1216112562183138,
+                  0.4711662251220929
+                ],
+                "observation_reserve_mm": 0.7291556224565156,
+                "positive_margin_with_reserves": false,
+                "reason": "C4_LEVEL_D_NOT_MET",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.8507668786748294,
+                  -0.2579893973344227
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.00837099159935523,
+              "relative_error_mm": 0.030176959584477803,
+              "view": "south_east_high"
+            },
+            "original_top_only": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "C4_LEVEL_D_NOT_MET",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "primary_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  -0.13014419281727224,
+                  0.4944327701081174
+                ],
+                "observation_reserve_mm": 0.7447994381009357,
+                "positive_margin_with_reserves": false,
+                "reason": "C4_LEVEL_D_NOT_MET",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.8749436309182079,
+                  -0.2503666679928183
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.004218503449187752,
+              "relative_error_mm": 0.03654936788690399,
+              "view": "side_oblique"
+            },
+            "small_backup_bias": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  -0.1216112562183138,
+                  0.4711662251220929
+                ],
+                "observation_reserve_mm": 0.7291556224565156,
+                "positive_margin_with_reserves": false,
+                "reason": "C4_LEVEL_D_NOT_MET",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.8507668786748294,
+                  -0.2579893973344227
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.6204219747676629,
+              "issue": null,
+              "relative_angle_error_deg": 0.00837099159935523,
+              "relative_error_mm": 0.030176959584477796,
+              "view": "south_east_high"
+            }
+          },
+          "station_mm": 80.0,
+          "xy_mm": 0.46372861470827176
+        },
+        {
+          "metrics": {
+            "backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.17853996401013048,
+                  0.4876049458274571
+                ],
+                "observation_reserve_mm": 0.7314228760591669,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.5528829120490363,
+                  -0.24381793023170975
+                ],
+                "remaining_gap_mm": [
+                  -0.5528829120490363,
+                  -0.24381793023170975
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.008449484590441873,
+              "relative_error_mm": 0.02752671347347169,
+              "view": "south_east_high"
+            },
+            "both_occluded": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "MARKERS_UNAVAILABLE",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "installed_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.19281890135921798,
+                  0.49132333517179755
+                ],
+                "observation_reserve_mm": 0.7394714476723595,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.5466525463131415,
+                  -0.24814811250056193
+                ],
+                "remaining_gap_mm": [
+                  -0.5466525463131415,
+                  -0.24814811250056193
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.009488403355023623,
+              "relative_error_mm": 0.026887484243042045,
+              "view": "side_oblique"
+            },
+            "large_backup_bias": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "VIEW_DISAGREEMENT",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "VIEW_DISAGREEMENT",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "large_bias_backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.17853996401013048,
+                  0.4876049458274571
+                ],
+                "observation_reserve_mm": 0.7314228760591669,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.5528829120490363,
+                  -0.24381793023170975
+                ],
+                "remaining_gap_mm": [
+                  -0.5528829120490363,
+                  -0.24381793023170975
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 3.03594653808468,
+              "issue": null,
+              "relative_angle_error_deg": 0.008449484590441873,
+              "relative_error_mm": 0.027526713473471676,
+              "view": "south_east_high"
+            },
+            "new_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.17853996401013048,
+                  0.4876049458274571
+                ],
+                "observation_reserve_mm": 0.7314228760591669,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.5528829120490363,
+                  -0.24381793023170975
+                ],
+                "remaining_gap_mm": [
+                  -0.5528829120490363,
+                  -0.24381793023170975
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.008449484590441873,
+              "relative_error_mm": 0.02752671347347169,
+              "view": "south_east_high"
+            },
+            "original_top_only": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "MARKERS_UNAVAILABLE",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "primary_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.19281890135921798,
+                  0.49132333517179755
+                ],
+                "observation_reserve_mm": 0.7394714476723595,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.5466525463131415,
+                  -0.24814811250056193
+                ],
+                "remaining_gap_mm": [
+                  -0.5466525463131415,
+                  -0.24814811250056193
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.009488403355023623,
+              "relative_error_mm": 0.026887484243042045,
+              "view": "side_oblique"
+            },
+            "small_backup_bias": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.17853996401013048,
+                  0.4876049458274571
+                ],
+                "observation_reserve_mm": 0.7314228760591669,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.5528829120490363,
+                  -0.24381793023170975
+                ],
+                "remaining_gap_mm": [
+                  -0.5528829120490363,
+                  -0.24381793023170975
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.6204219747676629,
+              "issue": null,
+              "relative_angle_error_deg": 0.008449484590441873,
+              "relative_error_mm": 0.027526713473471676,
+              "view": "south_east_high"
+            }
+          },
+          "station_mm": 60.0,
+          "xy_mm": 0.3055731110777107
+        },
+        {
+          "metrics": {
+            "backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.2518154478655143,
+                  0.48896636585393416
+                ],
+                "observation_reserve_mm": 0.7356912114161424,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.48387576355062806,
+                  -0.24672484556220817
+                ],
+                "remaining_gap_mm": [
+                  -0.48387576355062806,
+                  -0.24672484556220817
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.008273926095438422,
+              "relative_error_mm": 0.021415491136585935,
+              "view": "south_east_high"
+            },
+            "both_occluded": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "MARKERS_UNAVAILABLE",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "installed_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.26421908825012747,
+                  0.49444944503601923
+                ],
+                "observation_reserve_mm": 0.745355891302405,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.4811368030522775,
+                  -0.2509064462663858
+                ],
+                "remaining_gap_mm": [
+                  -0.4811368030522775,
+                  -0.2509064462663858
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.004898241306739165,
+              "relative_error_mm": 0.02271081313810257,
+              "view": "side_oblique"
+            },
+            "large_backup_bias": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "VIEW_DISAGREEMENT",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "VIEW_DISAGREEMENT",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "large_bias_backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.2518154478655143,
+                  0.48896636585393416
+                ],
+                "observation_reserve_mm": 0.7356912114161424,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.48387576355062806,
+                  -0.24672484556220817
+                ],
+                "remaining_gap_mm": [
+                  -0.48387576355062806,
+                  -0.24672484556220817
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 3.03594653808468,
+              "issue": null,
+              "relative_angle_error_deg": 0.008273926095438422,
+              "relative_error_mm": 0.021415491136585925,
+              "view": "south_east_high"
+            },
+            "new_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.2518154478655143,
+                  0.48896636585393416
+                ],
+                "observation_reserve_mm": 0.7356912114161424,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.48387576355062806,
+                  -0.24672484556220817
+                ],
+                "remaining_gap_mm": [
+                  -0.48387576355062806,
+                  -0.24672484556220817
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.008273926095438422,
+              "relative_error_mm": 0.021415491136585935,
+              "view": "south_east_high"
+            },
+            "original_top_only": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "MARKERS_UNAVAILABLE",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "primary_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.26421908825012747,
+                  0.49444944503601923
+                ],
+                "observation_reserve_mm": 0.745355891302405,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.4811368030522775,
+                  -0.2509064462663858
+                ],
+                "remaining_gap_mm": [
+                  -0.4811368030522775,
+                  -0.2509064462663858
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.004898241306739165,
+              "relative_error_mm": 0.02271081313810257,
+              "view": "side_oblique"
+            },
+            "small_backup_bias": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.2518154478655143,
+                  0.48896636585393416
+                ],
+                "observation_reserve_mm": 0.7356912114161424,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.48387576355062806,
+                  -0.24672484556220817
+                ],
+                "remaining_gap_mm": [
+                  -0.48387576355062806,
+                  -0.24672484556220817
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.6204219747676629,
+              "issue": null,
+              "relative_angle_error_deg": 0.008273926095438422,
+              "relative_error_mm": 0.021415491136585925,
+              "view": "south_east_high"
+            }
+          },
+          "station_mm": 40.0,
+          "xy_mm": 0.23649463852573432
+        },
+        {
+          "metrics": {
+            "backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.23010024628000436,
+                  0.4947120525766851
+                ],
+                "observation_reserve_mm": 0.7340229222760932,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.503922675996089,
+                  -0.23931086969940815
+                ],
+                "remaining_gap_mm": [
+                  -0.503922675996089,
+                  -0.23931086969940815
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.004142247538987895,
+              "relative_error_mm": 0.01693793847333685,
+              "view": "south_east_high"
+            },
+            "both_occluded": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "MARKERS_UNAVAILABLE",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "installed_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.2364293364314068,
+                  0.4903838663615496
+                ],
+                "observation_reserve_mm": 0.7381675723081105,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.5017382358767036,
+                  -0.24778370594656088
+                ],
+                "remaining_gap_mm": [
+                  -0.5017382358767036,
+                  -0.24778370594656088
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.012126669574319725,
+              "relative_error_mm": 0.017809233591246747,
+              "view": "side_oblique"
+            },
+            "large_backup_bias": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "VIEW_DISAGREEMENT",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "VIEW_DISAGREEMENT",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "large_bias_backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.2301002462799766,
+                  0.494712052576685
+                ],
+                "observation_reserve_mm": 0.7340229222760932,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.5039226759961167,
+                  -0.23931086969940826
+                ],
+                "remaining_gap_mm": [
+                  -0.5039226759961167,
+                  -0.23931086969940826
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 3.03594653808468,
+              "issue": null,
+              "relative_angle_error_deg": 0.004142247538987895,
+              "relative_error_mm": 0.01693793847334647,
+              "view": "south_east_high"
+            },
+            "new_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.23010024628000436,
+                  0.4947120525766851
+                ],
+                "observation_reserve_mm": 0.7340229222760932,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.503922675996089,
+                  -0.23931086969940815
+                ],
+                "remaining_gap_mm": [
+                  -0.503922675996089,
+                  -0.23931086969940815
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.004142247538987895,
+              "relative_error_mm": 0.01693793847333685,
+              "view": "south_east_high"
+            },
+            "original_top_only": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "MARKERS_UNAVAILABLE",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "primary_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.2364293364314068,
+                  0.4903838663615496
+                ],
+                "observation_reserve_mm": 0.7381675723081105,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.5017382358767036,
+                  -0.24778370594656088
+                ],
+                "remaining_gap_mm": [
+                  -0.5017382358767036,
+                  -0.24778370594656088
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.012126669574319725,
+              "relative_error_mm": 0.017809233591246747,
+              "view": "side_oblique"
+            },
+            "small_backup_bias": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.23010024628000436,
+                  0.494712052576685
+                ],
+                "observation_reserve_mm": 0.7340229222760932,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.503922675996089,
+                  -0.23931086969940826
+                ],
+                "remaining_gap_mm": [
+                  -0.503922675996089,
+                  -0.23931086969940826
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.6204219747676629,
+              "issue": null,
+              "relative_angle_error_deg": 0.004142247538987895,
+              "relative_error_mm": 0.016937938473336828,
+              "view": "south_east_high"
+            }
+          },
+          "station_mm": 30.0,
+          "xy_mm": 0.2631394025987755
+        }
+      ],
+      "terminal": "STATIONS_COMPLETE"
+    },
+    "y_pos": {
+      "minimum_physics_gap_mm": 30.724839078676254,
+      "route_final_c5": {
+        "assumed_differential_translation_reserve_mm": 0.0,
+        "insert_commands": 0,
+        "nominal_axis_clearances_mm": [
+          0.3043817990087775,
+          0.4840217370941785
+        ],
+        "observation_reserve_mm": 0.7391883210683273,
+        "positive_margin_with_reserves": false,
+        "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+        "remaining_axis_clearances_with_reserves_mm": [
+          -0.43480652205954984,
+          -0.2551665839741488
+        ],
+        "remaining_gap_mm": [
+          -0.43480652205954984,
+          -0.2551665839741488
+        ],
+        "result": "BLOCKED"
+      },
+      "stations": [
+        {
+          "metrics": {
+            "backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  -0.043344366780065584,
+                  0.45598758745190476
+                ],
+                "observation_reserve_mm": 0.7274065968057177,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.7707509635857833,
+                  -0.2714190093538129
+                ],
+                "remaining_gap_mm": [
+                  -0.7707509635857833,
+                  -0.2714190093538129
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.006025772786107036,
+              "relative_error_mm": 0.030259507012089806,
+              "view": "south_east_high"
+            },
+            "both_occluded": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "MARKERS_UNAVAILABLE",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "installed_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  -0.05499475391950955,
+                  0.4792259291165426
+                ],
+                "observation_reserve_mm": 0.7439655273885596,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.7989602813080691,
+                  -0.26473959827201693
+                ],
+                "remaining_gap_mm": [
+                  -0.7989602813080691,
+                  -0.26473959827201693
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.005405139746010813,
+              "relative_error_mm": 0.034621842097875895,
+              "view": "side_oblique"
+            },
+            "large_backup_bias": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "VIEW_DISAGREEMENT",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "VIEW_DISAGREEMENT",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "large_bias_backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  -0.043344366780065584,
+                  0.45598758745190476
+                ],
+                "observation_reserve_mm": 0.7274065968057177,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.7707509635857833,
+                  -0.2714190093538129
+                ],
+                "remaining_gap_mm": [
+                  -0.7707509635857833,
+                  -0.2714190093538129
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 3.03594653808468,
+              "issue": null,
+              "relative_angle_error_deg": 0.006025772786107036,
+              "relative_error_mm": 0.030259507012089806,
+              "view": "south_east_high"
+            },
+            "new_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  -0.043344366780065584,
+                  0.45598758745190476
+                ],
+                "observation_reserve_mm": 0.7274065968057177,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.7707509635857833,
+                  -0.2714190093538129
+                ],
+                "remaining_gap_mm": [
+                  -0.7707509635857833,
+                  -0.2714190093538129
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.006025772786107036,
+              "relative_error_mm": 0.030259507012089806,
+              "view": "south_east_high"
+            },
+            "original_top_only": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "MARKERS_UNAVAILABLE",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "primary_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  -0.05499475391950955,
+                  0.4792259291165426
+                ],
+                "observation_reserve_mm": 0.7439655273885596,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.7989602813080691,
+                  -0.26473959827201693
+                ],
+                "remaining_gap_mm": [
+                  -0.7989602813080691,
+                  -0.26473959827201693
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.005405139746010813,
+              "relative_error_mm": 0.034621842097875895,
+              "view": "side_oblique"
+            },
+            "small_backup_bias": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  -0.043344366780065584,
+                  0.45598758745190476
+                ],
+                "observation_reserve_mm": 0.7274065968057177,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.7707509635857833,
+                  -0.2714190093538129
+                ],
+                "remaining_gap_mm": [
+                  -0.7707509635857833,
+                  -0.2714190093538129
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.6204219747676629,
+              "issue": null,
+              "relative_angle_error_deg": 0.006025772786107036,
+              "relative_error_mm": 0.030259507012101537,
+              "view": "south_east_high"
+            }
+          },
+          "station_mm": 80.0,
+          "xy_mm": 0.3879948511519916
+        },
+        {
+          "metrics": {
+            "backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.24739828142666065,
+                  0.4651159107908222
+                ],
+                "observation_reserve_mm": 0.7274823252503215,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.48008404382366093,
+                  -0.2623664144594994
+                ],
+                "remaining_gap_mm": [
+                  -0.48008404382366093,
+                  -0.2623664144594994
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.0034357816171942082,
+              "relative_error_mm": 0.027121147163654085,
+              "view": "south_east_high"
+            },
+            "both_occluded": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "MARKERS_UNAVAILABLE",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "installed_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.2603224370990186,
+                  0.48193286921845174
+                ],
+                "observation_reserve_mm": 0.7435405337349139,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.4832180966358953,
+                  -0.26160766451646217
+                ],
+                "remaining_gap_mm": [
+                  -0.4832180966358953,
+                  -0.26160766451646217
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.007662480020788237,
+              "relative_error_mm": 0.02696548904584858,
+              "view": "side_oblique"
+            },
+            "large_backup_bias": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "VIEW_DISAGREEMENT",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "VIEW_DISAGREEMENT",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "large_bias_backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.24739828142666065,
+                  0.4651159107908222
+                ],
+                "observation_reserve_mm": 0.7274823252503215,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.48008404382366093,
+                  -0.2623664144594994
+                ],
+                "remaining_gap_mm": [
+                  -0.48008404382366093,
+                  -0.2623664144594994
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 3.03594653808468,
+              "issue": null,
+              "relative_angle_error_deg": 0.0034357816171942082,
+              "relative_error_mm": 0.027121147163654078,
+              "view": "south_east_high"
+            },
+            "new_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.24739828142666065,
+                  0.4651159107908222
+                ],
+                "observation_reserve_mm": 0.7274823252503215,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.48008404382366093,
+                  -0.2623664144594994
+                ],
+                "remaining_gap_mm": [
+                  -0.48008404382366093,
+                  -0.2623664144594994
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.0034357816171942082,
+              "relative_error_mm": 0.027121147163654085,
+              "view": "south_east_high"
+            },
+            "original_top_only": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "MARKERS_UNAVAILABLE",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "primary_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.2603224370990186,
+                  0.48193286921845174
+                ],
+                "observation_reserve_mm": 0.7435405337349139,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.4832180966358953,
+                  -0.26160766451646217
+                ],
+                "remaining_gap_mm": [
+                  -0.4832180966358953,
+                  -0.26160766451646217
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.007662480020788237,
+              "relative_error_mm": 0.02696548904584858,
+              "view": "side_oblique"
+            },
+            "small_backup_bias": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.2473982814266884,
+                  0.4651159107908222
+                ],
+                "observation_reserve_mm": 0.7274823252503215,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.4800840438236332,
+                  -0.2623664144594994
+                ],
+                "remaining_gap_mm": [
+                  -0.4800840438236332,
+                  -0.2623664144594994
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.6204219747676629,
+              "issue": null,
+              "relative_angle_error_deg": 0.0034357816171942082,
+              "relative_error_mm": 0.027121147163636786,
+              "view": "south_east_high"
+            }
+          },
+          "station_mm": 60.0,
+          "xy_mm": 0.23755238292830225
+        },
+        {
+          "metrics": {
+            "backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.3137160155625351,
+                  0.4687110356665943
+                ],
+                "observation_reserve_mm": 0.7337274141448584,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.4200113985823234,
+                  -0.2650163784782642
+                ],
+                "remaining_gap_mm": [
+                  -0.4200113985823234,
+                  -0.2650163784782642
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.006860640924082403,
+              "relative_error_mm": 0.022784761424607725,
+              "view": "south_east_high"
+            },
+            "both_occluded": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "MARKERS_UNAVAILABLE",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "installed_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.32595404966176694,
+                  0.4845440626842027
+                ],
+                "observation_reserve_mm": 0.7443507200952227,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.41839667043345585,
+                  -0.25980665741102005
+                ],
+                "remaining_gap_mm": [
+                  -0.41839667043345585,
+                  -0.25980665741102005
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.003473101872384039,
+              "relative_error_mm": 0.02155694593280887,
+              "view": "side_oblique"
+            },
+            "large_backup_bias": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "VIEW_DISAGREEMENT",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "VIEW_DISAGREEMENT",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "large_bias_backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.3137160155625351,
+                  0.4687110356665942
+                ],
+                "observation_reserve_mm": 0.7337274141448584,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.4200113985823234,
+                  -0.26501637847826426
+                ],
+                "remaining_gap_mm": [
+                  -0.4200113985823234,
+                  -0.26501637847826426
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 3.03594653808468,
+              "issue": null,
+              "relative_angle_error_deg": 0.006860640924082403,
+              "relative_error_mm": 0.022784761424607714,
+              "view": "south_east_high"
+            },
+            "new_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.3137160155625351,
+                  0.4687110356665943
+                ],
+                "observation_reserve_mm": 0.7337274141448584,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.4200113985823234,
+                  -0.2650163784782642
+                ],
+                "remaining_gap_mm": [
+                  -0.4200113985823234,
+                  -0.2650163784782642
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.006860640924082403,
+              "relative_error_mm": 0.022784761424607725,
+              "view": "south_east_high"
+            },
+            "original_top_only": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "MARKERS_UNAVAILABLE",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "primary_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.32595404966176694,
+                  0.4845440626842027
+                ],
+                "observation_reserve_mm": 0.7443507200952227,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.41839667043345585,
+                  -0.25980665741102005
+                ],
+                "remaining_gap_mm": [
+                  -0.41839667043345585,
+                  -0.25980665741102005
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.003473101872384039,
+              "relative_error_mm": 0.02155694593280887,
+              "view": "side_oblique"
+            },
+            "small_backup_bias": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.31371601556256284,
+                  0.4687110356665942
+                ],
+                "observation_reserve_mm": 0.7337274141448584,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.42001139858229564,
+                  -0.26501637847826426
+                ],
+                "remaining_gap_mm": [
+                  -0.42001139858229564,
+                  -0.26501637847826426
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.6204219747676629,
+              "issue": null,
+              "relative_angle_error_deg": 0.006860640924082403,
+              "relative_error_mm": 0.022784761424590988,
+              "view": "south_east_high"
+            }
+          },
+          "station_mm": 40.0,
+          "xy_mm": 0.17333209294714685
+        },
+        {
+          "metrics": {
+            "backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.2989334788668004,
+                  0.4794287634131642
+                ],
+                "observation_reserve_mm": 0.7312897656464701,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.4323562867796697,
+                  -0.2518610022333059
+                ],
+                "remaining_gap_mm": [
+                  -0.4323562867796697,
+                  -0.2518610022333059
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.007374097108333633,
+              "relative_error_mm": 0.019872321255918046,
+              "view": "south_east_high"
+            },
+            "both_occluded": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "MARKERS_UNAVAILABLE",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "installed_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.3043817990087775,
+                  0.4840217370941785
+                ],
+                "observation_reserve_mm": 0.7391883210683273,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.43480652205954984,
+                  -0.2551665839741488
+                ],
+                "remaining_gap_mm": [
+                  -0.43480652205954984,
+                  -0.2551665839741488
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.010022512593482535,
+              "relative_error_mm": 0.019319759855955482,
+              "view": "side_oblique"
+            },
+            "large_backup_bias": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "VIEW_DISAGREEMENT",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "VIEW_DISAGREEMENT",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "large_bias_backup_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.2989334788668004,
+                  0.47942876341316415
+                ],
+                "observation_reserve_mm": 0.7312897656464701,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.4323562867796697,
+                  -0.25186100223330593
+                ],
+                "remaining_gap_mm": [
+                  -0.4323562867796697,
+                  -0.25186100223330593
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 3.03594653808468,
+              "issue": null,
+              "relative_angle_error_deg": 0.007374097108333633,
+              "relative_error_mm": 0.019872321255918,
+              "view": "south_east_high"
+            },
+            "new_pair": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.2989334788668004,
+                  0.4794287634131642
+                ],
+                "observation_reserve_mm": 0.7312897656464701,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.4323562867796697,
+                  -0.2518610022333059
+                ],
+                "remaining_gap_mm": [
+                  -0.4323562867796697,
+                  -0.2518610022333059
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.344258385094481,
+              "issue": null,
+              "relative_angle_error_deg": 0.007374097108333633,
+              "relative_error_mm": 0.019872321255918046,
+              "view": "south_east_high"
+            },
+            "original_top_only": {
+              "c5": {
+                "insert_commands": 0,
+                "reason": "MARKERS_UNAVAILABLE",
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": null,
+              "issue": "MARKERS_UNAVAILABLE",
+              "relative_angle_error_deg": null,
+              "relative_error_mm": null,
+              "view": null
+            },
+            "primary_only": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.3043817990087775,
+                  0.4840217370941785
+                ],
+                "observation_reserve_mm": 0.7391883210683273,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.43480652205954984,
+                  -0.2551665839741488
+                ],
+                "remaining_gap_mm": [
+                  -0.43480652205954984,
+                  -0.2551665839741488
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.2877028420280405,
+              "issue": null,
+              "relative_angle_error_deg": 0.010022512593482535,
+              "relative_error_mm": 0.019319759855955482,
+              "view": "side_oblique"
+            },
+            "small_backup_bias": {
+              "c5": {
+                "assumed_differential_translation_reserve_mm": 0.0,
+                "insert_commands": 0,
+                "nominal_axis_clearances_mm": [
+                  0.29893347886682814,
+                  0.47942876341316415
+                ],
+                "observation_reserve_mm": 0.7312897656464701,
+                "positive_margin_with_reserves": false,
+                "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+                "remaining_axis_clearances_with_reserves_mm": [
+                  -0.43235628677964194,
+                  -0.25186100223330593
+                ],
+                "remaining_gap_mm": [
+                  -0.43235628677964194,
+                  -0.25186100223330593
+                ],
+                "result": "BLOCKED"
+              },
+              "fixture_base_error_mm": 0.6204219747676629,
+              "issue": null,
+              "relative_angle_error_deg": 0.007374097108333633,
+              "relative_error_mm": 0.01987232125591228,
+              "view": "south_east_high"
+            }
+          },
+          "station_mm": 30.0,
+          "xy_mm": 0.19608690174456309
+        }
+      ],
+      "terminal": "STATIONS_COMPLETE"
+    }
+  },
+  "confirmation_manifest": {
+    "artifacts": {
+      "center_step.json": "36804b51f9a99993dfc8b79279762c488e0eb5d4b4b96ef7ab109ef3b107b906",
+      "held_view_xy.json": "0e785a94ca5724dffa62b5cc15911e615f3c02e7a10044f5d9ae446d38c4bc68",
+      "y_pos.json": "5c0d92e3e59d2d69c02c3aa7e2c7af63f2da2a40af8e1487a7e54835efd79e8a"
+    },
+    "backup": "south_east_high",
+    "base_git_head": "9d4ea5f430b535f4d05496b20c5eab3538a7a799",
+    "camera_fovy_deg": 41.0,
+    "camera_layout": {
+      "side_oblique": [
+        [
+          0.27,
+          -0.52,
+          0.43
+        ],
+        [
+          0.25,
+          0,
+          0.066
+        ]
+      ],
+      "south_east_high": [
+        [
+          0.44,
+          -0.56,
+          0.53
+        ],
+        [
+          0.225,
+          0.0,
+          0.071
+        ]
+      ],
+      "top_oblique": [
+        [
+          0.25,
+          0.36,
+          0.52
+        ],
+        [
+          0.25,
+          0,
+          0.065
+        ]
+      ]
+    },
+    "campaign": "ocm-pre-insertion-dual-optical-coverage",
+    "cases": [
+      "center_step",
+      "y_pos",
+      "held_view_xy"
+    ],
+    "channels": {
+      "actuation_observation": "original side and top only",
+      "fallback_motion": false,
+      "hardware_access": false,
+      "physical_insertion": false,
+      "scored_observation": "RENDERED_IMAGE_ESTIMATE"
+    },
+    "engine": {
+      "mujoco": "3.17.0",
+      "numpy": "2.5.5"
+    },
+    "faults_injected_only_into_shadow_observations": {
+      "both_occluded": "blank both rendered RGB images",
+      "large_backup_x_extrinsic_bias_mm": 3.0,
+      "single_camera_loss": "omit the lost camera from the observation call",
+      "small_backup_x_extrinsic_bias_mm": 0.5
+    },
+    "phase": "confirm",
+    "source_sha256": {
+      "dtc_crm_mujoco_c4c5.py": "5e5daa0059832f4efae3d60d447305a9799f3aad82b546be176c1923a9e5a150",
+      "gsh_lab.py": "039cd864009e60b996379f099d99fcd564e591b9e2fed44ce123ec5bf739d066",
+      "ocm_dual_view.py": "3b4a4568e3f70f43978650c29152593d2f472a863c86ec25b0c19b378b36d365",
+      "ocm_leveling.py": "437e3002aa5722e835f610b126ed57a91e12ef6a69e48278dd6e485516135f02",
+      "ocm_mujoco.py": "9857edaca57fe2926977975cab01704aa4a6165ab615f5824e5716ef8d6162c8",
+      "ocm_preinsert_approach.py": "5804abbb9a7a4d2d354e4bc1502c72d6402dce947008b8afd085e6d940075268",
+      "ocm_rgbd.py": "6421a0534a3c60c72abddb3c94a9ee9e29c9e66bbeb4fef126950db1fe9dc924",
+      "ocm_same_view.py": "8f2ba668ab70c41c33f1f877da5728c1ba85c10b176ef94186ec9acde30dd0f0"
+    }
+  },
+  "development_only_selection": {
+    "metrics": {
+      "east_high": {
+        "max_clearance_overstatement_mm": null,
+        "max_fixture_base_error_mm": null,
+        "max_relative_angle_error_deg": null,
+        "max_relative_error_mm": null,
+        "reasons": {
+          "MARKERS_UNAVAILABLE": 4
+        },
+        "selected_views": {},
+        "total_stations": 4,
+        "usable_stations": 0
+      },
+      "east_low": {
+        "max_clearance_overstatement_mm": [
+          -0.014723221505063276,
+          -0.005172238025672208
+        ],
+        "max_fixture_base_error_mm": 0.22818427646051517,
+        "max_relative_angle_error_deg": 0.011171634149114202,
+        "max_relative_error_mm": 0.01602482929452198,
+        "reasons": {
+          "MARKERS_UNAVAILABLE": 3
+        },
+        "selected_views": {
+          "east_low": 1
+        },
+        "total_stations": 4,
+        "usable_stations": 1
+      },
+      "east_north": {
+        "max_clearance_overstatement_mm": null,
+        "max_fixture_base_error_mm": null,
+        "max_relative_angle_error_deg": null,
+        "max_relative_error_mm": null,
+        "reasons": {
+          "MARKERS_UNAVAILABLE": 4
+        },
+        "selected_views": {},
+        "total_stations": 4,
+        "usable_stations": 0
+      },
+      "east_south": {
+        "max_clearance_overstatement_mm": [
+          0.008703632586087775,
+          0.003025526536854352
+        ],
+        "max_fixture_base_error_mm": 0.3074177736369084,
+        "max_relative_angle_error_deg": 0.011802031741978742,
+        "max_relative_error_mm": 0.029057475033777702,
+        "reasons": {
+          "MARKERS_UNAVAILABLE": 2
+        },
+        "selected_views": {
+          "east_south": 2
+        },
+        "total_stations": 4,
+        "usable_stations": 2
+      },
+      "original_top_only": {
+        "max_clearance_overstatement_mm": null,
+        "max_fixture_base_error_mm": null,
+        "max_relative_angle_error_deg": null,
+        "max_relative_error_mm": null,
+        "reasons": {
+          "MARKERS_UNAVAILABLE": 4
+        },
+        "selected_views": {},
+        "total_stations": 4,
+        "usable_stations": 0
+      },
+      "primary_only": {
+        "max_clearance_overstatement_mm": [
+          0.004383092081385216,
+          0.027146055190633882
+        ],
+        "max_fixture_base_error_mm": 0.2877028420280405,
+        "max_relative_angle_error_deg": 0.011195122442653702,
+        "max_relative_error_mm": 0.035815035066879684,
+        "reasons": {},
+        "selected_views": {
+          "side_oblique": 4
+        },
+        "total_stations": 4,
+        "usable_stations": 4
+      },
+      "south_east": {
+        "max_clearance_overstatement_mm": [
+          0.02054047262074418,
+          0.026620294984935445
+        ],
+        "max_fixture_base_error_mm": 0.31516205715048057,
+        "max_relative_angle_error_deg": 0.018019965939403148,
+        "max_relative_error_mm": 0.038867625912654566,
+        "reasons": {},
+        "selected_views": {
+          "south_east": 4
+        },
+        "total_stations": 4,
+        "usable_stations": 4
+      },
+      "south_east_far": {
+        "max_clearance_overstatement_mm": [
+          0.013178047497934053,
+          0.02345933021447673
+        ],
+        "max_fixture_base_error_mm": 0.3206627918956992,
+        "max_relative_angle_error_deg": 0.012771370417499133,
+        "max_relative_error_mm": 0.03760666245060851,
+        "reasons": {},
+        "selected_views": {
+          "south_east_far": 4
+        },
+        "total_stations": 4,
+        "usable_stations": 4
+      },
+      "south_east_high": {
+        "max_clearance_overstatement_mm": [
+          0.01117706470141048,
+          0.010451701410994633
+        ],
+        "max_fixture_base_error_mm": 0.344258385094481,
+        "max_relative_angle_error_deg": 0.009358751281684957,
+        "max_relative_error_mm": 0.03093642887989494,
+        "reasons": {},
+        "selected_views": {
+          "south_east_high": 4
+        },
+        "total_stations": 4,
+        "usable_stations": 4
+      },
+      "south_east_low": {
+        "max_clearance_overstatement_mm": [
+          0.025217289944185102,
+          0.0265335600985046
+        ],
+        "max_fixture_base_error_mm": 0.2854643877750476,
+        "max_relative_angle_error_deg": 0.0060025429212115485,
+        "max_relative_error_mm": 0.04054378669334453,
+        "reasons": {},
+        "selected_views": {
+          "south_east_low": 4
+        },
+        "total_stations": 4,
+        "usable_stations": 4
+      },
+      "south_west": {
+        "max_clearance_overstatement_mm": null,
+        "max_fixture_base_error_mm": null,
+        "max_relative_angle_error_deg": null,
+        "max_relative_error_mm": null,
+        "reasons": {
+          "MARKERS_UNAVAILABLE": 4
+        },
+        "selected_views": {},
+        "total_stations": 4,
+        "usable_stations": 0
+      },
+      "south_west_low": {
+        "max_clearance_overstatement_mm": [
+          0.008740234752227505,
+          0.020589128233880764
+        ],
+        "max_fixture_base_error_mm": 0.2747243362545954,
+        "max_relative_angle_error_deg": 0.01729921570521283,
+        "max_relative_error_mm": 0.040245040021076796,
+        "reasons": {
+          "MARKERS_UNAVAILABLE": 2
+        },
+        "selected_views": {
+          "south_west_low": 2
+        },
+        "total_stations": 4,
+        "usable_stations": 2
+      }
+    },
+    "rank": [
+      "south_east_high",
+      "south_east_far",
+      "south_east",
+      "south_east_low",
+      "east_south",
+      "south_west_low",
+      "east_low",
+      "east_high",
+      "east_north",
+      "south_west"
+    ],
+    "selected": "south_east_high"
+  },
+  "diagnostic_relative_limits": {
+    "angle_deg": 0.15,
+    "mm": 0.12
+  },
+  "holdout_cases_with_stations": [
+    "y_pos",
+    "held_view_xy"
+  ],
+  "policies": {
+    "backup_only": {
+      "max_clearance_overstatement_mm": [
+        0.01243622144318085,
+        0.012973064768855317
+      ],
+      "max_fixture_base_error_mm": 0.344258385094481,
+      "max_relative_angle_error_deg": 0.009358751281684957,
+      "max_relative_error_mm": 0.03093642887989494,
+      "reasons": {},
+      "selected_views": {
+        "south_east_high": 12
+      },
+      "total_stations": 12,
+      "usable_stations": 12
+    },
+    "both_occluded": {
+      "max_clearance_overstatement_mm": null,
+      "max_fixture_base_error_mm": null,
+      "max_relative_angle_error_deg": null,
+      "max_relative_error_mm": null,
+      "reasons": {
+        "MARKERS_UNAVAILABLE": 12
+      },
+      "selected_views": {},
+      "total_stations": 12,
+      "usable_stations": 0
+    },
+    "installed_pair": {
+      "max_clearance_overstatement_mm": [
+        0.004383092081385216,
+        0.027146055190633882
+      ],
+      "max_fixture_base_error_mm": 0.2877028420280405,
+      "max_relative_angle_error_deg": 0.012126669574319725,
+      "max_relative_error_mm": 0.03654936788690399,
+      "reasons": {},
+      "selected_views": {
+        "side_oblique": 12
+      },
+      "total_stations": 12,
+      "usable_stations": 12
+    },
+    "large_backup_bias": {
+      "max_clearance_overstatement_mm": null,
+      "max_fixture_base_error_mm": null,
+      "max_relative_angle_error_deg": null,
+      "max_relative_error_mm": null,
+      "reasons": {
+        "VIEW_DISAGREEMENT": 12
+      },
+      "selected_views": {},
+      "total_stations": 12,
+      "usable_stations": 0
+    },
+    "large_bias_backup_only": {
+      "max_clearance_overstatement_mm": [
+        0.01243622144318085,
+        0.012973064768855317
+      ],
+      "max_fixture_base_error_mm": 3.03594653808468,
+      "max_relative_angle_error_deg": 0.009358751281684957,
+      "max_relative_error_mm": 0.030936428879894933,
+      "reasons": {},
+      "selected_views": {
+        "south_east_high": 12
+      },
+      "total_stations": 12,
+      "usable_stations": 12
+    },
+    "new_pair": {
+      "max_clearance_overstatement_mm": [
+        0.01243622144318085,
+        0.012973064768855317
+      ],
+      "max_fixture_base_error_mm": 0.344258385094481,
+      "max_relative_angle_error_deg": 0.009358751281684957,
+      "max_relative_error_mm": 0.03093642887989494,
+      "reasons": {},
+      "selected_views": {
+        "south_east_high": 12
+      },
+      "total_stations": 12,
+      "usable_stations": 12
+    },
+    "original_top_only": {
+      "max_clearance_overstatement_mm": null,
+      "max_fixture_base_error_mm": null,
+      "max_relative_angle_error_deg": null,
+      "max_relative_error_mm": null,
+      "reasons": {
+        "MARKERS_UNAVAILABLE": 12
+      },
+      "selected_views": {},
+      "total_stations": 12,
+      "usable_stations": 0
+    },
+    "primary_only": {
+      "max_clearance_overstatement_mm": [
+        0.004383092081385216,
+        0.027146055190633882
+      ],
+      "max_fixture_base_error_mm": 0.2877028420280405,
+      "max_relative_angle_error_deg": 0.012126669574319725,
+      "max_relative_error_mm": 0.03654936788690399,
+      "reasons": {},
+      "selected_views": {
+        "side_oblique": 12
+      },
+      "total_stations": 12,
+      "usable_stations": 12
+    },
+    "small_backup_bias": {
+      "max_clearance_overstatement_mm": [
+        0.01243622144318085,
+        0.012973064768855317
+      ],
+      "max_fixture_base_error_mm": 0.6204219747676629,
+      "max_relative_angle_error_deg": 0.009358751281684957,
+      "max_relative_error_mm": 0.030936428879907617,
+      "reasons": {},
+      "selected_views": {
+        "south_east_high": 12
+      },
+      "total_stations": 12,
+      "usable_stations": 12
+    }
+  },
+  "preserved_frozen_routes": {
+    "center_step": true,
+    "y_pos": true
+  },
+  "screen_manifest": {
+    "artifacts": {
+      "center_step.json": "94d59aec18c86ec1d9f80696e0bffb82d0c8554f6a800c820ff978bd6bccada6"
+    },
+    "backup": null,
+    "base_git_head": "9d4ea5f430b535f4d05496b20c5eab3538a7a799",
+    "camera_fovy_deg": 41.0,
+    "camera_layout": {
+      "east_high": [
+        [
+          0.66,
+          0.075,
+          0.53
+        ],
+        [
+          0.225,
+          0.0,
+          0.071
+        ]
+      ],
+      "east_low": [
+        [
+          0.615,
+          -0.035,
+          0.37
+        ],
+        [
+          0.225,
+          0.0,
+          0.071
+        ]
+      ],
+      "east_north": [
+        [
+          0.57,
+          0.36,
+          0.44
+        ],
+        [
+          0.225,
+          0.0,
+          0.071
+        ]
+      ],
+      "east_south": [
+        [
+          0.6,
+          -0.35,
+          0.48
+        ],
+        [
+          0.225,
+          0.0,
+          0.071
+        ]
+      ],
+      "side_oblique": [
+        [
+          0.27,
+          -0.52,
+          0.43
+        ],
+        [
+          0.25,
+          0,
+          0.066
+        ]
+      ],
+      "south_east": [
+        [
+          0.43,
+          -0.6,
+          0.4
+        ],
+        [
+          0.225,
+          0.0,
+          0.071
+        ]
+      ],
+      "south_east_far": [
+        [
+          0.52,
+          -0.52,
+          0.46
+        ],
+        [
+          0.225,
+          0.0,
+          0.071
+        ]
+      ],
+      "south_east_high": [
+        [
+          0.44,
+          -0.56,
+          0.53
+        ],
+        [
+          0.225,
+          0.0,
+          0.071
+        ]
+      ],
+      "south_east_low": [
+        [
+          0.48,
+          -0.54,
+          0.31
+        ],
+        [
+          0.225,
+          0.0,
+          0.071
+        ]
+      ],
+      "south_west": [
+        [
+          0.01,
+          -0.55,
+          0.39
+        ],
+        [
+          0.225,
+          0.0,
+          0.071
+        ]
+      ],
+      "south_west_low": [
+        [
+          0.03,
+          -0.56,
+          0.31
+        ],
+        [
+          0.225,
+          0.0,
+          0.071
+        ]
+      ],
+      "top_oblique": [
+        [
+          0.25,
+          0.36,
+          0.52
+        ],
+        [
+          0.25,
+          0,
+          0.065
+        ]
+      ]
+    },
+    "campaign": "ocm-pre-insertion-dual-optical-coverage",
+    "cases": [
+      "center_step"
+    ],
+    "channels": {
+      "actuation_observation": "original side and top only",
+      "fallback_motion": false,
+      "hardware_access": false,
+      "physical_insertion": false,
+      "scored_observation": "RENDERED_IMAGE_ESTIMATE"
+    },
+    "engine": {
+      "mujoco": "3.17.0",
+      "numpy": "2.5.5"
+    },
+    "faults_injected_only_into_shadow_observations": {
+      "both_occluded": "blank both rendered RGB images",
+      "large_backup_x_extrinsic_bias_mm": 3.0,
+      "single_camera_loss": "omit the lost camera from the observation call",
+      "small_backup_x_extrinsic_bias_mm": 0.5
+    },
+    "phase": "screen",
+    "source_sha256": {
+      "dtc_crm_mujoco_c4c5.py": "5e5daa0059832f4efae3d60d447305a9799f3aad82b546be176c1923a9e5a150",
+      "gsh_lab.py": "039cd864009e60b996379f099d99fcd564e591b9e2fed44ce123ec5bf739d066",
+      "ocm_dual_view.py": "3b4a4568e3f70f43978650c29152593d2f472a863c86ec25b0c19b378b36d365",
+      "ocm_leveling.py": "437e3002aa5722e835f610b126ed57a91e12ef6a69e48278dd6e485516135f02",
+      "ocm_mujoco.py": "9857edaca57fe2926977975cab01704aa4a6165ab615f5824e5716ef8d6162c8",
+      "ocm_preinsert_approach.py": "5804abbb9a7a4d2d354e4bc1502c72d6402dce947008b8afd085e6d940075268",
+      "ocm_rgbd.py": "6421a0534a3c60c72abddb3c94a9ee9e29c9e66bbeb4fef126950db1fe9dc924",
+      "ocm_same_view.py": "8f2ba668ab70c41c33f1f877da5728c1ba85c10b176ef94186ec9acde30dd0f0"
+    }
+  }
+}

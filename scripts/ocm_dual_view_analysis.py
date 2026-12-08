@@ -44,6 +44,7 @@ def summarize(observations):
     return {
         "usable_stations": len(usable), "total_stations": len(observations),
         "reasons": dict(Counter(row["issue"] for row in observations if row["issue"])),
+        "selected_views": dict(Counter(row["observation"]["tray_view"] for row in usable)),
         "max_relative_error_mm": max((row["relative_error_mm"] for row in usable), default=None),
         "max_relative_angle_error_deg": max((row["relative_angle_error_deg"] for row in usable), default=None),
         "max_fixture_base_error_mm": max((row["fixture_base_error_mm"] for row in usable), default=None),
