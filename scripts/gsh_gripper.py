@@ -140,9 +140,10 @@ def force_chain(close_cmds, *, friction=0.30, pad=None, out_dir: Path) -> list[d
                 name2 = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_BODY, b2) or ""
                 if name1.startswith("gripper_link") or name2.startswith("gripper_link"):
                     n += 1
-                    nrm += float(np.linalg.norm(f[:3]))
-                    tan += float(np.linalg.norm(f[3:]))
-                    mx = max(mx, float(np.linalg.norm(f[:3])))
+                    # Contact frame: f[0] normal, f[1:3] friction, f[3:] torque.
+                    nrm += abs(float(f[0]))
+                    tan += float(np.linalg.norm(f[1:3]))
+                    mx = max(mx, abs(float(f[0])))
                     pen = max(pen, -float(c.dist))
             peak["nrm"] = max(peak["nrm"], nrm)
             peak["tan"] = max(peak["tan"], tan)

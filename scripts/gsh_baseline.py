@@ -73,9 +73,10 @@ def grip_response(close_cmd: float, *, pad=None, friction=0.30, steps: int = 400
             f = np.zeros(6)
             mujoco.mj_contactForce(model, data, i, f)
             n += 1
-            mag = float(np.linalg.norm(f[:3]))
+            # Contact frame: f[0] normal, f[1:3] friction, f[3:] torque.
+            mag = abs(float(f[0]))
             nrm += mag
-            tan += float(np.linalg.norm(f[3:]))
+            tan += float(np.linalg.norm(f[1:3]))
             single = max(single, mag)
             pen = max(pen, -float(c.dist))
         peak["nrm"] = max(peak["nrm"], nrm)

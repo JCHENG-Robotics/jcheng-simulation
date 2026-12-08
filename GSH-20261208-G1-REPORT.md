@@ -17,6 +17,19 @@ production DDS domain or the network. Every number below is a simulation result
 from the checked-in MuJoCo model plus explicitly declared injected parameters.
 Every use of simulator ground truth is labelled `ORACLE_*`.
 
+> **Corrected code, evidence pending re-measurement.** Review fixes changed the
+> scene/probe implementation after `evidence/20261208_gsh/` was generated:
+> the V-wing quaternions now tilt the contact faces about an in-plane axis,
+> contact forces are split as normal = `f[0]`, friction = `f[1:3]`, torque =
+> `f[3:]`, `minjerk` now selects the quintic (order 3) and `minsnap` the septic
+> (order 4), tray yaw is written into the body quaternion at construction, and
+> the clamp-force ablation raises the joint-side `actuatorfrcrange` as well as
+> the actuator range. The committed JSON predates all of these, so its
+> self-centering, contact-force, profile, yaw-perturbation and clamp-ceiling
+> numbers must be regenerated on the 5090 host before being cited. The
+> static-hold table in Section F **was** re-derived from the committed
+> `E_static.json` (`hold_durations*`) and is current.
+
 ---
 
 ## A. Executive summary
@@ -33,16 +46,19 @@ What was established:
    dimensions, a per-point contact force reported as a grasp force, and a
    closure sweep that never sampled the contact regime.
 2. **Dynamic slip is impulsive, not continuous.** 2.63 mm is acquired during the
-   lift transient and 3.16 mm during the transport transient; static hold over
-   10 s adds 0.03–0.30 mm and does not creep.
+   lift transient and 3.16 mm during the transport transient. A static hold also
+   creeps, but slowly: ≈56 µm/s, 0.027 → 0.564 mm over 0.5 → 10 s (0.550 mm for
+   the smooth lift). Creep is friction-flat; the transport residual is not.
 3. **Trajectory shaping alone removes ~85 % of the error.** C4 transport median
    error fell from **7.36 mm to 1.08 mm** (paired median difference −5.82 mm,
    95 % CI [−10.57, −2.31], Cliff's δ = −0.75) on a held-out scenario set, with
    no geometry, friction, force or controller change.
-4. **What remains is not slip — it is pre-grasp centering.** With a rigid grasp
-   and a smooth profile the transport residual correlates with the initial grasp
-   offset at **r = 0.998** (median |offset| 1.10 mm vs median residual 1.08 mm).
-   Friction becomes irrelevant in that regime.
+4. **What remains is not continuous slip — it is pre-grasp centering.** Once the
+   motion transient has settled (a smooth profile), the transport residual
+   correlates with the initial grasp offset at **r = 0.998** (median |offset|
+   1.10 mm vs median residual 1.08 mm). Friction becomes irrelevant in that
+   regime. The grasp is not perfectly rigid: it carries a transient onset offset
+   and ≈56 µm/s static creep (Section F).
 5. **Level D (0.4 mm) was not achieved by any deployable configuration.** It was
    reached only with oracle pre-grasp centering (0.028 mm, 16/16 runs), which is
    a diagnostic bound, not a capability.
@@ -213,7 +229,7 @@ not the same variable.
 | pad geometry wrong by 2× | **rejected** — 2× was a half-extent misreading; true effect 0.69 mm |
 | insufficient clamp force | **rejected** — clamp is saturated; kp and forcerange 20→40 N are inert |
 | friction too low | **partly supported** — transport error 23.2 mm at μ=0.15 down to 2.1 mm at μ=0.60 under impulsive motion; **not supported at all** under smooth motion |
-| initial grasp offset | **supported** — r = 0.998 with the residual once the grasp is rigid |
+| initial grasp offset | **supported** — r = 0.998 with the residual once the onset transient settles |
 | transport acceleration and jerk | **supported and dominant** — 85 % of the error |
 | arm tracking error | **rejected as the dominant term** — 0.02–0.28 mm horizontal |
 | environment contact | **supported for the C5 case only** — the "−3 mm moved 0.005 mm" observation was taken against the slot rim |
@@ -225,26 +241,32 @@ not the same variable.
 
 Static behaviour, μ = 0.30, separated from transport as required.
 
-| hold | tray displacement | T_E_O drift | rotation | grasp kept |
-|---|---|---|---|---|
-| 0.5 s | 0.106 mm | 0.027 mm | 0.000° | yes |
-| 2 s | 0.202 mm | 0.027 mm | 0.026° | yes |
-| 5 s | 0.115 mm | 0.027 mm | 0.065° | yes |
-| 10 s | 0.200 mm | 0.027 mm | 0.129° | yes |
+| hold | T_E_O drift, step lift | T_E_O drift, smooth lift | rotation | creep rate | grasp kept |
+|---|---|---|---|---|---|
+| 0.5 s | 0.027 mm | 0.027 mm | 0.000° | 56 µm/s | yes |
+| 2 s | 0.112 mm | 0.110 mm | 0.026° | 56 µm/s | yes |
+| 5 s | 0.281 mm | 0.275 mm | 0.065° | 56 µm/s | yes |
+| 10 s | 0.564 mm | 0.550 mm | 0.129° | 56 µm/s | yes |
 
-**No creep.** Drift is acquired at the start and then flat; a 20× longer hold
-adds no translational slip. The `slip` column includes the arm's own settling
-motion, the `T_E_O` column is the pure object-to-gripper value.
+**Creep is real, and slow.** The `T_E_O` drift grows at an approximately
+constant 56 µm/s rather than staying flat, so a 10 s hold reaches 0.55–0.56 mm
+and exceeds the 0.4 mm allowance after roughly 7 s. This is a sustained
+relative drift of the tray inside the pinch, not a settling transient. It is
+separate from the 7.2 mm transport residual: the creep rate is friction-flat,
+while the transport error falls 23.2 → 2.1 mm across μ = 0.15 → 0.60.
 
 Friction sensitivity (full transport episode, hold fixed at 2 s):
 
-| μ | lift height | static T_E_O drift | transport error |
+| μ | lift height | lift displacement | transport error |
 |---|---|---|---|
-| 0.15 | 115.92 mm | 0.027 mm | 23.18 mm |
-| 0.20 | 116.60 mm | 0.027 mm | 13.60 mm |
-| 0.30 | 117.02 mm | 0.027 mm | 4.97 mm |
-| 0.40 | 117.23 mm | 0.027 mm | 2.64 mm |
-| 0.60 | 117.37 mm | 0.027 mm | 2.08 mm |
+| 0.15 | 115.92 mm | 0.202 mm | 23.18 mm |
+| 0.20 | 116.60 mm | 0.202 mm | 13.60 mm |
+| 0.30 | 117.02 mm | 0.202 mm | 4.97 mm |
+| 0.40 | 117.23 mm | 0.202 mm | 2.64 mm |
+| 0.60 | 117.37 mm | 0.202 mm | 2.08 mm |
+
+The per-μ sweep records the whole-lift displacement, not a separate hold drift;
+the 2 s `T_E_O` hold drift is 0.112 mm at μ = 0.30 and was not resolved per μ.
 
 Static stability is friction-insensitive over the whole bracket; dynamic error
 is strongly friction-sensitive. That separation alone rules out "the tray slides
@@ -419,9 +441,9 @@ Selection rule (deployable only) chose **B8_smooth_only**.
 
 **The mechanistic result:** for B8, `corr(|grasp offset|, transport residual)
 = 0.9984`, with median |offset| 1.10 mm and median residual 1.076 mm. Friction
-across 0.22–0.38 changes the residual by < 0.02 mm. With a rigid grasp and a
-smooth profile, **transport error is the pre-grasp centering error** and nothing
-else in this model.
+across 0.22–0.38 changes the residual by < 0.02 mm. With a smooth profile and
+the onset transient settled, **transport error is the pre-grasp centering error**
+and nothing else in this model.
 
 Hypothesis verdicts are tabulated in Section L.
 
@@ -489,7 +511,9 @@ Hypothesis verdicts:
 Claim status: "dynamic slip is reduced ~85 % by trajectory shaping" is
 **supported under model assumptions**. "The C4 task is achievable to 0.4 mm" is
 **not supported** for any deployable configuration. "Tray is decoupled from arm
-motion" is **refuted**. "Engines disagree about physics" is **not tested** —
+motion" is **not supported as a continuous-slip mechanism** — relative motion
+is transient at motion onset (2.6–3.2 mm) plus slow creep, and the residual
+follows the arm command. "Engines disagree about physics" is **not tested** —
 blocked on non-equivalent models.
 
 Negative results preserved: C4 seat/insertion not re-validated; reactive drift
@@ -508,7 +532,8 @@ no literature comparison was performed beyond naming the relevant fields.
 * **Grasp model:** no calibrated force model exists. Consume "grasp established"
   as a boolean from contact state, never a numeric clamp force.
 * **Slip envelope:** sub-0.3 mm per move with a smooth profile; 3–6 mm with
-  impulsive commands. Static holds do not creep.
+  impulsive commands. Static holds creep at ≈56 µm/s (0.55 mm over 10 s), so a
+  long hold is not drift-free.
 * **Required accuracy:** 0.4 mm from the measured clearance. Reachable without
   any object observation *if* the motion is smooth and the grasp is centred.
 * **Observation rate:** ≥ 5 Hz and < 100 ms latency **only** if the intent is to
@@ -669,7 +694,7 @@ protocol predates the runs" is checkable rather than asserted.
 | SIMULATED ACTUATOR MODEL READY | **PARTIAL** | model exists and is characterised; kp implausible, always force-saturated |
 | PHYSICAL GRIPPER FORCE CALIBRATED | **NO** | no force sensor, no hardware |
 | INITIAL GRASP CENTERING VERIFIED | **NO** | open-loop waypoint, 0.28 mm systematic bias, no perception |
-| STATIC GRASP STABILITY VERIFIED | **YES** (simulation) | 0.03 mm T_E_O drift, no creep to 10 s |
+| STATIC GRASP STABILITY VERIFIED | **PARTIAL** (simulation) | 0.027 → 0.564 mm over 0.5 → 10 s at ≈56 µm/s; creep is real and exceeds 0.4 mm after ≈7 s |
 | DYNAMIC SLIP CHARACTERIZED | **YES** | impulsive, phase-attributed, 2.63 + 3.16 mm |
 | DYNAMIC SLIP REDUCED | **YES** | 7.36 → 1.08 mm median, paired −5.82 mm, δ = −0.75 |
 | C4 TRANSPORT LEVEL A (≤ 5 mm) | **YES** | 16/16 held-out |

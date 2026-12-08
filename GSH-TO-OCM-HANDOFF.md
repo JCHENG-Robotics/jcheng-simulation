@@ -41,14 +41,15 @@ Object-to-gripper relative displacement (T_E_O change), μ = 0.30, 154 mm carry:
 
 | configuration | lift phase | transport phase | static hold 10 s |
 |---|---|---|---|
-| DTC-CRM trajectory (joint-space step) | 2.63 mm | 3.16 mm | 0.03–0.30 mm |
-| minimum-jerk lift + minimum-jerk transport | 0.16 mm | 0.26 mm | 0.03–0.30 mm |
+| DTC-CRM trajectory (joint-space step) | 2.63 mm | 3.16 mm | 0.564 mm |
+| minimum-jerk lift + minimum-jerk transport | 0.16 mm | 0.26 mm | 0.550 mm |
 
-Interpretation for OCM: **static** hold is stable — there is no creep, and a
-longer hold does not add slip. The envelope is set entirely by *dynamic*
-transients. A planner that respects a smooth profile can assume sub-0.3 mm
-relative drift per move; a planner that issues step commands must budget
-3–6 mm.
+Interpretation for OCM: static hold is **not** drift-free. It creeps at an
+approximately constant ≈56 µm/s in both profiles, reaching 0.55–0.56 mm after
+10 s and passing the 0.4 mm allowance after roughly 7 s. That creep is
+friction-flat, unlike the transport residual, so it is a separate watch item.
+The dynamic envelope still dominates: a smooth profile gives sub-0.3 mm
+relative drift per move, while step commands must budget 3–6 mm.
 
 Slip is **irreversible**: once acquired it is not recovered by continuing the
 motion, and there is no evidence of elastic recovery.

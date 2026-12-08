@@ -28,6 +28,7 @@ import hashlib
 import json
 import math
 import os
+import re
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
 
@@ -197,7 +198,7 @@ def _strip_collision_pads(model_text: str) -> str:
 
 
 TRAY_TEMPLATE = """
-<body name="dtc_tray" pos="{x} {y} 0">
+<body name="dtc_tray" pos="{x} {y} 0" quat="{qw} 0 0 {qz}">
   <freejoint/>
   <inertial pos="0 0 {com_z}" mass="{mass}" diaginertia="{ix} {iy} {iz}"/>
   <geom name="tray_floor" type="box" size="{hl} {hs} {hf}" pos="0 0 {hf}"
@@ -232,17 +233,21 @@ SLOT_TEMPLATE = """
 def tray_xml(*, mu: float, mass: float = TRAY_MASS_KG,
              dims_mm: tuple[float, float, float] = TRAY_DIMS_MM,
              wall_mm: float = TRAY_WALL_MM,
-             x: float = 0.34, y: float = 0.0) -> str:
+             x: float = 0.34, y: float = 0.0,
+             yaw_deg: float = 0.0) -> str:
     """Measured tray: 128 x 86 x 44 mm outer, 5.6 mm walls, open top, 69 g.
 
     MuJoCo box `size` is the HALF-extent, so every dimension below is halved
     explicitly. The floor is given the wall thickness (5.6 mm); the real floor
-    thickness was never measured.
+    thickness was never measured. Yaw is written as the body quaternion here,
+    not patched into the serialised position afterwards.
     """
     long_m, short_m, height_m = (v / 1000.0 for v in dims_mm)
     wt = wall_mm / 1000.0
+    half = math.radians(yaw_deg) / 2.0
     return TRAY_TEMPLATE.format(
         x=x, y=y, mu=mu, mass=mass,
+        qw=math.cos(half), qz=math.sin(half),
         ix=TRAY_INERTIA[0], iy=TRAY_INERTIA[1], iz=TRAY_INERTIA[2],
         hl=long_m / 2.0,             # 64.0 mm half -> 128 outer
         hs=short_m / 2.0,            # 43.0 mm half -> 86 outer
@@ -366,14 +371,8 @@ def build_model_text(cfg: SceneConfig) -> str:
         insert_at = text.index("</body>", text.index('mesh="finger_pad"', start))
         text = text[:insert_at] + pad_lines + "\n" + text[insert_at:]
 
-    tray = tray_xml(mu=mu_tray, mass=cfg.tray_mass, x=cfg.tray_x, y=cfg.tray_y)
-    if cfg.tray_yaw_deg:
-        half = math.radians(cfg.tray_yaw_deg) / 2.0
-        tray = tray.replace(
-            'pos="%.6f %.6f 0"' % (cfg.tray_x, cfg.tray_y),
-            'pos="%.6f %.6f 0" quat="%.9f 0 0 %.9f"'
-            % (cfg.tray_x, cfg.tray_y, math.cos(half), math.sin(half)),
-        )
+    tray = tray_xml(mu=mu_tray, mass=cfg.tray_mass, x=cfg.tray_x, y=cfg.tray_y,
+                    yaw_deg=cfg.tray_yaw_deg)
     extra = tray + (slot_xml() if cfg.include_slot else "")
     text = text.replace("</worldbody>", extra + "</worldbody>")
     if cfg.close_forcerange is not None:
@@ -383,6 +382,14 @@ def build_model_text(cfg: SceneConfig) -> str:
         head, tail = text[idx:end], text[end:]
         head = head.replace('forcerange="-20.0 20.0"', f'forcerange="{-fr} {fr}"')
         text = text[:idx] + head + tail
+        # The inherited `gripper` joint carries its own -10..10 N limit, so an
+        # actuator-only override cannot raise the clamp ceiling. Record the
+        # joint-side limit as an explicit study override as well.
+        text = re.sub(
+            r'(<joint name="gripper"[^>]*?actuatorfrcrange=")-?\d+(?:\.\d+)?\s+-?\d+(?:\.\d+)?(")',
+            rf'\g<1>{-fr:g} {fr:g}\g<2>',
+            text,
+        )
     return text
 
 
@@ -402,9 +409,11 @@ def _centering_xml(angle_deg: float, friction: float) -> str:
     z0 = 0.003
     out = []
     for sign in (-1, 1):
-        # Wing surface rises from the pad plane toward the pad edges.
+        # Wing surface rises from the pad plane toward the pad edges. Tilt
+        # about the in-plane y axis so the contact face is inclined; rotating
+        # about z (the pad normal) would only yaw two coplanar boxes.
         zc = z0 + wing_half * math.tan(a) * 0.5
-        quat = f"{math.cos(a / 2):.9f} 0 0 {-math.sin(a / 2) * sign:.9f}"
+        quat = f"{math.cos(a / 2):.9f} 0 {-math.sin(a / 2) * sign:.9f} 0"
         out.append(
             f'<geom type="box" size="{wing_half:.6f} 0.0100 {half_thick:.6f}" '
             f'pos="{sign * wing_half:.6f} {y_mid:.6f} {zc:.6f}" quat="{quat}" '
@@ -539,8 +548,11 @@ class RunLogger:
             self.mj.mj_contactForce(self.m, self.d, i, f)
             if b1 in self._fingers or b2 in self._fingers:
                 n_finger += 1
-                nrm += float(np.linalg.norm(f[:3]))
-                tan += float(np.linalg.norm(f[3:]))
+                # mj_contactForce returns [normal, tangent1, tangent2, torque1,
+                # torque2, torque3] in the contact frame. Normal force is f[0];
+                # f[1:3] is friction; f[3:] is torque, not force.
+                nrm += abs(float(f[0]))
+                tan += float(np.linalg.norm(f[1:3]))
                 pen = max(pen, -float(c.dist))
             else:
                 env += 1
@@ -778,7 +790,12 @@ def _axis_angle(R):
 
 
 def s_curve(s: float, order: int = 3) -> float:
-    """Normalised minimum-jerk / min-snap time scaling on s in [0, 1]."""
+    """Normalised time scaling on s in [0, 1].
+
+    order 2 is the cubic `3s^2 - 2s^3`; it has non-zero endpoint acceleration and
+    is kept only for the linear-corner comparison. order 3 is the quintic
+    minimum-jerk polynomial; order 4 is the septic minimum-snap polynomial.
+    """
     s = min(max(s, 0.0), 1.0)
     if order == 2:
         return s * s * (3 - 2 * s)
@@ -787,7 +804,7 @@ def s_curve(s: float, order: int = 3) -> float:
     return s ** 4 * (35 - 84 * s + 70 * s * s - 20 * s ** 3)
 
 
-PROFILE_ORDERS = {"minjerk": 2, "minsnap": 3}
+PROFILE_ORDERS = {"minjerk": 3, "minsnap": 4}
 
 
 def cartesian_targets(model, mujoco, q0, p1, R1, *, duration_s: float,
@@ -803,7 +820,7 @@ def cartesian_targets(model, mujoco, q0, p1, R1, *, duration_s: float,
     kin = ArmKinematics(model, mujoco)
     p0, R0 = kin.fk(np.asarray(q0, dtype=float))
     n = max(int(round(duration_s / model.opt.timestep)), 10)
-    order = PROFILE_ORDERS.get(profile, 2)
+    order = PROFILE_ORDERS.get(profile, 3)
     targets = np.zeros((n, 6))
     ee = np.zeros((n, 3))
     q = np.asarray(q0, dtype=float)
@@ -1244,7 +1261,7 @@ def _adaptive_transport(model, data, mujoco, fr, kin, p_slot, R_slot, close_cmd,
     table = np.zeros((n_table, 6))
     q = q0.copy()
     for i in range(n_table):
-        a = s_curve(i / (n_table - 1), 2)
+        a = s_curve(i / (n_table - 1), PROFILE_ORDERS["minjerk"])
         q, _ = kin.ik(p0 + (p_slot - p0) * a, R_slot, q, iters=80, tol=1e-6)
         table[i] = q
     reference = rel_pose(pose(data.xmat[fr.ee].reshape(3, 3), data.xpos[fr.ee]),
