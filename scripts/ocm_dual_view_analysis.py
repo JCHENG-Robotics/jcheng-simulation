@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 import ocm_mujoco as ocm
-from ocm_dual_view import CANDIDATES, HOLDOUT, SCREEN
+from ocm_dual_view import CANDIDATES, HOLDOUT, ORIGINAL_TOP, PRIMARY, SCREEN
 from ocm_preinsert_approach import HARD_FLOOR_M, STATIONS_M
 
 
@@ -68,15 +68,27 @@ def choose(screen_case):
     return {"selected": rank[0], "rank": rank, "metrics": metrics}
 
 
-def camera_config(manifest):
-    """Physical camera setup a campaign declares: layout and intrinsics."""
+def camera_config(manifest, names=None):
+    """Camera setup a campaign declares, optionally restricted to some mounts.
+
+    Screening records every candidate; confirmation keeps only the originals
+    and the selected backup. Comparing the whole layout would therefore always
+    fail, so callers pass the mounts that must actually stay installed.
+    """
     try:
-        return {
-            "camera_layout": manifest["camera_layout"],
-            "camera_fovy_deg": manifest["camera_fovy_deg"],
-        }
+        layout = manifest["camera_layout"]
+        fovy = manifest["camera_fovy_deg"]
     except KeyError as error:
         raise ValueError(f"campaign manifest lacks {error.args[0]!r}") from error
+    if names is None:
+        return {"camera_layout": layout, "camera_fovy_deg": fovy}
+    missing = sorted(set(names) - set(layout))
+    if missing:
+        raise ValueError(f"campaign manifest lacks mounts: {missing}")
+    return {
+        "camera_layout": {name: layout[name] for name in sorted(names)},
+        "camera_fovy_deg": fovy,
+    }
 
 
 def complete_stations(case):
@@ -107,6 +119,7 @@ def run(args):
     manifest, cases = campaign(args.confirm, "confirm", (*SCREEN, *HOLDOUT))
     if manifest["backup"] != selection["selected"]:
         raise ValueError("confirmation used a different backup from the development-only selection")
+    retained_mounts = (PRIMARY, ORIGINAL_TOP, selection["selected"])
     original_cases = ("center_step", "y_pos")
     frozen = {name: frozen_route(cases[name], load(args.baseline / f"{name}-descent.json"))
               for name in original_cases}
@@ -139,9 +152,13 @@ def run(args):
         "all_confirmation_cases_cover_declared_stations": all(
             complete_stations(case) for case in cases.values()
         ),
-        # The selected mount must be the same physical configuration that was
-        # screened; checksums only prove consistency within each campaign.
-        "selected_camera_config_matches_screen": camera_config(manifest) == camera_config(screen_manifest),
+        # Only the mounts retained for confirmation matter: the two originals
+        # and the selected backup. Unused screening candidates need not remain
+        # installed, but the retained ones must not move or change intrinsics.
+        "selected_camera_config_matches_screen": (
+            camera_config(manifest, retained_mounts)
+            == camera_config(screen_manifest, retained_mounts)
+        ),
         "both_single_camera_paths_within_pose_limits": all(
             pose_error_within_limit(all_policies[policy]) for policy in ("primary_only", "backup_only")
         ),

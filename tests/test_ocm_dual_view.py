@@ -48,18 +48,41 @@ def test_confirmation_case_must_reach_every_station():
     assert not analysis.complete_stations({"stations": list(reversed(stations))})
 
 
-def test_camera_config_must_match_across_campaigns():
+def test_camera_config_must_match_on_the_retained_mounts():
     import ocm_dual_view_analysis as analysis
 
-    layout = dict(ocm.CAMERAS)
-    screen = {"camera_layout": layout, "camera_fovy_deg": ocm.FOVY}
-    moved = dict(layout)
-    name = next(iter(dict(ocm.CAMERAS)))
-    moved[name] = ((0.7, 0.1, 0.4), moved[name][1])
-    confirm = {"camera_layout": moved, "camera_fovy_deg": ocm.FOVY}
-    assert analysis.camera_config(screen) == analysis.camera_config(dict(screen))
-    assert analysis.camera_config(screen) != analysis.camera_config(confirm)
-    zoomed = {"camera_layout": layout, "camera_fovy_deg": ocm.FOVY + 1.0}
-    assert analysis.camera_config(screen) != analysis.camera_config(zoomed)
+    retained = (dual.PRIMARY, dual.ORIGINAL_TOP, "east_low")
+    screen_layout = {**ocm.CAMERAS, **dual.CANDIDATES}
+    confirm_layout = {name: screen_layout[name] for name in retained}
+    screen = {"camera_layout": screen_layout, "camera_fovy_deg": ocm.FOVY}
+    confirm = {"camera_layout": confirm_layout, "camera_fovy_deg": ocm.FOVY}
+    # Screening keeps every candidate, confirmation only the retained mounts.
+    assert analysis.camera_config(screen, retained) == analysis.camera_config(confirm, retained)
+
+    moved = dict(confirm_layout)
+    moved["east_low"] = ((0.7, 0.1, 0.4), moved["east_low"][1])
+    moved_manifest = {"camera_layout": moved, "camera_fovy_deg": ocm.FOVY}
+    assert analysis.camera_config(screen, retained) != analysis.camera_config(moved_manifest, retained)
+
+    zoomed = {"camera_layout": confirm_layout, "camera_fovy_deg": ocm.FOVY + 1.0}
+    assert analysis.camera_config(screen, retained) != analysis.camera_config(zoomed, retained)
+
     with pytest.raises(ValueError):
-        analysis.camera_config({"camera_layout": layout})
+        analysis.camera_config({"camera_layout": screen_layout})
+    with pytest.raises(ValueError):
+        analysis.camera_config(confirm, (*retained, "south_west"))
+
+
+def test_retained_mounts_match_in_the_committed_evidence():
+    import json
+    import ocm_dual_view_analysis as analysis
+
+    path = Path(__file__).resolve().parents[1] / "evidence/20261208_ocm_dual_view/summary.json"
+    if not path.is_file():
+        pytest.skip("dual-view evidence not present")
+    summary = json.loads(path.read_text())
+    selected = summary["development_only_selection"]["selected"]
+    retained = (dual.PRIMARY, dual.ORIGINAL_TOP, selected)
+    assert analysis.camera_config(summary["screen_manifest"], retained) == analysis.camera_config(
+        summary["confirmation_manifest"], retained
+    )
