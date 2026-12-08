@@ -33,6 +33,9 @@ class ObservationProtocol:
     tcp_offset_m: float = 0.15
 
 
+STANDARD_PROTOCOL = ObservationProtocol("standard", 20, 0.30, 5e-4, 2e-3)
+
+
 def _candidate_poses(chain: KicChain, poses: int, span: float, seed: int) -> list[np.ndarray]:
     rng = np.random.default_rng(seed)
     result = []
