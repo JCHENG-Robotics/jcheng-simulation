@@ -531,3 +531,48 @@ conda env (the current 5.1 env is an rc and crashes during extension load; the
 the GUI path, not this crash. No Isaac scene ran; retries stopped after six
 crashes across four configurations. The virtual monitor is harmless and can be
 removed with `xrandr --delmonitor Isa`.
+
+### Isaac Sim — clean 5.1.0 install also crashes; root cause is the host stack
+
+A fresh `isaacsim[all]==5.1.0` install was completed in
+`~/miniforge3/envs/isaac51` (7.2 GB, `INSTALL_EXIT=0`) through the local
+VPN/proxy plus the Aliyun mirror. `import isaacsim` works (EULA via
+`OMNI_KIT_ACCEPT_EULA=YES`), but the minimal `SimulationApp` + `World` scene
+still exits **139** after ~20 s, with the crash in `libomni.usd.so` /
+`libcarb.tasking.so` (`make_fcontext`) while starting the `isaacsim.exp.base`
+extensions.
+
+The host is far outside Isaac Sim 5.1's validated matrix:
+
+- Ubuntu **24.04.4 LTS**
+- kernel **7.0.0-43-generic**
+- NVIDIA driver **595.99.02** (with CUDA 13.2)
+
+Isaac Sim 5.1 targets standard Ubuntu 22.04/24.04 kernels (6.8/6.11) with a
+validated driver branch; a 7.0 kernel plus a 595 driver is not supported. This
+explains why both the rc and the stable install fail identically while MuJoCo
+and Gazebo are fine.
+
+Recommended (host-level, requires owner action): run Isaac in the official
+`nvcr.io/nvidia/isaac-sim:5.1.0` container, or downgrade to a validated
+kernel/driver pair; or use a different workstation. **Isaac Sim remains
+BLOCKED**; no scene ran. Eight attempts across four configurations were made
+before stopping.
+
+### Is there a newer Isaac Sim that targets this host?
+
+No. `pip index versions isaacsim` (through the proxy) lists **5.1.0.0 (latest)**
+and 5.0.0.0 only; 5.1.0 is already installed. So this is not a "wrong version"
+problem.
+
+The remaining hypothesis was CPU CET / shadow stack: the CPU exposes `shstk`,
+and the crash is in `make_fcontext` (fiber context switching), where shadow-stack
+handling commonly breaks. The minimal scene was retried with
+`GLIBC_TUNABLES=glibc.cpu.hwcaps=-SHSTK`; it still crashes at the same
+`make_fcontext+0x39` frame. Disabling shadow stack at the libc level does not
+fix it.
+
+Conclusion: Isaac Sim 5.1.0 (the newest release) is not compatible with this
+host's **kernel 7.0.0-43 / driver 595.99.02** stack, and no newer release exists
+to try. Viable paths are a validated kernel/driver, a different workstation, or
+waiting for an Isaac release that supports kernel 7.0. Isaac stays BLOCKED.
