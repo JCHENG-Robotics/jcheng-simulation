@@ -62,11 +62,11 @@ These are synthetic, not physical, results.
 The three candidate protocols are defined in
 `KIC-G2-INDEPENDENT-OBSERVATION-PROTOCOL.md`:
 
-| Protocol | Rank | Max parameter σ | Intended use |
-|---|---:|---:|---|
-| minimal | 9 | 22.8 mm | screening only |
-| standard | 9 | 2.5 mm | minimum bounded calibration study |
-| high-confidence | 9 | 0.47 mm | publication-grade candidate |
+| Protocol | Rank | Max joint σ | Max TCP σ | Intended use |
+|---|---:|---:|---:|---|
+| minimal | 9 | 0.0228 rad | 3.91 mm | screening only |
+| standard | 9 | 0.00248 rad | 0.493 mm | minimum bounded calibration study |
+| high-confidence | 9 | 0.00047 rad | 0.090 mm | publication-grade candidate |
 
 Position-only is rank 8; orientation-only is rank 4. Full 6D pose observation
 is mandatory.

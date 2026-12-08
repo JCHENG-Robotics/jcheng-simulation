@@ -43,11 +43,11 @@ A record with `independence_class=model-derived` is rejected for K2.
 
 `jcheng-simulation/evidence/20261208_kic_g11/observation_protocol.json`
 
-| Protocol | Poses | Joint span | Position σ | Orientation σ | Rank | Condition | Max parameter σ |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| minimal | 6 | 0.15 rad | 1 mm | 5 mrad | 9 | 3,276 | 22.8 mm |
-| standard | 20 | 0.30 rad | 0.5 mm | 2 mrad | 9 | 525 | 2.48 mm |
-| high-confidence | 50 | 0.40 rad | 0.2 mm | 1 mrad | 9 | 261 | 0.47 mm |
+| Protocol | Poses | Joint span | Position σ | Orientation σ | Rank | Condition | Max joint σ | Max TCP σ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| minimal | 6 | 0.15 rad | 1 mm | 5 mrad | 9 | 3,276 | 0.0228 rad | 3.91 mm |
+| standard | 20 | 0.30 rad | 0.5 mm | 2 mrad | 9 | 525 | 0.00248 rad | 0.493 mm |
+| high-confidence | 50 | 0.40 rad | 0.2 mm | 1 mrad | 9 | 261 | 0.000470 rad | 0.090 mm |
 | minimal position-only | 6 | 0.15 rad | 1 mm | — | 8 | 8.6e20 | not identifiable |
 | minimal orientation-only | 6 | 0.15 rad | — | 5 mrad | 4 | undefined | not identifiable |
 
@@ -56,8 +56,10 @@ Interpretation:
 - Full 6D pose observations are required; position-only leaves a rank deficiency
   and orientation-only is far worse.
 - The minimal 6-pose protocol identifies rank 9 in the synthetic information
-  matrix but has a 22.8 mm worst-case parameter sigma; it is not sufficient for
-  a millimetre-level TCP or zero-offset claim.
+  matrix, but its worst-case joint-offset sigma is 0.0228 rad (1.31°) and its
+  worst-case TCP-component sigma is 3.91 mm. A joint-angle sigma is not a
+  displacement: the 3.91 mm TCP value is the metric bound, and it is not
+  sufficient for a millimetre-level TCP or zero-offset claim.
 - The standard protocol is the minimum candidate for a bounded physical study;
   the high-confidence protocol is the target for held-out validation.
 - These are synthetic information results. They do not prove a physical

@@ -8,7 +8,7 @@ from typing import Sequence
 
 import numpy as np
 
-from .kic_kinematics import KicChain
+from .kic_kinematics import KicChain, orientation_error
 
 JOINTS = ("joint1", "joint2", "joint3", "joint4", "joint5", "joint6")
 
@@ -104,7 +104,9 @@ def monte_carlo_tcp(
             pose = chain.forward({name: float(perturbed[index]) for index, name in enumerate(JOINTS)})["link6"]
             tcp = pose[:3, 3] + pose[:3, :3] @ np.array([0.0, 0.0, tcp_offset])
             translations.append(float(np.linalg.norm(tcp - base_tcp)))
-            rotations.append(float(np.linalg.norm(pose[:3, :3] - baseline[:3, :3])))
+            # An SO(3) angle, not the Frobenius matrix distance (which is
+            # 2*sqrt(2)*sin(theta/2) and inflates small rotations by ~sqrt(2)).
+            rotations.append(orientation_error(baseline[:3, :3], pose[:3, :3]))
     translation = np.asarray(translations)
     rotation = np.asarray(rotations)
     return {

@@ -126,8 +126,13 @@ def assess_protocol(chain: KicChain, protocol: ObservationProtocol, seed: int) -
                 ("zero_joint1", "zero_joint2", "zero_joint3", "zero_joint4", "zero_joint5", "zero_joint6", "tcp_x", "tcp_y", "tcp_z")
             )
         },
-        "max_parameter_sigma": (
-            float(np.sqrt(np.max(np.diag(covariance)))) if covariance is not None else None
+        # Joint-offset sigmas are radians and TCP sigmas are metres; one
+        # maximum across both is not a dimensionally meaningful bound.
+        "max_joint_sigma_rad": (
+            float(np.sqrt(np.max(np.diag(covariance)[:6]))) if covariance is not None else None
+        ),
+        "max_tcp_sigma_m": (
+            float(np.sqrt(np.max(np.diag(covariance)[6:]))) if covariance is not None else None
         ),
         "interpretation": (
             "Synthetic information only. Rank<9 or condition>1e6 means the protocol "

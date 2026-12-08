@@ -9,6 +9,15 @@ Offline only. No device, robot DDS, CAN, serial or real motion.
 | `observation_protocol.json` | 6/20/50-pose information analysis and position/orientation ablations | full 6D required; standard/high protocols |
 | `gazebo_runtime_blocker.json` | Isolated Gazebo service/topic probe | BLOCKED: no joint setter; mimic unsupported |
 
+> **Pending re-measurement:** `uncertainty.json` and
+> `observation_protocol.json` predate the review fixes that split translation
+> from angular Jacobian rows, use an SO(3) angle instead of the Frobenius
+> distance, and export separate joint/TCP sigma bounds. The committed
+> `parameter_sigma` entries are still valid inputs, so the doc tables were
+> re-derived from them (joint σ 0.0228/0.00248/0.00047 rad; TCP σ
+> 3.91/0.493/0.090 mm), but both JSON files must be regenerated before the new
+> fields are cited.
+
 ## Reproduce
 
 ```bash

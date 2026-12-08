@@ -241,7 +241,7 @@ They show why an uncalibrated zero map cannot support sub-millimetre claims.
 | KIC-A05 | TCP discrimination | orientation-only rank 4; position-only rank 8 |
 | KIC-A06 | synthetic calibration recovery | 9-parameter recovery passes; gauge cases fail correctly |
 | KIC-A07 | observation noise | 0.25–2° sensitivity table |
-| KIC-A08 | observation quantity/diversity | 6/20/50 pose protocols; 22.8/2.5/0.47 mm max σ |
+| KIC-A08 | observation quantity/diversity | 6/20/50 pose protocols; joint σ 0.0228/0.00248/0.00047 rad, TCP σ 3.91/0.493/0.090 mm |
 | KIC-A09 | degenerate configurations | fixed pose rank 6; no false calibration |
 | KIC-A10 | cross-engine runtime | SDFormat PASS; Gazebo arbitrary state BLOCKED |
 | KIC-A11 | gripper command-to-gap | model gap = command; physical gap unresolved |
@@ -257,9 +257,10 @@ Failures are retained, not averaged away.
 
 `docs/KIC-G2-INDEPENDENT-OBSERVATION-PROTOCOL.md`
 
-- Minimal: 6 poses, rank 9, 22.8 mm max σ — screening only.
-- Standard: 20 poses, 0.5 mm/2 mrad, 2.5 mm — minimum bounded study.
-- High-confidence: 50 poses, 0.2 mm/1 mrad, 0.47 mm.
+- Minimal: 6 poses, rank 9, 0.0228 rad joint σ / 3.91 mm TCP σ — screening only.
+- Standard: 20 poses, 0.5 mm/2 mrad, 0.00248 rad joint σ / 0.493 mm TCP σ —
+  minimum bounded study.
+- High-confidence: 50 poses, 0.2 mm/1 mrad, 0.00047 rad joint σ / 0.090 mm TCP σ.
 - Position-only rank 8; orientation-only rank 4; full 6D pose is mandatory.
 
 Protocol readiness **PASS**; physical K2 remains **BLOCKED**.

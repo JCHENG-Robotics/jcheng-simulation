@@ -48,7 +48,7 @@ def main() -> int:
         "parameter_count": 9,
         "protocols": results,
         "admission": {
-            "minimal": "rank 9 and condition < 1e6 and max parameter sigma below the declared decision tolerance",
+            "minimal": "rank 9 and condition < 1e6 and joint sigma below the angular tolerance and TCP sigma below the metric tolerance",
             "standard": "same, with tighter noise and pose diversity",
             "high_confidence": "same, intended for held-out validation and independent physical calibration",
         },
@@ -63,7 +63,7 @@ def main() -> int:
     out.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(out)
     for item in results:
-        print(item["protocol_id"], "rank", item["rank"], "cond", item["condition_number"], "max_sigma", item["max_parameter_sigma"])
+        print(item["protocol_id"], "rank", item["rank"], "cond", item["condition_number"], "joint_sigma_rad", item["max_joint_sigma_rad"], "tcp_sigma_m", item["max_tcp_sigma_m"])
     return 0
 
 

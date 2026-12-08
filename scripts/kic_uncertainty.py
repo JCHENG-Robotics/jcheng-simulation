@@ -56,11 +56,16 @@ def main() -> int:
     arm, gripper = _assets()
     chain = KicChain.from_urdf(arm, gripper)
     sampled = states[:: max(1, len(states) // 200)]
-    column_norms = []
+    translation_norms = []
+    rotation_norms = []
     for state in sampled:
         jac = pose_jacobian(chain, state)
-        column_norms.append(np.linalg.norm(jac, axis=0).tolist())
-    column_norms = np.asarray(column_norms)
+        # Linear rows are m/rad, angular rows are rad/rad: never mix them in a
+        # "translation" metric or a joint-angle sigma becomes millimetres.
+        translation_norms.append(np.linalg.norm(jac[:3, :], axis=0).tolist())
+        rotation_norms.append(np.linalg.norm(jac[3:, :], axis=0).tolist())
+    translation_norms = np.asarray(translation_norms)
+    rotation_norms = np.asarray(rotation_norms)
     coupling = base_tcp_coupling_rank(chain, sampled[0], tcp_offset=0.15)
     monte_carlo = {
         f"{sigma_deg:g}deg": monte_carlo_tcp(
@@ -83,8 +88,10 @@ def main() -> int:
         "jacobian_samples": int(len(sampled)),
         "joint_sensitivity_per_degree": {
             name: {
-                "median_translation_m": float(np.median(column_norms[:, index]) * math.radians(1.0)),
-                "max_translation_m": float(np.max(column_norms[:, index]) * math.radians(1.0)),
+                "median_translation_m": float(np.median(translation_norms[:, index]) * math.radians(1.0)),
+                "max_translation_m": float(np.max(translation_norms[:, index]) * math.radians(1.0)),
+                "median_rotation_rad": float(np.median(rotation_norms[:, index]) * math.radians(1.0)),
+                "max_rotation_rad": float(np.max(rotation_norms[:, index]) * math.radians(1.0)),
             }
             for index, name in enumerate(("joint1", "joint2", "joint3", "joint4", "joint5", "joint6"))
         },
