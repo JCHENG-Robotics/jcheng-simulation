@@ -22,6 +22,10 @@ JCHENG 生态的离线仿真被控对象。它是一个**多机器人引擎**：
 > 这仍是离线仿真，不是硬件验证。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
+## PiPER X 仿真证据 (2026-12-08)
+
+[KIC G1.2](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/28) 增加离线图像溯源、双臂审计和诊断。[GSH seating study](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/43) 在固定 MuJoCo 模型中记录入座改进。独立的 [OCM C5 geometry audit](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/44) 中，冻结的悬空接近用例仍未通过 C5。[Isaac Sim diagnosis](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/22) 在重新安装后仍受阻。
+
 ## DTC 仿真证据（2026-12-07）
 
 [DTC 报告](docs/DTC-20261206-G1-REPORT.md)记录实测几何建模、离线接触试验和 RTX 5090 上的 MuJoCo 渲染。Isaac Sim 启动仍受阻。

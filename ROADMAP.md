@@ -12,6 +12,10 @@
 > mobile base, the second gripper finger, the external camera model and the
 > contract revision are not started.
 
+## PiPER X simulation evidence (2026-12-08)
+
+[KIC G1.2](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/28) adds offline image lineage, a bimanual audit and diagnostics. [GSH seating study](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/43) records simulated seating improvement in the pinned MuJoCo fixture. The separate [OCM C5 geometry audit](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/44) still rejects C5 for its frozen air-approach cases. [Isaac Sim diagnosis](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/22) remains blocked after a clean installation. Reproduce the engine-specific contact findings independently and retain the separate OCM clearance gate. Physical calibration, contact validation and Isaac Sim remain open.
+
 ## DTC simulation evidence (2026-12-07)
 
 The [DTC report](docs/DTC-20261206-G1-REPORT.md) records measured-geometry models, offline contact experiments and RTX 5090 MuJoCo renders. Isaac Sim startup remains blocked. The Gazebo/Bullet and MuJoCo 2 mm offset seating outcomes disagree. Contact-model transfer and physical acceptance remain open.
