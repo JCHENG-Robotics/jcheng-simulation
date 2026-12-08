@@ -1,4 +1,5 @@
 // Offline test harness. The only inputs are a local world and synthetic states.
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <fstream>
@@ -9,6 +10,7 @@
 #include <utility>
 #include <vector>
 
+#include <gz/common/Console.hh>
 #include <gz/sim/Joint.hh>
 #include <gz/sim/Model.hh>
 #include <gz/sim/Server.hh>
@@ -24,14 +26,18 @@ constexpr std::array kJoints = {"joint1", "joint2", "joint3", "joint4",
                                 "gripper_joint1", "gripper_joint2"};
 constexpr std::array kLinks = {"base_link", "link1", "link2", "link3", "link4",
                               "link5", "link6", "gripper_link1", "gripper_link2"};
+constexpr std::size_t kGripper = 6;
+constexpr std::size_t kNativeSteps = 500;
 using Configuration = std::array<double, kJoints.size()>;
 
 class StateProbe final : public gz::sim::System,
                          public gz::sim::ISystemPreUpdate,
                          public gz::sim::ISystemPostUpdate {
  public:
-  StateProbe(std::vector<Configuration> configurations, std::ostream& output)
-      : configurations_(std::move(configurations)), output_(output) {}
+  StateProbe(std::vector<Configuration> configurations, std::ostream& output,
+             bool nativeMimic)
+      : configurations_(std::move(configurations)), output_(output),
+        nativeMimic_(nativeMimic) {}
 
   void PreUpdate(const gz::sim::UpdateInfo& info,
                  gz::sim::EntityComponentManager& ecm) override {
@@ -43,10 +49,22 @@ class StateProbe final : public gz::sim::System,
       failed_ = !initialized_;
       return;
     }
-    for (std::size_t i = 0; i < kJoints.size(); ++i) {
+    const auto resetCount = nativeMimic_ ? kGripper : kJoints.size();
+    for (std::size_t i = 0; i < resetCount; ++i) {
       gz::sim::Joint joint(joints_[i]);
       joint.ResetPosition(ecm, {configurations_[completed_][i]});
       joint.ResetVelocity(ecm, {0.0});
+    }
+    if (nativeMimic_) {
+      gz::sim::Joint gripper(joints_[kGripper]);
+      const auto position = gripper.Position(ecm);
+      if (!position || position->size() != 1 || !std::isfinite(position->front())) {
+        std::cerr << "No finite leader position for simulated gripper drive\n";
+        failed_ = true;
+        return;
+      }
+      const double error = configurations_[completed_][kGripper] - position->front();
+      gripper.SetVelocity(ecm, {std::clamp(50.0 * error, -0.5, 0.5)});
     }
     pending_ = true;
   }
@@ -57,6 +75,10 @@ class StateProbe final : public gz::sim::System,
       return;
     }
     pending_ = false;
+    if (nativeMimic_ && ++stepsInCase_ < kNativeSteps) {
+      return;
+    }
+    stepsInCase_ = 0;
     for (std::size_t i = 0; i < kJoints.size(); ++i) {
       const auto measured = gz::sim::Joint(joints_[i]).Position(ecm);
       if (!measured || measured->size() != 1 || !std::isfinite(measured->front())) {
@@ -108,6 +130,8 @@ class StateProbe final : public gz::sim::System,
   std::array<gz::sim::Entity, kJoints.size()> joints_{};
   std::array<gz::sim::Entity, kLinks.size()> links_{};
   std::size_t completed_ = 0;
+  std::size_t stepsInCase_ = 0;
+  bool nativeMimic_;
   bool initialized_ = false;
   bool pending_ = false;
   bool failed_ = false;
@@ -120,8 +144,9 @@ int main(int argc, char** argv) {
     std::cout << KIC_GZ_SIM_VERSION << '\n';
     return 0;
   }
-  if (argc != 4) {
-    std::cerr << "Usage: kic_gazebo_state_probe WORLD STATES OUTPUT\n";
+  const bool nativeMimic = argc == 5 && std::string_view(argv[4]) == "--native-mimic";
+  if (argc != 4 && !nativeMimic) {
+    std::cerr << "Usage: kic_gazebo_state_probe WORLD STATES OUTPUT [--native-mimic]\n";
     return 2;
   }
   std::ifstream input(argv[2]);
@@ -153,9 +178,12 @@ int main(int argc, char** argv) {
   if (!config.SetSdfFile(argv[1])) {
     return 2;
   }
+  if (nativeMimic) {
+    gz::common::Console::SetVerbosity(3);
+  }
   gz::sim::Server server(config);
-  const auto stepCount = configurations.size() + 1;
-  auto probe = std::make_shared<StateProbe>(std::move(configurations), output);
+  const auto stepCount = configurations.size() * (nativeMimic ? kNativeSteps : 1) + 1;
+  auto probe = std::make_shared<StateProbe>(std::move(configurations), output, nativeMimic);
   if (!server.AddSystem(probe).value_or(false) ||
       !server.Run(true, stepCount, false) || !probe->Complete()) {
     std::cerr << "The runtime did not return every requested state\n";

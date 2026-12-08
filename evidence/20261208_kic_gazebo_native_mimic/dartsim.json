@@ -1,0 +1,490 @@
+{
+  "backend_mimic_diagnostics": [
+    "[Err] [Physics.cc:1906] Attempting to create a mimic constraint for joint [gripper_joint1] but the chosen physics engine does not support mimic constraints, so no constraint will be created."
+  ],
+  "cases": {
+    "close_to_000mm": {
+      "commanded": {
+        "gripper": 0.0,
+        "joint1": 0.0,
+        "joint2": 1.5707963,
+        "joint3": -1.48352985,
+        "joint4": 0.0,
+        "joint5": 0.0,
+        "joint6": 0.0
+      },
+      "expected_follower_positions_m": {
+        "gripper_joint1": 2.202339283133321e-12,
+        "gripper_joint2": -2.202339283133321e-12
+      },
+      "max_arm_joint_error_rad": 1.1648391820430456e-17,
+      "max_gripper_joint_error_m": 3.072674336346711e-06,
+      "mimic_error_m": {
+        "gripper_joint1": 2.103412613742975e-07,
+        "gripper_joint2": 3.072672134007428e-06
+      },
+      "orientation_error_rad": {
+        "base_link": 0.0,
+        "gripper_link1": 0.0,
+        "gripper_link2": 0.0,
+        "link1": 0.0,
+        "link2": 0.0,
+        "link3": 0.0,
+        "link4": 2.1073424255447017e-08,
+        "link5": 0.0,
+        "link6": 0.0
+      },
+      "readback": {
+        "gripper": 4.404678566266642e-12,
+        "gripper_joint1": 2.1034346371358063e-07,
+        "gripper_joint2": -3.072674336346711e-06,
+        "joint1": -2.442148625031506e-20,
+        "joint2": 1.5707963,
+        "joint3": -1.48352985,
+        "joint4": 1.1648391820430456e-17,
+        "joint5": -1.9781867068226709e-19,
+        "joint6": 1.660001647576188e-20
+      },
+      "translation_error_m": {
+        "base_link": 0.0,
+        "gripper_link1": 3.0191970460101395e-08,
+        "gripper_link2": 3.0019528924487123e-06,
+        "link1": 0.0,
+        "link2": 3.6525247018145977e-17,
+        "link3": 3.0024453260425467e-16,
+        "link4": 2.8143563245261193e-16,
+        "link5": 4.6657878685623e-16,
+        "link6": 3.44861338106576e-11
+      }
+    },
+    "close_to_050mm": {
+      "commanded": {
+        "gripper": 0.05,
+        "joint1": 0.0,
+        "joint2": 1.5707963,
+        "joint3": -1.48352985,
+        "joint4": 0.0,
+        "joint5": 0.0,
+        "joint6": 0.0
+      },
+      "expected_follower_positions_m": {
+        "gripper_joint1": 0.02500000000220234,
+        "gripper_joint2": -0.02500000000220234
+      },
+      "max_arm_joint_error_rad": 1.1643255919884761e-17,
+      "max_gripper_joint_error_m": 0.024999968943499335,
+      "mimic_error_m": {
+        "gripper_joint1": 0.024999968945701674,
+        "gripper_joint2": 0.024997466773109316
+      },
+      "orientation_error_rad": {
+        "base_link": 0.0,
+        "gripper_link1": 0.0,
+        "gripper_link2": 0.0,
+        "link1": 0.0,
+        "link2": 0.0,
+        "link3": 0.0,
+        "link4": 2.1073424255447017e-08,
+        "link5": 0.0,
+        "link6": 0.0
+      },
+      "readback": {
+        "gripper": 0.05000000000440468,
+        "gripper_joint1": 3.105650066516408e-08,
+        "gripper_joint2": -2.5332290930246962e-06,
+        "joint1": -2.4424750155769274e-20,
+        "joint2": 1.5707963,
+        "joint3": -1.48352985,
+        "joint4": 1.1643255919884761e-17,
+        "joint5": -1.9764147714219588e-19,
+        "joint6": 1.6594934610635537e-20
+      },
+      "translation_error_m": {
+        "base_link": 0.0,
+        "gripper_link1": 0.024999919906086875,
+        "gripper_link2": 0.02499799868663775,
+        "link1": 0.0,
+        "link2": 3.6525247018145977e-17,
+        "link3": 3.0024453260425467e-16,
+        "link4": 2.8143563245261193e-16,
+        "link5": 4.6657878685623e-16,
+        "link6": 3.44861338106576e-11
+      }
+    },
+    "gripper_000mm": {
+      "commanded": {
+        "gripper": 0.0,
+        "joint1": 0.0,
+        "joint2": 1.5707963,
+        "joint3": -1.48352985,
+        "joint4": 0.0,
+        "joint5": 0.0,
+        "joint6": 0.0
+      },
+      "expected_follower_positions_m": {
+        "gripper_joint1": 0.0,
+        "gripper_joint2": 0.0
+      },
+      "max_arm_joint_error_rad": 0.0,
+      "max_gripper_joint_error_m": 0.0,
+      "mimic_error_m": {
+        "gripper_joint1": 0.0,
+        "gripper_joint2": 0.0
+      },
+      "orientation_error_rad": {
+        "base_link": 0.0,
+        "gripper_link1": 0.0,
+        "gripper_link2": 0.0,
+        "link1": 0.0,
+        "link2": 0.0,
+        "link3": 0.0,
+        "link4": 2.1073424255447017e-08,
+        "link5": 0.0,
+        "link6": 0.0
+      },
+      "readback": {
+        "gripper": 0.0,
+        "gripper_joint1": 0.0,
+        "gripper_joint2": 0.0,
+        "joint1": 0.0,
+        "joint2": 1.5707963,
+        "joint3": -1.48352985,
+        "joint4": 0.0,
+        "joint5": 0.0,
+        "joint6": 0.0
+      },
+      "translation_error_m": {
+        "base_link": 0.0,
+        "gripper_link1": 1.7489519232040903e-10,
+        "gripper_link2": 1.7489519232040903e-10,
+        "link1": 0.0,
+        "link2": 3.6525247018145977e-17,
+        "link3": 3.0024453260425467e-16,
+        "link4": 2.8143563245261193e-16,
+        "link5": 4.6657878685623e-16,
+        "link6": 3.44861338106576e-11
+      }
+    },
+    "gripper_025mm": {
+      "commanded": {
+        "gripper": 0.025,
+        "joint1": 0.0,
+        "joint2": 1.5707963,
+        "joint3": -1.48352985,
+        "joint4": 0.0,
+        "joint5": 0.0,
+        "joint6": 0.0
+      },
+      "expected_follower_positions_m": {
+        "gripper_joint1": 0.012499999999830542,
+        "gripper_joint2": -0.012499999999830542
+      },
+      "max_arm_joint_error_rad": 8.96136490667727e-19,
+      "max_gripper_joint_error_m": 0.0125,
+      "mimic_error_m": {
+        "gripper_joint1": 0.012499999999830542,
+        "gripper_joint2": 0.012499506445053446
+      },
+      "orientation_error_rad": {
+        "base_link": 0.0,
+        "gripper_link1": 0.0,
+        "gripper_link2": 0.0,
+        "link1": 0.0,
+        "link2": 0.0,
+        "link3": 0.0,
+        "link4": 2.1073424255447017e-08,
+        "link5": 0.0,
+        "link6": 0.0
+      },
+      "readback": {
+        "gripper": 0.024999999999661085,
+        "gripper_joint1": -9.875232036150106e-31,
+        "gripper_joint2": -4.935547770966711e-07,
+        "joint1": 1.8535348003801805e-21,
+        "joint2": 1.5707963,
+        "joint3": -1.48352985,
+        "joint4": -8.96136490667727e-19,
+        "joint5": 1.4189592419472877e-20,
+        "joint6": -1.2295533809812724e-21
+      },
+      "translation_error_m": {
+        "base_link": 0.0,
+        "gripper_link1": 0.01249999982510481,
+        "gripper_link2": 0.012500000174895196,
+        "link1": 0.0,
+        "link2": 3.6525247018145977e-17,
+        "link3": 3.0024453260425467e-16,
+        "link4": 2.8143563245261193e-16,
+        "link5": 4.6657878685623e-16,
+        "link6": 3.44861338106576e-11
+      }
+    },
+    "gripper_050mm": {
+      "commanded": {
+        "gripper": 0.05,
+        "joint1": 0.0,
+        "joint2": 1.5707963,
+        "joint3": -1.48352985,
+        "joint4": 0.0,
+        "joint5": 0.0,
+        "joint6": 0.0
+      },
+      "expected_follower_positions_m": {
+        "gripper_joint1": 0.02499999999983054,
+        "gripper_joint2": -0.02499999999983054
+      },
+      "max_arm_joint_error_rad": 8.958897427283634e-19,
+      "max_gripper_joint_error_m": 0.02499997345073151,
+      "mimic_error_m": {
+        "gripper_joint1": 0.024999973450562048,
+        "gripper_joint2": 0.024999015277970885
+      },
+      "orientation_error_rad": {
+        "base_link": 0.0,
+        "gripper_link1": 0.0,
+        "gripper_link2": 0.0,
+        "link1": 0.0,
+        "link2": 0.0,
+        "link3": 0.0,
+        "link4": 2.1073424255447017e-08,
+        "link5": 0.0,
+        "link6": 0.0
+      },
+      "readback": {
+        "gripper": 0.04999999999966108,
+        "gripper_joint1": 2.654926849159355e-08,
+        "gripper_joint2": -9.847218596536785e-07,
+        "joint1": 1.879630271050548e-21,
+        "joint2": 1.5707963,
+        "joint3": -1.48352985,
+        "joint4": -8.958897427283634e-19,
+        "joint5": 1.5212390311330478e-20,
+        "joint6": -1.2701949438654742e-21
+      },
+      "translation_error_m": {
+        "base_link": 0.0,
+        "gripper_link1": 0.024999999825104813,
+        "gripper_link2": 0.0250000001748952,
+        "link1": 0.0,
+        "link2": 3.6525247018145977e-17,
+        "link3": 3.0024453260425467e-16,
+        "link4": 2.8143563245261193e-16,
+        "link5": 4.6657878685623e-16,
+        "link6": 3.44861338106576e-11
+      }
+    },
+    "gripper_075mm": {
+      "commanded": {
+        "gripper": 0.075,
+        "joint1": 0.0,
+        "joint2": 1.5707963,
+        "joint3": -1.48352985,
+        "joint4": 0.0,
+        "joint5": 0.0,
+        "joint6": 0.0
+      },
+      "expected_follower_positions_m": {
+        "gripper_joint1": 0.037499999999830544,
+        "gripper_joint2": -0.037499999999830544
+      },
+      "max_arm_joint_error_rad": 8.955468502419108e-19,
+      "max_gripper_joint_error_m": 0.03749994651223175,
+      "mimic_error_m": {
+        "gripper_joint1": 0.037499946512062295,
+        "gripper_joint2": 0.03749852450019759
+      },
+      "orientation_error_rad": {
+        "base_link": 0.0,
+        "gripper_link1": 0.0,
+        "gripper_link2": 0.0,
+        "link1": 0.0,
+        "link2": 0.0,
+        "link3": 0.0,
+        "link4": 2.1073424255447017e-08,
+        "link5": 0.0,
+        "link6": 0.0
+      },
+      "readback": {
+        "gripper": 0.07499999999966109,
+        "gripper_joint1": 5.348776825077951e-08,
+        "gripper_joint2": -1.4754996329533991e-06,
+        "joint1": 1.8790296068551523e-21,
+        "joint2": 1.5707963,
+        "joint3": -1.48352985,
+        "joint4": -8.955468502419108e-19,
+        "joint5": 1.519208107614436e-20,
+        "joint6": -1.2727537226659074e-21
+      },
+      "translation_error_m": {
+        "base_link": 0.0,
+        "gripper_link1": 0.0374999998251048,
+        "gripper_link2": 0.03749900013646335,
+        "link1": 0.0,
+        "link2": 3.6525247018145977e-17,
+        "link3": 3.0024453260425467e-16,
+        "link4": 2.8143563245261193e-16,
+        "link5": 4.6657878685623e-16,
+        "link6": 3.44861338106576e-11
+      }
+    },
+    "gripper_100mm": {
+      "commanded": {
+        "gripper": 0.1,
+        "joint1": 0.0,
+        "joint2": 1.5707963,
+        "joint3": -1.48352985,
+        "joint4": 0.0,
+        "joint5": 0.0,
+        "joint6": 0.0
+      },
+      "expected_follower_positions_m": {
+        "gripper_joint1": 0.04999999999983055,
+        "gripper_joint2": -0.04999999999983055
+      },
+      "max_arm_joint_error_rad": 8.951080056511184e-19,
+      "max_gripper_joint_error_m": 0.04999991904180417,
+      "mimic_error_m": {
+        "gripper_joint1": 0.04999991904163471,
+        "gripper_joint2": 0.04999803425442294
+      },
+      "orientation_error_rad": {
+        "base_link": 0.0,
+        "gripper_link1": 0.0,
+        "gripper_link2": 0.0,
+        "link1": 0.0,
+        "link2": 0.0,
+        "link3": 0.0,
+        "link4": 2.1073424255447017e-08,
+        "link5": 0.0,
+        "link6": 0.0
+      },
+      "readback": {
+        "gripper": 0.0999999999996611,
+        "gripper_joint1": 8.09581958337483e-08,
+        "gripper_joint2": -1.965745407610085e-06,
+        "joint1": 1.8780250530229653e-21,
+        "joint2": 1.5707963,
+        "joint3": -1.48352985,
+        "joint4": -8.951080056511184e-19,
+        "joint5": 1.5164241573978907e-20,
+        "joint6": -1.2752770353161073e-21
+      },
+      "translation_error_m": {
+        "base_link": 0.0,
+        "gripper_link1": 0.049999999825104814,
+        "gripper_link2": 0.04999900013646336,
+        "link1": 0.0,
+        "link2": 3.6525247018145977e-17,
+        "link3": 3.0024453260425467e-16,
+        "link4": 2.8143563245261193e-16,
+        "link5": 4.6657878685623e-16,
+        "link6": 3.44861338106576e-11
+      }
+    }
+  },
+  "failures": [
+    {
+      "case": "gripper_025mm",
+      "reason": "joint readback outside tolerance"
+    },
+    {
+      "case": "gripper_025mm",
+      "link": "gripper_link1",
+      "reason": "FK error outside tolerance"
+    },
+    {
+      "case": "gripper_025mm",
+      "link": "gripper_link2",
+      "reason": "FK error outside tolerance"
+    },
+    {
+      "case": "gripper_050mm",
+      "reason": "joint readback outside tolerance"
+    },
+    {
+      "case": "gripper_050mm",
+      "link": "gripper_link1",
+      "reason": "FK error outside tolerance"
+    },
+    {
+      "case": "gripper_050mm",
+      "link": "gripper_link2",
+      "reason": "FK error outside tolerance"
+    },
+    {
+      "case": "gripper_075mm",
+      "reason": "joint readback outside tolerance"
+    },
+    {
+      "case": "gripper_075mm",
+      "link": "gripper_link1",
+      "reason": "FK error outside tolerance"
+    },
+    {
+      "case": "gripper_075mm",
+      "link": "gripper_link2",
+      "reason": "FK error outside tolerance"
+    },
+    {
+      "case": "gripper_100mm",
+      "reason": "joint readback outside tolerance"
+    },
+    {
+      "case": "gripper_100mm",
+      "link": "gripper_link1",
+      "reason": "FK error outside tolerance"
+    },
+    {
+      "case": "gripper_100mm",
+      "link": "gripper_link2",
+      "reason": "FK error outside tolerance"
+    },
+    {
+      "case": "close_to_050mm",
+      "reason": "joint readback outside tolerance"
+    },
+    {
+      "case": "close_to_050mm",
+      "link": "gripper_link1",
+      "reason": "FK error outside tolerance"
+    },
+    {
+      "case": "close_to_050mm",
+      "link": "gripper_link2",
+      "reason": "FK error outside tolerance"
+    }
+  ],
+  "gazebo_sim_sdk": "8.15.0",
+  "gripper_drive": "leader_velocity_only",
+  "hardware_access": false,
+  "joint_error": {
+    "max_arm_rad": 1.1648391820430456e-17,
+    "max_gripper_m": 0.04999991904180417
+  },
+  "max_mimic_error_m": 0.04999991904163471,
+  "model": {
+    "reference_fingerprint": "sha256:004c8d1277ce20288011eabf36111fb6c259ebe5aff96eedf08d51e3f473e80a",
+    "sdf_sha256": "3a94c0f914633afdef2b1206e360b38cd3ef9cb2a9cb43bb8d2a2e6fb51909bc"
+  },
+  "motion_authority": "none",
+  "native_mimic": "FAIL",
+  "offline_only": true,
+  "orientation_error": {
+    "max_rad": 2.1073424255447017e-08
+  },
+  "physical_calibration": "NO",
+  "physics": "gz-physics-dartsim-plugin",
+  "schema": "jcheng.kic.engine_consistency.v1",
+  "step_s": 0.001,
+  "test_kind": "GAZEBO_RUNTIME_NATIVE_MIMIC",
+  "thresholds": {
+    "arm_joint_rad": 1e-05,
+    "gripper_joint_m": 1e-05,
+    "orientation_rad": 0.0001,
+    "translation_m": 0.0001
+  },
+  "translation_error": {
+    "max_m": 0.049999999825104814
+  },
+  "verdict": "FAIL"
+}

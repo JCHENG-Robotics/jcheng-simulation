@@ -13,6 +13,8 @@ simulator's in-process `Joint::ResetPosition` API. It explicitly sets the
 two gripper followers from the modeled relation and reads their distinct
 positions back. Native mimic behavior, controller tracking, and physical
 calibration remain outside this snapshot verification.
+See the separate [native gripper mimic check](KIC-GAZEBO-NATIVE-MIMIC.md)
+for the leader-only Bullet Featherstone and DART comparison.
 
 ## Result
 
