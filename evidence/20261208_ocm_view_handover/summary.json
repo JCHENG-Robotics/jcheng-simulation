@@ -1,0 +1,1271 @@
+{
+  "analysis_source_sha256": "9310a2499dae281772f3fdb9bef2f609cc58e4b99e0f71b897f7827bd95c0d4f",
+  "cases": {
+    "center_step": {
+      "backup_loss": {
+        "active_motion_camera_counts": {
+          "side_oblique": 20
+        },
+        "active_motion_view_transitions": 0,
+        "backup_commands_after_primary_recovery": 0,
+        "c5": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            0.2566035352049154,
+            0.49667681840124517
+          ],
+          "observation_reserve_mm": 0.7383108355000809,
+          "positive_margin_with_reserves": false,
+          "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -0.4817073002951655,
+            -0.2416340170988358
+          ],
+          "remaining_gap_mm": [
+            -0.4817073002951655,
+            -0.2416340170988358
+          ],
+          "result": "BLOCKED"
+        },
+        "drive_windows": 33,
+        "final_tilt_deg": 0.4650429947917749,
+        "final_xy_mm": 0.24246773866492805,
+        "first_injected_backup_drift_s": null,
+        "first_injected_fault": {
+          "gap_mm": 58.322028762832296,
+          "time_s": 22.78900000000487,
+          "unavailable_views": [
+            "south_east_high"
+          ]
+        },
+        "minimum_physics_gap_mm": 30.727366868216208,
+        "no_command_from_bad_frame": true,
+        "no_contact_or_grasp_loss": true,
+        "stations_mm": [
+          80.0,
+          60.0,
+          40.0,
+          30.0
+        ],
+        "stop": {
+          "fixture_datum_residuals": {
+            "side_oblique": {
+              "angle_deg": 1.7075472925031877e-06,
+              "translation_mm": 0.0
+            }
+          },
+          "gap_mm": 30.727366868216215,
+          "issue": null,
+          "time_s": 28.839000000012263,
+          "unavailable_views": [
+            "south_east_high"
+          ]
+        },
+        "terminal": "STATIONS_COMPLETE"
+      },
+      "both_loss": {
+        "active_motion_camera_counts": {
+          "side_oblique": 9
+        },
+        "active_motion_view_transitions": 0,
+        "backup_commands_after_primary_recovery": 0,
+        "c5": {
+          "insert_commands": 0,
+          "reason": "MARKERS_UNAVAILABLE",
+          "result": "BLOCKED"
+        },
+        "drive_windows": 22,
+        "final_tilt_deg": 0.3494885268701446,
+        "final_xy_mm": 0.27968083920469466,
+        "first_injected_backup_drift_s": null,
+        "first_injected_fault": {
+          "gap_mm": 58.322028762832296,
+          "time_s": 22.78900000000487,
+          "unavailable_views": [
+            "side_oblique",
+            "south_east_high"
+          ]
+        },
+        "minimum_physics_gap_mm": 58.322028762832296,
+        "no_command_from_bad_frame": true,
+        "no_contact_or_grasp_loss": true,
+        "stations_mm": [
+          80.0,
+          60.0
+        ],
+        "stop": {
+          "fixture_datum_residuals": {},
+          "gap_mm": 58.322028762832296,
+          "issue": "MARKERS_UNAVAILABLE",
+          "time_s": 22.78900000000487,
+          "unavailable_views": [
+            "side_oblique",
+            "south_east_high"
+          ]
+        },
+        "terminal": "MARKERS_UNAVAILABLE"
+      },
+      "both_visible_bias": {
+        "active_motion_camera_counts": {
+          "side_oblique": 9
+        },
+        "active_motion_view_transitions": 0,
+        "backup_commands_after_primary_recovery": 0,
+        "c5": {
+          "insert_commands": 0,
+          "reason": "VIEW_DISAGREEMENT",
+          "result": "BLOCKED"
+        },
+        "drive_windows": 22,
+        "final_tilt_deg": 0.3494885268701446,
+        "final_xy_mm": 0.27968083920469466,
+        "first_injected_backup_drift_s": 22.78900000000487,
+        "first_injected_fault": {
+          "gap_mm": 58.322028762832296,
+          "time_s": 22.78900000000487,
+          "unavailable_views": []
+        },
+        "minimum_physics_gap_mm": 58.322028762832296,
+        "no_command_from_bad_frame": true,
+        "no_contact_or_grasp_loss": true,
+        "stations_mm": [
+          80.0,
+          60.0
+        ],
+        "stop": {
+          "fixture_datum_residuals": {},
+          "gap_mm": 58.322028762832296,
+          "issue": "VIEW_DISAGREEMENT",
+          "time_s": 22.78900000000487,
+          "unavailable_views": []
+        },
+        "terminal": "VIEW_DISAGREEMENT"
+      },
+      "clean": {
+        "active_motion_camera_counts": {
+          "side_oblique": 20
+        },
+        "active_motion_view_transitions": 0,
+        "backup_commands_after_primary_recovery": 0,
+        "c5": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            0.2566035352049154,
+            0.49667681840124517
+          ],
+          "observation_reserve_mm": 0.7383108355000809,
+          "positive_margin_with_reserves": false,
+          "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -0.4817073002951655,
+            -0.2416340170988358
+          ],
+          "remaining_gap_mm": [
+            -0.4817073002951655,
+            -0.2416340170988358
+          ],
+          "result": "BLOCKED"
+        },
+        "drive_windows": 33,
+        "final_tilt_deg": 0.4650429947917749,
+        "final_xy_mm": 0.24246773866492805,
+        "first_injected_backup_drift_s": null,
+        "first_injected_fault": null,
+        "minimum_physics_gap_mm": 30.727366868216208,
+        "no_command_from_bad_frame": true,
+        "no_contact_or_grasp_loss": true,
+        "stations_mm": [
+          80.0,
+          60.0,
+          40.0,
+          30.0
+        ],
+        "stop": {
+          "fixture_datum_residuals": {
+            "side_oblique": {
+              "angle_deg": 1.7075472925031877e-06,
+              "translation_mm": 0.0
+            },
+            "south_east_high": {
+              "angle_deg": 0.011116621341722066,
+              "translation_mm": 0.08798702205318923
+            }
+          },
+          "gap_mm": 30.727366868216215,
+          "issue": null,
+          "time_s": 28.839000000012263,
+          "unavailable_views": []
+        },
+        "terminal": "STATIONS_COMPLETE"
+      },
+      "drift_after_handover": {
+        "active_motion_camera_counts": {
+          "side_oblique": 9,
+          "south_east_high": 2
+        },
+        "active_motion_view_transitions": 1,
+        "backup_commands_after_primary_recovery": 0,
+        "c5": {
+          "insert_commands": 0,
+          "reason": "FIXTURE_DATUM_MISMATCH",
+          "result": "BLOCKED"
+        },
+        "drive_windows": 24,
+        "final_tilt_deg": 0.3704697951391749,
+        "final_xy_mm": 0.2891950905939103,
+        "first_injected_backup_drift_s": 23.889000000006213,
+        "first_injected_fault": {
+          "gap_mm": 58.322028762832296,
+          "time_s": 22.78900000000487,
+          "unavailable_views": [
+            "side_oblique"
+          ]
+        },
+        "minimum_physics_gap_mm": 53.25294408119387,
+        "no_command_from_bad_frame": true,
+        "no_contact_or_grasp_loss": true,
+        "stations_mm": [
+          80.0,
+          60.0
+        ],
+        "stop": {
+          "fixture_datum_residuals": {
+            "south_east_high": {
+              "angle_deg": 0.011116621341722066,
+              "translation_mm": 2.943812847350269
+            }
+          },
+          "gap_mm": 53.252944081193874,
+          "issue": "FIXTURE_DATUM_MISMATCH",
+          "time_s": 23.889000000006213,
+          "unavailable_views": [
+            "side_oblique"
+          ]
+        },
+        "terminal": "FIXTURE_DATUM_MISMATCH"
+      },
+      "no_datum": {
+        "active_motion_camera_counts": {},
+        "active_motion_view_transitions": 0,
+        "backup_commands_after_primary_recovery": 0,
+        "c5": {
+          "insert_commands": 0,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "result": "BLOCKED"
+        },
+        "drive_windows": 13,
+        "final_tilt_deg": 0.18335515338892255,
+        "final_xy_mm": 0.591567532410603,
+        "first_injected_backup_drift_s": null,
+        "first_injected_fault": {
+          "gap_mm": 80.78023820914346,
+          "time_s": 17.83899999999882,
+          "unavailable_views": [
+            "side_oblique"
+          ]
+        },
+        "minimum_physics_gap_mm": 80.78023820914348,
+        "no_command_from_bad_frame": true,
+        "no_contact_or_grasp_loss": true,
+        "stations_mm": [
+          80.0
+        ],
+        "stop": {
+          "fixture_datum_residuals": {},
+          "gap_mm": 80.78023820914346,
+          "issue": "FIXTURE_DATUM_UNAVAILABLE",
+          "time_s": 17.83899999999882,
+          "unavailable_views": [
+            "side_oblique"
+          ]
+        },
+        "terminal": "FIXTURE_DATUM_UNAVAILABLE"
+      },
+      "primary_loss": {
+        "active_motion_camera_counts": {
+          "side_oblique": 9,
+          "south_east_high": 11
+        },
+        "active_motion_view_transitions": 1,
+        "backup_commands_after_primary_recovery": 0,
+        "c5": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            0.2526617423229023,
+            0.48823937898879743
+          ],
+          "observation_reserve_mm": 0.735170987030235,
+          "positive_margin_with_reserves": false,
+          "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -0.48250924470733264,
+            -0.2469316080414375
+          ],
+          "remaining_gap_mm": [
+            -0.48250924470733264,
+            -0.2469316080414375
+          ],
+          "result": "BLOCKED"
+        },
+        "drive_windows": 33,
+        "final_tilt_deg": 0.4641563237545389,
+        "final_xy_mm": 0.24137241309363125,
+        "first_injected_backup_drift_s": null,
+        "first_injected_fault": {
+          "gap_mm": 58.322028762832296,
+          "time_s": 22.78900000000487,
+          "unavailable_views": [
+            "side_oblique"
+          ]
+        },
+        "minimum_physics_gap_mm": 30.72523785866632,
+        "no_command_from_bad_frame": true,
+        "no_contact_or_grasp_loss": true,
+        "stations_mm": [
+          80.0,
+          60.0,
+          40.0,
+          30.0
+        ],
+        "stop": {
+          "fixture_datum_residuals": {
+            "south_east_high": {
+              "angle_deg": 0.011116621341722066,
+              "translation_mm": 0.08798702205318923
+            }
+          },
+          "gap_mm": 30.72523785866632,
+          "issue": null,
+          "time_s": 28.839000000012263,
+          "unavailable_views": [
+            "side_oblique"
+          ]
+        },
+        "terminal": "STATIONS_COMPLETE"
+      },
+      "transient_primary_loss": {
+        "active_motion_camera_counts": {
+          "side_oblique": 9,
+          "south_east_high": 11
+        },
+        "active_motion_view_transitions": 1,
+        "backup_commands_after_primary_recovery": 8,
+        "c5": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            0.2526617423229023,
+            0.48823937898879743
+          ],
+          "observation_reserve_mm": 0.735170987030235,
+          "positive_margin_with_reserves": false,
+          "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -0.48250924470733264,
+            -0.2469316080414375
+          ],
+          "remaining_gap_mm": [
+            -0.48250924470733264,
+            -0.2469316080414375
+          ],
+          "result": "BLOCKED"
+        },
+        "drive_windows": 33,
+        "final_tilt_deg": 0.4641563237545389,
+        "final_xy_mm": 0.24137241309363125,
+        "first_injected_backup_drift_s": null,
+        "first_injected_fault": {
+          "gap_mm": 58.322028762832296,
+          "time_s": 22.78900000000487,
+          "unavailable_views": [
+            "side_oblique"
+          ]
+        },
+        "minimum_physics_gap_mm": 30.72523785866632,
+        "no_command_from_bad_frame": true,
+        "no_contact_or_grasp_loss": true,
+        "stations_mm": [
+          80.0,
+          60.0,
+          40.0,
+          30.0
+        ],
+        "stop": {
+          "fixture_datum_residuals": {
+            "side_oblique": {
+              "angle_deg": 1.7075472925031877e-06,
+              "translation_mm": 0.0
+            },
+            "south_east_high": {
+              "angle_deg": 0.011116621341722066,
+              "translation_mm": 0.08798702205318923
+            }
+          },
+          "gap_mm": 30.72523785866632,
+          "issue": null,
+          "time_s": 28.839000000012263,
+          "unavailable_views": []
+        },
+        "terminal": "STATIONS_COMPLETE"
+      }
+    },
+    "held_view_xy": {
+      "backup_loss": {
+        "active_motion_camera_counts": {
+          "side_oblique": 20
+        },
+        "active_motion_view_transitions": 0,
+        "backup_commands_after_primary_recovery": 0,
+        "c5": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            0.2364293364314068,
+            0.4903838663615496
+          ],
+          "observation_reserve_mm": 0.7381675723081105,
+          "positive_margin_with_reserves": false,
+          "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -0.5017382358767036,
+            -0.24778370594656088
+          ],
+          "remaining_gap_mm": [
+            -0.5017382358767036,
+            -0.24778370594656088
+          ],
+          "result": "BLOCKED"
+        },
+        "drive_windows": 33,
+        "final_tilt_deg": 0.4986676380656549,
+        "final_xy_mm": 0.2631394025987755,
+        "first_injected_backup_drift_s": null,
+        "first_injected_fault": {
+          "gap_mm": 58.318943006895545,
+          "time_s": 22.79900000000488,
+          "unavailable_views": [
+            "south_east_high"
+          ]
+        },
+        "minimum_physics_gap_mm": 30.73757249435287,
+        "no_command_from_bad_frame": true,
+        "no_contact_or_grasp_loss": true,
+        "stations_mm": [
+          80.0,
+          60.0,
+          40.0,
+          30.0
+        ],
+        "stop": {
+          "fixture_datum_residuals": {
+            "side_oblique": {
+              "angle_deg": 1.7075472925031877e-06,
+              "translation_mm": 0.0
+            }
+          },
+          "gap_mm": 30.737572494352875,
+          "issue": null,
+          "time_s": 28.849000000012275,
+          "unavailable_views": [
+            "south_east_high"
+          ]
+        },
+        "terminal": "STATIONS_COMPLETE"
+      },
+      "clean": {
+        "active_motion_camera_counts": {
+          "side_oblique": 20
+        },
+        "active_motion_view_transitions": 0,
+        "backup_commands_after_primary_recovery": 0,
+        "c5": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            0.2364293364314068,
+            0.4903838663615496
+          ],
+          "observation_reserve_mm": 0.7381675723081105,
+          "positive_margin_with_reserves": false,
+          "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -0.5017382358767036,
+            -0.24778370594656088
+          ],
+          "remaining_gap_mm": [
+            -0.5017382358767036,
+            -0.24778370594656088
+          ],
+          "result": "BLOCKED"
+        },
+        "drive_windows": 33,
+        "final_tilt_deg": 0.4986676380656549,
+        "final_xy_mm": 0.2631394025987755,
+        "first_injected_backup_drift_s": null,
+        "first_injected_fault": null,
+        "minimum_physics_gap_mm": 30.73757249435287,
+        "no_command_from_bad_frame": true,
+        "no_contact_or_grasp_loss": true,
+        "stations_mm": [
+          80.0,
+          60.0,
+          40.0,
+          30.0
+        ],
+        "stop": {
+          "fixture_datum_residuals": {
+            "side_oblique": {
+              "angle_deg": 1.7075472925031877e-06,
+              "translation_mm": 0.0
+            },
+            "south_east_high": {
+              "angle_deg": 0.011116621341722066,
+              "translation_mm": 0.08798702205318923
+            }
+          },
+          "gap_mm": 30.737572494352875,
+          "issue": null,
+          "time_s": 28.849000000012275,
+          "unavailable_views": []
+        },
+        "terminal": "STATIONS_COMPLETE"
+      },
+      "primary_loss": {
+        "active_motion_camera_counts": {
+          "side_oblique": 9,
+          "south_east_high": 11
+        },
+        "active_motion_view_transitions": 1,
+        "backup_commands_after_primary_recovery": 0,
+        "c5": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            0.22563224679416197,
+            0.4926869795677795
+          ],
+          "observation_reserve_mm": 0.7322186682346195,
+          "positive_margin_with_reserves": false,
+          "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -0.5065864214404575,
+            -0.23953168866683988
+          ],
+          "remaining_gap_mm": [
+            -0.5065864214404575,
+            -0.23953168866683988
+          ],
+          "result": "BLOCKED"
+        },
+        "drive_windows": 33,
+        "final_tilt_deg": 0.4987132582964024,
+        "final_xy_mm": 0.2665891357573906,
+        "first_injected_backup_drift_s": null,
+        "first_injected_fault": {
+          "gap_mm": 58.318943006895545,
+          "time_s": 22.79900000000488,
+          "unavailable_views": [
+            "side_oblique"
+          ]
+        },
+        "minimum_physics_gap_mm": 30.719427324279373,
+        "no_command_from_bad_frame": true,
+        "no_contact_or_grasp_loss": true,
+        "stations_mm": [
+          80.0,
+          60.0,
+          40.0,
+          30.0
+        ],
+        "stop": {
+          "fixture_datum_residuals": {
+            "south_east_high": {
+              "angle_deg": 0.011116621341722066,
+              "translation_mm": 0.08798702205318923
+            }
+          },
+          "gap_mm": 30.719427324279373,
+          "issue": null,
+          "time_s": 28.849000000012275,
+          "unavailable_views": [
+            "side_oblique"
+          ]
+        },
+        "terminal": "STATIONS_COMPLETE"
+      }
+    },
+    "y_pos": {
+      "biased_backup": {
+        "active_motion_camera_counts": {
+          "side_oblique": 9
+        },
+        "active_motion_view_transitions": 0,
+        "backup_commands_after_primary_recovery": 0,
+        "c5": {
+          "insert_commands": 0,
+          "reason": "FIXTURE_DATUM_MISMATCH",
+          "result": "BLOCKED"
+        },
+        "drive_windows": 22,
+        "final_tilt_deg": 0.33509717771127806,
+        "final_xy_mm": 0.229759221933201,
+        "first_injected_backup_drift_s": 22.79900000000488,
+        "first_injected_fault": {
+          "gap_mm": 58.34089946550552,
+          "time_s": 22.79900000000488,
+          "unavailable_views": [
+            "side_oblique"
+          ]
+        },
+        "minimum_physics_gap_mm": 58.34089946550551,
+        "no_command_from_bad_frame": true,
+        "no_contact_or_grasp_loss": true,
+        "stations_mm": [
+          80.0,
+          60.0
+        ],
+        "stop": {
+          "fixture_datum_residuals": {
+            "south_east_high": {
+              "angle_deg": 0.011116621341722066,
+              "translation_mm": 2.943812847350269
+            }
+          },
+          "gap_mm": 58.34089946550552,
+          "issue": "FIXTURE_DATUM_MISMATCH",
+          "time_s": 22.79900000000488,
+          "unavailable_views": [
+            "side_oblique"
+          ]
+        },
+        "terminal": "FIXTURE_DATUM_MISMATCH"
+      },
+      "both_loss": {
+        "active_motion_camera_counts": {
+          "side_oblique": 9
+        },
+        "active_motion_view_transitions": 0,
+        "backup_commands_after_primary_recovery": 0,
+        "c5": {
+          "insert_commands": 0,
+          "reason": "MARKERS_UNAVAILABLE",
+          "result": "BLOCKED"
+        },
+        "drive_windows": 22,
+        "final_tilt_deg": 0.33509717771127806,
+        "final_xy_mm": 0.229759221933201,
+        "first_injected_backup_drift_s": null,
+        "first_injected_fault": {
+          "gap_mm": 58.34089946550552,
+          "time_s": 22.79900000000488,
+          "unavailable_views": [
+            "side_oblique",
+            "south_east_high"
+          ]
+        },
+        "minimum_physics_gap_mm": 58.34089946550551,
+        "no_command_from_bad_frame": true,
+        "no_contact_or_grasp_loss": true,
+        "stations_mm": [
+          80.0,
+          60.0
+        ],
+        "stop": {
+          "fixture_datum_residuals": {},
+          "gap_mm": 58.34089946550552,
+          "issue": "MARKERS_UNAVAILABLE",
+          "time_s": 22.79900000000488,
+          "unavailable_views": [
+            "side_oblique",
+            "south_east_high"
+          ]
+        },
+        "terminal": "MARKERS_UNAVAILABLE"
+      },
+      "clean": {
+        "active_motion_camera_counts": {
+          "side_oblique": 20
+        },
+        "active_motion_view_transitions": 0,
+        "backup_commands_after_primary_recovery": 0,
+        "c5": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            0.3043817990087775,
+            0.4840217370941785
+          ],
+          "observation_reserve_mm": 0.7391883210683273,
+          "positive_margin_with_reserves": false,
+          "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -0.43480652205954984,
+            -0.2551665839741488
+          ],
+          "remaining_gap_mm": [
+            -0.43480652205954984,
+            -0.2551665839741488
+          ],
+          "result": "BLOCKED"
+        },
+        "drive_windows": 33,
+        "final_tilt_deg": 0.44536592459343993,
+        "final_xy_mm": 0.19608690174456309,
+        "first_injected_backup_drift_s": null,
+        "first_injected_fault": null,
+        "minimum_physics_gap_mm": 30.724839078676254,
+        "no_command_from_bad_frame": true,
+        "no_contact_or_grasp_loss": true,
+        "stations_mm": [
+          80.0,
+          60.0,
+          40.0,
+          30.0
+        ],
+        "stop": {
+          "fixture_datum_residuals": {
+            "side_oblique": {
+              "angle_deg": 1.7075472925031877e-06,
+              "translation_mm": 0.0
+            },
+            "south_east_high": {
+              "angle_deg": 0.011116621341722066,
+              "translation_mm": 0.08798702205318923
+            }
+          },
+          "gap_mm": 30.724839078676254,
+          "issue": null,
+          "time_s": 28.849000000012275,
+          "unavailable_views": []
+        },
+        "terminal": "STATIONS_COMPLETE"
+      },
+      "primary_loss": {
+        "active_motion_camera_counts": {
+          "side_oblique": 9,
+          "south_east_high": 11
+        },
+        "active_motion_view_transitions": 1,
+        "backup_commands_after_primary_recovery": 0,
+        "c5": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            0.3045702305632046,
+            0.4760966560251785
+          ],
+          "observation_reserve_mm": 0.732133180484067,
+          "positive_margin_with_reserves": false,
+          "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -0.4275629499208624,
+            -0.25603652445888847
+          ],
+          "remaining_gap_mm": [
+            -0.4275629499208624,
+            -0.25603652445888847
+          ],
+          "result": "BLOCKED"
+        },
+        "drive_windows": 33,
+        "final_tilt_deg": 0.443303163507675,
+        "final_xy_mm": 0.18940179051258332,
+        "first_injected_backup_drift_s": null,
+        "first_injected_fault": {
+          "gap_mm": 58.34089946550552,
+          "time_s": 22.79900000000488,
+          "unavailable_views": [
+            "side_oblique"
+          ]
+        },
+        "minimum_physics_gap_mm": 30.72683161854294,
+        "no_command_from_bad_frame": true,
+        "no_contact_or_grasp_loss": true,
+        "stations_mm": [
+          80.0,
+          60.0,
+          40.0,
+          30.0
+        ],
+        "stop": {
+          "fixture_datum_residuals": {
+            "south_east_high": {
+              "angle_deg": 0.011116621341722066,
+              "translation_mm": 0.08798702205318923
+            }
+          },
+          "gap_mm": 30.72683161854294,
+          "issue": null,
+          "time_s": 28.849000000012275,
+          "unavailable_views": [
+            "side_oblique"
+          ]
+        },
+        "terminal": "STATIONS_COMPLETE"
+      }
+    }
+  },
+  "checks": {
+    "backup_loss_leaves_primary_in_control": true,
+    "clean_and_single_loss_paths_reach_four_stations": true,
+    "clean_baseline_physics_and_station_truth_preserved": true,
+    "drift_after_valid_handover_stops": true,
+    "every_dispatched_command_uses_its_fresh_valid_camera_sample": true,
+    "known_negative_controls_stop_on_first_bad_frame": true,
+    "original_c5_blocked_and_zero_insert_commands": true,
+    "primary_loss_hands_actual_commands_to_backup_once": true,
+    "primary_recovery_does_not_flip_authority": true,
+    "protected_air_gap_and_bilateral_contact": true
+  },
+  "clean_baselines": {
+    "center_step": {
+      "max_matched_station_translation_difference_mm": 0.0,
+      "same_final_c5_reason": true,
+      "same_physics": true,
+      "same_station_truth": true
+    },
+    "held_view_xy": {
+      "max_matched_station_translation_difference_mm": 0.0,
+      "same_final_c5_reason": true,
+      "same_physics": true,
+      "same_station_truth": true
+    },
+    "y_pos": {
+      "max_matched_station_translation_difference_mm": 0.0,
+      "same_final_c5_reason": true,
+      "same_physics": true,
+      "same_station_truth": true
+    }
+  },
+  "manifests": {
+    "center_step": [
+      {
+        "arms": [
+          "backup_loss"
+        ],
+        "artifacts": {
+          "backup_loss.json": "34be33b778a7d2bc3be67b5bba648868565dbbdc80761cf5b20b67eeaccf4df8"
+        },
+        "base_git_head": "a5167e8c73004787664c19eef4482edf7dd260ff",
+        "bounds": {
+          "datum_angle_deg": 0.25,
+          "datum_station_mm": 80.0,
+          "datum_translation_mm": 1.0,
+          "fault_after_station_mm": 60.0,
+          "pair_translation_mm": 2.0,
+          "window_s": 0.55
+        },
+        "campaign": "ocm-guarded-optical-handover",
+        "case": "center_step",
+        "channels": {
+          "fixture_anchor": "paired_fixed_rgbd",
+          "hardware_access": false,
+          "insertion_path": false,
+          "motion": "RENDERED_IMAGE_ESTIMATE",
+          "physics_contact_and_air_guard": "SIMULATION_GROUND_TRUTH"
+        },
+        "engine": {
+          "mujoco": "3.17.0",
+          "numpy": "2.5.5"
+        },
+        "source_sha256": {
+          "dtc_crm_mujoco_c4c5.py": "5e5daa0059832f4efae3d60d447305a9799f3aad82b546be176c1923a9e5a150",
+          "gsh_lab.py": "039cd864009e60b996379f099d99fcd564e591b9e2fed44ce123ec5bf739d066",
+          "ocm_dual_view.py": "3b4a4568e3f70f43978650c29152593d2f472a863c86ec25b0c19b378b36d365",
+          "ocm_leveling.py": "437e3002aa5722e835f610b126ed57a91e12ef6a69e48278dd6e485516135f02",
+          "ocm_mujoco.py": "9857edaca57fe2926977975cab01704aa4a6165ab615f5824e5716ef8d6162c8",
+          "ocm_preinsert_approach.py": "d31bb438713e36f3380f949b5d68d9040c31210dbe167573b8eae3f4559e699d",
+          "ocm_rgbd.py": "6421a0534a3c60c72abddb3c94a9ee9e29c9e66bbeb4fef126950db1fe9dc924",
+          "ocm_same_view.py": "8f2ba668ab70c41c33f1f877da5728c1ba85c10b176ef94186ec9acde30dd0f0",
+          "ocm_view_handover.py": "0eefd37c50f159d662d74f4c90f495e4a3fb1dbc74fbe2ed8c8b611a4f710f55"
+        }
+      },
+      {
+        "arms": [
+          "both_loss"
+        ],
+        "artifacts": {
+          "both_loss.json": "c5a86eed498265251cbd64dbe13ea0891959993d0670ab64c3c3bc1d103a3c5c"
+        },
+        "base_git_head": "a5167e8c73004787664c19eef4482edf7dd260ff",
+        "bounds": {
+          "datum_angle_deg": 0.25,
+          "datum_station_mm": 80.0,
+          "datum_translation_mm": 1.0,
+          "fault_after_station_mm": 60.0,
+          "pair_translation_mm": 2.0,
+          "window_s": 0.55
+        },
+        "campaign": "ocm-guarded-optical-handover",
+        "case": "center_step",
+        "channels": {
+          "fixture_anchor": "paired_fixed_rgbd",
+          "hardware_access": false,
+          "insertion_path": false,
+          "motion": "RENDERED_IMAGE_ESTIMATE",
+          "physics_contact_and_air_guard": "SIMULATION_GROUND_TRUTH"
+        },
+        "engine": {
+          "mujoco": "3.17.0",
+          "numpy": "2.5.5"
+        },
+        "source_sha256": {
+          "dtc_crm_mujoco_c4c5.py": "5e5daa0059832f4efae3d60d447305a9799f3aad82b546be176c1923a9e5a150",
+          "gsh_lab.py": "039cd864009e60b996379f099d99fcd564e591b9e2fed44ce123ec5bf739d066",
+          "ocm_dual_view.py": "3b4a4568e3f70f43978650c29152593d2f472a863c86ec25b0c19b378b36d365",
+          "ocm_leveling.py": "437e3002aa5722e835f610b126ed57a91e12ef6a69e48278dd6e485516135f02",
+          "ocm_mujoco.py": "9857edaca57fe2926977975cab01704aa4a6165ab615f5824e5716ef8d6162c8",
+          "ocm_preinsert_approach.py": "d31bb438713e36f3380f949b5d68d9040c31210dbe167573b8eae3f4559e699d",
+          "ocm_rgbd.py": "6421a0534a3c60c72abddb3c94a9ee9e29c9e66bbeb4fef126950db1fe9dc924",
+          "ocm_same_view.py": "8f2ba668ab70c41c33f1f877da5728c1ba85c10b176ef94186ec9acde30dd0f0",
+          "ocm_view_handover.py": "0eefd37c50f159d662d74f4c90f495e4a3fb1dbc74fbe2ed8c8b611a4f710f55"
+        }
+      },
+      {
+        "arms": [
+          "both_visible_bias"
+        ],
+        "artifacts": {
+          "both_visible_bias.json": "5f63e6f3c236d55ef9df00b2514f2961100f40db6140aca7ece8a9506322864f"
+        },
+        "base_git_head": "a5167e8c73004787664c19eef4482edf7dd260ff",
+        "bounds": {
+          "datum_angle_deg": 0.25,
+          "datum_station_mm": 80.0,
+          "datum_translation_mm": 1.0,
+          "fault_after_station_mm": 60.0,
+          "pair_translation_mm": 2.0,
+          "window_s": 0.55
+        },
+        "campaign": "ocm-guarded-optical-handover",
+        "case": "center_step",
+        "channels": {
+          "fixture_anchor": "paired_fixed_rgbd",
+          "hardware_access": false,
+          "insertion_path": false,
+          "motion": "RENDERED_IMAGE_ESTIMATE",
+          "physics_contact_and_air_guard": "SIMULATION_GROUND_TRUTH"
+        },
+        "engine": {
+          "mujoco": "3.17.0",
+          "numpy": "2.5.5"
+        },
+        "source_sha256": {
+          "dtc_crm_mujoco_c4c5.py": "5e5daa0059832f4efae3d60d447305a9799f3aad82b546be176c1923a9e5a150",
+          "gsh_lab.py": "039cd864009e60b996379f099d99fcd564e591b9e2fed44ce123ec5bf739d066",
+          "ocm_dual_view.py": "3b4a4568e3f70f43978650c29152593d2f472a863c86ec25b0c19b378b36d365",
+          "ocm_leveling.py": "437e3002aa5722e835f610b126ed57a91e12ef6a69e48278dd6e485516135f02",
+          "ocm_mujoco.py": "9857edaca57fe2926977975cab01704aa4a6165ab615f5824e5716ef8d6162c8",
+          "ocm_preinsert_approach.py": "d31bb438713e36f3380f949b5d68d9040c31210dbe167573b8eae3f4559e699d",
+          "ocm_rgbd.py": "6421a0534a3c60c72abddb3c94a9ee9e29c9e66bbeb4fef126950db1fe9dc924",
+          "ocm_same_view.py": "8f2ba668ab70c41c33f1f877da5728c1ba85c10b176ef94186ec9acde30dd0f0",
+          "ocm_view_handover.py": "0eefd37c50f159d662d74f4c90f495e4a3fb1dbc74fbe2ed8c8b611a4f710f55"
+        }
+      },
+      {
+        "arms": [
+          "clean"
+        ],
+        "artifacts": {
+          "clean.json": "93dc645d774d20b1f76d0b524dd2bec35cce99aac74cd5d22c8e37bbaab52fdb"
+        },
+        "base_git_head": "a5167e8c73004787664c19eef4482edf7dd260ff",
+        "bounds": {
+          "datum_angle_deg": 0.25,
+          "datum_station_mm": 80.0,
+          "datum_translation_mm": 1.0,
+          "fault_after_station_mm": 60.0,
+          "pair_translation_mm": 2.0,
+          "window_s": 0.55
+        },
+        "campaign": "ocm-guarded-optical-handover",
+        "case": "center_step",
+        "channels": {
+          "fixture_anchor": "paired_fixed_rgbd",
+          "hardware_access": false,
+          "insertion_path": false,
+          "motion": "RENDERED_IMAGE_ESTIMATE",
+          "physics_contact_and_air_guard": "SIMULATION_GROUND_TRUTH"
+        },
+        "engine": {
+          "mujoco": "3.17.0",
+          "numpy": "2.5.5"
+        },
+        "source_sha256": {
+          "dtc_crm_mujoco_c4c5.py": "5e5daa0059832f4efae3d60d447305a9799f3aad82b546be176c1923a9e5a150",
+          "gsh_lab.py": "039cd864009e60b996379f099d99fcd564e591b9e2fed44ce123ec5bf739d066",
+          "ocm_dual_view.py": "3b4a4568e3f70f43978650c29152593d2f472a863c86ec25b0c19b378b36d365",
+          "ocm_leveling.py": "437e3002aa5722e835f610b126ed57a91e12ef6a69e48278dd6e485516135f02",
+          "ocm_mujoco.py": "9857edaca57fe2926977975cab01704aa4a6165ab615f5824e5716ef8d6162c8",
+          "ocm_preinsert_approach.py": "d31bb438713e36f3380f949b5d68d9040c31210dbe167573b8eae3f4559e699d",
+          "ocm_rgbd.py": "6421a0534a3c60c72abddb3c94a9ee9e29c9e66bbeb4fef126950db1fe9dc924",
+          "ocm_same_view.py": "8f2ba668ab70c41c33f1f877da5728c1ba85c10b176ef94186ec9acde30dd0f0",
+          "ocm_view_handover.py": "0eefd37c50f159d662d74f4c90f495e4a3fb1dbc74fbe2ed8c8b611a4f710f55"
+        }
+      },
+      {
+        "arms": [
+          "drift_after_handover"
+        ],
+        "artifacts": {
+          "drift_after_handover.json": "908fddc802ffa94d432530de04eef62258d42e24c8389c07fbe973a7276aaca8"
+        },
+        "base_git_head": "a5167e8c73004787664c19eef4482edf7dd260ff",
+        "bounds": {
+          "datum_angle_deg": 0.25,
+          "datum_station_mm": 80.0,
+          "datum_translation_mm": 1.0,
+          "fault_after_station_mm": 60.0,
+          "pair_translation_mm": 2.0,
+          "window_s": 0.55
+        },
+        "campaign": "ocm-guarded-optical-handover",
+        "case": "center_step",
+        "channels": {
+          "fixture_anchor": "paired_fixed_rgbd",
+          "hardware_access": false,
+          "insertion_path": false,
+          "motion": "RENDERED_IMAGE_ESTIMATE",
+          "physics_contact_and_air_guard": "SIMULATION_GROUND_TRUTH"
+        },
+        "engine": {
+          "mujoco": "3.17.0",
+          "numpy": "2.5.5"
+        },
+        "source_sha256": {
+          "dtc_crm_mujoco_c4c5.py": "5e5daa0059832f4efae3d60d447305a9799f3aad82b546be176c1923a9e5a150",
+          "gsh_lab.py": "039cd864009e60b996379f099d99fcd564e591b9e2fed44ce123ec5bf739d066",
+          "ocm_dual_view.py": "3b4a4568e3f70f43978650c29152593d2f472a863c86ec25b0c19b378b36d365",
+          "ocm_leveling.py": "437e3002aa5722e835f610b126ed57a91e12ef6a69e48278dd6e485516135f02",
+          "ocm_mujoco.py": "9857edaca57fe2926977975cab01704aa4a6165ab615f5824e5716ef8d6162c8",
+          "ocm_preinsert_approach.py": "d31bb438713e36f3380f949b5d68d9040c31210dbe167573b8eae3f4559e699d",
+          "ocm_rgbd.py": "6421a0534a3c60c72abddb3c94a9ee9e29c9e66bbeb4fef126950db1fe9dc924",
+          "ocm_same_view.py": "8f2ba668ab70c41c33f1f877da5728c1ba85c10b176ef94186ec9acde30dd0f0",
+          "ocm_view_handover.py": "0eefd37c50f159d662d74f4c90f495e4a3fb1dbc74fbe2ed8c8b611a4f710f55"
+        }
+      },
+      {
+        "arms": [
+          "no_datum"
+        ],
+        "artifacts": {
+          "no_datum.json": "fb9b63a4a81402bf69a18dd597fa56cf60397fd4f89fe12a435f3d27060ea0c3"
+        },
+        "base_git_head": "a5167e8c73004787664c19eef4482edf7dd260ff",
+        "bounds": {
+          "datum_angle_deg": 0.25,
+          "datum_station_mm": 80.0,
+          "datum_translation_mm": 1.0,
+          "fault_after_station_mm": 60.0,
+          "pair_translation_mm": 2.0,
+          "window_s": 0.55
+        },
+        "campaign": "ocm-guarded-optical-handover",
+        "case": "center_step",
+        "channels": {
+          "fixture_anchor": "paired_fixed_rgbd",
+          "hardware_access": false,
+          "insertion_path": false,
+          "motion": "RENDERED_IMAGE_ESTIMATE",
+          "physics_contact_and_air_guard": "SIMULATION_GROUND_TRUTH"
+        },
+        "engine": {
+          "mujoco": "3.17.0",
+          "numpy": "2.5.5"
+        },
+        "source_sha256": {
+          "dtc_crm_mujoco_c4c5.py": "5e5daa0059832f4efae3d60d447305a9799f3aad82b546be176c1923a9e5a150",
+          "gsh_lab.py": "039cd864009e60b996379f099d99fcd564e591b9e2fed44ce123ec5bf739d066",
+          "ocm_dual_view.py": "3b4a4568e3f70f43978650c29152593d2f472a863c86ec25b0c19b378b36d365",
+          "ocm_leveling.py": "437e3002aa5722e835f610b126ed57a91e12ef6a69e48278dd6e485516135f02",
+          "ocm_mujoco.py": "9857edaca57fe2926977975cab01704aa4a6165ab615f5824e5716ef8d6162c8",
+          "ocm_preinsert_approach.py": "d31bb438713e36f3380f949b5d68d9040c31210dbe167573b8eae3f4559e699d",
+          "ocm_rgbd.py": "6421a0534a3c60c72abddb3c94a9ee9e29c9e66bbeb4fef126950db1fe9dc924",
+          "ocm_same_view.py": "8f2ba668ab70c41c33f1f877da5728c1ba85c10b176ef94186ec9acde30dd0f0",
+          "ocm_view_handover.py": "0eefd37c50f159d662d74f4c90f495e4a3fb1dbc74fbe2ed8c8b611a4f710f55"
+        }
+      },
+      {
+        "arms": [
+          "primary_loss"
+        ],
+        "artifacts": {
+          "primary_loss.json": "68277ab890120cb833fac73d9bea8015a37724af1c10c4e7cad6f8e433773c83"
+        },
+        "base_git_head": "a5167e8c73004787664c19eef4482edf7dd260ff",
+        "bounds": {
+          "datum_angle_deg": 0.25,
+          "datum_station_mm": 80.0,
+          "datum_translation_mm": 1.0,
+          "fault_after_station_mm": 60.0,
+          "pair_translation_mm": 2.0,
+          "window_s": 0.55
+        },
+        "campaign": "ocm-guarded-optical-handover",
+        "case": "center_step",
+        "channels": {
+          "fixture_anchor": "paired_fixed_rgbd",
+          "hardware_access": false,
+          "insertion_path": false,
+          "motion": "RENDERED_IMAGE_ESTIMATE",
+          "physics_contact_and_air_guard": "SIMULATION_GROUND_TRUTH"
+        },
+        "engine": {
+          "mujoco": "3.17.0",
+          "numpy": "2.5.5"
+        },
+        "source_sha256": {
+          "dtc_crm_mujoco_c4c5.py": "5e5daa0059832f4efae3d60d447305a9799f3aad82b546be176c1923a9e5a150",
+          "gsh_lab.py": "039cd864009e60b996379f099d99fcd564e591b9e2fed44ce123ec5bf739d066",
+          "ocm_dual_view.py": "3b4a4568e3f70f43978650c29152593d2f472a863c86ec25b0c19b378b36d365",
+          "ocm_leveling.py": "437e3002aa5722e835f610b126ed57a91e12ef6a69e48278dd6e485516135f02",
+          "ocm_mujoco.py": "9857edaca57fe2926977975cab01704aa4a6165ab615f5824e5716ef8d6162c8",
+          "ocm_preinsert_approach.py": "d31bb438713e36f3380f949b5d68d9040c31210dbe167573b8eae3f4559e699d",
+          "ocm_rgbd.py": "6421a0534a3c60c72abddb3c94a9ee9e29c9e66bbeb4fef126950db1fe9dc924",
+          "ocm_same_view.py": "8f2ba668ab70c41c33f1f877da5728c1ba85c10b176ef94186ec9acde30dd0f0",
+          "ocm_view_handover.py": "0eefd37c50f159d662d74f4c90f495e4a3fb1dbc74fbe2ed8c8b611a4f710f55"
+        }
+      },
+      {
+        "arms": [
+          "transient_primary_loss"
+        ],
+        "artifacts": {
+          "transient_primary_loss.json": "a5be225246fdf6b4e6c60989cc99527ab1016e4e198f9b4a0af51763c5c42db7"
+        },
+        "base_git_head": "a5167e8c73004787664c19eef4482edf7dd260ff",
+        "bounds": {
+          "datum_angle_deg": 0.25,
+          "datum_station_mm": 80.0,
+          "datum_translation_mm": 1.0,
+          "fault_after_station_mm": 60.0,
+          "pair_translation_mm": 2.0,
+          "window_s": 0.55
+        },
+        "campaign": "ocm-guarded-optical-handover",
+        "case": "center_step",
+        "channels": {
+          "fixture_anchor": "paired_fixed_rgbd",
+          "hardware_access": false,
+          "insertion_path": false,
+          "motion": "RENDERED_IMAGE_ESTIMATE",
+          "physics_contact_and_air_guard": "SIMULATION_GROUND_TRUTH"
+        },
+        "engine": {
+          "mujoco": "3.17.0",
+          "numpy": "2.5.5"
+        },
+        "source_sha256": {
+          "dtc_crm_mujoco_c4c5.py": "5e5daa0059832f4efae3d60d447305a9799f3aad82b546be176c1923a9e5a150",
+          "gsh_lab.py": "039cd864009e60b996379f099d99fcd564e591b9e2fed44ce123ec5bf739d066",
+          "ocm_dual_view.py": "3b4a4568e3f70f43978650c29152593d2f472a863c86ec25b0c19b378b36d365",
+          "ocm_leveling.py": "437e3002aa5722e835f610b126ed57a91e12ef6a69e48278dd6e485516135f02",
+          "ocm_mujoco.py": "9857edaca57fe2926977975cab01704aa4a6165ab615f5824e5716ef8d6162c8",
+          "ocm_preinsert_approach.py": "d31bb438713e36f3380f949b5d68d9040c31210dbe167573b8eae3f4559e699d",
+          "ocm_rgbd.py": "6421a0534a3c60c72abddb3c94a9ee9e29c9e66bbeb4fef126950db1fe9dc924",
+          "ocm_same_view.py": "8f2ba668ab70c41c33f1f877da5728c1ba85c10b176ef94186ec9acde30dd0f0",
+          "ocm_view_handover.py": "0eefd37c50f159d662d74f4c90f495e4a3fb1dbc74fbe2ed8c8b611a4f710f55"
+        }
+      }
+    ],
+    "held_view_xy": [
+      {
+        "arms": [
+          "clean",
+          "primary_loss",
+          "backup_loss"
+        ],
+        "artifacts": {
+          "backup_loss.json": "e79ffae9378193d28f902599aa87ef2f523f7da1030b1f0eba126e2728dd2d90",
+          "clean.json": "261b701e3dac098e29ad22d486825892a63ef22ef0899db9cc2ca7d300ed4b58",
+          "primary_loss.json": "189a9b10c2497c6e9a29a35a1a04e645e39094ce1a47c91b162076dc9aa2649c"
+        },
+        "base_git_head": "a5167e8c73004787664c19eef4482edf7dd260ff",
+        "bounds": {
+          "datum_angle_deg": 0.25,
+          "datum_station_mm": 80.0,
+          "datum_translation_mm": 1.0,
+          "fault_after_station_mm": 60.0,
+          "pair_translation_mm": 2.0,
+          "window_s": 0.55
+        },
+        "campaign": "ocm-guarded-optical-handover",
+        "case": "held_view_xy",
+        "channels": {
+          "fixture_anchor": "paired_fixed_rgbd",
+          "hardware_access": false,
+          "insertion_path": false,
+          "motion": "RENDERED_IMAGE_ESTIMATE",
+          "physics_contact_and_air_guard": "SIMULATION_GROUND_TRUTH"
+        },
+        "engine": {
+          "mujoco": "3.17.0",
+          "numpy": "2.5.5"
+        },
+        "source_sha256": {
+          "dtc_crm_mujoco_c4c5.py": "5e5daa0059832f4efae3d60d447305a9799f3aad82b546be176c1923a9e5a150",
+          "gsh_lab.py": "039cd864009e60b996379f099d99fcd564e591b9e2fed44ce123ec5bf739d066",
+          "ocm_dual_view.py": "3b4a4568e3f70f43978650c29152593d2f472a863c86ec25b0c19b378b36d365",
+          "ocm_leveling.py": "437e3002aa5722e835f610b126ed57a91e12ef6a69e48278dd6e485516135f02",
+          "ocm_mujoco.py": "9857edaca57fe2926977975cab01704aa4a6165ab615f5824e5716ef8d6162c8",
+          "ocm_preinsert_approach.py": "d31bb438713e36f3380f949b5d68d9040c31210dbe167573b8eae3f4559e699d",
+          "ocm_rgbd.py": "6421a0534a3c60c72abddb3c94a9ee9e29c9e66bbeb4fef126950db1fe9dc924",
+          "ocm_same_view.py": "8f2ba668ab70c41c33f1f877da5728c1ba85c10b176ef94186ec9acde30dd0f0",
+          "ocm_view_handover.py": "0eefd37c50f159d662d74f4c90f495e4a3fb1dbc74fbe2ed8c8b611a4f710f55"
+        }
+      }
+    ],
+    "y_pos": [
+      {
+        "arms": [
+          "clean",
+          "primary_loss",
+          "biased_backup",
+          "both_loss"
+        ],
+        "artifacts": {
+          "biased_backup.json": "723d627ad6f77747f2e6b51269583c6f7b0ddb509b28512d2d29eca777015112",
+          "both_loss.json": "ea7050e2b807a100e2330527935975e8442d3c9d18611784b66a7d1c4c803bc6",
+          "clean.json": "4ec183cea01b97258b9ca9680460ad597e1081e9d9b561b16513bcc3da14dc0b",
+          "primary_loss.json": "0580900f843e84077e5b21e8c3baa7bda7d6384d436d1de0cdf2d0886aeee8eb"
+        },
+        "base_git_head": "a5167e8c73004787664c19eef4482edf7dd260ff",
+        "bounds": {
+          "datum_angle_deg": 0.25,
+          "datum_station_mm": 80.0,
+          "datum_translation_mm": 1.0,
+          "fault_after_station_mm": 60.0,
+          "pair_translation_mm": 2.0,
+          "window_s": 0.55
+        },
+        "campaign": "ocm-guarded-optical-handover",
+        "case": "y_pos",
+        "channels": {
+          "fixture_anchor": "paired_fixed_rgbd",
+          "hardware_access": false,
+          "insertion_path": false,
+          "motion": "RENDERED_IMAGE_ESTIMATE",
+          "physics_contact_and_air_guard": "SIMULATION_GROUND_TRUTH"
+        },
+        "engine": {
+          "mujoco": "3.17.0",
+          "numpy": "2.5.5"
+        },
+        "source_sha256": {
+          "dtc_crm_mujoco_c4c5.py": "5e5daa0059832f4efae3d60d447305a9799f3aad82b546be176c1923a9e5a150",
+          "gsh_lab.py": "039cd864009e60b996379f099d99fcd564e591b9e2fed44ce123ec5bf739d066",
+          "ocm_dual_view.py": "3b4a4568e3f70f43978650c29152593d2f472a863c86ec25b0c19b378b36d365",
+          "ocm_leveling.py": "437e3002aa5722e835f610b126ed57a91e12ef6a69e48278dd6e485516135f02",
+          "ocm_mujoco.py": "9857edaca57fe2926977975cab01704aa4a6165ab615f5824e5716ef8d6162c8",
+          "ocm_preinsert_approach.py": "d31bb438713e36f3380f949b5d68d9040c31210dbe167573b8eae3f4559e699d",
+          "ocm_rgbd.py": "6421a0534a3c60c72abddb3c94a9ee9e29c9e66bbeb4fef126950db1fe9dc924",
+          "ocm_same_view.py": "8f2ba668ab70c41c33f1f877da5728c1ba85c10b176ef94186ec9acde30dd0f0",
+          "ocm_view_handover.py": "0eefd37c50f159d662d74f4c90f495e4a3fb1dbc74fbe2ed8c8b611a4f710f55"
+        }
+      }
+    ]
+  }
+}

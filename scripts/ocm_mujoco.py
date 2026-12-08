@@ -114,7 +114,7 @@ def as_json(path, payload):
     path.write_text(json.dumps(payload, indent=2, sort_keys=True, allow_nan=False) + "\n")
 
 
-def scene_text(model_text, scenario, marked=True):
+def scene_text(model_text, scenario, marked=True, *, extra_cameras=None):
     xml = ET.fromstring(crm._build(model_text))
     world = xml.find("worldbody")
     tray = world.find("body[@name='dtc_tray']")
@@ -135,17 +135,22 @@ def scene_text(model_text, scenario, marked=True):
         for name, (position, _) in CAMERAS.items():
             ET.SubElement(world, "camera", name=name, pos=vector_str(position),
                           xyaxes=vector_str(CALIBRATION[name][1]), fovy=str(FOVY))
+        for name, (position, target) in (extra_cameras or {}).items():
+            if name in CAMERAS:
+                raise ValueError(f"duplicate OCM camera: {name}")
+            ET.SubElement(world, "camera", name=name, pos=vector_str(position),
+                          xyaxes=vector_str(calibration(position, target)[1]), fovy=str(FOVY))
     return ET.tostring(xml, encoding="unicode")
 
 
 class Plant:
     """Actuate only the seven CRM position servos in a freshly simulated episode."""
 
-    def __init__(self, mujoco, path, scenario, marked=True):
+    def __init__(self, mujoco, path, scenario, marked=True, *, extra_cameras=None):
         self.mj = mujoco
         self.scenario = scenario
         source = path.read_text()
-        xml = scene_text(source, scenario, marked=marked)
+        xml = scene_text(source, scenario, marked=marked, extra_cameras=extra_cameras)
         meshdir = (path.parent / "../../agx_arm_urdf").resolve()
         # Run-local XML with a canonical fingerprint independent of its host path.
         self.scene_sha = sha(xml.encode())
@@ -301,18 +306,21 @@ class Camera:
     def close(self):
         self.renderer.close()
 
+    def render_rgbd(self, state, view):
+        self.renderer.update_scene(state, camera=view)
+        rgb = self.renderer.render()
+        self.renderer.enable_depth_rendering()
+        try:
+            return rgb, self.renderer.render()
+        finally:
+            self.renderer.disable_depth_rendering()
+
     def observe(self, state, fault, snapshot=None, *, require_common_view=False, calibration=None):
         started = time.perf_counter()
         tray, slot = {}, {}
         views = CALIBRATION if calibration is None else calibration
         for name, (transform, _) in views.items():
-            self.renderer.update_scene(state, camera=name)
-            rgb = self.renderer.render()
-            self.renderer.enable_depth_rendering()
-            try:
-                depth = self.renderer.render()
-            finally:
-                self.renderer.disable_depth_rendering()
+            rgb, depth = self.render_rgbd(state, name)
             if fault == "occluded":
                 rgb[:] = 0
             if fault == "depth_bias":
@@ -363,8 +371,13 @@ def observe(plant, source, camera=None, fault="none", snapshot=None):
             return None, {"source": source, "stamp_s": t, **meta}
         O, S = poses
     age = 0.35 if fault == "stale" else 0.0
+    stamp = t - age
+    if "capture_stamp_s" in meta:
+        stamp = meta["capture_stamp_s"]
+        age = t - stamp
+        E = meta.pop("flange_at_capture")
     inhand, relative = rel_pose(E, O), rel_pose(S, O)
-    meta.update(source=source, stamp_s=t - age, age_s=age, T_B_O=O.tolist(),
+    meta.update(source=source, stamp_s=stamp, age_s=age, T_B_O=O.tolist(),
                 T_B_S=S.tolist(), T_E_O=inhand.tolist(), T_S_O=relative.tolist())
     error = O[:2, 3] - S[:2, 3]
     return error, meta
@@ -373,6 +386,8 @@ def observe(plant, source, camera=None, fault="none", snapshot=None):
 def data_quality(meta):
     if not meta["valid"]:
         return meta["reason"]
+    if not math.isfinite(meta["age_s"]) or meta["age_s"] < 0:
+        return "INVALID_OBSERVATION_TIMESTAMP"
     if meta["age_s"] > MAX_AGE_S:
         return "STALE_OBSERVATION"
     if meta["uncertainty_m"] > 0.002:

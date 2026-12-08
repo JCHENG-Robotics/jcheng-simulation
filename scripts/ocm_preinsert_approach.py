@@ -87,7 +87,7 @@ def vertical_command(plant, observation, step_m):
     return q
 
 
-def approach(plant, camera, arm, hover_windows=None):
+def approach(plant, camera, arm, hover_windows=None, *, on_station=None, on_physics_step=None):
     prior = leveling.attempt(plant, camera, "backoff")
     rim = fixture_top_m(plant)
     start = prior["records"][-1]
@@ -96,6 +96,8 @@ def approach(plant, camera, arm, hover_windows=None):
 
     def check_air_floor():
         nonlocal minimum_gap
+        if on_physics_step is not None:
+            on_physics_step(plant.data)
         plant.mj.mj_kinematics(plant.model, plant.data)
         truth = ocm.rel_pose(plant.body_pose("slot_plate"), plant.body_pose("dtc_tray"))
         gap = leveling.bottom_z_m(truth) - rim
@@ -131,6 +133,8 @@ def approach(plant, camera, arm, hover_windows=None):
                 break
             if gap <= stage + STATION_TOL_M:
                 stations.append({"target_gap_mm": stage * 1000, "record_index": len(records) - 1})
+                if on_station is not None and on_station(stage, record):
+                    records.append(leveling.sample(plant, camera, "station_reobserve"))
                 if arm == "occluded" and stage == FAULT_STATION_M:
                     records.append(leveling.sample(plant, camera, "occlusion_injected", fault="occluded"))
                 continue
