@@ -1,0 +1,2277 @@
+{
+  "clearance_envelope_diagnostic": {
+    "axis_order": [
+      "slot_x",
+      "slot_y"
+    ],
+    "calibration_cases": [
+      "center_step",
+      "center_smooth",
+      "y_pos"
+    ],
+    "calibration_max_overstatement_mm": [
+      0.008602389806072863,
+      0.032557950671681046
+    ],
+    "calibration_observations": 32,
+    "empirical_pad_mm": 0.05,
+    "heldout_exceedances": 0,
+    "heldout_max_overstatement_mm": [
+      0.011621751276603476,
+      0.038831693134852685
+    ],
+    "heldout_observations": 56,
+    "holdout_cases": [
+      "held_xy_yaw",
+      "held_yaw_smooth",
+      "x_pos_step",
+      "low_friction"
+    ],
+    "scope": "Frame-truth residuals from deterministic models, with correlated observations per case.",
+    "tentative_reserve_mm": [
+      0.058602389806072866,
+      0.08255795067168105
+    ]
+  },
+  "lineage": {
+    "paired-center_smooth": {
+      "artifacts": {
+        "center_smooth-hold.json": "671014717814eef0a3847536a15ce9048338ebbf88f4dedd6421371f54e3ad04",
+        "center_smooth-level.json": "5506ce5ed03c59ae5d84fca218fce00abb35fbdb655a947269c56c5b4bb5a998"
+      },
+      "engine": {
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+      },
+      "manifest_sha256": "312843e17285c9659259a3d47b8b33581a41a3d2687aa0468815ff50c3e4bb37",
+      "revision": "b0eb1f9ca0890864c69c149e0c89d081d7dbc13b"
+    },
+    "paired-center_step": {
+      "artifacts": {
+        "center_step-hold.json": "aa42272ae6289d6d9930004a93af7b1049c0a84187844168ebd8c6fe15ab50ce",
+        "center_step-level.json": "52ae7d6af83e21847a94ad16f8d21eb03be12e3e2ca3056de04524c1aeb3e866"
+      },
+      "engine": {
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+      },
+      "manifest_sha256": "e3bdcdeeabcbe00e4ede618defbab74cb87e1083b8f05fbf06a2451081d27b59",
+      "revision": "b0eb1f9ca0890864c69c149e0c89d081d7dbc13b"
+    },
+    "paired-held_xy_yaw": {
+      "artifacts": {
+        "held_xy_yaw-hold.json": "9a560b5eb55764140907d96b78760b2d8a2fb175f850c74395e24749184ddc22",
+        "held_xy_yaw-level.json": "92715eca1dab587e1e930531deafa3c288869ae140f37482b48c38c40580d757"
+      },
+      "engine": {
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+      },
+      "manifest_sha256": "ca7db9ef76b3890f92e53c83af1f6c14ea53deffa6e3084e9b258eb69600c91a",
+      "revision": "b0eb1f9ca0890864c69c149e0c89d081d7dbc13b"
+    },
+    "paired-held_yaw_smooth": {
+      "artifacts": {
+        "held_yaw_smooth-hold.json": "5837189dc8ee0a0dd8ff933ffbe4e39b02d2389a9f5f50840c31b7898bd40450",
+        "held_yaw_smooth-level.json": "f82b81d929c27a52ca4c4c24e945c0ce3617ad8d8b454fe4f60fd1626fa48e63"
+      },
+      "engine": {
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+      },
+      "manifest_sha256": "28613ac0d7113a32a709f41ba913a7d595b509f4cd4d9204033810e223ca088d",
+      "revision": "b0eb1f9ca0890864c69c149e0c89d081d7dbc13b"
+    },
+    "paired-low_friction": {
+      "artifacts": {
+        "low_friction-hold.json": "361db8e8e94ea84ada533c8211ffdbfa53709189c93d3f4b7ea375ba659a6651",
+        "low_friction-level.json": "8f293b2539153151785743fcef68b79cc3a39b70d622109c0600ff2a355a9564"
+      },
+      "engine": {
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+      },
+      "manifest_sha256": "612e4f79013411fbe3ba70c729ae344b6d0895143c98a6c0f061480e98a07000",
+      "revision": "b0eb1f9ca0890864c69c149e0c89d081d7dbc13b"
+    },
+    "paired-x_pos_step": {
+      "artifacts": {
+        "x_pos_step-hold.json": "3e0105bb1f4475f5876483d9cab3049b3d37b948472b84987424989c4dcce4bc",
+        "x_pos_step-level.json": "e6fcf4b4aea0e99bc75503074d1652cc009b2269bd1f60c57e84bb18bc096014"
+      },
+      "engine": {
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+      },
+      "manifest_sha256": "1fc12f7c3424e69dc929db89c3051b64851f2b0dcfc70c24ac0f288e853cfcb4",
+      "revision": "b0eb1f9ca0890864c69c149e0c89d081d7dbc13b"
+    },
+    "paired-y_pos": {
+      "artifacts": {
+        "y_pos-hold.json": "a561c427127b93c9f750d8c6a382b9fe514200b2b3d31585a1acbbffa1ebfbe6",
+        "y_pos-level.json": "2d900f14113724037d319b83f0dd7b61aa0bbd4a2d876c54845fa4081525f26d"
+      },
+      "engine": {
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+      },
+      "manifest_sha256": "d3ec724d5ea3bcf88d76357d1e9e942bba6f7e2e806fe07b080eed6f5c0a5d98",
+      "revision": "b0eb1f9ca0890864c69c149e0c89d081d7dbc13b"
+    },
+    "probe-x_minus": {
+      "artifacts": {
+        "center_step-x_minus.json": "3d52b722620acabb96ec7f5845555d30e365234054c04ffe6da9fe3f39f0bfb1"
+      },
+      "engine": {
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+      },
+      "manifest_sha256": "65e71a254b48261e9065162f92d49b15a33f62bbfcf7b94d37fe46be20062411",
+      "revision": "b0eb1f9ca0890864c69c149e0c89d081d7dbc13b"
+    },
+    "probe-x_plus": {
+      "artifacts": {
+        "center_step-x_plus.json": "4d1c93cd1431afac15808cb598c61071c3f4a82b2399e99aba13598b20d10c03"
+      },
+      "engine": {
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+      },
+      "manifest_sha256": "b07e4f2cc4b7da1f57a6e6f66d68b5b698a9c928e9d717bc697addbbeabf5122",
+      "revision": "b0eb1f9ca0890864c69c149e0c89d081d7dbc13b"
+    },
+    "probe-y_minus": {
+      "artifacts": {
+        "center_step-y_minus.json": "a5dc04e2b45f4577e4e99ae6c93f5a33ccf46fbf833b8fb5aeed751b472ade70"
+      },
+      "engine": {
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+      },
+      "manifest_sha256": "5db53d3725085ae9e3003bcd40c6c1e3a21acad27251c30077c11d351d65a94e",
+      "revision": "b0eb1f9ca0890864c69c149e0c89d081d7dbc13b"
+    },
+    "probe-y_plus": {
+      "artifacts": {
+        "center_step-y_plus.json": "78262ebd7fb876fe2382df9b9ae88478c0037651c14021d07f124be3e86d7912"
+      },
+      "engine": {
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+      },
+      "manifest_sha256": "c54a381de975d66bff3cfac01ece45564e5533f29fc7280634ca2252edd39f61",
+      "revision": "b0eb1f9ca0890864c69c149e0c89d081d7dbc13b"
+    },
+    "probe-zero": {
+      "artifacts": {
+        "center_step-zero.json": "ec4a4020ad43b559dc5bcd0a72e03503f4923d5c58efd37b84b213a25939b1a2"
+      },
+      "engine": {
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+      },
+      "manifest_sha256": "c0b20107a07ef63d3ed3ec1ddd4118f243d863bc8f5764bf07cb35307ca8a43b",
+      "revision": "b0eb1f9ca0890864c69c149e0c89d081d7dbc13b"
+    },
+    "refinement-center_step-backoff": {
+      "artifacts": {
+        "center_step-backoff.json": "cb1df8e45c0f6cd3f2e6aac4a7a7fc0f5d2d18ce7039d3dd2e5d210dafa305ee"
+      },
+      "engine": {
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+      },
+      "manifest_sha256": "31b37a89718e97bf17cbe8acfa0245b1fe2ce7c173b5e0e03d96f40ac850f04f",
+      "revision": "13ee8ca38c0dbd572ffd286ea7ea95291b859c22"
+    },
+    "refinement-held_friction_yaw-backoff": {
+      "artifacts": {
+        "held_friction_yaw-backoff.json": "7005906e5bfe273524933110a44cd6a0f65bf9347bdaf8cc02f3e545d3750d66"
+      },
+      "engine": {
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+      },
+      "manifest_sha256": "24abe3f40195ebd0034f5aa84edd5a6c36c6828337849747ec5f2fd502b3f7ff",
+      "revision": "13ee8ca38c0dbd572ffd286ea7ea95291b859c22"
+    },
+    "refinement-held_friction_yaw-level": {
+      "artifacts": {
+        "held_friction_yaw-level.json": "dcf2382ae259503697de3cd130caebf13a3d1ed3ba829f7cbe26e3123709f2e7"
+      },
+      "engine": {
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+      },
+      "manifest_sha256": "25e570db580ce68da10331df833af4b6e6e0d13d977509debeb5d7bdcf18b06e",
+      "revision": "13ee8ca38c0dbd572ffd286ea7ea95291b859c22"
+    },
+    "refinement-x_neg_step-backoff": {
+      "artifacts": {
+        "x_neg_step-backoff.json": "4920715198a521feff5352524961834b32ed7c585c31bec5551df194d25801ed"
+      },
+      "engine": {
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+      },
+      "manifest_sha256": "f4dc5b16070e4bdb6bfeaed270f31c2a285ff47add9a2845f92f6e79c96e3e64",
+      "revision": "13ee8ca38c0dbd572ffd286ea7ea95291b859c22"
+    },
+    "refinement-x_neg_step-level": {
+      "artifacts": {
+        "x_neg_step-level.json": "549be3eb66e506f90b4a71a1f95cea99e665e0c77b8c908b2e06261cdaeb2f6a"
+      },
+      "engine": {
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+      },
+      "manifest_sha256": "3ffe761a63e6304c3b58dbb4dcb4b6aebb1ba5cf7402b348d54e54942574611e",
+      "revision": "13ee8ca38c0dbd572ffd286ea7ea95291b859c22"
+    },
+    "refinement-x_pos_smooth-backoff": {
+      "artifacts": {
+        "x_pos_smooth-backoff.json": "3a24fa0838bfe33997275eccaffb4d5bffd428066b68828158b06cceda5bc1de"
+      },
+      "engine": {
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+      },
+      "manifest_sha256": "9161e19c917bba39775458200c4a075ea97f287140019a165b19385c0e15bb22",
+      "revision": "13ee8ca38c0dbd572ffd286ea7ea95291b859c22"
+    },
+    "refinement-x_pos_smooth-level": {
+      "artifacts": {
+        "x_pos_smooth-level.json": "7d017fc2464d44d819a80be1bf745f142305ac3be6ca73a1afa19e7364f1b3d9"
+      },
+      "engine": {
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+      },
+      "manifest_sha256": "b78eae2ab5aa5f761d69ab0d2444c8bac2ae1ae9637b7b0d09c24b8533fcef99",
+      "revision": "13ee8ca38c0dbd572ffd286ea7ea95291b859c22"
+    },
+    "refinement-y_pos-backoff": {
+      "artifacts": {
+        "y_pos-backoff.json": "7167c8a965a835cefb144c2003a9659d3c8676a6090b8c2a3647b8c3d5e5a397"
+      },
+      "engine": {
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+      },
+      "manifest_sha256": "d1919b28d454c989ed1a1df64b08f2d80192b6ee940f479e324de09c4e2b40be",
+      "revision": "13ee8ca38c0dbd572ffd286ea7ea95291b859c22"
+    }
+  },
+  "paired": {
+    "center_smooth": {
+      "hold": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            -0.8321163019062148,
+            0.44850527692318287
+          ],
+          "observation_reserve_mm": 0.7416369651057445,
+          "positive_margin_with_reserves": false,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -1.5737532670119592,
+            -0.29313168818256163
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 0,
+        "command_scale_counts": {},
+        "final": {
+          "clearance_estimate_mm": [
+            -0.8321163019062148,
+            0.44850527692318287
+          ],
+          "clearance_overstatement_mm": [
+            -0.008244707150675823,
+            -0.03624847867339176
+          ],
+          "empirical_lower_clearance_mm": [
+            -0.8907186917122877,
+            0.36594732625150184
+          ],
+          "truth_clearance_mm": [
+            -0.823871594755539,
+            0.48475375559657463
+          ],
+          "truth_tilt_deg": [
+            4.751130275248091e-05,
+            0.09369279307411536
+          ],
+          "truth_tilt_norm_deg": 0.09369280512052613,
+          "xy_mm": 1.3239940569868427
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -0.3566519894806254,
+            0.44710442378138304
+          ],
+          "clearance_overstatement_mm": [
+            -0.010517173766253995,
+            -0.041316058510813436
+          ],
+          "truth_clearance_mm": [
+            -0.3461348157143714,
+            0.4884204822921965
+          ],
+          "truth_tilt_deg": [
+            9.79126513711524e-05,
+            0.07591143274066682
+          ],
+          "truth_tilt_norm_deg": 0.07591149588585434,
+          "xy_mm": 0.8457393218766102
+        },
+        "post_level_d": false,
+        "terminal": "WINDOW_COMPLETE",
+        "transport_level_d": false,
+        "window_s": 3.299999999998171
+      },
+      "level": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            0.14897427543134018,
+            0.4767246597342029
+          ],
+          "observation_reserve_mm": 0.7412026226125666,
+          "positive_margin_with_reserves": false,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -0.5922283471812264,
+            -0.26447796287836367
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 4,
+        "command_scale_counts": {
+          "1.0": 4
+        },
+        "final": {
+          "clearance_estimate_mm": [
+            0.14897427543134018,
+            0.4767246597342029
+          ],
+          "clearance_overstatement_mm": [
+            0.008602389806072863,
+            0.032557950671681046
+          ],
+          "empirical_lower_clearance_mm": [
+            0.09037188562526731,
+            0.3941667090625219
+          ],
+          "truth_clearance_mm": [
+            0.1403718856252673,
+            0.44416670906252187
+          ],
+          "truth_tilt_deg": [
+            0.00012244137816887546,
+            0.07277685934889205
+          ],
+          "truth_tilt_norm_deg": 0.072776962347844,
+          "xy_mm": 0.30721748882438676
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -0.3566519894806254,
+            0.44710442378138304
+          ],
+          "clearance_overstatement_mm": [
+            -0.010517173766253995,
+            -0.041316058510813436
+          ],
+          "truth_clearance_mm": [
+            -0.3461348157143714,
+            0.4884204822921965
+          ],
+          "truth_tilt_deg": [
+            9.79126513711524e-05,
+            0.07591143274066682
+          ],
+          "truth_tilt_norm_deg": 0.07591149588585434,
+          "xy_mm": 0.8457393218766102
+        },
+        "post_level_d": true,
+        "terminal": "WINDOW_COMPLETE",
+        "transport_level_d": false,
+        "window_s": 3.299999999998171
+      }
+    },
+    "center_step": {
+      "hold": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            -2.444276678451498,
+            0.4480661049887844
+          ],
+          "observation_reserve_mm": 0.7412219346180554,
+          "positive_margin_with_reserves": false,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -3.1854986130695537,
+            -0.29315582962927095
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 0,
+        "command_scale_counts": {},
+        "final": {
+          "clearance_estimate_mm": [
+            -2.444276678451498,
+            0.4480661049887844
+          ],
+          "clearance_overstatement_mm": [
+            -0.007086204253219819,
+            -0.03780514111620764
+          ],
+          "empirical_lower_clearance_mm": [
+            -2.502879068257571,
+            0.3655081543171034
+          ],
+          "truth_clearance_mm": [
+            -2.437190474198278,
+            0.48587124610499205
+          ],
+          "truth_tilt_deg": [
+            4.566396191793712e-05,
+            -1.949007632369005
+          ],
+          "truth_tilt_norm_deg": 1.9490076329039434,
+          "xy_mm": 1.4777655016495586
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -1.1669534993956807,
+            0.4515557486799789
+          ],
+          "clearance_overstatement_mm": [
+            -0.008397100581504224,
+            -0.0402529001572165
+          ],
+          "truth_clearance_mm": [
+            -1.1585563988141765,
+            0.4918086488371954
+          ],
+          "truth_tilt_deg": [
+            9.134719077896639e-05,
+            -2.0971239732689466
+          ],
+          "truth_tilt_norm_deg": 2.0971239752584117,
+          "xy_mm": 0.0911566142841115
+        },
+        "post_level_d": false,
+        "terminal": "WINDOW_COMPLETE",
+        "transport_level_d": true,
+        "window_s": 3.299999999998713
+      },
+      "level": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            -2.1266946163033005,
+            0.44863162082855046
+          ],
+          "observation_reserve_mm": 0.7433036687238882,
+          "positive_margin_with_reserves": false,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -2.869998285027189,
+            -0.2946720478953377
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 1,
+        "command_scale_counts": {
+          "1.0": 1
+        },
+        "final": {
+          "clearance_estimate_mm": [
+            -2.1266946163033005,
+            0.44863162082855046
+          ],
+          "clearance_overstatement_mm": [
+            -0.006235040197746677,
+            -0.04060058066868655
+          ],
+          "empirical_lower_clearance_mm": [
+            -2.1852970061093733,
+            0.3660736701568694
+          ],
+          "truth_clearance_mm": [
+            -2.120459576105554,
+            0.489232201497237
+          ],
+          "truth_tilt_deg": [
+            0.00036603461291015167,
+            -1.7238373225011623
+          ],
+          "truth_tilt_norm_deg": 1.7238373613625255,
+          "xy_mm": 1.325538679621398
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -1.1669534993956807,
+            0.4515557486799789
+          ],
+          "clearance_overstatement_mm": [
+            -0.008397100581504224,
+            -0.0402529001572165
+          ],
+          "truth_clearance_mm": [
+            -1.1585563988141765,
+            0.4918086488371954
+          ],
+          "truth_tilt_deg": [
+            9.134719077896639e-05,
+            -2.0971239732689466
+          ],
+          "truth_tilt_norm_deg": 2.0971239752584117,
+          "xy_mm": 0.0911566142841115
+        },
+        "post_level_d": false,
+        "terminal": "BOUNDED_IK_REJECTED",
+        "transport_level_d": true,
+        "window_s": 0.5500000000001837
+      }
+    },
+    "held_xy_yaw": {
+      "hold": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            -6.403295688662415,
+            -8.904991397985558
+          ],
+          "observation_reserve_mm": 0.7474819675373511,
+          "positive_margin_with_reserves": false,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -7.150777656199766,
+            -9.65247336552291
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 0,
+        "command_scale_counts": {},
+        "final": {
+          "clearance_estimate_mm": [
+            -6.403295688662415,
+            -8.904991397985558
+          ],
+          "clearance_overstatement_mm": [
+            0.006994911202609089,
+            -0.034194555581334996
+          ],
+          "empirical_lower_clearance_mm": [
+            -6.461898078468488,
+            -8.98754934865724
+          ],
+          "truth_clearance_mm": [
+            -6.410290599865024,
+            -8.870796842404223
+          ],
+          "truth_tilt_deg": [
+            0.14676753005077722,
+            0.4664413827526773
+          ],
+          "truth_tilt_norm_deg": 0.48898698492028947,
+          "xy_mm": 1.6065152480044156
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -7.668371475446359,
+            -9.283407207057362
+          ],
+          "clearance_overstatement_mm": [
+            0.007140186350147459,
+            -0.03170175978769052
+          ],
+          "truth_clearance_mm": [
+            -7.675511661796507,
+            -9.251705447269671
+          ],
+          "truth_tilt_deg": [
+            0.17017658639574054,
+            0.21988404270703527
+          ],
+          "truth_tilt_norm_deg": 0.27804507331455497,
+          "xy_mm": 3.2976884605452246
+        },
+        "post_level_d": false,
+        "terminal": "WINDOW_COMPLETE",
+        "transport_level_d": false,
+        "window_s": 3.2999999999986773
+      },
+      "level": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            -5.2737408095496425,
+            -8.26111350104643
+          ],
+          "observation_reserve_mm": 0.7415665309713267,
+          "positive_margin_with_reserves": false,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -6.01530734052097,
+            -9.002680032017755
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 5,
+        "command_scale_counts": {
+          "1.0": 5
+        },
+        "final": {
+          "clearance_estimate_mm": [
+            -5.2737408095496425,
+            -8.26111350104643
+          ],
+          "clearance_overstatement_mm": [
+            -0.0062230632080186865,
+            0.036946910954851475
+          ],
+          "empirical_lower_clearance_mm": [
+            -5.332343199355716,
+            -8.34367145171811
+          ],
+          "truth_clearance_mm": [
+            -5.267517746341624,
+            -8.29806041200128
+          ],
+          "truth_tilt_deg": [
+            -0.011391949820725592,
+            0.23882018738835853
+          ],
+          "truth_tilt_norm_deg": 0.23909173642125026,
+          "xy_mm": 0.6316813254839072
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -7.668371475446359,
+            -9.283407207057362
+          ],
+          "clearance_overstatement_mm": [
+            0.007140186350147459,
+            -0.03170175978769052
+          ],
+          "truth_clearance_mm": [
+            -7.675511661796507,
+            -9.251705447269671
+          ],
+          "truth_tilt_deg": [
+            0.17017658639574054,
+            0.21988404270703527
+          ],
+          "truth_tilt_norm_deg": 0.27804507331455497,
+          "xy_mm": 3.2976884605452246
+        },
+        "post_level_d": false,
+        "terminal": "WINDOW_COMPLETE",
+        "transport_level_d": false,
+        "window_s": 3.2999999999986773
+      }
+    },
+    "held_yaw_smooth": {
+      "hold": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            -0.7806249517933043,
+            0.4635205593589301
+          ],
+          "observation_reserve_mm": 0.7429608425190883,
+          "positive_margin_with_reserves": false,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -1.5235857943123925,
+            -0.27944028316015823
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 0,
+        "command_scale_counts": {},
+        "final": {
+          "clearance_estimate_mm": [
+            -0.7806249517933043,
+            0.4635205593589301
+          ],
+          "clearance_overstatement_mm": [
+            -0.006950918851121868,
+            -0.03441536730829592
+          ],
+          "empirical_lower_clearance_mm": [
+            -0.8392273415993772,
+            0.38096260868724907
+          ],
+          "truth_clearance_mm": [
+            -0.7736740329421824,
+            0.497935926667226
+          ],
+          "truth_tilt_deg": [
+            0.003989803782694806,
+            0.13087995312489892
+          ],
+          "truth_tilt_norm_deg": 0.13094075249592904,
+          "xy_mm": 1.2738416319750254
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -0.3126463225319227,
+            0.46014192653654745
+          ],
+          "clearance_overstatement_mm": [
+            -0.008009589041392817,
+            -0.035375103343015135
+          ],
+          "truth_clearance_mm": [
+            -0.3046367334905299,
+            0.4955170298795626
+          ],
+          "truth_tilt_deg": [
+            0.006792513617107574,
+            0.11629204109172538
+          ],
+          "truth_tilt_norm_deg": 0.1164902444950569,
+          "xy_mm": 0.8045378668425659
+        },
+        "post_level_d": false,
+        "terminal": "WINDOW_COMPLETE",
+        "transport_level_d": false,
+        "window_s": 3.299999999998171
+      },
+      "level": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            0.13380529345045825,
+            0.48326573509886456
+          ],
+          "observation_reserve_mm": 0.7440263445177551,
+          "positive_margin_with_reserves": false,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -0.6102210510672968,
+            -0.2607606094188905
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 4,
+        "command_scale_counts": {
+          "1.0": 4
+        },
+        "final": {
+          "clearance_estimate_mm": [
+            0.13380529345045825,
+            0.48326573509886456
+          ],
+          "clearance_overstatement_mm": [
+            0.006221261054165206,
+            0.03555743149539686
+          ],
+          "empirical_lower_clearance_mm": [
+            0.07520290364438538,
+            0.4007077844271835
+          ],
+          "truth_clearance_mm": [
+            0.12758403239629304,
+            0.4477083036034677
+          ],
+          "truth_tilt_deg": [
+            0.004042106567135912,
+            0.1107622236806434
+          ],
+          "truth_tilt_norm_deg": 0.11083595454626158,
+          "xy_mm": 0.29045926222914037
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -0.3126463225319227,
+            0.46014192653654745
+          ],
+          "clearance_overstatement_mm": [
+            -0.008009589041392817,
+            -0.035375103343015135
+          ],
+          "truth_clearance_mm": [
+            -0.3046367334905299,
+            0.4955170298795626
+          ],
+          "truth_tilt_deg": [
+            0.006792513617107574,
+            0.11629204109172538
+          ],
+          "truth_tilt_norm_deg": 0.1164902444950569,
+          "xy_mm": 0.8045378668425659
+        },
+        "post_level_d": true,
+        "terminal": "WINDOW_COMPLETE",
+        "transport_level_d": false,
+        "window_s": 3.299999999998171
+      }
+    },
+    "low_friction": {
+      "hold": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            -5.1184755042441425,
+            0.4579887338704368
+          ],
+          "observation_reserve_mm": 0.7419274207401151,
+          "positive_margin_with_reserves": false,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -5.860402924984259,
+            -0.2839386868696782
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 0,
+        "command_scale_counts": {},
+        "final": {
+          "clearance_estimate_mm": [
+            -5.1184755042441425,
+            0.4579887338704368
+          ],
+          "clearance_overstatement_mm": [
+            0.008207982461864383,
+            -0.035909299896826674
+          ],
+          "empirical_lower_clearance_mm": [
+            -5.177077894050216,
+            0.3754307831987558
+          ],
+          "truth_clearance_mm": [
+            -5.126683486706007,
+            0.4938980337672635
+          ],
+          "truth_tilt_deg": [
+            -1.7189615167933016e-05,
+            -5.200873659529598
+          ],
+          "truth_tilt_norm_deg": 5.200873659558005,
+          "xy_mm": 5.890139297104231
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -6.738338587209477,
+            0.45961576241267493
+          ],
+          "clearance_overstatement_mm": [
+            0.008613034656288932,
+            -0.037147236452232724
+          ],
+          "truth_clearance_mm": [
+            -6.746951621865766,
+            0.49676299886490766
+          ],
+          "truth_tilt_deg": [
+            -3.939384361674915e-05,
+            -5.431988193675281
+          ],
+          "truth_tilt_norm_deg": 5.4319881938181265,
+          "xy_mm": 7.534159377897539
+        },
+        "post_level_d": false,
+        "terminal": "WINDOW_COMPLETE",
+        "transport_level_d": false,
+        "window_s": 3.2999999999987084
+      },
+      "level": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            -0.7958331171792028,
+            0.48837673726968683
+          ],
+          "observation_reserve_mm": 0.746809900202908,
+          "positive_margin_with_reserves": false,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -1.5426430173821106,
+            -0.25843316293322127
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 6,
+        "command_scale_counts": {
+          "1.0": 6
+        },
+        "final": {
+          "clearance_estimate_mm": [
+            -0.7958331171792028,
+            0.48837673726968683
+          ],
+          "clearance_overstatement_mm": [
+            -0.0030442944758887203,
+            0.0175843677195911
+          ],
+          "empirical_lower_clearance_mm": [
+            -0.8544355069852757,
+            0.4058187865980058
+          ],
+          "truth_clearance_mm": [
+            -0.7927888227033141,
+            0.47079236955009574
+          ],
+          "truth_tilt_deg": [
+            0.0028851255796553967,
+            -2.189532167742372
+          ],
+          "truth_tilt_norm_deg": 2.189534068592727,
+          "xy_mm": 0.3446668781097799
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -6.738338587209477,
+            0.45961576241267493
+          ],
+          "clearance_overstatement_mm": [
+            0.008613034656288932,
+            -0.037147236452232724
+          ],
+          "truth_clearance_mm": [
+            -6.746951621865766,
+            0.49676299886490766
+          ],
+          "truth_tilt_deg": [
+            -3.939384361674915e-05,
+            -5.431988193675281
+          ],
+          "truth_tilt_norm_deg": 5.4319881938181265,
+          "xy_mm": 7.534159377897539
+        },
+        "post_level_d": true,
+        "terminal": "WINDOW_COMPLETE",
+        "transport_level_d": false,
+        "window_s": 3.2999999999987084
+      }
+    },
+    "x_pos_step": {
+      "hold": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            -1.3946194505646325,
+            0.45839277962671837
+          ],
+          "observation_reserve_mm": 0.742240757548113,
+          "positive_margin_with_reserves": false,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -2.1368602081127457,
+            -0.2838479779213946
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 0,
+        "command_scale_counts": {},
+        "final": {
+          "clearance_estimate_mm": [
+            -1.3946194505646325,
+            0.45839277962671837
+          ],
+          "clearance_overstatement_mm": [
+            -0.00645460523952246,
+            -0.03423531991450679
+          ],
+          "empirical_lower_clearance_mm": [
+            -1.4532218403707053,
+            0.37583482895503734
+          ],
+          "truth_clearance_mm": [
+            -1.38816484532511,
+            0.49262809954122516
+          ],
+          "truth_tilt_deg": [
+            5.46673846977893e-05,
+            -1.8616198030984392
+          ],
+          "truth_tilt_norm_deg": 1.8616198039011065,
+          "xy_mm": 0.49258569442775796
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -0.589669318450907,
+            0.4571956445168802
+          ],
+          "clearance_overstatement_mm": [
+            0.008976700291015716,
+            -0.03907938347571166
+          ],
+          "truth_clearance_mm": [
+            -0.5986460187419227,
+            0.4962750279925919
+          ],
+          "truth_tilt_deg": [
+            0.00010828079208666296,
+            -2.0772347236453075
+          ],
+          "truth_tilt_norm_deg": 2.077234726467504,
+          "xy_mm": 1.1405001131828598
+        },
+        "post_level_d": false,
+        "terminal": "WINDOW_COMPLETE",
+        "transport_level_d": false,
+        "window_s": 3.299999999998704
+      },
+      "level": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            0.22410584607848624,
+            0.4817062470260841
+          ],
+          "observation_reserve_mm": 0.743892337354308,
+          "positive_margin_with_reserves": false,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -0.5197864912758219,
+            -0.26218609032822393
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 5,
+        "command_scale_counts": {
+          "1.0": 5
+        },
+        "final": {
+          "clearance_estimate_mm": [
+            0.22410584607848624,
+            0.4817062470260841
+          ],
+          "clearance_overstatement_mm": [
+            -0.0039743747954706365,
+            0.036980029970781036
+          ],
+          "empirical_lower_clearance_mm": [
+            0.16550345627241336,
+            0.3991482963544031
+          ],
+          "truth_clearance_mm": [
+            0.22808022087395688,
+            0.4447262170553031
+          ],
+          "truth_tilt_deg": [
+            0.007586508826574811,
+            0.22363260115432404
+          ],
+          "truth_tilt_norm_deg": 0.2237612464552892,
+          "xy_mm": 0.2741775692695498
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -0.589669318450907,
+            0.4571956445168802
+          ],
+          "clearance_overstatement_mm": [
+            0.008976700291015716,
+            -0.03907938347571166
+          ],
+          "truth_clearance_mm": [
+            -0.5986460187419227,
+            0.4962750279925919
+          ],
+          "truth_tilt_deg": [
+            0.00010828079208666296,
+            -2.0772347236453075
+          ],
+          "truth_tilt_norm_deg": 2.077234726467504,
+          "xy_mm": 1.1405001131828598
+        },
+        "post_level_d": true,
+        "terminal": "WINDOW_COMPLETE",
+        "transport_level_d": false,
+        "window_s": 3.299999999998704
+      }
+    },
+    "y_pos": {
+      "hold": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            -2.3425710296545663,
+            0.43469496932656276
+          ],
+          "observation_reserve_mm": 0.745006619325124,
+          "positive_margin_with_reserves": false,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -3.0875776489796904,
+            -0.3103116499985613
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 0,
+        "command_scale_counts": {},
+        "final": {
+          "clearance_estimate_mm": [
+            -2.3425710296545663,
+            0.43469496932656276
+          ],
+          "clearance_overstatement_mm": [
+            -0.007737750725011594,
+            -0.037964626443532046
+          ],
+          "empirical_lower_clearance_mm": [
+            -2.401173419460639,
+            0.35213701865488173
+          ],
+          "truth_clearance_mm": [
+            -2.3348332789295547,
+            0.4726595957700948
+          ],
+          "truth_tilt_deg": [
+            -0.011929546449674944,
+            -1.7476399674573972
+          ],
+          "truth_tilt_norm_deg": 1.7476806830576883,
+          "xy_mm": 1.5225105480321357
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -1.1590101190839333,
+            0.44431041335211496
+          ],
+          "clearance_overstatement_mm": [
+            -0.006677388370880388,
+            -0.038208953017086544
+          ],
+          "truth_clearance_mm": [
+            -1.1523327307130529,
+            0.4825193663692015
+          ],
+          "truth_tilt_deg": [
+            -0.02223816683184951,
+            -1.8709448322969595
+          ],
+          "truth_tilt_norm_deg": 1.8710769897475463,
+          "xy_mm": 0.248932564415087
+        },
+        "post_level_d": false,
+        "terminal": "WINDOW_COMPLETE",
+        "transport_level_d": true,
+        "window_s": 3.299999999998704
+      },
+      "level": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            -1.9783106727180761,
+            0.4464365542119182
+          ],
+          "observation_reserve_mm": 0.7430648829981399,
+          "positive_margin_with_reserves": false,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -2.721375555716216,
+            -0.2966283287862217
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 1,
+        "command_scale_counts": {
+          "1.0": 1
+        },
+        "final": {
+          "clearance_estimate_mm": [
+            -1.9783106727180761,
+            0.4464365542119182
+          ],
+          "clearance_overstatement_mm": [
+            -0.007172821418687025,
+            -0.03652732720362667
+          ],
+          "empirical_lower_clearance_mm": [
+            -2.036913062524149,
+            0.36387860354023716
+          ],
+          "truth_clearance_mm": [
+            -1.9711378512993891,
+            0.48296388141554486
+          ],
+          "truth_tilt_deg": [
+            -0.01830684995694006,
+            -1.4844580975291721
+          ],
+          "truth_tilt_norm_deg": 1.4845709764357091,
+          "xy_mm": 1.3526385865254702
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -1.1590101190839333,
+            0.44431041335211496
+          ],
+          "clearance_overstatement_mm": [
+            -0.006677388370880388,
+            -0.038208953017086544
+          ],
+          "truth_clearance_mm": [
+            -1.1523327307130529,
+            0.4825193663692015
+          ],
+          "truth_tilt_deg": [
+            -0.02223816683184951,
+            -1.8709448322969595
+          ],
+          "truth_tilt_norm_deg": 1.8710769897475463,
+          "xy_mm": 0.248932564415087
+        },
+        "post_level_d": false,
+        "terminal": "BOUNDED_IK_REJECTED",
+        "transport_level_d": true,
+        "window_s": 0.5500000000001837
+      }
+    }
+  },
+  "probes": {
+    "x_minus": {
+      "final": {
+        "clearance_estimate_mm": [
+          -1.9448073874476701,
+          -0.6466086565491634
+        ],
+        "clearance_overstatement_mm": [
+          -0.0042999908328156256,
+          -0.032679910455863825
+        ],
+        "truth_clearance_mm": [
+          -1.9405073966148545,
+          -0.6139287460932996
+        ],
+        "truth_tilt_deg": [
+          -0.1250051900985635,
+          -2.025291138622664
+        ],
+        "truth_tilt_norm_deg": 2.0291452618615224,
+        "xy_mm": 1.1049920765488785
+      },
+      "flange_rotation_delta_deg": [
+        -0.13170253660175044,
+        0.05980080499563796,
+        0.20286318129330186
+      ],
+      "initial": {
+        "clearance_estimate_mm": [
+          -1.1669534993956807,
+          0.4515557486799789
+        ],
+        "clearance_overstatement_mm": [
+          -0.008397100581504224,
+          -0.0402529001572165
+        ],
+        "truth_clearance_mm": [
+          -1.1585563988141765,
+          0.4918086488371954
+        ],
+        "truth_tilt_deg": [
+          9.134719077896639e-05,
+          -2.0971239732689466
+        ],
+        "truth_tilt_norm_deg": 2.0971239752584117,
+        "xy_mm": 0.0911566142841115
+      },
+      "performed": true,
+      "slot_tilt_request_deg": [
+        -0.55,
+        0.0
+      ],
+      "terminal": "WINDOW_COMPLETE",
+      "tray_tilt_delta_deg": [
+        -0.12509653728934247,
+        0.07183283464628243
+      ],
+      "window_s": 0.5500000000001837
+    },
+    "x_plus": {
+      "final": {
+        "clearance_estimate_mm": [
+          -1.9469457275549398,
+          -0.5508583001805778
+        ],
+        "clearance_overstatement_mm": [
+          -0.00859861186323152,
+          0.032457948056853314
+        ],
+        "truth_clearance_mm": [
+          -1.9383471156917083,
+          -0.5833162482374311
+        ],
+        "truth_tilt_deg": [
+          0.12525191399246152,
+          -2.0255025549645715
+        ],
+        "truth_tilt_norm_deg": 2.0293714894338053,
+        "xy_mm": 1.083566234039452
+      },
+      "flange_rotation_delta_deg": [
+        0.13169344079822795,
+        0.05958825994143696,
+        -0.200123174255508
+      ],
+      "initial": {
+        "clearance_estimate_mm": [
+          -1.1669534993956807,
+          0.4515557486799789
+        ],
+        "clearance_overstatement_mm": [
+          -0.008397100581504224,
+          -0.0402529001572165
+        ],
+        "truth_clearance_mm": [
+          -1.1585563988141765,
+          0.4918086488371954
+        ],
+        "truth_tilt_deg": [
+          9.134719077896639e-05,
+          -2.0971239732689466
+        ],
+        "truth_tilt_norm_deg": 2.0971239752584117,
+        "xy_mm": 0.0911566142841115
+      },
+      "performed": true,
+      "slot_tilt_request_deg": [
+        0.55,
+        0.0
+      ],
+      "terminal": "WINDOW_COMPLETE",
+      "tray_tilt_delta_deg": [
+        0.12516056680168255,
+        0.07162141830437507
+      ],
+      "window_s": 0.5500000000001837
+    },
+    "y_minus": {
+      "final": {
+        "clearance_estimate_mm": [
+          -2.527129153782692,
+          0.4545168518452671
+        ],
+        "clearance_overstatement_mm": [
+          -0.006430969990506963,
+          -0.03461546800491622
+        ],
+        "truth_clearance_mm": [
+          -2.520698183792185,
+          0.4891323198501833
+        ],
+        "truth_tilt_deg": [
+          8.737549192321021e-05,
+          -2.4009753448460844
+        ],
+        "truth_tilt_norm_deg": 2.4009753464359544,
+        "xy_mm": 1.2331429494243333
+      },
+      "flange_rotation_delta_deg": [
+        1.0659248974716465e-05,
+        -0.3153356396693547,
+        -5.914824225055542e-05
+      ],
+      "initial": {
+        "clearance_estimate_mm": [
+          -1.1669534993956807,
+          0.4515557486799789
+        ],
+        "clearance_overstatement_mm": [
+          -0.008397100581504224,
+          -0.0402529001572165
+        ],
+        "truth_clearance_mm": [
+          -1.1585563988141765,
+          0.4918086488371954
+        ],
+        "truth_tilt_deg": [
+          9.134719077896639e-05,
+          -2.0971239732689466
+        ],
+        "truth_tilt_norm_deg": 2.0971239752584117,
+        "xy_mm": 0.0911566142841115
+      },
+      "performed": true,
+      "slot_tilt_request_deg": [
+        0.0,
+        -0.55
+      ],
+      "terminal": "WINDOW_COMPLETE",
+      "tray_tilt_delta_deg": [
+        -3.971698855756176e-06,
+        -0.3038513715771378
+      ],
+      "window_s": 0.5500000000001837
+    },
+    "y_plus": {
+      "final": {
+        "clearance_estimate_mm": [
+          -2.126814984203718,
+          0.44841933839836107
+        ],
+        "clearance_overstatement_mm": [
+          -0.0062545180345163764,
+          -0.040840101214326685
+        ],
+        "truth_clearance_mm": [
+          -2.1205604661692017,
+          0.48925943961268775
+        ],
+        "truth_tilt_deg": [
+          6.602650298420418e-05,
+          -1.723835329979916
+        ],
+        "truth_tilt_norm_deg": 1.7238353312443926,
+        "xy_mm": 1.3255399855513716
+      },
+      "flange_rotation_delta_deg": [
+        -1.5571580829678137e-05,
+        0.36015971693303495,
+        6.321626189651864e-05
+      ],
+      "initial": {
+        "clearance_estimate_mm": [
+          -1.1669534993956807,
+          0.4515557486799789
+        ],
+        "clearance_overstatement_mm": [
+          -0.008397100581504224,
+          -0.0402529001572165
+        ],
+        "truth_clearance_mm": [
+          -1.1585563988141765,
+          0.4918086488371954
+        ],
+        "truth_tilt_deg": [
+          9.134719077896639e-05,
+          -2.0971239732689466
+        ],
+        "truth_tilt_norm_deg": 2.0971239752584117,
+        "xy_mm": 0.0911566142841115
+      },
+      "performed": true,
+      "slot_tilt_request_deg": [
+        0.0,
+        0.55
+      ],
+      "terminal": "WINDOW_COMPLETE",
+      "tray_tilt_delta_deg": [
+        -2.5320687794762206e-05,
+        0.37328864328903055
+      ],
+      "window_s": 0.5500000000001837
+    },
+    "zero": {
+      "final": {
+        "clearance_estimate_mm": [
+          -1.7906345598769255,
+          0.4480809410593738
+        ],
+        "clearance_overstatement_mm": [
+          -0.007410643234043279,
+          -0.041088570074839736
+        ],
+        "truth_clearance_mm": [
+          -1.7832239166428823,
+          0.48916951113421353
+        ],
+        "truth_tilt_deg": [
+          7.477844247624604e-05,
+          -2.0265172041673982
+        ],
+        "truth_tilt_norm_deg": 2.02651720554706,
+        "xy_mm": 0.7669305158380293
+      },
+      "flange_rotation_delta_deg": [
+        -4.677562216631687e-06,
+        0.05837080738381479,
+        1.4386084502887057e-06
+      ],
+      "initial": {
+        "clearance_estimate_mm": [
+          -1.1669534993956807,
+          0.4515557486799789
+        ],
+        "clearance_overstatement_mm": [
+          -0.008397100581504224,
+          -0.0402529001572165
+        ],
+        "truth_clearance_mm": [
+          -1.1585563988141765,
+          0.4918086488371954
+        ],
+        "truth_tilt_deg": [
+          9.134719077896639e-05,
+          -2.0971239732689466
+        ],
+        "truth_tilt_norm_deg": 2.0971239752584117,
+        "xy_mm": 0.0911566142841115
+      },
+      "performed": false,
+      "slot_tilt_request_deg": [
+        0.0,
+        0.0
+      ],
+      "terminal": "WINDOW_COMPLETE",
+      "tray_tilt_delta_deg": [
+        -1.6568748302720347e-05,
+        0.0706067691015484
+      ],
+      "window_s": 0.5500000000001837
+    }
+  },
+  "refinement": {
+    "center_step": {
+      "backoff": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            0.3008385412002163,
+            0.4791971653630421
+          ],
+          "observation_reserve_mm": 0.7494789584638339,
+          "positive_margin_with_reserves": false,
+          "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -0.44864041726361764,
+            -0.27028179310079187
+          ],
+          "remaining_gap_mm": [
+            -0.44864041726361764,
+            -0.27028179310079187
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 5,
+        "command_scale_counts": {
+          "0.5": 2,
+          "1.0": 3
+        },
+        "final": {
+          "clearance_estimate_mm": [
+            0.3008385412002163,
+            0.4791971653630421
+          ],
+          "clearance_overstatement_mm": [
+            -0.006728380606712936,
+            0.012334038183411944
+          ],
+          "empirical_lower_clearance_mm": [
+            0.24223615139414345,
+            0.39663921469136104
+          ],
+          "truth_clearance_mm": [
+            0.30756692180692924,
+            0.46686312717963013
+          ],
+          "truth_tilt_deg": [
+            0.009889217166073347,
+            0.14346549913650777
+          ],
+          "truth_tilt_norm_deg": 0.1438059319313535,
+          "xy_mm": 0.1905344987546564
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -1.1669534993956807,
+            0.4515557486799789
+          ],
+          "clearance_overstatement_mm": [
+            -0.008397100581504224,
+            -0.0402529001572165
+          ],
+          "truth_clearance_mm": [
+            -1.1585563988141765,
+            0.4918086488371954
+          ],
+          "truth_tilt_deg": [
+            9.134719077896639e-05,
+            -2.0971239732689466
+          ],
+          "truth_tilt_norm_deg": 2.0971239752584117,
+          "xy_mm": 0.0911566142841115
+        },
+        "post_level_d": true,
+        "terminal": "WINDOW_COMPLETE",
+        "transport_level_d": true,
+        "window_s": 3.299999999998713
+      },
+      "level": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            -2.1266946163033005,
+            0.44863162082855046
+          ],
+          "observation_reserve_mm": 0.7433036687238882,
+          "positive_margin_with_reserves": false,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -2.869998285027189,
+            -0.2946720478953377
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 1,
+        "command_scale_counts": {
+          "1.0": 1
+        },
+        "final": {
+          "clearance_estimate_mm": [
+            -2.1266946163033005,
+            0.44863162082855046
+          ],
+          "clearance_overstatement_mm": [
+            -0.006235040197746677,
+            -0.04060058066868655
+          ],
+          "empirical_lower_clearance_mm": [
+            -2.1852970061093733,
+            0.3660736701568694
+          ],
+          "truth_clearance_mm": [
+            -2.120459576105554,
+            0.489232201497237
+          ],
+          "truth_tilt_deg": [
+            0.00036603461291015167,
+            -1.7238373225011623
+          ],
+          "truth_tilt_norm_deg": 1.7238373613625255,
+          "xy_mm": 1.325538679621398
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -1.1669534993956807,
+            0.4515557486799789
+          ],
+          "clearance_overstatement_mm": [
+            -0.008397100581504224,
+            -0.0402529001572165
+          ],
+          "truth_clearance_mm": [
+            -1.1585563988141765,
+            0.4918086488371954
+          ],
+          "truth_tilt_deg": [
+            9.134719077896639e-05,
+            -2.0971239732689466
+          ],
+          "truth_tilt_norm_deg": 2.0971239752584117,
+          "xy_mm": 0.0911566142841115
+        },
+        "post_level_d": false,
+        "terminal": "BOUNDED_IK_REJECTED",
+        "transport_level_d": true,
+        "window_s": 0.5500000000001837
+      },
+      "split": "failure-reproduction"
+    },
+    "held_friction_yaw": {
+      "backoff": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            0.3113949598137964,
+            0.48877840178460735
+          ],
+          "observation_reserve_mm": 0.7510784982511703,
+          "positive_margin_with_reserves": false,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -0.4396835384373739,
+            -0.26230009646656294
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 6,
+        "command_scale_counts": {
+          "1.0": 6
+        },
+        "final": {
+          "clearance_estimate_mm": [
+            0.3113949598137964,
+            0.48877840178460735
+          ],
+          "clearance_overstatement_mm": [
+            -0.003956899680147508,
+            0.03985999392818035
+          ],
+          "empirical_lower_clearance_mm": [
+            0.25279257000772354,
+            0.4062204511129263
+          ],
+          "truth_clearance_mm": [
+            0.3153518594939439,
+            0.448918407856427
+          ],
+          "truth_tilt_deg": [
+            0.004532062430006779,
+            -0.2781035775057363
+          ],
+          "truth_tilt_norm_deg": 0.2781405030040726,
+          "xy_mm": 0.05334100522658684
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -1.4410306350726259,
+            0.4535188460078166
+          ],
+          "clearance_overstatement_mm": [
+            0.006950238061008918,
+            -0.038527013790154274
+          ],
+          "truth_clearance_mm": [
+            -1.4479808731336348,
+            0.4920458597979709
+          ],
+          "truth_tilt_deg": [
+            -0.008536519262424264,
+            -3.5360086230352614
+          ],
+          "truth_tilt_norm_deg": 3.5360189273165443,
+          "xy_mm": 2.068958243883686
+        },
+        "post_level_d": true,
+        "terminal": "WINDOW_COMPLETE",
+        "transport_level_d": false,
+        "window_s": 3.299999999998713
+      },
+      "level": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            0.3113949598137964,
+            0.48877840178460735
+          ],
+          "observation_reserve_mm": 0.7510784982511703,
+          "positive_margin_with_reserves": false,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -0.4396835384373739,
+            -0.26230009646656294
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 6,
+        "command_scale_counts": {
+          "1.0": 6
+        },
+        "final": {
+          "clearance_estimate_mm": [
+            0.3113949598137964,
+            0.48877840178460735
+          ],
+          "clearance_overstatement_mm": [
+            -0.003956899680147508,
+            0.03985999392818035
+          ],
+          "empirical_lower_clearance_mm": [
+            0.25279257000772354,
+            0.4062204511129263
+          ],
+          "truth_clearance_mm": [
+            0.3153518594939439,
+            0.448918407856427
+          ],
+          "truth_tilt_deg": [
+            0.004532062430006779,
+            -0.2781035775057363
+          ],
+          "truth_tilt_norm_deg": 0.2781405030040726,
+          "xy_mm": 0.05334100522658684
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -1.4410306350726259,
+            0.4535188460078166
+          ],
+          "clearance_overstatement_mm": [
+            0.006950238061008918,
+            -0.038527013790154274
+          ],
+          "truth_clearance_mm": [
+            -1.4479808731336348,
+            0.4920458597979709
+          ],
+          "truth_tilt_deg": [
+            -0.008536519262424264,
+            -3.5360086230352614
+          ],
+          "truth_tilt_norm_deg": 3.5360189273165443,
+          "xy_mm": 2.068958243883686
+        },
+        "post_level_d": true,
+        "terminal": "WINDOW_COMPLETE",
+        "transport_level_d": false,
+        "window_s": 3.299999999998713
+      },
+      "split": "new-scenario"
+    },
+    "x_neg_step": {
+      "backoff": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            0.24876162772533136,
+            0.48908521426614215
+          ],
+          "observation_reserve_mm": 0.7447558706726823,
+          "positive_margin_with_reserves": false,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -0.49599424294735095,
+            -0.2556706564065402
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 5,
+        "command_scale_counts": {
+          "0.5": 1,
+          "1.0": 4
+        },
+        "final": {
+          "clearance_estimate_mm": [
+            0.24876162772533136,
+            0.48908521426614215
+          ],
+          "clearance_overstatement_mm": [
+            -0.006787887589145253,
+            0.035368182089867584
+          ],
+          "empirical_lower_clearance_mm": [
+            0.19015923791925848,
+            0.4065272635944611
+          ],
+          "truth_clearance_mm": [
+            0.2555495153144766,
+            0.45371703217627457
+          ],
+          "truth_tilt_deg": [
+            0.0015749635291950974,
+            0.18691034677368154
+          ],
+          "truth_tilt_norm_deg": 0.18691698221717626,
+          "xy_mm": 0.247003263588247
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -1.7209156371378547,
+            0.4520432251532084
+          ],
+          "clearance_overstatement_mm": [
+            -0.009061151458704453,
+            -0.03924058992123003
+          ],
+          "truth_clearance_mm": [
+            -1.7118544856791502,
+            0.4912838150744384
+          ],
+          "truth_tilt_deg": [
+            8.913352693465414e-05,
+            -2.100979698892199
+          ],
+          "truth_tilt_norm_deg": 2.1009797007829323,
+          "xy_mm": 0.6414097888550921
+        },
+        "post_level_d": true,
+        "terminal": "WINDOW_COMPLETE",
+        "transport_level_d": false,
+        "window_s": 3.2999999999987217
+      },
+      "level": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            -2.065673307159648,
+            0.4594580813507473
+          ],
+          "observation_reserve_mm": 0.7425244842979554,
+          "positive_margin_with_reserves": false,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -2.8081977914576033,
+            -0.28306640294720814
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 1,
+        "command_scale_counts": {
+          "1.0": 1
+        },
+        "final": {
+          "clearance_estimate_mm": [
+            -2.065673307159648,
+            0.4594580813507473
+          ],
+          "clearance_overstatement_mm": [
+            -0.00671420647404819,
+            -0.036410850238777326
+          ],
+          "empirical_lower_clearance_mm": [
+            -2.1242756969657206,
+            0.37690013067906625
+          ],
+          "truth_clearance_mm": [
+            -2.0589591006855996,
+            0.4958689315895246
+          ],
+          "truth_tilt_deg": [
+            0.00012599817758644985,
+            -1.6852589641226419
+          ],
+          "truth_tilt_norm_deg": 1.6852589688327608,
+          "xy_mm": 1.2922585384831844
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -1.7209156371378547,
+            0.4520432251532084
+          ],
+          "clearance_overstatement_mm": [
+            -0.009061151458704453,
+            -0.03924058992123003
+          ],
+          "truth_clearance_mm": [
+            -1.7118544856791502,
+            0.4912838150744384
+          ],
+          "truth_tilt_deg": [
+            8.913352693465414e-05,
+            -2.100979698892199
+          ],
+          "truth_tilt_norm_deg": 2.1009797007829323,
+          "xy_mm": 0.6414097888550921
+        },
+        "post_level_d": false,
+        "terminal": "BOUNDED_IK_REJECTED",
+        "transport_level_d": false,
+        "window_s": 0.5500000000001837
+      },
+      "split": "new-scenario"
+    },
+    "x_pos_smooth": {
+      "backoff": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            0.13546320833530728,
+            0.48337086639226584
+          ],
+          "observation_reserve_mm": 0.7435327207467637,
+          "positive_margin_with_reserves": false,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -0.6080695124114563,
+            -0.26016185435449785
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 4,
+        "command_scale_counts": {
+          "1.0": 4
+        },
+        "final": {
+          "clearance_estimate_mm": [
+            0.13546320833530728,
+            0.48337086639226584
+          ],
+          "clearance_overstatement_mm": [
+            0.007577681333358649,
+            0.03583480037433395
+          ],
+          "empirical_lower_clearance_mm": [
+            0.07686081852923442,
+            0.4008129157205848
+          ],
+          "truth_clearance_mm": [
+            0.12788552700194863,
+            0.4475360660179319
+          ],
+          "truth_tilt_deg": [
+            0.00011758965042574766,
+            0.15199015494280566
+          ],
+          "truth_tilt_norm_deg": 0.1519902004303697,
+          "xy_mm": 0.2593373510669924
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -0.26200872607490105,
+            0.4571742939586839
+          ],
+          "clearance_overstatement_mm": [
+            -0.006539376216713355,
+            -0.036164346100923894
+          ],
+          "truth_clearance_mm": [
+            -0.2554693498581877,
+            0.4933386400596078
+          ],
+          "truth_tilt_deg": [
+            0.00010666556097369441,
+            0.11666784247634755
+          ],
+          "truth_tilt_norm_deg": 0.11666789123673979,
+          "xy_mm": 0.7553269057724834
+        },
+        "post_level_d": true,
+        "terminal": "WINDOW_COMPLETE",
+        "transport_level_d": false,
+        "window_s": 3.299999999998171
+      },
+      "level": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            0.13546320833530728,
+            0.48337086639226584
+          ],
+          "observation_reserve_mm": 0.7435327207467637,
+          "positive_margin_with_reserves": false,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -0.6080695124114563,
+            -0.26016185435449785
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 4,
+        "command_scale_counts": {
+          "1.0": 4
+        },
+        "final": {
+          "clearance_estimate_mm": [
+            0.13546320833530728,
+            0.48337086639226584
+          ],
+          "clearance_overstatement_mm": [
+            0.007577681333358649,
+            0.03583480037433395
+          ],
+          "empirical_lower_clearance_mm": [
+            0.07686081852923442,
+            0.4008129157205848
+          ],
+          "truth_clearance_mm": [
+            0.12788552700194863,
+            0.4475360660179319
+          ],
+          "truth_tilt_deg": [
+            0.00011758965042574766,
+            0.15199015494280566
+          ],
+          "truth_tilt_norm_deg": 0.1519902004303697,
+          "xy_mm": 0.2593373510669924
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -0.26200872607490105,
+            0.4571742939586839
+          ],
+          "clearance_overstatement_mm": [
+            -0.006539376216713355,
+            -0.036164346100923894
+          ],
+          "truth_clearance_mm": [
+            -0.2554693498581877,
+            0.4933386400596078
+          ],
+          "truth_tilt_deg": [
+            0.00010666556097369441,
+            0.11666784247634755
+          ],
+          "truth_tilt_norm_deg": 0.11666789123673979,
+          "xy_mm": 0.7553269057724834
+        },
+        "post_level_d": true,
+        "terminal": "WINDOW_COMPLETE",
+        "transport_level_d": false,
+        "window_s": 3.299999999998171
+      },
+      "split": "new-scenario"
+    },
+    "y_pos": {
+      "backoff": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            0.29077647914317856,
+            0.4962750294684788
+          ],
+          "observation_reserve_mm": 0.7448623981163234,
+          "positive_margin_with_reserves": false,
+          "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -0.45408591897314476,
+            -0.24858736864784456
+          ],
+          "remaining_gap_mm": [
+            -0.45408591897314476,
+            -0.24858736864784456
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 5,
+        "command_scale_counts": {
+          "0.5": 2,
+          "1.0": 3
+        },
+        "final": {
+          "clearance_estimate_mm": [
+            0.29077647914317856,
+            0.4962750294684788
+          ],
+          "clearance_overstatement_mm": [
+            -0.006700243206762546,
+            0.0395622164835952
+          ],
+          "empirical_lower_clearance_mm": [
+            0.2321740893371057,
+            0.41371707879679775
+          ],
+          "truth_clearance_mm": [
+            0.2974767223499411,
+            0.4567128129848836
+          ],
+          "truth_tilt_deg": [
+            0.011485235857696159,
+            0.15813417149287406
+          ],
+          "truth_tilt_norm_deg": 0.1585507074611924,
+          "xy_mm": 0.20113042423726354
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -1.1590101190839333,
+            0.44431041335211496
+          ],
+          "clearance_overstatement_mm": [
+            -0.006677388370880388,
+            -0.038208953017086544
+          ],
+          "truth_clearance_mm": [
+            -1.1523327307130529,
+            0.4825193663692015
+          ],
+          "truth_tilt_deg": [
+            -0.02223816683184951,
+            -1.8709448322969595
+          ],
+          "truth_tilt_norm_deg": 1.8710769897475463,
+          "xy_mm": 0.248932564415087
+        },
+        "post_level_d": true,
+        "terminal": "WINDOW_COMPLETE",
+        "transport_level_d": true,
+        "window_s": 3.299999999998704
+      },
+      "level": {
+        "c5_preflight": {
+          "assumed_differential_translation_reserve_mm": 0.0,
+          "insert_commands": 0,
+          "nominal_axis_clearances_mm": [
+            -1.9783106727180761,
+            0.4464365542119182
+          ],
+          "observation_reserve_mm": 0.7430648829981399,
+          "positive_margin_with_reserves": false,
+          "reason": "C4_LEVEL_D_NOT_MET",
+          "remaining_axis_clearances_with_reserves_mm": [
+            -2.721375555716216,
+            -0.2966283287862217
+          ],
+          "result": "BLOCKED"
+        },
+        "command_count": 1,
+        "command_scale_counts": {
+          "1.0": 1
+        },
+        "final": {
+          "clearance_estimate_mm": [
+            -1.9783106727180761,
+            0.4464365542119182
+          ],
+          "clearance_overstatement_mm": [
+            -0.007172821418687025,
+            -0.03652732720362667
+          ],
+          "empirical_lower_clearance_mm": [
+            -2.036913062524149,
+            0.36387860354023716
+          ],
+          "truth_clearance_mm": [
+            -1.9711378512993891,
+            0.48296388141554486
+          ],
+          "truth_tilt_deg": [
+            -0.01830684995694006,
+            -1.4844580975291721
+          ],
+          "truth_tilt_norm_deg": 1.4845709764357091,
+          "xy_mm": 1.3526385865254702
+        },
+        "initial": {
+          "clearance_estimate_mm": [
+            -1.1590101190839333,
+            0.44431041335211496
+          ],
+          "clearance_overstatement_mm": [
+            -0.006677388370880388,
+            -0.038208953017086544
+          ],
+          "truth_clearance_mm": [
+            -1.1523327307130529,
+            0.4825193663692015
+          ],
+          "truth_tilt_deg": [
+            -0.02223816683184951,
+            -1.8709448322969595
+          ],
+          "truth_tilt_norm_deg": 1.8710769897475463,
+          "xy_mm": 0.248932564415087
+        },
+        "post_level_d": false,
+        "terminal": "BOUNDED_IK_REJECTED",
+        "transport_level_d": true,
+        "window_s": 0.5500000000001837
+      },
+      "split": "failure-reproduction"
+    }
+  },
+  "signed_tray_response_per_requested_degree_columns": {
+    "x": [
+      0.2275064582645682,
+      -0.00019219667446123233
+    ],
+    "y": [
+      -1.9408171762732754e-05,
+      0.6155818316965167
+    ]
+  }
+}

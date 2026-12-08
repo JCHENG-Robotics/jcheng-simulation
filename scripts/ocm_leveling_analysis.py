@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import json
 import math
 from pathlib import Path
@@ -11,13 +12,22 @@ from pathlib import Path
 import numpy as np
 
 import ocm_mujoco as ocm
-from ocm_leveling import CALIBRATION_CASES, EMPIRICAL_PAD_MM, HOLDOUT_CASES, PROBES_DEG, tilt_deg
+from ocm_leveling import (
+    BACKOFF_CONFIRM_CASES, BACKOFF_FOUND_CASES, CALIBRATION_CASES, EMPIRICAL_PAD_MM,
+    HOLDOUT_CASES, PROBES_DEG, tilt_deg,
+)
 
 
 def load_run(root, directory, case, policies):
     folder = root / directory
     manifest_path = folder / "manifest.json"
     manifest = json.loads(manifest_path.read_text())
+    safety = manifest["process"]
+    if safety["in_process_backend"] != "MUJOCO" or not safety["owned_cli"] or any(
+        safety[key] for key in ("hardware_access", "hardware_drivers_loaded", "production_control",
+                               "real_motion_authority")
+    ):
+        raise ValueError(f"unexpected execution scope: {directory}")
     expected = {f"{case}-{policy}.json" for policy in policies}
     if set(manifest["artifacts"]) != expected:
         raise ValueError(f"incomplete batch: {directory}")
@@ -31,6 +41,11 @@ def load_run(root, directory, case, policies):
         result = record["result"]
         if result["c5_preflight"]["insert_commands"] != 0:
             raise ValueError(f"unexpected insertion command: {file}")
+        for action in result["commands"]:
+            if action["source"] != ocm.VISION or np.linalg.norm(action["tilt_request_deg"]) > 0.55 + 1e-9:
+                raise ValueError(f"unexpected attitude command: {file}")
+        if len(result["commands"]) > manifest["bounds"]["ticks"]:
+            raise ValueError(f"attitude window exceeded: {file}")
         records[policy] = record
     lineage = {"revision": manifest["base_git_head"], "engine": manifest["engine"],
                "manifest_sha256": ocm.sha(manifest_path.read_bytes()), "artifacts": manifest["artifacts"]}
@@ -68,10 +83,32 @@ def flange_delta_deg(a, b):
     return np.degrees(rotated * angle / sine)
 
 
+def check_matched(case, a, b):
+    if any(a[field] != b[field] for field in ("physics_sha256", "scene_sha256", "mapping_sha256")):
+        raise ValueError(f"mismatched pair: {case}")
+    if a["result"]["records"][0]["truth"] != b["result"]["records"][0]["truth"]:
+        raise ValueError(f"mismatched paired initial state: {case}")
+
+
+def endpoint_summary(trial, measured):
+    result = trial["result"]
+    return {
+        "initial": measured[0], "final": measured[-1],
+        "window_s": result["records"][-1]["truth"]["t_s"] - result["records"][0]["truth"]["t_s"],
+        "terminal": result["terminal"],
+        "command_count": sum(cmd["moving"] for cmd in result["commands"]),
+        "command_scale_counts": dict(Counter(str(cmd.get("request_scale", 1.0))
+                                              for cmd in result["commands"] if cmd["moving"])),
+        "post_level_d": result["post_level_d"], "c5_preflight": result["c5_preflight"],
+        "transport_level_d": result["transport"]["c4_levels"]["D"],
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--include-backoff", action="store_true")
     args = parser.parse_args()
 
     lineage, probes, endpoints, by_case = {}, {}, {}, {}
@@ -94,25 +131,14 @@ def main():
     for case in (*CALIBRATION_CASES, *HOLDOUT_CASES):
         key = f"paired-{case}"
         rows, lineage[key] = load_run(args.runs, key, case, ("hold", "level"))
-        a, b = rows["hold"], rows["level"]
-        if any(a[field] != b[field] for field in ("physics_sha256", "scene_sha256", "mapping_sha256")):
-            raise ValueError(f"mismatched pair: {case}")
-        if a["result"]["records"][0]["truth"] != b["result"]["records"][0]["truth"]:
-            raise ValueError(f"mismatched paired initial state: {case}")
+        check_matched(case, rows["hold"], rows["level"])
         endpoints[case], by_case[case] = {}, []
         for policy, trial in rows.items():
             result = trial["result"]
             records = [geometry(item) for item in result["records"]]
             by_case[case].extend(record["clearance_overstatement_mm"] for record in records
                                  if "clearance_overstatement_mm" in record)
-            endpoints[case][policy] = {
-                "initial": records[0], "final": records[-1],
-                "window_s": result["records"][-1]["truth"]["t_s"] - result["records"][0]["truth"]["t_s"],
-                "terminal": result["terminal"],
-                "command_count": sum(cmd["moving"] for cmd in result["commands"]),
-                "post_level_d": result["post_level_d"], "c5_preflight": result["c5_preflight"],
-                "transport_level_d": result["transport"]["c4_levels"]["D"],
-            }
+            endpoints[case][policy] = endpoint_summary(trial, records)
 
     def errors(cases):
         return np.asarray([sample for case in cases for sample in by_case[case]])
@@ -128,6 +154,28 @@ def main():
                     np.asarray(row["final"]["clearance_estimate_mm"]) - reserve
                 ).tolist()
 
+    refinements = {}
+    if args.include_backoff:
+        for case in (*BACKOFF_FOUND_CASES, *BACKOFF_CONFIRM_CASES):
+            key = f"refinement-{case}-backoff"
+            candidate, lineage[key] = load_run(args.runs, key, case, ("backoff",))
+            if case in BACKOFF_FOUND_CASES:
+                base, _ = load_run(args.runs, f"paired-{case}", case, ("hold", "level"))
+                split = "failure-reproduction"
+            else:
+                key = f"refinement-{case}-level"
+                base, lineage[key] = load_run(args.runs, key, case, ("level",))
+                split = "new-scenario"
+            check_matched(case, base["level"], candidate["backoff"])
+            refinements[case] = {"split": split}
+            for mode, trial in (("level", base["level"]), ("backoff", candidate["backoff"])):
+                rows = [geometry(item) for item in trial["result"]["records"]]
+                refinements[case][mode] = endpoint_summary(trial, rows)
+                final = refinements[case][mode]["final"]
+                if "clearance_estimate_mm" in final:
+                    final["empirical_lower_clearance_mm"] = (
+                        np.asarray(final["clearance_estimate_mm"]) - reserve
+                    ).tolist()
     matrix = {
         name: ((np.asarray(probes[f"{name}_plus"]["tray_tilt_delta_deg"]) -
                 probes[f"{name}_minus"]["tray_tilt_delta_deg"]) / 1.10).tolist()
@@ -136,7 +184,7 @@ def main():
     }
     ocm.as_json(args.out, {
         "signed_tray_response_per_requested_degree_columns": matrix,
-        "probes": probes, "paired": endpoints, "lineage": lineage,
+        "probes": probes, "paired": endpoints, "refinement": refinements, "lineage": lineage,
         "clearance_envelope_diagnostic": {
             "axis_order": ["slot_x", "slot_y"], "calibration_cases": CALIBRATION_CASES,
             "holdout_cases": HOLDOUT_CASES, "calibration_observations": len(train),
