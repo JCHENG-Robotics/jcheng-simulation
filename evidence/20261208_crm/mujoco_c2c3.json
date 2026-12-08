@@ -1,0 +1,382 @@
+{
+  "task": "DTC-CRM-20261208-G1",
+  "workstream": "C2-C3",
+  "engine": "MuJoCo 3.17.0",
+  "offline_only": true,
+  "hardware_access": false,
+  "model": "/home/ums-5090/rjx/piper_x/mujoco/models/piper_x_gripper.xml",
+  "tray_model": "measured 128x86x44 mm, wall 5.6 mm, 69 g (injected free body)",
+  "parameter_profile": "measured-plus-assumptions",
+  "friction_semantics": "friction swept on BOTH finger pads and tray geoms; MuJoCo otherwise combines friction by max, which would hide the tray value",
+  "grasp_axis": "y (joint6 = 0); tray 128 mm axis along x",
+  "close_semantics": "close_cmd is the gripper slide command (0 = fully closed); the finger stroke / grip-force calibration is still PARAM-GRIP-STROKE UNKNOWN",
+  "contact_channel": "mjData.contact + mj_contactForce (Gazebo contact topic has no publisher in this build)",
+  "trials": [
+    {
+      "friction": 0.2,
+      "close_cmd": 0.0,
+      "tray_at_close": [
+        0.34,
+        0.0,
+        -0.00011
+      ],
+      "tray_after_close": [
+        0.34016,
+        0.0,
+        -0.00016
+      ],
+      "tray_after_lift": [
+        0.34489,
+        0.0,
+        0.1161
+      ],
+      "tray_hold_start": [
+        0.34489,
+        0.0,
+        0.1161
+      ],
+      "tray_hold_end": [
+        0.3444,
+        0.0,
+        0.11634
+      ],
+      "tray_after_release": [
+        0.34441,
+        0.0,
+        -0.00011
+      ],
+      "lift_m": 0.11626,
+      "hold_slip_m": 0.00049,
+      "hold_drop_m": 0.00024,
+      "contact_on_close": 47,
+      "max_pairs_close": 16,
+      "peak_force_close_N": 1.7536,
+      "peak_force_lift_N": 2.9349,
+      "max_penetration_close_mm": -3.1589,
+      "max_penetration_lift_mm": -0.3234,
+      "gripper_qpos_after_close": 0.05477,
+      "c2": "CONTACT_DETECTED",
+      "c3": "LIFTED",
+      "c3_release_reset": true,
+      "failure_class": null
+    },
+    {
+      "friction": 0.2,
+      "close_cmd": 0.04,
+      "tray_at_close": [
+        0.34,
+        0.0,
+        -0.00011
+      ],
+      "tray_after_close": [
+        0.34009,
+        0.0,
+        -0.00016
+      ],
+      "tray_after_lift": [
+        0.3532,
+        0.0,
+        -0.00011
+      ],
+      "tray_hold_start": [
+        0.3532,
+        0.0,
+        -0.00011
+      ],
+      "tray_hold_end": [
+        0.3532,
+        0.0,
+        -0.00011
+      ],
+      "tray_after_release": [
+        0.3532,
+        0.0,
+        -0.00011
+      ],
+      "lift_m": 5e-05,
+      "hold_slip_m": 0.0,
+      "hold_drop_m": 0.0,
+      "contact_on_close": 46,
+      "max_pairs_close": 16,
+      "peak_force_close_N": 0.548,
+      "peak_force_lift_N": 1.9281,
+      "max_penetration_close_mm": -1.208,
+      "max_penetration_lift_mm": -0.116,
+      "gripper_qpos_after_close": 0.0561,
+      "c2": "CONTACT_DETECTED",
+      "c3": "CONTACT_NO_LIFT",
+      "c3_release_reset": true,
+      "failure_class": "INSUFFICIENT_GRIP_FORCE"
+    },
+    {
+      "friction": 0.3,
+      "close_cmd": 0.0,
+      "tray_at_close": [
+        0.34,
+        0.0,
+        -0.00011
+      ],
+      "tray_after_close": [
+        0.34016,
+        0.0,
+        -0.00016
+      ],
+      "tray_after_lift": [
+        0.34413,
+        0.0,
+        0.11652
+      ],
+      "tray_hold_start": [
+        0.34413,
+        0.0,
+        0.11652
+      ],
+      "tray_hold_end": [
+        0.34363,
+        0.0,
+        0.11676
+      ],
+      "tray_after_release": [
+        0.34358,
+        0.0,
+        -0.00011
+      ],
+      "lift_m": 0.11668,
+      "hold_slip_m": 0.0005,
+      "hold_drop_m": 0.00024,
+      "contact_on_close": 47,
+      "max_pairs_close": 16,
+      "peak_force_close_N": 1.7555,
+      "peak_force_lift_N": 3.5284,
+      "max_penetration_close_mm": -3.1589,
+      "max_penetration_lift_mm": -0.3235,
+      "gripper_qpos_after_close": 0.05477,
+      "c2": "CONTACT_DETECTED",
+      "c3": "LIFTED",
+      "c3_release_reset": true,
+      "failure_class": null
+    },
+    {
+      "friction": 0.3,
+      "close_cmd": 0.04,
+      "tray_at_close": [
+        0.34,
+        0.0,
+        -0.00011
+      ],
+      "tray_after_close": [
+        0.34009,
+        0.0,
+        -0.00016
+      ],
+      "tray_after_lift": [
+        0.34233,
+        0.0,
+        0.10817
+      ],
+      "tray_hold_start": [
+        0.34233,
+        0.0,
+        0.10817
+      ],
+      "tray_hold_end": [
+        0.3418,
+        0.0,
+        0.10841
+      ],
+      "tray_after_release": [
+        0.34174,
+        0.0,
+        -0.00011
+      ],
+      "lift_m": 0.10833,
+      "hold_slip_m": 0.00053,
+      "hold_drop_m": 0.00024,
+      "contact_on_close": 46,
+      "max_pairs_close": 16,
+      "peak_force_close_N": 0.5519,
+      "peak_force_lift_N": 2.5588,
+      "max_penetration_close_mm": -1.208,
+      "max_penetration_lift_mm": -0.1194,
+      "gripper_qpos_after_close": 0.0561,
+      "c2": "CONTACT_DETECTED",
+      "c3": "LIFTED",
+      "c3_release_reset": true,
+      "failure_class": null
+    },
+    {
+      "friction": 0.4,
+      "close_cmd": 0.0,
+      "tray_at_close": [
+        0.34,
+        0.0,
+        -0.00011
+      ],
+      "tray_after_close": [
+        0.34016,
+        0.0,
+        -0.00015
+      ],
+      "tray_after_lift": [
+        0.34373,
+        0.0,
+        0.11673
+      ],
+      "tray_hold_start": [
+        0.34373,
+        0.0,
+        0.11673
+      ],
+      "tray_hold_end": [
+        0.34323,
+        0.0,
+        0.11697
+      ],
+      "tray_after_release": [
+        0.34319,
+        0.0,
+        -0.00011
+      ],
+      "lift_m": 0.11688,
+      "hold_slip_m": 0.0005,
+      "hold_drop_m": 0.00024,
+      "contact_on_close": 47,
+      "max_pairs_close": 16,
+      "peak_force_close_N": 1.7571,
+      "peak_force_lift_N": 3.834,
+      "max_penetration_close_mm": -3.1589,
+      "max_penetration_lift_mm": -0.3235,
+      "gripper_qpos_after_close": 0.05477,
+      "c2": "CONTACT_DETECTED",
+      "c3": "LIFTED",
+      "c3_release_reset": true,
+      "failure_class": null
+    },
+    {
+      "friction": 0.4,
+      "close_cmd": 0.04,
+      "tray_at_close": [
+        0.34,
+        0.0,
+        -0.00011
+      ],
+      "tray_after_close": [
+        0.34009,
+        0.0,
+        -0.00016
+      ],
+      "tray_after_lift": [
+        0.34511,
+        0.0,
+        0.11373
+      ],
+      "tray_hold_start": [
+        0.34511,
+        0.0,
+        0.11373
+      ],
+      "tray_hold_end": [
+        0.3446,
+        0.0,
+        0.11396
+      ],
+      "tray_after_release": [
+        0.34454,
+        0.0,
+        -0.00011
+      ],
+      "lift_m": 0.11389,
+      "hold_slip_m": 0.00051,
+      "hold_drop_m": 0.00023,
+      "contact_on_close": 46,
+      "max_pairs_close": 16,
+      "peak_force_close_N": 0.5547,
+      "peak_force_lift_N": 3.0588,
+      "max_penetration_close_mm": -1.2081,
+      "max_penetration_lift_mm": -0.128,
+      "gripper_qpos_after_close": 0.0561,
+      "c2": "CONTACT_DETECTED",
+      "c3": "LIFTED",
+      "c3_release_reset": true,
+      "failure_class": null
+    }
+  ],
+  "c2": "CONTACT_DETECTED",
+  "c3": "NOT_ALL_LIFTED",
+  "lifted_fraction": 0.833,
+  "nominal": {
+    "friction": 0.3,
+    "close_cmd": 0.0,
+    "tray_at_close": [
+      0.34,
+      0.0,
+      -0.00011
+    ],
+    "tray_after_close": [
+      0.34016,
+      0.0,
+      -0.00016
+    ],
+    "tray_after_lift": [
+      0.34413,
+      0.0,
+      0.11652
+    ],
+    "tray_hold_start": [
+      0.34413,
+      0.0,
+      0.11652
+    ],
+    "tray_hold_end": [
+      0.34363,
+      0.0,
+      0.11676
+    ],
+    "tray_after_release": [
+      0.34358,
+      0.0,
+      -0.00011
+    ],
+    "lift_m": 0.11668,
+    "hold_slip_m": 0.0005,
+    "hold_drop_m": 0.00024,
+    "contact_on_close": 47,
+    "max_pairs_close": 16,
+    "peak_force_close_N": 1.7555,
+    "peak_force_lift_N": 3.5284,
+    "max_penetration_close_mm": -3.1589,
+    "max_penetration_lift_mm": -0.3235,
+    "gripper_qpos_after_close": 0.05477,
+    "c2": "CONTACT_DETECTED",
+    "c3": "LIFTED",
+    "c3_release_reset": true,
+    "failure_class": null
+  },
+  "claims_allowed": [
+    "gripper-object contact occurs with recorded pairs, normal force and penetration",
+    "the tray is lifted and held for 0.5 s in this MuJoCo model under the listed friction"
+  ],
+  "claims_forbidden": [
+    "grip force calibration (finger stroke still unknown)",
+    "PETG-HF friction measurement (literature/assumption only)",
+    "real-robot grasp success, seating accuracy or insertion capability",
+    "Gazebo-MuJoCo agreement (single-engine contact evidence)"
+  ],
+  "outcome": "C2_CONTACT_DETECTED_C3_NOT_ALL_LIFTED",
+  "frames": [
+    "/tmp/crm_frames/crm_c2c3_00_start.ppm",
+    "/tmp/crm_frames/crm_c2c3_01_pre_grasp.ppm",
+    "/tmp/crm_frames/crm_c2c3_02_grasp_pose.ppm",
+    "/tmp/crm_frames/crm_c2c3_03_closed.ppm",
+    "/tmp/crm_frames/crm_c2c3_04_lifted.ppm",
+    "/tmp/crm_frames/crm_c2c3_05_released.ppm"
+  ],
+  "capture": {
+    "host": "ums-5090 (192.168.5.37)",
+    "display": ":0 (GLFW)",
+    "engine": "MuJoCo 3.17",
+    "captured_at": "2026-12-08",
+    "script": "scripts/dtc_crm_mujoco_c2c3.py",
+    "phase_transitions": "each positioning phase settles to <5 mrad joint error before the next"
+  }
+}

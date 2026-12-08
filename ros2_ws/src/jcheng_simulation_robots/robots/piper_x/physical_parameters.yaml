@@ -258,7 +258,7 @@ parameters:
 # input without the clarification named here.
 crm_audit:
   schema: jcheng.simulation.parameter_audit.v1
-  updated_at: "2026-12-08T00:00:00+00:00"
+  updated_at: "2026-12-08T12:00:00+00:00"
   parameter_status:
     - id: PARAM-GRIP-STROKE
       parameter: gripper_opening
@@ -358,3 +358,33 @@ crm_audit:
       validation_status: ASSUMED
       confidence: none
       affected_stages: [C5]
+      note: >
+        layout constraint found in simulation: with a 160 mm envelope centred on
+        the slot the tray centre must be >= 134 mm from the slot centre, otherwise
+        the tray sits on the rim and cannot be picked
+
+    - id: PARAM-PAD-CONTACT-GEOM
+      parameter: finger_contact_geometry_in_model
+      semantic: >
+        the checked-in MuJoCo/URDF gripper collides through two 13.5 x 10 x 1.5 mm
+        boxes per finger; the measured 55.25 x 20.85 x 2.68 mm pad is visual only
+      validation_status: MODEL_LIMITATION
+      confidence: high
+      affected_stages: [C2, C3, C4, C5]
+      note: >
+        contact therefore happens at small pad patches, not over the measured pad
+        face; C2-C5 results inherit this modelling choice
+
+    - id: PARAM-GRASP-RIGIDITY
+      parameter: grasp_stiffness
+      semantic: >
+        measured in simulation only: the tray slips 7.12 mm in x over a 154 mm
+        carry and is decoupled from small arm corrections (a -3 mm arm shift moved
+        the tray 0.005 mm); vertical hold slip is 0.50 mm over 0.5 s
+      validation_status: OBSERVED_IN_SIMULATION
+      confidence: medium
+      affected_stages: [C4, C5]
+      note: >
+        with the same pads no closure command met the 0.25 mm alignment that the
+        0.5 mm/side clearance requires; this is a model-level finding, not a
+        measurement of the physical gripper

@@ -65,3 +65,32 @@ opening would confirm it.
 - Contact stiffness/damping: engine defaults, declared.
 - Tray: empty, 69 g.
 - Results are labeled **MODEL-CONDITIONAL**.
+
+## What the C2–C5 runs already settled (2026-12-08)
+
+Added after the MuJoCo contact runs (`docs/DTC-CRM-C2-C5-CONTACT-EVIDENCE.md`):
+
+- **Grasp geometry is not the blocker.** Pinching the 86 mm walls gives contact
+  in every trial (16 pairs) and a 116 mm lift in 5 of 6 cases, so the grasp axis
+  and tray orientation are right.
+- **Alignment is the blocker.** The measured 129 × 87 mm opening with 0.5 mm per
+  side admits at most **0.25 mm** lateral error (0.5 mm jams); the modelled grasp
+  carries the tray with **7.1 mm** error, so insertion fails on the rim.
+- **Arm corrections do not fix it.** Moving the arm by −3 mm moved the tray by
+  0.005 mm: the tray slides inside the pinch. Recovery needs in-hand pose
+  feedback or a self-aligning grasp, not a better trajectory.
+- **The pad contact surface is a model limitation.** Contact happens through two
+  small boxes per finger, not over the measured 55.25 × 20.85 mm pad face. This
+  is recorded as `PARAM-PAD-CONTACT-GEOM`; it probably exaggerates slip.
+
+Still needed from you, in priority order:
+
+1. **Finger stroke semantics** (§1) — without it the closure command cannot be
+   turned into a grip force, and the closure sweep in §5.4 shows the grasp is
+   very sensitive to it.
+2. **PETG-on-PETG friction** (§2) — one pull test replaces the 0.2–0.4 sweep.
+3. **Tray corner radius / chamfer** — decides whether a lead-in can absorb the
+   alignment error that the grasp currently leaves.
+4. **Plate envelope and pickup offset** — the pickup point must be at least
+   134 mm from the slot centre for a 160 mm plate; please confirm the real
+   fixture size and the intended pickup pose.

@@ -1,0 +1,711 @@
+{
+  "task": "DTC-CRM-20261208-G1",
+  "workstream": "C4-C5",
+  "engine": "MuJoCo 3.17.0",
+  "offline_only": true,
+  "hardware_access": false,
+  "model": "/home/ums-5090/rjx/piper_x/mujoco/models/piper_x_gripper.xml",
+  "layout": {
+    "pick_x_m": 0.34,
+    "slot_x_m": 0.18568,
+    "pick_distance_m": 0.15432,
+    "tray": "measured 128x86x44 mm, wall 5.6 mm, 69 g",
+    "slot_opening_mm": [
+      129.0,
+      87.0
+    ],
+    "tray_outer_mm": [
+      128.0,
+      86.0
+    ],
+    "pocket_depth_mm": 4.89,
+    "plate_thickness_mm": 9.12,
+    "clearance_per_side_mm": [
+      0.5,
+      0.5
+    ],
+    "plate_envelope_mm": "160x125 ASSUMED (PARAM-PLATE-ENVELOPE)",
+    "pick_point_note": "x=0.34 not 0.30: the ASSUMED 160x125 plate at 0.18568 reaches 0.26568 and overlaps a tray at 0.30 (near edge 0.236)"
+  },
+  "parameter_profile": "measured-plus-assumptions",
+  "friction": 0.3,
+  "trajectory_source": "IK waypoints, joint6=0 branch, position error < 0.04 mm",
+  "verification_uses": "simulator tray pose (privileged state), not perception",
+  "runs": [
+    {
+      "case": "nominal_with_recovery",
+      "tray_start": [
+        0.34,
+        0.0,
+        -0.000108
+      ],
+      "tray_after_close": [
+        0.340158,
+        2e-06,
+        -0.000155
+      ],
+      "tray_lifted": [
+        0.344131,
+        1e-06,
+        0.116523
+      ],
+      "tray_transported": [
+        0.192797,
+        0.0,
+        0.123031
+      ],
+      "tray_held": [
+        0.191593,
+        0.0,
+        0.120758
+      ],
+      "lift_m": 0.11668,
+      "transport_error_mm": 7.117,
+      "hold_drift_mm": 1.204,
+      "pre_insertion_error_mm": {
+        "dx_mm": 3.416,
+        "dy_mm": 0.0,
+        "norm_mm": 3.416
+      },
+      "correction_mm": -3,
+      "post_correction_error_mm": {
+        "dx_mm": 3.421,
+        "dy_mm": 0.0,
+        "norm_mm": 3.421
+      },
+      "error_after_descent_mm": {
+        "dx_mm": -6.384,
+        "dy_mm": 0.0,
+        "norm_mm": 6.384
+      },
+      "final_tray": [
+        0.179745,
+        0.0,
+        0.006675
+      ],
+      "final_bottom_m": 0.006675,
+      "seat_error_mm": 2.445,
+      "final_lateral_error": {
+        "dx_mm": -5.935,
+        "dy_mm": 0.0,
+        "norm_mm": 5.935
+      },
+      "final_tilt_deg": 2.283,
+      "final_yaw_deg": 0.0,
+      "rim_contact_before_seating": true,
+      "seated": false,
+      "recovery": [
+        {
+          "step": "x_correction",
+          "detected_dx_mm": 3.416,
+          "detected_dy_mm": 0.0,
+          "applied_mm": -3,
+          "bound_mm": 3,
+          "method": "shift descent waypoints in x on a +-3 mm IK grid",
+          "note": "joint1 alone can only correct y; x needs new descent waypoints"
+        }
+      ],
+      "phases": [
+        {
+          "phase": "pre_grasp",
+          "tray": [
+            0.34,
+            0.0,
+            -0.000108
+          ],
+          "tilt_deg": 0.0,
+          "yaw_deg": 0.0,
+          "lateral_error": {
+            "dx_mm": 154.32,
+            "dy_mm": 0.0,
+            "norm_mm": 154.32
+          },
+          "plate_contact_samples": 0,
+          "peak_plate_force_N": 0.0,
+          "peak_grip_force_N": 0.0,
+          "gripper_qpos": 0.1,
+          "shift_joint1_rad": 0.0,
+          "steps_used": 1121,
+          "joint_error_rad": 0.00497
+        },
+        {
+          "phase": "descend",
+          "tray": [
+            0.34,
+            0.0,
+            -0.000108
+          ],
+          "tilt_deg": 0.0,
+          "yaw_deg": 0.0,
+          "lateral_error": {
+            "dx_mm": 154.32,
+            "dy_mm": 0.0,
+            "norm_mm": 154.32
+          },
+          "plate_contact_samples": 0,
+          "peak_plate_force_N": 0.0,
+          "peak_grip_force_N": 0.0,
+          "gripper_qpos": 0.1,
+          "shift_joint1_rad": 0.0,
+          "steps_used": 931,
+          "joint_error_rad": 0.00495
+        },
+        {
+          "phase": "close",
+          "tray": [
+            0.340158,
+            2e-06,
+            -0.000155
+          ],
+          "tilt_deg": 0.0,
+          "yaw_deg": -0.0,
+          "lateral_error": {
+            "dx_mm": 154.478,
+            "dy_mm": 0.002,
+            "norm_mm": 154.478
+          },
+          "plate_contact_samples": 0,
+          "peak_plate_force_N": 0.0,
+          "peak_grip_force_N": 1.7555,
+          "gripper_qpos": 0.05477,
+          "shift_joint1_rad": 0.0,
+          "steps_used": 500,
+          "joint_error_rad": 0.0034
+        },
+        {
+          "phase": "lift",
+          "tray": [
+            0.344131,
+            1e-06,
+            0.116523
+          ],
+          "tilt_deg": 0.705,
+          "yaw_deg": 0.0,
+          "lateral_error": {
+            "dx_mm": 158.451,
+            "dy_mm": 0.001,
+            "norm_mm": 158.451
+          },
+          "plate_contact_samples": 0,
+          "peak_plate_force_N": 0.0,
+          "peak_grip_force_N": 3.5284,
+          "gripper_qpos": 0.05477,
+          "shift_joint1_rad": 0.0,
+          "steps_used": 1176,
+          "joint_error_rad": 0.005
+        },
+        {
+          "phase": "transport",
+          "tray": [
+            0.192797,
+            0.0,
+            0.123031
+          ],
+          "tilt_deg": 2.719,
+          "yaw_deg": 0.0,
+          "lateral_error": {
+            "dx_mm": 7.117,
+            "dy_mm": 0.0,
+            "norm_mm": 7.117
+          },
+          "plate_contact_samples": 0,
+          "peak_plate_force_N": 0.0,
+          "peak_grip_force_N": 1.8851,
+          "gripper_qpos": 0.05478,
+          "shift_joint1_rad": 0.0,
+          "steps_used": 361,
+          "joint_error_rad": 0.00463
+        },
+        {
+          "phase": "hold",
+          "tray": [
+            0.191593,
+            0.0,
+            0.120758
+          ],
+          "tilt_deg": 2.146,
+          "yaw_deg": 0.0,
+          "lateral_error": {
+            "dx_mm": 5.913,
+            "dy_mm": 0.0,
+            "norm_mm": 5.913
+          },
+          "plate_contact_samples": 0,
+          "peak_plate_force_N": 0.0,
+          "peak_grip_force_N": 1.2514,
+          "gripper_qpos": 0.05477,
+          "shift_joint1_rad": 0.0,
+          "steps_used": 500,
+          "joint_error_rad": 0.00102
+        },
+        {
+          "phase": "pre_insertion_probe",
+          "tray": [
+            0.189096,
+            0.0,
+            0.03916
+          ],
+          "tilt_deg": 1.269,
+          "yaw_deg": 0.0,
+          "lateral_error": {
+            "dx_mm": 3.416,
+            "dy_mm": 0.0,
+            "norm_mm": 3.416
+          },
+          "plate_contact_samples": 0,
+          "peak_plate_force_N": 0.0,
+          "peak_grip_force_N": 2.7207,
+          "gripper_qpos": 0.05477,
+          "shift_joint1_rad": 0.0,
+          "steps_used": 891,
+          "joint_error_rad": 0.00497
+        },
+        {
+          "phase": "pre_insertion_corrected_-3mm",
+          "tray": [
+            0.189101,
+            0.0,
+            0.040396
+          ],
+          "tilt_deg": 1.748,
+          "yaw_deg": 0.0,
+          "lateral_error": {
+            "dx_mm": 3.421,
+            "dy_mm": 0.0,
+            "norm_mm": 3.421
+          },
+          "plate_contact_samples": 0,
+          "peak_plate_force_N": 0.0,
+          "peak_grip_force_N": 1.2515,
+          "gripper_qpos": 0.05477,
+          "shift_joint1_rad": 0.0,
+          "steps_used": 221,
+          "joint_error_rad": 0.005
+        },
+        {
+          "phase": "insertion",
+          "tray": [
+            0.179296,
+            0.0,
+            0.006468
+          ],
+          "tilt_deg": 2.375,
+          "yaw_deg": 0.0,
+          "lateral_error": {
+            "dx_mm": -6.384,
+            "dy_mm": 0.0,
+            "norm_mm": 6.384
+          },
+          "plate_contact_samples": 1682,
+          "peak_plate_force_N": 2.1087,
+          "peak_grip_force_N": 1.6785,
+          "gripper_qpos": 0.05477,
+          "shift_joint1_rad": 0.0,
+          "steps_used": 3000,
+          "joint_error_rad": 0.01638
+        },
+        {
+          "phase": "verification",
+          "tray": [
+            0.179728,
+            0.0,
+            0.006487
+          ],
+          "tilt_deg": 2.359,
+          "yaw_deg": 0.0,
+          "lateral_error": {
+            "dx_mm": -5.952,
+            "dy_mm": 0.0,
+            "norm_mm": 5.952
+          },
+          "plate_contact_samples": 218,
+          "peak_plate_force_N": 1.0775,
+          "peak_grip_force_N": 1.2753,
+          "gripper_qpos": 0.05477,
+          "shift_joint1_rad": 0.0,
+          "steps_used": 500,
+          "joint_error_rad": 0.01433
+        },
+        {
+          "phase": "release",
+          "tray": [
+            0.17974,
+            0.0,
+            0.006675
+          ],
+          "tilt_deg": 2.283,
+          "yaw_deg": 0.0,
+          "lateral_error": {
+            "dx_mm": -5.94,
+            "dy_mm": 0.0,
+            "norm_mm": 5.94
+          },
+          "plate_contact_samples": 200,
+          "peak_plate_force_N": 0.2087,
+          "peak_grip_force_N": 0.0,
+          "gripper_qpos": 0.1,
+          "shift_joint1_rad": 0.0,
+          "steps_used": 500,
+          "joint_error_rad": 0.00349
+        },
+        {
+          "phase": "retreat",
+          "tray": [
+            0.179745,
+            0.0,
+            0.006675
+          ],
+          "tilt_deg": 2.283,
+          "yaw_deg": 0.0,
+          "lateral_error": {
+            "dx_mm": -5.935,
+            "dy_mm": 0.0,
+            "norm_mm": 5.935
+          },
+          "plate_contact_samples": 380,
+          "peak_plate_force_N": 0.1741,
+          "peak_grip_force_N": 0.0,
+          "gripper_qpos": 0.1,
+          "shift_joint1_rad": 0.0,
+          "steps_used": 951,
+          "joint_error_rad": 0.00497
+        }
+      ]
+    }
+  ],
+  "transport_slip_sweep": [
+    {
+      "close_cmd": 0.0,
+      "gripper_qpos_after_close": 0.05477,
+      "tray_after_close": [
+        0.340158,
+        2e-06,
+        -0.000155
+      ],
+      "tray_after_transport": [
+        0.192797,
+        0.0,
+        0.123031
+      ],
+      "transport_error_mm": 7.117,
+      "meets_025mm": false,
+      "peak_grip_force_N": 3.5284
+    },
+    {
+      "close_cmd": 0.02,
+      "gripper_qpos_after_close": 0.05532,
+      "tray_after_close": [
+        0.340126,
+        2e-06,
+        -0.000159
+      ],
+      "tray_after_transport": [
+        0.19925,
+        0.0,
+        0.122658
+      ],
+      "transport_error_mm": 13.57,
+      "meets_025mm": false,
+      "peak_grip_force_N": 3.1585
+    },
+    {
+      "close_cmd": 0.04,
+      "gripper_qpos_after_close": 0.0561,
+      "tray_after_close": [
+        0.340089,
+        1e-06,
+        -0.000163
+      ],
+      "tray_after_transport": [
+        0.125278,
+        -0.000209,
+        0.084525
+      ],
+      "transport_error_mm": 60.4024,
+      "meets_025mm": false,
+      "peak_grip_force_N": 3.8056
+    },
+    {
+      "close_cmd": 0.045,
+      "gripper_qpos_after_close": 0.05636,
+      "tray_after_close": [
+        0.340082,
+        0.0,
+        -0.000163
+      ],
+      "tray_after_transport": [
+        0.356208,
+        0.0,
+        -0.000108
+      ],
+      "transport_error_mm": 170.528,
+      "meets_025mm": false,
+      "peak_grip_force_N": 2.4117
+    },
+    {
+      "close_cmd": 0.05,
+      "gripper_qpos_after_close": 0.05669,
+      "tray_after_close": [
+        0.340075,
+        1e-06,
+        -0.000163
+      ],
+      "tray_after_transport": [
+        0.340858,
+        -8.5e-05,
+        -0.000108
+      ],
+      "transport_error_mm": 155.178,
+      "meets_025mm": false,
+      "peak_grip_force_N": 2.2327
+    }
+  ],
+  "tolerance_probe": [
+    {
+      "axis": "x",
+      "offset_x_mm": 0.0,
+      "offset_y_mm": 0.0,
+      "jam_force_N": 0.3341,
+      "final_tray": [
+        0.18568,
+        0.0,
+        0.004122
+      ],
+      "seat_error_mm": -0.108,
+      "entered": true,
+      "jammed": false,
+      "stopped_at_z_m": 0.0005
+    },
+    {
+      "axis": "x",
+      "offset_x_mm": 0.25,
+      "offset_y_mm": 0.0,
+      "jam_force_N": 0.3341,
+      "final_tray": [
+        0.18593,
+        0.0,
+        0.004122
+      ],
+      "seat_error_mm": -0.108,
+      "entered": true,
+      "jammed": false,
+      "stopped_at_z_m": 0.0005
+    },
+    {
+      "axis": "x",
+      "offset_x_mm": 0.5,
+      "offset_y_mm": 0.0,
+      "jam_force_N": 2.1486,
+      "final_tray": [
+        0.18618,
+        0.0,
+        0.0035
+      ],
+      "seat_error_mm": null,
+      "entered": false,
+      "jammed": true,
+      "stopped_at_z_m": 0.0035
+    },
+    {
+      "axis": "x",
+      "offset_x_mm": 0.75,
+      "offset_y_mm": 0.0,
+      "jam_force_N": 5.1582,
+      "final_tray": [
+        0.18643,
+        0.0,
+        0.003
+      ],
+      "seat_error_mm": null,
+      "entered": false,
+      "jammed": true,
+      "stopped_at_z_m": 0.003
+    },
+    {
+      "axis": "x",
+      "offset_x_mm": 1.0,
+      "offset_y_mm": 0.0,
+      "jam_force_N": 2.6579,
+      "final_tray": [
+        0.18668,
+        0.0,
+        0.0035
+      ],
+      "seat_error_mm": null,
+      "entered": false,
+      "jammed": true,
+      "stopped_at_z_m": 0.0035
+    },
+    {
+      "axis": "x",
+      "offset_x_mm": 1.5,
+      "offset_y_mm": 0.0,
+      "jam_force_N": 2.1385,
+      "final_tray": [
+        0.18718,
+        0.0,
+        0.004
+      ],
+      "seat_error_mm": null,
+      "entered": false,
+      "jammed": true,
+      "stopped_at_z_m": 0.004
+    },
+    {
+      "axis": "x",
+      "offset_x_mm": 2.0,
+      "offset_y_mm": 0.0,
+      "jam_force_N": 3.035,
+      "final_tray": [
+        0.18768,
+        0.0,
+        0.004
+      ],
+      "seat_error_mm": null,
+      "entered": false,
+      "jammed": true,
+      "stopped_at_z_m": 0.004
+    },
+    {
+      "axis": "y",
+      "offset_x_mm": 0.0,
+      "offset_y_mm": 0.0,
+      "jam_force_N": 0.3341,
+      "final_tray": [
+        0.18568,
+        0.0,
+        0.004122
+      ],
+      "seat_error_mm": -0.108,
+      "entered": true,
+      "jammed": false,
+      "stopped_at_z_m": 0.0005
+    },
+    {
+      "axis": "y",
+      "offset_x_mm": 0.0,
+      "offset_y_mm": 0.25,
+      "jam_force_N": 0.3341,
+      "final_tray": [
+        0.18568,
+        0.00025,
+        0.004122
+      ],
+      "seat_error_mm": -0.108,
+      "entered": true,
+      "jammed": false,
+      "stopped_at_z_m": 0.0005
+    },
+    {
+      "axis": "y",
+      "offset_x_mm": 0.0,
+      "offset_y_mm": 0.5,
+      "jam_force_N": 2.5361,
+      "final_tray": [
+        0.18568,
+        0.0005,
+        0.003
+      ],
+      "seat_error_mm": null,
+      "entered": false,
+      "jammed": true,
+      "stopped_at_z_m": 0.003
+    },
+    {
+      "axis": "y",
+      "offset_x_mm": 0.0,
+      "offset_y_mm": 0.75,
+      "jam_force_N": 4.2769,
+      "final_tray": [
+        0.18568,
+        0.00075,
+        0.003
+      ],
+      "seat_error_mm": null,
+      "entered": false,
+      "jammed": true,
+      "stopped_at_z_m": 0.003
+    },
+    {
+      "axis": "y",
+      "offset_x_mm": 0.0,
+      "offset_y_mm": 1.0,
+      "jam_force_N": 2.6905,
+      "final_tray": [
+        0.18568,
+        0.001,
+        0.0035
+      ],
+      "seat_error_mm": null,
+      "entered": false,
+      "jammed": true,
+      "stopped_at_z_m": 0.0035
+    },
+    {
+      "axis": "y",
+      "offset_x_mm": 0.0,
+      "offset_y_mm": 1.5,
+      "jam_force_N": 2.1505,
+      "final_tray": [
+        0.18568,
+        0.0015,
+        0.004
+      ],
+      "seat_error_mm": null,
+      "entered": false,
+      "jammed": true,
+      "stopped_at_z_m": 0.004
+    },
+    {
+      "axis": "y",
+      "offset_x_mm": 0.0,
+      "offset_y_mm": 2.0,
+      "jam_force_N": 3.0545,
+      "final_tray": [
+        0.18568,
+        0.002,
+        0.004
+      ],
+      "seat_error_mm": null,
+      "entered": false,
+      "jammed": true,
+      "stopped_at_z_m": 0.004
+    }
+  ],
+  "c4": "TRANSPORT_FAILED",
+  "c5": "NOT_SEATED",
+  "recovery_assessment": {
+    "pre_correction_error_mm": 3.416,
+    "correction_mm": -3,
+    "post_correction_error_mm": 3.421,
+    "worsened": false,
+    "finding": "moving the arm in x did not move the tray rigidly: the tray slid in the grip and the -3 mm correction overshot by 0.74 mm. A rigid grasp (or in-hand pose feedback) is required before Cartesian corrections are meaningful"
+  },
+  "measured_alignment_requirement_mm": 0.25,
+  "transport_slip_vs_requirement_mm": {
+    "transport_error_mm": 7.117,
+    "requirement_mm": 0.25,
+    "meets_requirement": false
+  },
+  "failure_class": "TRANSPORT_ERROR",
+  "claims_allowed": [
+    "tray transported from the pick point to above the measured slot centre",
+    "staged insertion outcome with seating depth, lateral error and rim contacts",
+    "clearance ablation across the measured 0.5 mm/side gap"
+  ],
+  "claims_forbidden": [
+    "real-robot insertion capability (open loop, privileged state)",
+    "grasp force or friction measurement",
+    "chamfer / corner radius behaviour (tray corner radius UNKNOWN)",
+    "production cycle time or reliability"
+  ],
+  "outcome": "C4_TRANSPORT_FAILED_C5_NOT_SEATED",
+  "capture": {
+    "host": "ums-5090 (192.168.5.37)",
+    "display": ":0 (GLFW)",
+    "engine": "MuJoCo 3.17",
+    "captured_at": "2026-12-08",
+    "script": "scripts/dtc_crm_mujoco_c4c5.py",
+    "phase_transitions": "each positioning phase settles to <5 mrad joint error before the next"
+  }
+}
