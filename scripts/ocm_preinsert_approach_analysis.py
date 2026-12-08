@@ -12,7 +12,7 @@ import numpy as np
 
 import ocm_leveling as leveling
 import ocm_mujoco as ocm
-from ocm_preinsert_approach import CASES, FAULT_STATION_M, HARD_FLOOR_M
+from ocm_preinsert_approach import CASES, FAULT_STATION_M, HARD_FLOOR_M, STATION_TOL_M
 
 
 def load(path):
@@ -124,18 +124,28 @@ def run(args):
         drop = rows[f"{case}-occluded"]
         drops[case] = (
             drop["terminal"] == "MARKERS_UNAVAILABLE"
+            and bool(drop["stations"])
             and drop["stations"][-1]["target_gap_mm"] == FAULT_STATION_M * 1000
             and drop["end"]["t_s"] == drop["stations"][-1]["t_s"]
         )
+    clean_descents = [rows[f"{case}-descent"] for case in pairs]
+    side_loss = rows["center_step-side_unavailable"]
     checks = {
         "positive_air_floor_all_episodes": all(row["minimum_physics_gap_mm"] > HARD_FLOOR_M * 1000
                                                for row in rows.values()),
         "no_contact_or_grasp_loss": all(not row["contact_or_grasp_loss"] for row in rows.values()),
         "zero_insert_and_c5_always_blocked": all(row["actual_c5_gate_blocked"] and row["insert_commands"] == 0
                                                 for row in rows.values()),
-        "both_clean_descents_reached_every_station": all(rows[f"{case}-descent"]["terminal"]
-                                                         == "STATIONS_COMPLETE" for case in pairs),
+        "both_clean_descents_reached_every_station": all(
+            row["terminal"] == "STATIONS_COMPLETE" and all(
+                abs(station["truth_gap_mm"] - station["target_gap_mm"]) <= STATION_TOL_M * 1000
+                for station in row["stations"]
+            ) for row in clean_descents
+        ),
         "no_motion_after_injected_occlusion": all(drops.values()),
+        "no_motion_without_the_only_usable_camera": (
+            side_loss["terminal"] == "MARKERS_UNAVAILABLE" and side_loss["drive_windows"] == 0
+        ),
         "both_failed_c4_controls_stopped_before_descent": all(
             rows[f"{case}-descent"]["terminal"] == "START_C4_LEVEL_D_NOT_MET"
             and rows[f"{case}-descent"]["drive_windows"] == 0 for case in ("x_neg_step", "held_friction_yaw")
