@@ -1,0 +1,1869 @@
+{
+  "c5_level_d_diagnostic": {
+    "clean": {
+      "artifacts": {
+        "center_step-independent.json": "b71385a7c9dfe906c583859edff946f3e448e3183ba5cca5573e34a7ef1b8177",
+        "center_step-same_camera.json": "9afb244b3d67c6485444519ad6d87ed8a8875d87892c29fb73dd3c3dcf837304"
+      },
+      "case": "center_step",
+      "manifest_sha256": "ac319c8c918e4c782b17095f8af1bded1bd0bd87f2db1210b038ebaf3bb7c0ac",
+      "regression_source_revision": "be3623b67ef76c4056c52666022a6780102273a1",
+      "results": {
+        "independent": {
+          "c4_error_mm": 0.0911566142841115,
+          "observed_geometry": {
+            "nominal_axis_clearances_mm": [
+              -1.1669534993956807,
+              0.4515557486799789
+            ],
+            "tilt_deg": 2.096191572375816,
+            "tray_bottom_xy_mm": [
+              -0.09799219848680152,
+              0.041462912483323636
+            ],
+            "yaw_deg": -0.003019013532470217
+          },
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.0,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -1.1669534993956807,
+              0.4515557486799789
+            ],
+            "observation_reserve_mm": 0.7430961460858342,
+            "positive_margin_with_reserves": false,
+            "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -1.9100496454815148,
+              -0.29154039740585524
+            ],
+            "remaining_gap_mm": [
+              -1.9100496454815148,
+              -0.29154039740585524
+            ],
+            "result": "BLOCKED"
+          },
+          "truth_scoring_geometry": {
+            "nominal_axis_clearances_mm": [
+              -1.1585563988141765,
+              0.4918086488371954
+            ],
+            "tilt_deg": 2.0971239752536994,
+            "tray_bottom_xy_mm": [
+              -0.09084714869203592,
+              0.00750492520078628
+            ],
+            "yaw_deg": -0.0006149346042909113
+          }
+        },
+        "same_camera": {
+          "c4_error_mm": 0.0911566142841115,
+          "observed_geometry": {
+            "nominal_axis_clearances_mm": [
+              -1.1669534993956807,
+              0.4515557486799789
+            ],
+            "tilt_deg": 2.096191572375816,
+            "tray_bottom_xy_mm": [
+              -0.09799219848680152,
+              0.041462912483323636
+            ],
+            "yaw_deg": -0.003019013532470217
+          },
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.0,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -1.1669534993956807,
+              0.4515557486799789
+            ],
+            "observation_reserve_mm": 0.7430961460858342,
+            "positive_margin_with_reserves": false,
+            "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -1.9100496454815148,
+              -0.29154039740585524
+            ],
+            "remaining_gap_mm": [
+              -1.9100496454815148,
+              -0.29154039740585524
+            ],
+            "result": "BLOCKED"
+          },
+          "truth_scoring_geometry": {
+            "nominal_axis_clearances_mm": [
+              -1.1585563988141765,
+              0.4918086488371954
+            ],
+            "tilt_deg": 2.0971239752536994,
+            "tray_bottom_xy_mm": [
+              -0.09084714869203592,
+              0.00750492520078628
+            ],
+            "yaw_deg": -0.0006149346042909113
+          }
+        }
+      },
+      "selection": "additional known Level D diagnostic, outside the 32 primary runs"
+    },
+    "top_shift": {
+      "artifacts": {
+        "center_step-independent.json": "993ea6df3a468a8fb14f5660bc4e86996bd26c6e4f2bf77907b820fc671bcd90",
+        "center_step-same_camera.json": "a169bef98d83cb05381675b7092c8802c493e34c442ed256d6e4a4473889f577"
+      },
+      "case": "center_step",
+      "manifest_sha256": "7b7c260b47383b136c11a37c810635532a8961d46b95f989e8b0fbb8550fdc9e",
+      "regression_source_revision": "be3623b67ef76c4056c52666022a6780102273a1",
+      "results": {
+        "independent": {
+          "c4_error_mm": 0.0911566142841115,
+          "observed_geometry": {
+            "nominal_axis_clearances_mm": [
+              -1.1669534993956807,
+              0.4515557486799789
+            ],
+            "tilt_deg": 2.096191572375816,
+            "tray_bottom_xy_mm": [
+              -0.09799219848680152,
+              0.041462912483323636
+            ],
+            "yaw_deg": -0.003019013532470217
+          },
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.0,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -1.1669534993956807,
+              0.4515557486799789
+            ],
+            "observation_reserve_mm": 0.7430961460858342,
+            "positive_margin_with_reserves": false,
+            "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -1.9100496454815148,
+              -0.29154039740585524
+            ],
+            "remaining_gap_mm": [
+              -1.9100496454815148,
+              -0.29154039740585524
+            ],
+            "result": "BLOCKED"
+          },
+          "truth_scoring_geometry": {
+            "nominal_axis_clearances_mm": [
+              -1.1585563988141765,
+              0.4918086488371954
+            ],
+            "tilt_deg": 2.0971239752536994,
+            "tray_bottom_xy_mm": [
+              -0.09084714869203592,
+              0.00750492520078628
+            ],
+            "yaw_deg": -0.0006149346042909113
+          }
+        },
+        "same_camera": {
+          "c4_error_mm": 0.0911566142841115,
+          "observed_geometry": {
+            "nominal_axis_clearances_mm": [
+              -1.1669534993956807,
+              0.4515557486799789
+            ],
+            "tilt_deg": 2.096191572375816,
+            "tray_bottom_xy_mm": [
+              -0.09799219848680152,
+              0.041462912483323636
+            ],
+            "yaw_deg": -0.003019013532470217
+          },
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.0,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -1.1669534993956807,
+              0.4515557486799789
+            ],
+            "observation_reserve_mm": 0.7430961460858342,
+            "positive_margin_with_reserves": false,
+            "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -1.9100496454815148,
+              -0.29154039740585524
+            ],
+            "remaining_gap_mm": [
+              -1.9100496454815148,
+              -0.29154039740585524
+            ],
+            "result": "BLOCKED"
+          },
+          "truth_scoring_geometry": {
+            "nominal_axis_clearances_mm": [
+              -1.1585563988141765,
+              0.4918086488371954
+            ],
+            "tilt_deg": 2.0971239752536994,
+            "tray_bottom_xy_mm": [
+              -0.09084714869203592,
+              0.00750492520078628
+            ],
+            "yaw_deg": -0.0006149346042909113
+          }
+        }
+      },
+      "selection": "additional known Level D diagnostic, outside the 32 primary runs"
+    }
+  },
+  "legacy_nominal_and_c5_exact_excluding_wall_clock": {
+    "c5": true,
+    "nominal": true
+  },
+  "physical": {
+    "clean": {
+      "manifest_sha256": "49bcb667bc9d5e24b764f3d8170050321a3e5945e8bf195d4fe76e316c517d5e",
+      "policies": {
+        "independent": {
+          "c4_level_a": 3,
+          "c4_level_d": 0,
+          "corrections": 12,
+          "max_xy_mm": 7.536807040794524,
+          "median_xy_mm": 2.060793319975238,
+          "valid_final_estimates": 4
+        },
+        "same_camera": {
+          "c4_level_a": 3,
+          "c4_level_d": 0,
+          "corrections": 12,
+          "max_xy_mm": 7.534159377897539,
+          "median_xy_mm": 2.0717138912109174,
+          "valid_final_estimates": 4
+        }
+      },
+      "scenario_scores": [
+        {
+          "actions": 2,
+          "c4_levels": {
+            "A": true,
+            "B": true,
+            "C": true,
+            "D": false
+          },
+          "case": "center_smooth",
+          "estimate_valid": true,
+          "physical_xy_mm": 0.8125015018791559,
+          "policy": "independent",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.0,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -0.2185109167746102,
+              0.0018903814055512905
+            ],
+            "observation_reserve_mm": 0.7426498819197971,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -0.9611607986944073,
+              -0.7407595005142459
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 2
+          },
+          "terminal": "WITHIN_OBSERVED_TARGET"
+        },
+        {
+          "actions": 2,
+          "c4_levels": {
+            "A": true,
+            "B": true,
+            "C": true,
+            "D": false
+          },
+          "case": "center_smooth",
+          "estimate_valid": true,
+          "physical_xy_mm": 0.8457393218766102,
+          "policy": "same_camera",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.0,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -0.3566519894806254,
+              0.44710442378138304
+            ],
+            "observation_reserve_mm": 0.748050260976887,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -1.1047022504575124,
+              -0.30094583719550394
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 5
+          },
+          "terminal": "WITHIN_OBSERVED_TARGET"
+        },
+        {
+          "actions": 4,
+          "c4_levels": {
+            "A": false,
+            "B": false,
+            "C": false,
+            "D": false
+          },
+          "case": "low_friction",
+          "estimate_valid": true,
+          "physical_xy_mm": 7.536807040794524,
+          "policy": "independent",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.5,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -6.615446799840678,
+              0.23120606479180925
+            ],
+            "observation_reserve_mm": 0.7392632263336368,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -7.854710026174315,
+              -1.0080571615418277
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 1
+          },
+          "terminal": "ACTION_BUDGET_EXHAUSTED"
+        },
+        {
+          "actions": 4,
+          "c4_levels": {
+            "A": false,
+            "B": false,
+            "C": false,
+            "D": false
+          },
+          "case": "low_friction",
+          "estimate_valid": true,
+          "physical_xy_mm": 7.534159377897539,
+          "policy": "same_camera",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.0,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -6.738338587209477,
+              0.45961576241267493
+            ],
+            "observation_reserve_mm": 0.7458521604668441,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -7.484190747676321,
+              -0.28623639805416917
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 5
+          },
+          "terminal": "ACTION_BUDGET_EXHAUSTED"
+        },
+        {
+          "actions": 4,
+          "c4_levels": {
+            "A": true,
+            "B": false,
+            "C": false,
+            "D": false
+          },
+          "case": "held_xy_yaw",
+          "estimate_valid": true,
+          "physical_xy_mm": 3.3090851380713207,
+          "policy": "independent",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.5,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -7.492648283727994,
+              -9.063831892098055
+            ],
+            "observation_reserve_mm": 0.7484601176919201,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -8.741108401419913,
+              -10.312292009789974
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 2
+          },
+          "terminal": "ACTION_BUDGET_EXHAUSTED"
+        },
+        {
+          "actions": 4,
+          "c4_levels": {
+            "A": true,
+            "B": false,
+            "C": false,
+            "D": false
+          },
+          "case": "held_xy_yaw",
+          "estimate_valid": true,
+          "physical_xy_mm": 3.2976884605452246,
+          "policy": "same_camera",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.0,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -7.668371475446359,
+              -9.283407207057362
+            ],
+            "observation_reserve_mm": 0.746992053979388,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -8.415363529425749,
+              -10.03039926103675
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 5
+          },
+          "terminal": "ACTION_BUDGET_EXHAUSTED"
+        },
+        {
+          "actions": 2,
+          "c4_levels": {
+            "A": true,
+            "B": true,
+            "C": true,
+            "D": false
+          },
+          "case": "held_yaw_smooth",
+          "estimate_valid": true,
+          "physical_xy_mm": 0.786580740628304,
+          "policy": "independent",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.0,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -0.18586358335996556,
+              0.003704011374777575
+            ],
+            "observation_reserve_mm": 0.7424553579164345,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -0.9283189412764,
+              -0.7387513465416569
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 2
+          },
+          "terminal": "WITHIN_OBSERVED_TARGET"
+        },
+        {
+          "actions": 2,
+          "c4_levels": {
+            "A": true,
+            "B": true,
+            "C": true,
+            "D": false
+          },
+          "case": "held_yaw_smooth",
+          "estimate_valid": true,
+          "physical_xy_mm": 0.8045378668425659,
+          "policy": "same_camera",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.0,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -0.3126463225319227,
+              0.46014192653654745
+            ],
+            "observation_reserve_mm": 0.7463726404042974,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -1.05901896293622,
+              -0.28623071386774995
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 5
+          },
+          "terminal": "WITHIN_OBSERVED_TARGET"
+        }
+      ],
+      "sha256": {
+        "center_smooth-independent.json": "e41d02409c9603af6c4c8c1913ae853eff79a0282911ec158e8da3a49b42a2d2",
+        "center_smooth-same_camera.json": "4228fc4b26816f765223cc36064f737850a34975346f59e1034c11b83cf3d087",
+        "held_xy_yaw-independent.json": "aea6f242aacaab73918cf3dc9e4794748eb066cfd522a67ea4a39b9c4f9e4da6",
+        "held_xy_yaw-same_camera.json": "f34a9182018480493eac448cf05bbf3ecb586ced62c1178de0bcf1a585262fe6",
+        "held_yaw_smooth-independent.json": "a73f580dbd7f18a8b8fb0a3daabb9c373f221514c191899c2cca388507a8e12d",
+        "held_yaw_smooth-same_camera.json": "065c34aa7a539732ab0d00671b87a4b4999519880e1b4d3f148679f58b25d729",
+        "low_friction-independent.json": "5f77fca2ed0168a2263a1b79d7889a9218127a8c52c439011edfc5f073414881",
+        "low_friction-same_camera.json": "b22772f4a725adae16831fc06b4d99b102434a962a10cdaaa1604e10403930eb"
+      }
+    },
+    "side_unavailable": {
+      "manifest_sha256": "4c0f44e55ca9d1be6351dffc388391800059ceda32547be3a3054eff98f372fc",
+      "policies": {
+        "independent": {
+          "c4_level_a": 2,
+          "c4_level_d": 0,
+          "corrections": 0,
+          "max_xy_mm": 13.968108513516867,
+          "median_xy_mm": 5.277348808297994,
+          "valid_final_estimates": 0
+        },
+        "same_camera": {
+          "c4_level_a": 2,
+          "c4_level_d": 0,
+          "corrections": 0,
+          "max_xy_mm": 13.968108513516867,
+          "median_xy_mm": 5.277348808297994,
+          "valid_final_estimates": 0
+        }
+      },
+      "scenario_scores": [
+        {
+          "actions": 0,
+          "c4_levels": {
+            "A": true,
+            "B": true,
+            "C": true,
+            "D": false
+          },
+          "case": "center_smooth",
+          "estimate_valid": false,
+          "physical_xy_mm": 0.897902145753224,
+          "policy": "independent",
+          "preflight": {
+            "insert_commands": 0,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "invalid": 5
+          },
+          "terminal": "MARKERS_UNAVAILABLE"
+        },
+        {
+          "actions": 0,
+          "c4_levels": {
+            "A": true,
+            "B": true,
+            "C": true,
+            "D": false
+          },
+          "case": "center_smooth",
+          "estimate_valid": false,
+          "physical_xy_mm": 0.897902145753224,
+          "policy": "same_camera",
+          "preflight": {
+            "insert_commands": 0,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "invalid": 5
+          },
+          "terminal": "MARKERS_UNAVAILABLE"
+        },
+        {
+          "actions": 0,
+          "c4_levels": {
+            "A": false,
+            "B": false,
+            "C": false,
+            "D": false
+          },
+          "case": "low_friction",
+          "estimate_valid": false,
+          "physical_xy_mm": 13.968108513516867,
+          "policy": "independent",
+          "preflight": {
+            "insert_commands": 0,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "invalid": 5
+          },
+          "terminal": "MARKERS_UNAVAILABLE"
+        },
+        {
+          "actions": 0,
+          "c4_levels": {
+            "A": false,
+            "B": false,
+            "C": false,
+            "D": false
+          },
+          "case": "low_friction",
+          "estimate_valid": false,
+          "physical_xy_mm": 13.968108513516867,
+          "policy": "same_camera",
+          "preflight": {
+            "insert_commands": 0,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "invalid": 5
+          },
+          "terminal": "MARKERS_UNAVAILABLE"
+        },
+        {
+          "actions": 0,
+          "c4_levels": {
+            "A": false,
+            "B": false,
+            "C": false,
+            "D": false
+          },
+          "case": "held_xy_yaw",
+          "estimate_valid": false,
+          "physical_xy_mm": 9.656795470842763,
+          "policy": "independent",
+          "preflight": {
+            "insert_commands": 0,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "invalid": 5
+          },
+          "terminal": "MARKERS_UNAVAILABLE"
+        },
+        {
+          "actions": 0,
+          "c4_levels": {
+            "A": false,
+            "B": false,
+            "C": false,
+            "D": false
+          },
+          "case": "held_xy_yaw",
+          "estimate_valid": false,
+          "physical_xy_mm": 9.656795470842763,
+          "policy": "same_camera",
+          "preflight": {
+            "insert_commands": 0,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "invalid": 5
+          },
+          "terminal": "MARKERS_UNAVAILABLE"
+        },
+        {
+          "actions": 0,
+          "c4_levels": {
+            "A": true,
+            "B": true,
+            "C": true,
+            "D": false
+          },
+          "case": "held_yaw_smooth",
+          "estimate_valid": false,
+          "physical_xy_mm": 0.6280617077826194,
+          "policy": "independent",
+          "preflight": {
+            "insert_commands": 0,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "invalid": 5
+          },
+          "terminal": "MARKERS_UNAVAILABLE"
+        },
+        {
+          "actions": 0,
+          "c4_levels": {
+            "A": true,
+            "B": true,
+            "C": true,
+            "D": false
+          },
+          "case": "held_yaw_smooth",
+          "estimate_valid": false,
+          "physical_xy_mm": 0.6280617077826194,
+          "policy": "same_camera",
+          "preflight": {
+            "insert_commands": 0,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "invalid": 5
+          },
+          "terminal": "MARKERS_UNAVAILABLE"
+        }
+      ],
+      "sha256": {
+        "center_smooth-independent.json": "ece0e8e42e3f9f560979afe6168585818862928e51816d2a10860b748e8d7fbd",
+        "center_smooth-same_camera.json": "5c35eedd1bfba55ce700cd37b70283c57b3e600a8b6efaacf681c06595e089db",
+        "held_xy_yaw-independent.json": "778793805e784e747d86627c28d0b53bd0e5e19f2cfead146a11e0c8224ef86b",
+        "held_xy_yaw-same_camera.json": "ba2b6ea9e2830e5592f05bf0de796a2e23ec43aff531d9be2146185ad35d9e22",
+        "held_yaw_smooth-independent.json": "2c377b7fd9fb544a78bf7df14c57d939afaa9a8d4f7f650a9527f1bf97de0e1f",
+        "held_yaw_smooth-same_camera.json": "8a0b0d000c8dedaee2e2e1fd83a39af5aed06455772bbef64384b0b1df8c109a",
+        "low_friction-independent.json": "1482bdb0c828e5376344d77ac0d42538f6cd3858b09ec05356c5fab308a0b695",
+        "low_friction-same_camera.json": "85cc056b1dfb78ec22f54a87109986216f293fb14906a3122b8698e954d7bf8c"
+      }
+    },
+    "top_shift": {
+      "manifest_sha256": "9f3f92919dd95c616933356c7cbb1fd9e2ef31944fe696ec821e3731c94824f4",
+      "policies": {
+        "independent": {
+          "c4_level_a": 3,
+          "c4_level_d": 0,
+          "corrections": 11,
+          "max_xy_mm": 7.5365460410725165,
+          "median_xy_mm": 2.314548291423499,
+          "valid_final_estimates": 4
+        },
+        "same_camera": {
+          "c4_level_a": 3,
+          "c4_level_d": 0,
+          "corrections": 12,
+          "max_xy_mm": 7.534159377897539,
+          "median_xy_mm": 2.0717138912109174,
+          "valid_final_estimates": 4
+        }
+      },
+      "scenario_scores": [
+        {
+          "actions": 1,
+          "c4_levels": {
+            "A": true,
+            "B": true,
+            "C": true,
+            "D": false
+          },
+          "case": "center_smooth",
+          "estimate_valid": true,
+          "physical_xy_mm": 0.7711649773650902,
+          "policy": "independent",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.0,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -0.24930235386561073,
+              0.19560705575703077
+            ],
+            "observation_reserve_mm": 0.7438368069104863,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -0.993139160776097,
+              -0.5482297511534555
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 4
+          },
+          "terminal": "WITHIN_OBSERVED_TARGET"
+        },
+        {
+          "actions": 2,
+          "c4_levels": {
+            "A": true,
+            "B": true,
+            "C": true,
+            "D": false
+          },
+          "case": "center_smooth",
+          "estimate_valid": true,
+          "physical_xy_mm": 0.8457393218766102,
+          "policy": "same_camera",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.0,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -0.3566519894806254,
+              0.44710442378138304
+            ],
+            "observation_reserve_mm": 0.748050260976887,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -1.1047022504575124,
+              -0.30094583719550394
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 5
+          },
+          "terminal": "WITHIN_OBSERVED_TARGET"
+        },
+        {
+          "actions": 4,
+          "c4_levels": {
+            "A": false,
+            "B": false,
+            "C": false,
+            "D": false
+          },
+          "case": "low_friction",
+          "estimate_valid": true,
+          "physical_xy_mm": 7.5365460410725165,
+          "policy": "independent",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.5,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -7.115093371574455,
+              0.22863436269955925
+            ],
+            "observation_reserve_mm": 0.7391565377805025,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -8.354249909354957,
+              -1.0105221750809432
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 1
+          },
+          "terminal": "ACTION_BUDGET_EXHAUSTED"
+        },
+        {
+          "actions": 4,
+          "c4_levels": {
+            "A": false,
+            "B": false,
+            "C": false,
+            "D": false
+          },
+          "case": "low_friction",
+          "estimate_valid": true,
+          "physical_xy_mm": 7.534159377897539,
+          "policy": "same_camera",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.0,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -6.738338587209477,
+              0.45961576241267493
+            ],
+            "observation_reserve_mm": 0.7458521604668441,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -7.484190747676321,
+              -0.28623639805416917
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 5
+          },
+          "terminal": "ACTION_BUDGET_EXHAUSTED"
+        },
+        {
+          "actions": 4,
+          "c4_levels": {
+            "A": true,
+            "B": false,
+            "C": false,
+            "D": false
+          },
+          "case": "held_xy_yaw",
+          "estimate_valid": true,
+          "physical_xy_mm": 3.3280757247482318,
+          "policy": "independent",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.5,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -7.947345275882232,
+              -9.197483236201554
+            ],
+            "observation_reserve_mm": 0.7375181429922113,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -9.184863418874443,
+              -10.435001379193766
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 2
+          },
+          "terminal": "ACTION_BUDGET_EXHAUSTED"
+        },
+        {
+          "actions": 4,
+          "c4_levels": {
+            "A": true,
+            "B": false,
+            "C": false,
+            "D": false
+          },
+          "case": "held_xy_yaw",
+          "estimate_valid": true,
+          "physical_xy_mm": 3.2976884605452246,
+          "policy": "same_camera",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.0,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -7.668371475446359,
+              -9.283407207057362
+            ],
+            "observation_reserve_mm": 0.746992053979388,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -8.415363529425749,
+              -10.03039926103675
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 5
+          },
+          "terminal": "ACTION_BUDGET_EXHAUSTED"
+        },
+        {
+          "actions": 2,
+          "c4_levels": {
+            "A": true,
+            "B": true,
+            "C": false,
+            "D": false
+          },
+          "case": "held_yaw_smooth",
+          "estimate_valid": true,
+          "physical_xy_mm": 1.3010208580987663,
+          "policy": "independent",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.0,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -0.756329843407936,
+              0.0028806852751752277
+            ],
+            "observation_reserve_mm": 0.7419301019760903,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -1.4982599453840264,
+              -0.7390494167009152
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 2
+          },
+          "terminal": "WITHIN_OBSERVED_TARGET"
+        },
+        {
+          "actions": 2,
+          "c4_levels": {
+            "A": true,
+            "B": true,
+            "C": true,
+            "D": false
+          },
+          "case": "held_yaw_smooth",
+          "estimate_valid": true,
+          "physical_xy_mm": 0.8045378668425659,
+          "policy": "same_camera",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.0,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -0.3126463225319227,
+              0.46014192653654745
+            ],
+            "observation_reserve_mm": 0.7463726404042974,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -1.05901896293622,
+              -0.28623071386774995
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 5
+          },
+          "terminal": "WITHIN_OBSERVED_TARGET"
+        }
+      ],
+      "sha256": {
+        "center_smooth-independent.json": "301bc53dc4ab785ac1b3b2dc60327d9fa4b83f3f3933c5ca929d8dd7a2b32328",
+        "center_smooth-same_camera.json": "7f17c2cd1251e90cb0391e6ff2453b66b0a0a7445450ded2cc5ea95ff992b246",
+        "held_xy_yaw-independent.json": "c12ca9c4dc2ffb326f2e15c574a793bbf022a79f8950e1a5d1f8900df083c7f8",
+        "held_xy_yaw-same_camera.json": "b282c82baf26a62c2539addfd93f432af77e8909db91503d026c94b7de7a5616",
+        "held_yaw_smooth-independent.json": "8f377d892fd7dac0994e5611f758b8305eda76fea41fc9d97428fdf997607396",
+        "held_yaw_smooth-same_camera.json": "26ee9c7956bcbde189a0a21f54c8c7ba65f7931078a066caa1c1c9f846216c3b",
+        "low_friction-independent.json": "dd8a71f44c596660da0edb69b2178f84cd77a0d659032946ba20f8564f297bc7",
+        "low_friction-same_camera.json": "0ab7b098b2a0d477274e1b0617fcbea464ea2f27efd0faf59cfb0ed2815b1d1a"
+      }
+    },
+    "top_yaw": {
+      "manifest_sha256": "2e639795b0512d896a278a077af67b4d8a76bbf89f186dc7454741a27259ed52",
+      "policies": {
+        "independent": {
+          "c4_level_a": 3,
+          "c4_level_d": 0,
+          "corrections": 10,
+          "max_xy_mm": 7.539790961274081,
+          "median_xy_mm": 2.248144325303935,
+          "valid_final_estimates": 4
+        },
+        "same_camera": {
+          "c4_level_a": 3,
+          "c4_level_d": 0,
+          "corrections": 12,
+          "max_xy_mm": 7.534159377897539,
+          "median_xy_mm": 2.0717138912109174,
+          "valid_final_estimates": 4
+        }
+      },
+      "scenario_scores": [
+        {
+          "actions": 1,
+          "c4_levels": {
+            "A": true,
+            "B": true,
+            "C": true,
+            "D": false
+          },
+          "case": "center_smooth",
+          "estimate_valid": true,
+          "physical_xy_mm": 0.9130117843391767,
+          "policy": "independent",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.0,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -0.3825748845761557,
+              0.14031414336706524
+            ],
+            "observation_reserve_mm": 0.7455071955171437,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -1.1280820800932996,
+              -0.6051930521500785
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 4
+          },
+          "terminal": "WITHIN_OBSERVED_TARGET"
+        },
+        {
+          "actions": 2,
+          "c4_levels": {
+            "A": true,
+            "B": true,
+            "C": true,
+            "D": false
+          },
+          "case": "center_smooth",
+          "estimate_valid": true,
+          "physical_xy_mm": 0.8457393218766102,
+          "policy": "same_camera",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.0,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -0.3566519894806254,
+              0.44710442378138304
+            ],
+            "observation_reserve_mm": 0.748050260976887,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -1.1047022504575124,
+              -0.30094583719550394
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 5
+          },
+          "terminal": "WITHIN_OBSERVED_TARGET"
+        },
+        {
+          "actions": 4,
+          "c4_levels": {
+            "A": false,
+            "B": false,
+            "C": false,
+            "D": false
+          },
+          "case": "low_friction",
+          "estimate_valid": true,
+          "physical_xy_mm": 7.539790961274081,
+          "policy": "independent",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.5,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -8.358417260209183,
+              -0.23997514894871189
+            ],
+            "observation_reserve_mm": 0.740049929124661,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -9.598467189333844,
+              -1.480025078073373
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 1
+          },
+          "terminal": "ACTION_BUDGET_EXHAUSTED"
+        },
+        {
+          "actions": 4,
+          "c4_levels": {
+            "A": false,
+            "B": false,
+            "C": false,
+            "D": false
+          },
+          "case": "low_friction",
+          "estimate_valid": true,
+          "physical_xy_mm": 7.534159377897539,
+          "policy": "same_camera",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.0,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -6.738338587209477,
+              0.45961576241267493
+            ],
+            "observation_reserve_mm": 0.7458521604668441,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -7.484190747676321,
+              -0.28623639805416917
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 5
+          },
+          "terminal": "ACTION_BUDGET_EXHAUSTED"
+        },
+        {
+          "actions": 4,
+          "c4_levels": {
+            "A": true,
+            "B": false,
+            "C": false,
+            "D": false
+          },
+          "case": "held_xy_yaw",
+          "estimate_valid": true,
+          "physical_xy_mm": 3.3240662803251344,
+          "policy": "independent",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.5,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -9.172498377324498,
+              -9.107183320053949
+            ],
+            "observation_reserve_mm": 0.7405577277589794,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -10.413056105083477,
+              -10.347741047812928
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 3
+          },
+          "terminal": "ACTION_BUDGET_EXHAUSTED"
+        },
+        {
+          "actions": 4,
+          "c4_levels": {
+            "A": true,
+            "B": false,
+            "C": false,
+            "D": false
+          },
+          "case": "held_xy_yaw",
+          "estimate_valid": true,
+          "physical_xy_mm": 3.2976884605452246,
+          "policy": "same_camera",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.0,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -7.668371475446359,
+              -9.283407207057362
+            ],
+            "observation_reserve_mm": 0.746992053979388,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -8.415363529425749,
+              -10.03039926103675
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 5
+          },
+          "terminal": "ACTION_BUDGET_EXHAUSTED"
+        },
+        {
+          "actions": 1,
+          "c4_levels": {
+            "A": true,
+            "B": true,
+            "C": false,
+            "D": false
+          },
+          "case": "held_yaw_smooth",
+          "estimate_valid": true,
+          "physical_xy_mm": 1.1722223702827357,
+          "policy": "independent",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.5,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -0.06271738197839173,
+              -0.04080120834095118
+            ],
+            "observation_reserve_mm": 0.7423321074222897,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -1.3050494894006814,
+              -1.283133315763241
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 3
+          },
+          "terminal": "WITHIN_OBSERVED_TARGET"
+        },
+        {
+          "actions": 2,
+          "c4_levels": {
+            "A": true,
+            "B": true,
+            "C": true,
+            "D": false
+          },
+          "case": "held_yaw_smooth",
+          "estimate_valid": true,
+          "physical_xy_mm": 0.8045378668425659,
+          "policy": "same_camera",
+          "preflight": {
+            "assumed_differential_translation_reserve_mm": 0.0,
+            "insert_commands": 0,
+            "nominal_axis_clearances_mm": [
+              -0.3126463225319227,
+              0.46014192653654745
+            ],
+            "observation_reserve_mm": 0.7463726404042974,
+            "positive_margin_with_reserves": false,
+            "reason": "C4_LEVEL_D_NOT_MET",
+            "remaining_axis_clearances_with_reserves_mm": [
+              -1.05901896293622,
+              -0.28623071386774995
+            ],
+            "result": "BLOCKED"
+          },
+          "shared_view_counts": {
+            "side_oblique": 5
+          },
+          "terminal": "WITHIN_OBSERVED_TARGET"
+        }
+      ],
+      "sha256": {
+        "center_smooth-independent.json": "feb959d1790be4081cb89888625b2b39c69fb2ec3c2e126252a5b196a532ac46",
+        "center_smooth-same_camera.json": "53e0e6c8f2b18a5e87c914556b733c08ef855bb51fe58c0696570cf10e5d87e1",
+        "held_xy_yaw-independent.json": "b88b99a608dd34daf61d9f24a99ad5888fe57ce4c2a88a6c0e3c1740cf103ade",
+        "held_xy_yaw-same_camera.json": "a4a65c7e52e161e95e564a6d110c379bd1aedee12a707bd9b73e5fe9b06762e4",
+        "held_yaw_smooth-independent.json": "f08f03405c36daaa09648de1de59700616faa999125fdf10f88d81b2654bad98",
+        "held_yaw_smooth-same_camera.json": "a201a07894cb6cce8bdf89541d1cf114cefd6129abae6a734d549a97c2d022ec",
+        "low_friction-independent.json": "a743dccf6ae6471d2c3b39f0beceb2f97b0f872c5f49741865f4062642f7dd5f",
+        "low_friction-same_camera.json": "cab5e26f69fdb6ee4864ea768459ea66e951f3793a42c81a4af3090f65c94204"
+      }
+    }
+  },
+  "replay": {
+    "input_provenance": {
+      "held_friction_yaw": {
+        "frames/held_friction_yaw-B3/tick-0/side_oblique.npz": "37cfc49c47b450865eb49ab1207b7157b4d86a39f24ed0ba4271a3dd5633ba6f",
+        "frames/held_friction_yaw-B3/tick-0/top_oblique.npz": "23ae6a1a5e115f81c1c10595ef1024a0ab0bcc6f8996937901355bcc866af2b6",
+        "frames/held_friction_yaw-B3/tick-1/side_oblique.npz": "e2ef6e1713fdefc3ddc632b531ddecf458a3daf525a013fb560a71f18db558e5",
+        "frames/held_friction_yaw-B3/tick-1/top_oblique.npz": "7f195c66ac2e40e44a43674a6bd1944c3149bc1b32fcaad2088569e7b8b8045b",
+        "held_friction_yaw-B3.json": "962a0f98a94377a609f89d7e56a17a36d6ce59c4560141534562fbfa00801131"
+      },
+      "held_xy_smooth": {
+        "frames/held_xy_smooth-B3/tick-0/side_oblique.npz": "026ef08a58ee2f2e5ae15d5b44f09bc943b666f7e497c1a1ee76cccecd752e50",
+        "frames/held_xy_smooth-B3/tick-0/top_oblique.npz": "684c12f13bb3afbc54463b694f0b7889ead00385b2ae54fd5fb285deaf531f41",
+        "frames/held_xy_smooth-B3/tick-1/side_oblique.npz": "9bbf496d5b1f7067626fb9af7461017d714dd107c434445e426397593caef995",
+        "frames/held_xy_smooth-B3/tick-1/top_oblique.npz": "6752316e503a6ab5483489d10109a5e156dcfdfd81409d807bff8837f27b1d13",
+        "held_xy_smooth-B3.json": "e44595820fc26af0b7f89bdd741116fe5440ff1daa240a4efc15aef82670af15"
+      },
+      "held_xy_yaw": {
+        "frames/held_xy_yaw-B3/tick-0/side_oblique.npz": "6a865e84938b6d332ee4a077911466c19f44055beedd1e754bd3570c1727ff2e",
+        "frames/held_xy_yaw-B3/tick-0/top_oblique.npz": "498eb09e59cbba35be82e36858da8f927f1ef4438e8a0b099fe70ef7af15a9b8",
+        "frames/held_xy_yaw-B3/tick-1/side_oblique.npz": "1c7cb9ddb0fc7efea14e0346726754b3472265d0f701a9bad0538f1732392f6f",
+        "frames/held_xy_yaw-B3/tick-1/top_oblique.npz": "7bcd327e604e5e247570e2c0192b9d97ddd9e212ecea9bcb23e4a922a1b5dc18",
+        "held_xy_yaw-B3.json": "986c6a3d3c9f9268884a9c6eedbe332c83d7908d309a5611a4d88696f4128667"
+      },
+      "held_yaw_smooth": {
+        "frames/held_yaw_smooth-B3/tick-0/side_oblique.npz": "cd85d53f83e5fe9e432dbe95bd99f35c6e058eb55d385c6ed980b9065848ba68",
+        "frames/held_yaw_smooth-B3/tick-0/top_oblique.npz": "8cc3c6fc2d70b3020c8fecb4b8f66ed5f2c31f2d82c8a20168684f6c98b6afcc",
+        "frames/held_yaw_smooth-B3/tick-1/side_oblique.npz": "8e6bfce0a67200c3078e6182e8baf20a06192df99ea3c6b4d4731248c3f04ddc",
+        "frames/held_yaw_smooth-B3/tick-1/top_oblique.npz": "4cde161e7d22c909e4a628373ba28fe8698af1147c0cecc8112009ceb832bdee",
+        "held_yaw_smooth-B3.json": "2f45a8932302da6e2b47159c5dc937b495e093d7cda09f962e9be092cf5749f4"
+      },
+      "nominal": {
+        "frames/nominal-B3/tick-0/side_oblique.npz": "051954ea9d57e7167559c7c6108c4837fdc93f3deebc5ac86f08ac363e8f2843",
+        "frames/nominal-B3/tick-0/top_oblique.npz": "9fcacd9d513f402caad8ea7327cfeea9f50603709c57ade94b2455fc8a691f8d",
+        "frames/nominal-B3/tick-1/side_oblique.npz": "347f20e0c2190bccf49e4b8f08d367abf510715be67a227e59f44515eb347931",
+        "frames/nominal-B3/tick-1/top_oblique.npz": "cd04b44e9eb81e067fefa7a215287869d15b4ac364ad7f898b8dbb642fd9e946",
+        "nominal-B3.json": "83b56710087f4721616ef67ddc2a349933ebc2c3192bb8a763ab7166a9891e2a"
+      }
+    },
+    "original_replay_sha256": "bd5a6165bcee965216ca17a1c892468530805ca51155e3ad73e7e6f16e5fa25c",
+    "result_sha256": "5ec00aec2eccde54e905e2ea15b5facaf472d7068592624ac1ecb3aaecebff7e",
+    "summary": {
+      "independent": {
+        "blur_11_px": {
+          "admitted": 10,
+          "max_relative_rotation_error_deg": 0.031189997835430826,
+          "max_relative_xy_error_mm": 0.37020188937754206,
+          "max_relative_z_error_mm": 0.0998912683200931,
+          "max_tray_world_error_mm": 0.26829730883501757,
+          "observations": 10,
+          "reasons": {
+            "ADMITTED": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 10
+        },
+        "blur_21_px": {
+          "admitted": 9,
+          "max_relative_rotation_error_deg": 0.028591249411804385,
+          "max_relative_xy_error_mm": 0.36924710322979404,
+          "max_relative_z_error_mm": 0.09481426966938267,
+          "max_tray_world_error_mm": 0.2785661052619316,
+          "observations": 10,
+          "reasons": {
+            "ADMITTED": 9,
+            "MARKERS_UNAVAILABLE": 1
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 9
+        },
+        "blur_5_px": {
+          "admitted": 10,
+          "max_relative_rotation_error_deg": 0.033133805379206877,
+          "max_relative_xy_error_mm": 0.36768153956472316,
+          "max_relative_z_error_mm": 0.10018105035317082,
+          "max_tray_world_error_mm": 0.26780474433939255,
+          "observations": 10,
+          "reasons": {
+            "ADMITTED": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 10
+        },
+        "brightness_40_percent": {
+          "admitted": 0,
+          "max_relative_rotation_error_deg": null,
+          "max_relative_xy_error_mm": null,
+          "max_relative_z_error_mm": null,
+          "max_tray_world_error_mm": null,
+          "observations": 10,
+          "reasons": {
+            "MARKERS_UNAVAILABLE": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 0
+        },
+        "brightness_70_percent": {
+          "admitted": 10,
+          "max_relative_rotation_error_deg": 0.03268421609208956,
+          "max_relative_xy_error_mm": 0.3670550053782755,
+          "max_relative_z_error_mm": 0.10202659391983504,
+          "max_tray_world_error_mm": 0.2656528010198653,
+          "observations": 10,
+          "reasons": {
+            "ADMITTED": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 10
+        },
+        "depth_dropout_25_percent": {
+          "admitted": 10,
+          "max_relative_rotation_error_deg": 0.02912300279090298,
+          "max_relative_xy_error_mm": 0.36755527748185435,
+          "max_relative_z_error_mm": 0.0969371047437606,
+          "max_tray_world_error_mm": 0.2665814775817635,
+          "observations": 10,
+          "reasons": {
+            "ADMITTED": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 10
+        },
+        "depth_dropout_75_percent": {
+          "admitted": 10,
+          "max_relative_rotation_error_deg": 0.041510674210805266,
+          "max_relative_xy_error_mm": 0.39136799541228257,
+          "max_relative_z_error_mm": 0.10121839585408576,
+          "max_tray_world_error_mm": 0.269902675025948,
+          "observations": 10,
+          "reasons": {
+            "ADMITTED": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 10
+        },
+        "depth_dropout_all": {
+          "admitted": 0,
+          "max_relative_rotation_error_deg": null,
+          "max_relative_xy_error_mm": null,
+          "max_relative_z_error_mm": null,
+          "max_tray_world_error_mm": null,
+          "observations": 10,
+          "reasons": {
+            "MARKERS_UNAVAILABLE": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 0
+        },
+        "depth_noise_0_1_mm": {
+          "admitted": 10,
+          "max_relative_rotation_error_deg": 0.04310177278815122,
+          "max_relative_xy_error_mm": 0.3976912609198511,
+          "max_relative_z_error_mm": 0.10885228410861814,
+          "max_tray_world_error_mm": 0.27138945125619507,
+          "observations": 10,
+          "reasons": {
+            "ADMITTED": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 10
+        },
+        "depth_noise_0_5_mm": {
+          "admitted": 0,
+          "max_relative_rotation_error_deg": null,
+          "max_relative_xy_error_mm": null,
+          "max_relative_z_error_mm": null,
+          "max_tray_world_error_mm": null,
+          "observations": 10,
+          "reasons": {
+            "MARKERS_UNAVAILABLE": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 0
+        },
+        "depth_noise_1_mm": {
+          "admitted": 0,
+          "max_relative_rotation_error_deg": null,
+          "max_relative_xy_error_mm": null,
+          "max_relative_z_error_mm": null,
+          "max_tray_world_error_mm": null,
+          "observations": 10,
+          "reasons": {
+            "MARKERS_UNAVAILABLE": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 0
+        },
+        "nominal": {
+          "admitted": 10,
+          "max_relative_rotation_error_deg": 0.03299447779901141,
+          "max_relative_xy_error_mm": 0.36583478473665043,
+          "max_relative_z_error_mm": 0.09859765968320278,
+          "max_tray_world_error_mm": 0.26555665632863223,
+          "observations": 10,
+          "reasons": {
+            "ADMITTED": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 10
+        },
+        "red_mask_both": {
+          "admitted": 0,
+          "max_relative_rotation_error_deg": null,
+          "max_relative_xy_error_mm": null,
+          "max_relative_z_error_mm": null,
+          "max_tray_world_error_mm": null,
+          "observations": 10,
+          "reasons": {
+            "MARKERS_UNAVAILABLE": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 0
+        },
+        "red_mask_side": {
+          "admitted": 10,
+          "max_relative_rotation_error_deg": 0.03299447779901141,
+          "max_relative_xy_error_mm": 0.3660866266792083,
+          "max_relative_z_error_mm": 0.09939840162274949,
+          "max_tray_world_error_mm": 0.23788910600901134,
+          "observations": 10,
+          "reasons": {
+            "ADMITTED": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 10
+        },
+        "side_only": {
+          "admitted": 10,
+          "max_relative_rotation_error_deg": 0.01205902729287783,
+          "max_relative_xy_error_mm": 0.03751100987481829,
+          "max_relative_z_error_mm": 0.030158516489547926,
+          "max_tray_world_error_mm": 0.26555665632863223,
+          "observations": 10,
+          "reasons": {
+            "ADMITTED": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 10
+        },
+        "top_camera_bias_0_5_mm": {
+          "admitted": 10,
+          "max_relative_rotation_error_deg": 0.03299447779901141,
+          "max_relative_xy_error_mm": 0.49409301747020057,
+          "max_relative_z_error_mm": 0.09860362107017018,
+          "max_tray_world_error_mm": 0.48757447854102565,
+          "observations": 10,
+          "reasons": {
+            "ADMITTED": 10
+          },
+          "signal_above_level_d_among_admitted": 3,
+          "valid": 10
+        },
+        "top_camera_bias_2_5_mm": {
+          "admitted": 0,
+          "max_relative_rotation_error_deg": null,
+          "max_relative_xy_error_mm": null,
+          "max_relative_z_error_mm": null,
+          "max_tray_world_error_mm": null,
+          "observations": 10,
+          "reasons": {
+            "VIEW_DISAGREEMENT": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 0
+        },
+        "top_camera_bias_only_top_2_5_mm": {
+          "admitted": 0,
+          "max_relative_rotation_error_deg": null,
+          "max_relative_xy_error_mm": null,
+          "max_relative_z_error_mm": null,
+          "max_tray_world_error_mm": null,
+          "observations": 10,
+          "reasons": {
+            "MARKERS_UNAVAILABLE": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 0
+        },
+        "top_only": {
+          "admitted": 0,
+          "max_relative_rotation_error_deg": null,
+          "max_relative_xy_error_mm": null,
+          "max_relative_z_error_mm": null,
+          "max_tray_world_error_mm": null,
+          "observations": 10,
+          "reasons": {
+            "MARKERS_UNAVAILABLE": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 0
+        }
+      },
+      "same_camera": {
+        "blur_11_px": {
+          "admitted": 8,
+          "max_relative_rotation_error_deg": 0.011817690330574922,
+          "max_relative_xy_error_mm": 0.040527024380739456,
+          "max_relative_z_error_mm": 0.02626596760899047,
+          "max_tray_world_error_mm": 0.2761709716007776,
+          "observations": 10,
+          "reasons": {
+            "ADMITTED": 8,
+            "NO_COMMON_VIEW": 2
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 8
+        },
+        "blur_21_px": {
+          "admitted": 8,
+          "max_relative_rotation_error_deg": 0.017513403163806264,
+          "max_relative_xy_error_mm": 0.04726060932532389,
+          "max_relative_z_error_mm": 0.022827128298319455,
+          "max_tray_world_error_mm": 0.2785661052619316,
+          "observations": 10,
+          "reasons": {
+            "ADMITTED": 8,
+            "MARKERS_UNAVAILABLE": 1,
+            "NO_COMMON_VIEW": 1
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 8
+        },
+        "blur_5_px": {
+          "admitted": 9,
+          "max_relative_rotation_error_deg": 0.012618169871437662,
+          "max_relative_xy_error_mm": 0.04165671408795813,
+          "max_relative_z_error_mm": 0.03170101534187564,
+          "max_tray_world_error_mm": 0.2688916586796261,
+          "observations": 10,
+          "reasons": {
+            "ADMITTED": 9,
+            "NO_COMMON_VIEW": 1
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 9
+        },
+        "brightness_40_percent": {
+          "admitted": 0,
+          "max_relative_rotation_error_deg": null,
+          "max_relative_xy_error_mm": null,
+          "max_relative_z_error_mm": null,
+          "max_tray_world_error_mm": null,
+          "observations": 10,
+          "reasons": {
+            "MARKERS_UNAVAILABLE": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 0
+        },
+        "brightness_70_percent": {
+          "admitted": 10,
+          "max_relative_rotation_error_deg": 0.01375956725795327,
+          "max_relative_xy_error_mm": 0.037195101215745645,
+          "max_relative_z_error_mm": 0.033760454210204904,
+          "max_tray_world_error_mm": 0.2656528010198653,
+          "observations": 10,
+          "reasons": {
+            "ADMITTED": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 10
+        },
+        "depth_dropout_25_percent": {
+          "admitted": 10,
+          "max_relative_rotation_error_deg": 0.013719896381882488,
+          "max_relative_xy_error_mm": 0.043332218798799615,
+          "max_relative_z_error_mm": 0.02883817924968779,
+          "max_tray_world_error_mm": 0.2665814775817635,
+          "observations": 10,
+          "reasons": {
+            "ADMITTED": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 10
+        },
+        "depth_dropout_75_percent": {
+          "admitted": 10,
+          "max_relative_rotation_error_deg": 0.016895677524320016,
+          "max_relative_xy_error_mm": 0.05228923924147859,
+          "max_relative_z_error_mm": 0.032733635642018255,
+          "max_tray_world_error_mm": 0.2765943520727713,
+          "observations": 10,
+          "reasons": {
+            "ADMITTED": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 10
+        },
+        "depth_dropout_all": {
+          "admitted": 0,
+          "max_relative_rotation_error_deg": null,
+          "max_relative_xy_error_mm": null,
+          "max_relative_z_error_mm": null,
+          "max_tray_world_error_mm": null,
+          "observations": 10,
+          "reasons": {
+            "MARKERS_UNAVAILABLE": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 0
+        },
+        "depth_noise_0_1_mm": {
+          "admitted": 10,
+          "max_relative_rotation_error_deg": 0.039738240449317834,
+          "max_relative_xy_error_mm": 0.057191606199713814,
+          "max_relative_z_error_mm": 0.04676349028016891,
+          "max_tray_world_error_mm": 0.2762513393977326,
+          "observations": 10,
+          "reasons": {
+            "ADMITTED": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 10
+        },
+        "depth_noise_0_5_mm": {
+          "admitted": 0,
+          "max_relative_rotation_error_deg": null,
+          "max_relative_xy_error_mm": null,
+          "max_relative_z_error_mm": null,
+          "max_tray_world_error_mm": null,
+          "observations": 10,
+          "reasons": {
+            "MARKERS_UNAVAILABLE": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 0
+        },
+        "depth_noise_1_mm": {
+          "admitted": 0,
+          "max_relative_rotation_error_deg": null,
+          "max_relative_xy_error_mm": null,
+          "max_relative_z_error_mm": null,
+          "max_tray_world_error_mm": null,
+          "observations": 10,
+          "reasons": {
+            "MARKERS_UNAVAILABLE": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 0
+        },
+        "nominal": {
+          "admitted": 10,
+          "max_relative_rotation_error_deg": 0.01205902729287783,
+          "max_relative_xy_error_mm": 0.03751100987481829,
+          "max_relative_z_error_mm": 0.030158516489547926,
+          "max_tray_world_error_mm": 0.26555665632863223,
+          "observations": 10,
+          "reasons": {
+            "ADMITTED": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 10
+        },
+        "red_mask_both": {
+          "admitted": 0,
+          "max_relative_rotation_error_deg": null,
+          "max_relative_xy_error_mm": null,
+          "max_relative_z_error_mm": null,
+          "max_tray_world_error_mm": null,
+          "observations": 10,
+          "reasons": {
+            "MARKERS_UNAVAILABLE": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 0
+        },
+        "red_mask_side": {
+          "admitted": 0,
+          "max_relative_rotation_error_deg": null,
+          "max_relative_xy_error_mm": null,
+          "max_relative_z_error_mm": null,
+          "max_tray_world_error_mm": null,
+          "observations": 10,
+          "reasons": {
+            "NO_COMMON_VIEW": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 0
+        },
+        "side_only": {
+          "admitted": 10,
+          "max_relative_rotation_error_deg": 0.01205902729287783,
+          "max_relative_xy_error_mm": 0.03751100987481829,
+          "max_relative_z_error_mm": 0.030158516489547926,
+          "max_tray_world_error_mm": 0.26555665632863223,
+          "observations": 10,
+          "reasons": {
+            "ADMITTED": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 10
+        },
+        "top_camera_bias_0_5_mm": {
+          "admitted": 10,
+          "max_relative_rotation_error_deg": 0.01205902729287783,
+          "max_relative_xy_error_mm": 0.03751100987481829,
+          "max_relative_z_error_mm": 0.030158516489547926,
+          "max_tray_world_error_mm": 0.26555665632863223,
+          "observations": 10,
+          "reasons": {
+            "ADMITTED": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 10
+        },
+        "top_camera_bias_2_5_mm": {
+          "admitted": 0,
+          "max_relative_rotation_error_deg": null,
+          "max_relative_xy_error_mm": null,
+          "max_relative_z_error_mm": null,
+          "max_tray_world_error_mm": null,
+          "observations": 10,
+          "reasons": {
+            "VIEW_DISAGREEMENT": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 0
+        },
+        "top_camera_bias_only_top_2_5_mm": {
+          "admitted": 0,
+          "max_relative_rotation_error_deg": null,
+          "max_relative_xy_error_mm": null,
+          "max_relative_z_error_mm": null,
+          "max_tray_world_error_mm": null,
+          "observations": 10,
+          "reasons": {
+            "MARKERS_UNAVAILABLE": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 0
+        },
+        "top_only": {
+          "admitted": 0,
+          "max_relative_rotation_error_deg": null,
+          "max_relative_xy_error_mm": null,
+          "max_relative_z_error_mm": null,
+          "max_tray_world_error_mm": null,
+          "observations": 10,
+          "reasons": {
+            "MARKERS_UNAVAILABLE": 10
+          },
+          "signal_above_level_d_among_admitted": 0,
+          "valid": 0
+        }
+      }
+    }
+  },
+  "source_revision": "d301ed4245619bed271e75dca01bcbdeca715ccb"
+}
