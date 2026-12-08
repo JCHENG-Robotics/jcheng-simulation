@@ -1,0 +1,39 @@
+{
+  "actual_main": "3965ceb6b74119061adf05850072fa765507a2f2",
+  "c5_preflight": {
+    "assumed_differential_translation_reserve_mm": 0.0,
+    "insert_commands": 0,
+    "nominal_axis_clearances_mm": [
+      0.3008385412002163,
+      0.4791971653630421
+    ],
+    "observation_reserve_mm": 0.7494789584638339,
+    "positive_margin_with_reserves": false,
+    "reason": "NO_POSITIVE_ALIGNMENT_MARGIN",
+    "remaining_axis_clearances_with_reserves_mm": [
+      -0.44864041726361764,
+      -0.27028179310079187
+    ],
+    "remaining_gap_mm": [
+      -0.44864041726361764,
+      -0.27028179310079187
+    ],
+    "result": "BLOCKED"
+  },
+  "candidate_sha256": "7a46529e758a5470d314215dd93ca8a83e15c419828d5196964673cf359c4cdb",
+  "case": "center_step-backoff",
+  "engine": {
+    "mujoco": "3.17.0",
+    "numpy": "2.5.5"
+  },
+  "frozen_prior_episode_sha256": "a26ef9a3d176c8f3754d7560d4a752531f18ca88d58f71cb198a7cee131f9dd2",
+  "matches_prior_episode_excluding_render_estimate_ms": true,
+  "source_sha256": {
+    "dtc_crm_mujoco_c4c5.py": "5e5daa0059832f4efae3d60d447305a9799f3aad82b546be176c1923a9e5a150",
+    "gsh_lab.py": "039cd864009e60b996379f099d99fcd564e591b9e2fed44ce123ec5bf739d066",
+    "ocm_leveling.py": "312e57e6a3b0155688ebc18bb0147e0fcbb5815d1a0c954094f25f22639cba01",
+    "ocm_mujoco.py": "26dcfa91607eb76d55aba152ba6336e0bf0f43a8b44c71af589cfa414b5fdbf9",
+    "ocm_rgbd.py": "6421a0534a3c60c72abddb3c94a9ee9e29c9e66bbeb4fef126950db1fe9dc924",
+    "ocm_same_view.py": "8f2ba668ab70c41c33f1f877da5728c1ba85c10b176ef94186ec9acde30dd0f0"
+  }
+}

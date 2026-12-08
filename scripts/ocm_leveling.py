@@ -62,9 +62,9 @@ def bottom_z_m(slot_to_tray):
     return float(center[2] - np.abs(slot_to_tray[2, :3]) @ TRAY_HALF_EXTENTS_M)
 
 
-def sample(plant, camera, label):
+def sample(plant, camera, label, *, fault="none"):
     state = plant.sample(label)
-    _, observation = ocm.observe(plant, ocm.VISION, camera)
+    _, observation = ocm.observe(plant, ocm.VISION, camera, fault=fault)
     if observation["valid"] and observation["tray_view"] != observation["slot_view"]:
         raise RuntimeError("leveling requires a common-camera tray and slot observation")
     return {"truth": state, "observation": observation}
