@@ -1,0 +1,316 @@
+{
+  "availability": {
+    "bimanual_canonical_reconstruction": "PARTIAL",
+    "handover_semantics": "UNKNOWN",
+    "inter_arm_extrinsic": "UNKNOWN",
+    "joint_ordering": "DOCUMENTED_BY_NAMES",
+    "left_right_identity": "AMBIGUOUS",
+    "per_arm_fk": "INFERRED",
+    "physical_relative_pose": "NOT_VERIFIED",
+    "synchronization": "UNKNOWN"
+  },
+  "datasets": [
+    {
+      "dataset_id": "1119",
+      "extrinsic_perturbation": {
+        "relative_rotation_sensitivity": 0.017453292519943295,
+        "relative_translation_sensitivity": 0.01,
+        "rotation_rad": 0.017453292519943295,
+        "translation_m": 0.01
+      },
+      "fps": 30,
+      "frames_sampled": 9027,
+      "handover_semantics": "UNKNOWN",
+      "left_arm": {
+        "activity_max_std": 45.446775224355974,
+        "joint_limit_violations": 0,
+        "names": [
+          "left_joint1.pos",
+          "left_joint2.pos",
+          "left_joint3.pos",
+          "left_joint4.pos",
+          "left_joint5.pos",
+          "left_joint6.pos",
+          "left_gripper.pos"
+        ],
+        "state_action_arm_gap_rad_max": 0.3885218119959184,
+        "tcp_z_max_m": 0.7008826680420025,
+        "tcp_z_min_m": 0.10916413688153336
+      },
+      "relative_pose_under_model_default": {
+        "base_transform": "identity (NOT physically verified)",
+        "note": "This is a model-default relative pose, not an inter-arm calibration.",
+        "orientation_error_rad_max": 2.3861356742401085,
+        "translation_m": {
+          "x": {
+            "max": 0.2654443044497874,
+            "mean": -0.019817989593099744,
+            "min": -0.3340886931639616,
+            "p95_abs": 0.18913998788806746
+          },
+          "y": {
+            "max": 0.44950212286869073,
+            "mean": -0.003693241638528141,
+            "min": -0.40917588683780104,
+            "p95_abs": 0.23273675231509564
+          },
+          "z": {
+            "max": 0.3706379879173825,
+            "mean": -0.0865656497778378,
+            "min": -0.43009960510127976,
+            "p95_abs": 0.3189494223909082
+          }
+        }
+      },
+      "right_arm": {
+        "activity_max_std": 35.877644310486005,
+        "joint_limit_violations": 0,
+        "names": [
+          "right_joint1.pos",
+          "right_joint2.pos",
+          "right_joint3.pos",
+          "right_joint4.pos",
+          "right_joint5.pos",
+          "right_joint6.pos",
+          "right_gripper.pos"
+        ],
+        "state_action_arm_gap_rad_max": 0.629778575496081,
+        "tcp_z_max_m": 0.6092680445678104,
+        "tcp_z_min_m": 0.14675915728372446
+      },
+      "robot_type": "bi_piper_follower",
+      "state_names": [
+        "left_joint1.pos",
+        "left_joint2.pos",
+        "left_joint3.pos",
+        "left_joint4.pos",
+        "left_joint5.pos",
+        "left_joint6.pos",
+        "left_gripper.pos",
+        "right_joint1.pos",
+        "right_joint2.pos",
+        "right_joint3.pos",
+        "right_joint4.pos",
+        "right_joint5.pos",
+        "right_joint6.pos",
+        "right_gripper.pos"
+      ],
+      "stride": 10,
+      "swap_ablation": {
+        "interpretation": "Swapping the 7-D blocks produces a different arm assignment; no independent evidence selects left/right.",
+        "max_displacement_m": 1.7630847910783458,
+        "mean_displacement_m": 0.4953990286178194
+      },
+      "synchronization": {
+        "independent_sync_evidence": false,
+        "left_right_share_vector": true,
+        "note": "A shared 14-D row is simultaneous by construction; it does not prove hardware clock synchronization."
+      }
+    },
+    {
+      "dataset_id": "1123-50",
+      "extrinsic_perturbation": {
+        "relative_rotation_sensitivity": 0.017453292519943295,
+        "relative_translation_sensitivity": 0.01,
+        "rotation_rad": 0.017453292519943295,
+        "translation_m": 0.01
+      },
+      "fps": 30,
+      "frames_sampled": 4537,
+      "handover_semantics": "UNKNOWN",
+      "left_arm": {
+        "activity_max_std": 38.056280301571576,
+        "joint_limit_violations": 0,
+        "names": [
+          "left_joint1.pos",
+          "left_joint2.pos",
+          "left_joint3.pos",
+          "left_joint4.pos",
+          "left_joint5.pos",
+          "left_joint6.pos",
+          "left_gripper.pos"
+        ],
+        "state_action_arm_gap_rad_max": 0.4088240144340711,
+        "tcp_z_max_m": 0.5280355483947542,
+        "tcp_z_min_m": 0.12006350483034772
+      },
+      "relative_pose_under_model_default": {
+        "base_transform": "identity (NOT physically verified)",
+        "note": "This is a model-default relative pose, not an inter-arm calibration.",
+        "orientation_error_rad_max": 2.5307771940717405,
+        "translation_m": {
+          "x": {
+            "max": 0.2830326781159137,
+            "mean": -0.004069886422591971,
+            "min": -0.19329999770119483,
+            "p95_abs": 0.21217380979503173
+          },
+          "y": {
+            "max": 0.3348703002252185,
+            "mean": 0.14879880486325847,
+            "min": -0.06806878671481209,
+            "p95_abs": 0.23499507042474485
+          },
+          "z": {
+            "max": 0.1865520310225575,
+            "mean": -0.018199366178767877,
+            "min": -0.163558014955069,
+            "p95_abs": 0.09897525410402704
+          }
+        }
+      },
+      "right_arm": {
+        "activity_max_std": 0.012099208612100253,
+        "joint_limit_violations": 0,
+        "names": [
+          "right_joint1.pos",
+          "right_joint2.pos",
+          "right_joint3.pos",
+          "right_joint4.pos",
+          "right_joint5.pos",
+          "right_joint6.pos",
+          "right_gripper.pos"
+        ],
+        "state_action_arm_gap_rad_max": 0.002392473651813304,
+        "tcp_z_max_m": 0.21467296866741326,
+        "tcp_z_min_m": 0.21394212850238048
+      },
+      "robot_type": "bi_piper_follower",
+      "state_names": [
+        "left_joint1.pos",
+        "left_joint2.pos",
+        "left_joint3.pos",
+        "left_joint4.pos",
+        "left_joint5.pos",
+        "left_joint6.pos",
+        "left_gripper.pos",
+        "right_joint1.pos",
+        "right_joint2.pos",
+        "right_joint3.pos",
+        "right_joint4.pos",
+        "right_joint5.pos",
+        "right_joint6.pos",
+        "right_gripper.pos"
+      ],
+      "stride": 10,
+      "swap_ablation": {
+        "interpretation": "Swapping the 7-D blocks produces a different arm assignment; no independent evidence selects left/right.",
+        "max_displacement_m": 1.6974390791521,
+        "mean_displacement_m": 0.7654799769303826
+      },
+      "synchronization": {
+        "independent_sync_evidence": false,
+        "left_right_share_vector": true,
+        "note": "A shared 14-D row is simultaneous by construction; it does not prove hardware clock synchronization."
+      }
+    },
+    {
+      "dataset_id": "1124-100",
+      "extrinsic_perturbation": {
+        "relative_rotation_sensitivity": 0.017453292519943295,
+        "relative_translation_sensitivity": 0.01,
+        "rotation_rad": 0.017453292519943295,
+        "translation_m": 0.01
+      },
+      "fps": 30,
+      "frames_sampled": 6325,
+      "handover_semantics": "UNKNOWN",
+      "left_arm": {
+        "activity_max_std": 40.14206372152839,
+        "joint_limit_violations": 0,
+        "names": [
+          "left_joint1.pos",
+          "left_joint2.pos",
+          "left_joint3.pos",
+          "left_joint4.pos",
+          "left_joint5.pos",
+          "left_joint6.pos",
+          "left_gripper.pos"
+        ],
+        "state_action_arm_gap_rad_max": 1.0336496728433702,
+        "tcp_z_max_m": 0.5885146034878345,
+        "tcp_z_min_m": 0.13439435601646155
+      },
+      "relative_pose_under_model_default": {
+        "base_transform": "identity (NOT physically verified)",
+        "note": "This is a model-default relative pose, not an inter-arm calibration.",
+        "orientation_error_rad_max": 2.464317898181032,
+        "translation_m": {
+          "x": {
+            "max": 0.29359636279641166,
+            "mean": 0.06416955068531219,
+            "min": -0.24612638266359693,
+            "p95_abs": 0.21259910055025233
+          },
+          "y": {
+            "max": 0.4380448816374142,
+            "mean": 0.16339239966874913,
+            "min": -0.07304379585333062,
+            "p95_abs": 0.31652511284280366
+          },
+          "z": {
+            "max": 0.2729622734434216,
+            "mean": 0.04846646065466331,
+            "min": -0.27560149169875275,
+            "p95_abs": 0.1646377598885384
+          }
+        }
+      },
+      "right_arm": {
+        "activity_max_std": 17.01696667833795,
+        "joint_limit_violations": 0,
+        "names": [
+          "right_joint1.pos",
+          "right_joint2.pos",
+          "right_joint3.pos",
+          "right_joint4.pos",
+          "right_joint5.pos",
+          "right_joint6.pos",
+          "right_gripper.pos"
+        ],
+        "state_action_arm_gap_rad_max": 0.2265211935831315,
+        "tcp_z_max_m": 0.22755036430823886,
+        "tcp_z_min_m": 0.14705914328825614
+      },
+      "robot_type": "bi_piper_follower",
+      "state_names": [
+        "left_joint1.pos",
+        "left_joint2.pos",
+        "left_joint3.pos",
+        "left_joint4.pos",
+        "left_joint5.pos",
+        "left_joint6.pos",
+        "left_gripper.pos",
+        "right_joint1.pos",
+        "right_joint2.pos",
+        "right_joint3.pos",
+        "right_joint4.pos",
+        "right_joint5.pos",
+        "right_joint6.pos",
+        "right_gripper.pos"
+      ],
+      "stride": 10,
+      "swap_ablation": {
+        "interpretation": "Swapping the 7-D blocks produces a different arm assignment; no independent evidence selects left/right.",
+        "max_displacement_m": 1.8707666583916487,
+        "mean_displacement_m": 0.6795947359523062
+      },
+      "synchronization": {
+        "independent_sync_evidence": false,
+        "left_right_share_vector": true,
+        "note": "A shared 14-D row is simultaneous by construction; it does not prove hardware clock synchronization."
+      }
+    }
+  ],
+  "frame": "link6 per arm; relative pose uses model-default identity base transform",
+  "limitations": [
+    "No inter-arm base extrinsic measurement exists.",
+    "No independent left/right identity evidence exists.",
+    "A shared 14-D row does not prove hardware synchronization.",
+    "The arm mapping is inferred from the single-arm recorder family.",
+    "No physical calibration is performed."
+  ],
+  "model_fingerprint": "sha256:004c8d1277ce20288011eabf36111fb6c259ebe5aff96eedf08d51e3f473e80a",
+  "schema": "jcheng.kic.bimanual_audit.v1",
+  "task": "KIC-20261208-G1.2"
+}

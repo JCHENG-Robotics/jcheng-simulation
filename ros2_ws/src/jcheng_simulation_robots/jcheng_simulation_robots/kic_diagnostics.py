@@ -1,0 +1,187 @@
+"""KIC G1.2: read-only diagnostic report builder.
+
+The builder consumes existing KIC evidence JSON.  It does not read raw data,
+run a robot, or invent a success state.  Missing evidence is reported as
+UNKNOWN/BLOCKED, which is the intended fail-closed behaviour for a Studio or
+CLI consumer.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any, Mapping
+
+
+def _read(path: str | Path | None) -> dict[str, Any] | None:
+    if path is None:
+        return None
+    target = Path(path)
+    if not target.is_file():
+        return None
+    return json.loads(target.read_text(encoding="utf-8"))
+
+
+def build_diagnostic_report(
+    *,
+    dataset_audit: str | Path,
+    reference_fk: str | Path,
+    uncertainty: str | Path | None = None,
+    mujoco: str | Path | None = None,
+    gazebo: str | Path | None = None,
+) -> dict[str, Any]:
+    audit = _read(dataset_audit)
+    fk = _read(reference_fk)
+    uncertainty_data = _read(uncertainty)
+    mujoco_data = _read(mujoco)
+    gazebo_data = _read(gazebo)
+    if audit is None:
+        raise FileNotFoundError(dataset_audit)
+    if fk is None:
+        raise FileNotFoundError(reference_fk)
+    candidates = audit.get("mapping_candidates", {})
+    preferred = "piper_m100_100_calibrated_inverted_gripper_v1"
+    preferred_data = candidates.get(preferred, {})
+    model = fk.get("model", {})
+    zero = fk.get("configurations", {}).get("zero", {})
+    limits = model.get("joints", {})
+    blocked = []
+    if audit.get("mapping_applicability") != "VERIFIED":
+        blocked.append("DATASET_MAPPING_NOT_VERIFIED")
+    if not uncertainty_data:
+        blocked.append("TCP_UNCERTAINTY_NOT_PROVIDED")
+    if not mujoco_data:
+        blocked.append("MUJOCO_EVIDENCE_NOT_PROVIDED")
+    if not gazebo_data:
+        blocked.append("GAZEBO_EVIDENCE_NOT_PROVIDED")
+    if preferred_data.get("status") != "EVALUATED":
+        blocked.append("PREFERRED_MAPPING_NOT_EVALUATED")
+    return {
+        "schema": "jcheng.kic.diagnostic.v1",
+        "offline_only": True,
+        "hardware_access": False,
+        "motion_authority": "none",
+        "dataset": {
+            "root": audit.get("dataset_root"),
+            "fingerprint": audit.get("dataset_fingerprint", {}).get("fingerprint"),
+            "episodes": audit.get("dataset_fingerprint", {}).get("total_episodes"),
+            "frames": audit.get("dataset_fingerprint", {}).get("total_frames"),
+            "representation": "single_arm_7d",
+            "detected_state_names": audit.get("dataset_fingerprint", {}).get("feature_names", {}).get("state"),
+        },
+        "mapping": {
+            "preferred": preferred,
+            "preferred_status": preferred_data.get("status", "UNKNOWN"),
+            "applicability": audit.get("mapping_applicability", "UNKNOWN"),
+            "source_unit": preferred_data.get("mapping", {}).get("source_unit"),
+            "gripper_inverted": preferred_data.get("mapping", {}).get("gripper_inverted"),
+            "candidates": {
+                key: value.get("status", "UNKNOWN") for key, value in candidates.items()
+            },
+        },
+        "model": {
+            "id": model.get("root"),
+            "fingerprint": model.get("fingerprint"),
+            "joint_count": len(limits),
+            "joint_limits": limits,
+            "zero_link6_m": zero.get("links", {}).get("link6", {}).get("translation_m"),
+            "zero_gripper": zero.get("gripper"),
+        },
+        "engines": {
+            "mujoco": {
+                "provided": mujoco_data is not None,
+                "verdict": mujoco_data.get("verdict") if mujoco_data else "NOT_PROVIDED",
+                "max_translation_m": (mujoco_data or {}).get("translation_error", {}).get("max_m"),
+                "max_orientation_rad": (mujoco_data or {}).get("orientation_error", {}).get("max_rad"),
+            },
+            "gazebo": {
+                "provided": gazebo_data is not None,
+                "verdict": gazebo_data.get("verdict") if gazebo_data else "NOT_PROVIDED",
+                "test_kind": (gazebo_data or {}).get("test_kind"),
+                "max_translation_m": (gazebo_data or {}).get("translation_error", {}).get("max_m"),
+                "max_orientation_rad": (gazebo_data or {}).get("orientation_error", {}).get("max_rad"),
+            },
+        },
+        "uncertainty": {
+            "provided": uncertainty_data is not None,
+            "tcp_candidates": (uncertainty_data or {}).get("tcp_candidates"),
+            "monte_carlo_1deg_p95_m": (
+                (uncertainty_data or {}).get("monte_carlo", {}).get("1deg", {}).get("translation_p95_m")
+            ),
+            "uncertainty_type": (uncertainty_data or {}).get("uncertainty_type"),
+        },
+        "blocked": blocked,
+        "status": {
+            "data_semantics": "INFERRED" if audit.get("mapping_applicability") != "VERIFIED" else "VERIFIED",
+            "reference_fk": "READY",
+            "mujoco": "PASS" if mujoco_data and mujoco_data.get("verdict") == "PASS" else "NOT_PROVIDED_OR_BLOCKED",
+            "gazebo": "PASS" if gazebo_data and gazebo_data.get("verdict") == "PASS" else "NOT_PROVIDED_OR_BLOCKED",
+            "physical_calibration": "NO",
+        },
+        "limitations": [
+            "This report consumes evidence; it does not create new physical evidence.",
+            "A missing section is not a pass.",
+            "No candidate calibration is applied to a model or controller.",
+        ],
+    }
+
+
+def render_markdown(report: Mapping[str, Any]) -> str:
+    dataset = report["dataset"]
+    mapping = report["mapping"]
+    model = report["model"]
+    engines = report["engines"]
+    uncertainty = report["uncertainty"]
+    lines = [
+        "# KIC kinematic diagnostic",
+        "",
+        "Offline/read-only. No motion authority.",
+        "",
+        "## Dataset",
+        "",
+        f"- Root: `{dataset.get('root')}`",
+        f"- Fingerprint: `{dataset.get('fingerprint')}`",
+        f"- Episodes/frames: {dataset.get('episodes')} / {dataset.get('frames')}",
+        f"- Representation: `{dataset.get('representation')}`",
+        f"- State names: `{dataset.get('detected_state_names')}`",
+        "",
+        "## Mapping",
+        "",
+        f"- Preferred: `{mapping.get('preferred')}` ({mapping.get('preferred_status')})",
+        f"- Applicability: **{mapping.get('applicability')}**",
+        f"- Source unit: `{mapping.get('source_unit')}`",
+        f"- Gripper inverted: `{mapping.get('gripper_inverted')}`",
+        "",
+        "## Model",
+        "",
+        f"- Fingerprint: `{model.get('fingerprint')}`",
+        f"- Joints: {model.get('joint_count')}",
+        f"- Zero link6: `{model.get('zero_link6_m')}`",
+        "",
+        "## Engines",
+        "",
+        f"- MuJoCo: {engines['mujoco']['verdict']} (max {engines['mujoco']['max_translation_m']} m / {engines['mujoco']['max_orientation_rad']} rad)",
+        f"- Gazebo: {engines['gazebo']['verdict']} ({engines['gazebo']['test_kind']})",
+        "",
+        "## Uncertainty",
+        "",
+        f"- 1° zero-offset TCP p95: `{uncertainty.get('monte_carlo_1deg_p95_m')}` m",
+        f"- TCP candidates are in the evidence JSON and are not selected here.",
+        "",
+        "## Blocked / unverified",
+        "",
+    ]
+    lines.extend(f"- `{item}`" for item in report["blocked"]) if report["blocked"] else lines.append("- none recorded")
+    lines += [
+        "",
+        "## Status",
+        "",
+        f"- Data semantics: **{report['status']['data_semantics']}**",
+        f"- Reference FK: **{report['status']['reference_fk']}**",
+        f"- MuJoCo: **{report['status']['mujoco']}**",
+        f"- Gazebo: **{report['status']['gazebo']}**",
+        f"- Physical calibration: **{report['status']['physical_calibration']}**",
+        "",
+        "This is a diagnostic view of existing KIC evidence, not a calibration certificate.",
+    ]
+    return "\n".join(lines) + "\n"
