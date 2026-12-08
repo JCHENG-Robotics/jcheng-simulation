@@ -153,14 +153,14 @@ kinematically (tray pose written each step, no gripper) as a pure tolerance
 probe. A jam is declared when tray-plate contact exceeds 2 N; jammed attempts are
 not released into a penetrated pose.
 
-| lateral offset | 0.00 | 0.25 | 0.50 | 0.75 | 1.00 | 1.50 | 2.00 mm |
-|---|---|---|---|---|---|---|---|
-| x axis enters | yes | yes | **no** | no | no | no | no |
-| y axis enters | yes | yes | **no** | no | no | no | no |
+| lateral offset | 0.00 | 0.20 | 0.25 | 0.30 | 0.40 | 0.50 | 0.75 | 1.00 mm |
+|---|---|---|---|---|---|---|---|---|
+| x axis enters | yes | yes | yes | yes | yes | **no** | no | no |
+| y axis enters | yes | yes | yes | yes | yes | **no** | no | no |
 
-Measured requirement: lateral alignment **≤ 0.25 mm, jams at 0.5 mm** in both
-axes — exactly the measured 0.5 mm per side on sharp tray corners. Against that,
-the 7.12 mm transport error is **28× the tolerance**.
+Measured requirement: lateral alignment **≤ 0.40 mm, jams at 0.50 mm** in both
+axes — the measured 0.5 mm per side with sharp tray corners. Against that, the
+7.12 mm transport error is **18× the tolerance**.
 
 The tray's corner radius / chamfer is UNKNOWN in the parameter registry, so no
 chamfer was modelled and no "lead-in helps" claim is made. The probe is
@@ -181,13 +181,42 @@ distance from the slot centre.
 
 Only full closure holds the tray, and even then it arrives 7 mm off. Partial
 closure loses the grasp entirely (60–170 mm means the tray fell and ended on the
-floor or stayed behind). **No closure of this pad geometry meets the 0.25 mm
+floor or stayed behind). **No closure of this pad geometry meets the 0.4 mm
 requirement.**
 
 This is a property of the MuJoCo model's pad collision primitives (two thin
 13.5 × 10 × 1.5 mm boxes per finger, pinching the wall tops) together with an
 uncalibrated closure — not a verdict on the real gripper, which has PETG-HF pads
 and a stroke that is still unmeasured.
+
+### 5.5 Parameter sensitivity: does the negative result survive the open box?
+
+27 carry scenarios over friction {0.20, 0.30, 0.40} × closure {0.00, 0.02, 0.04}
+× tray mass {0.069, 0.120, 0.200 kg}, plus 15 clearance probes
+(`evidence/20261208_crm/sensitivity.json`).
+
+| Metric | Value |
+|---|---|
+| scenarios | 27 |
+| grasp retained (transport error < 20 mm) | 7 |
+| scenarios meeting 0.4 mm alignment | **0** |
+| best transport error | 4.98 mm (friction 0.40, 69 g, full close) |
+| median transport error | 10.95 mm |
+| clearance: passes at 0.40 mm | 3 / 3 friction values |
+| clearance: jams at 0.50 mm | 3 / 3 friction values |
+
+Two conclusions that hold across the whole box:
+
+- **Alignment never comes close.** Even the best point of the open parameter box
+  is 4.98 mm off — 12× the 0.4 mm the slot allows. Partial closure and heavier
+  trays only make it worse, up to losing the grasp.
+- **The clearance threshold is friction-independent** (0.4 passes, 0.5 jams at
+  every friction), as expected for a quasi-static geometric probe. The threshold
+  is set by the measured 0.5 mm/side clearance, not by friction.
+
+Caveat: none of these parameter values is known to be the real one, and the pad
+contact surface is a model limitation (§2, PARAM-PAD-CONTACT-GEOM). The ensemble
+brackets the open parameters; it does not measure them.
 
 ## 6. Cross-engine status
 

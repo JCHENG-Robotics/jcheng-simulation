@@ -385,6 +385,7 @@ crm_audit:
       confidence: medium
       affected_stages: [C4, C5]
       note: >
-        with the same pads no closure command met the 0.25 mm alignment that the
-        0.5 mm/side clearance requires; this is a model-level finding, not a
-        measurement of the physical gripper
+        with the same pads no closure command met the 0.4 mm alignment that the
+        0.5 mm/side clearance allows (0.4 enters, 0.5 jams), and a 27-scenario
+        ensemble over friction/closure/mass never beat 4.98 mm; this is a
+        model-level finding, not a measurement of the physical gripper

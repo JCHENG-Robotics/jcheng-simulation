@@ -74,8 +74,10 @@ Added after the MuJoCo contact runs (`docs/DTC-CRM-C2-C5-CONTACT-EVIDENCE.md`):
   in every trial (16 pairs) and a 116 mm lift in 5 of 6 cases, so the grasp axis
   and tray orientation are right.
 - **Alignment is the blocker.** The measured 129 × 87 mm opening with 0.5 mm per
-  side admits at most **0.25 mm** lateral error (0.5 mm jams); the modelled grasp
-  carries the tray with **7.1 mm** error, so insertion fails on the rim.
+  side admits at most **0.4 mm** lateral error (0.4 mm enters, 0.5 mm jams); the
+  modelled grasp carries the tray with **7.1 mm** error, so insertion fails on
+  the rim. Across 27 friction/closure/mass combinations the best arrival error
+  was 4.98 mm, so this is not one unlucky parameter guess.
 - **Arm corrections do not fix it.** Moving the arm by −3 mm moved the tray by
   0.005 mm: the tray slides inside the pinch. Recovery needs in-hand pose
   feedback or a self-aligning grasp, not a better trajectory.

@@ -478,11 +478,56 @@
     },
     {
       "axis": "x",
+      "offset_x_mm": 0.2,
+      "offset_y_mm": 0.0,
+      "jam_force_N": 0.3341,
+      "final_tray": [
+        0.18588,
+        0.0,
+        0.004122
+      ],
+      "seat_error_mm": -0.108,
+      "entered": true,
+      "jammed": false,
+      "stopped_at_z_m": 0.0005
+    },
+    {
+      "axis": "x",
       "offset_x_mm": 0.25,
       "offset_y_mm": 0.0,
       "jam_force_N": 0.3341,
       "final_tray": [
         0.18593,
+        0.0,
+        0.004122
+      ],
+      "seat_error_mm": -0.108,
+      "entered": true,
+      "jammed": false,
+      "stopped_at_z_m": 0.0005
+    },
+    {
+      "axis": "x",
+      "offset_x_mm": 0.3,
+      "offset_y_mm": 0.0,
+      "jam_force_N": 0.3341,
+      "final_tray": [
+        0.18598,
+        0.0,
+        0.004122
+      ],
+      "seat_error_mm": -0.108,
+      "entered": true,
+      "jammed": false,
+      "stopped_at_z_m": 0.0005
+    },
+    {
+      "axis": "x",
+      "offset_x_mm": 0.4,
+      "offset_y_mm": 0.0,
+      "jam_force_N": 0.3341,
+      "final_tray": [
+        0.18608,
         0.0,
         0.004122
       ],
@@ -537,36 +582,6 @@
       "stopped_at_z_m": 0.0035
     },
     {
-      "axis": "x",
-      "offset_x_mm": 1.5,
-      "offset_y_mm": 0.0,
-      "jam_force_N": 2.1385,
-      "final_tray": [
-        0.18718,
-        0.0,
-        0.004
-      ],
-      "seat_error_mm": null,
-      "entered": false,
-      "jammed": true,
-      "stopped_at_z_m": 0.004
-    },
-    {
-      "axis": "x",
-      "offset_x_mm": 2.0,
-      "offset_y_mm": 0.0,
-      "jam_force_N": 3.035,
-      "final_tray": [
-        0.18768,
-        0.0,
-        0.004
-      ],
-      "seat_error_mm": null,
-      "entered": false,
-      "jammed": true,
-      "stopped_at_z_m": 0.004
-    },
-    {
       "axis": "y",
       "offset_x_mm": 0.0,
       "offset_y_mm": 0.0,
@@ -584,11 +599,56 @@
     {
       "axis": "y",
       "offset_x_mm": 0.0,
+      "offset_y_mm": 0.2,
+      "jam_force_N": 0.3341,
+      "final_tray": [
+        0.18568,
+        0.0002,
+        0.004122
+      ],
+      "seat_error_mm": -0.108,
+      "entered": true,
+      "jammed": false,
+      "stopped_at_z_m": 0.0005
+    },
+    {
+      "axis": "y",
+      "offset_x_mm": 0.0,
       "offset_y_mm": 0.25,
       "jam_force_N": 0.3341,
       "final_tray": [
         0.18568,
         0.00025,
+        0.004122
+      ],
+      "seat_error_mm": -0.108,
+      "entered": true,
+      "jammed": false,
+      "stopped_at_z_m": 0.0005
+    },
+    {
+      "axis": "y",
+      "offset_x_mm": 0.0,
+      "offset_y_mm": 0.3,
+      "jam_force_N": 0.3341,
+      "final_tray": [
+        0.18568,
+        0.0003,
+        0.004122
+      ],
+      "seat_error_mm": -0.108,
+      "entered": true,
+      "jammed": false,
+      "stopped_at_z_m": 0.0005
+    },
+    {
+      "axis": "y",
+      "offset_x_mm": 0.0,
+      "offset_y_mm": 0.4,
+      "jam_force_N": 0.3341,
+      "final_tray": [
+        0.18568,
+        0.0004,
         0.004122
       ],
       "seat_error_mm": -0.108,
@@ -640,36 +700,6 @@
       "entered": false,
       "jammed": true,
       "stopped_at_z_m": 0.0035
-    },
-    {
-      "axis": "y",
-      "offset_x_mm": 0.0,
-      "offset_y_mm": 1.5,
-      "jam_force_N": 2.1505,
-      "final_tray": [
-        0.18568,
-        0.0015,
-        0.004
-      ],
-      "seat_error_mm": null,
-      "entered": false,
-      "jammed": true,
-      "stopped_at_z_m": 0.004
-    },
-    {
-      "axis": "y",
-      "offset_x_mm": 0.0,
-      "offset_y_mm": 2.0,
-      "jam_force_N": 3.0545,
-      "final_tray": [
-        0.18568,
-        0.002,
-        0.004
-      ],
-      "seat_error_mm": null,
-      "entered": false,
-      "jammed": true,
-      "stopped_at_z_m": 0.004
     }
   ],
   "c4": "TRANSPORT_FAILED",
@@ -681,10 +711,10 @@
     "worsened": false,
     "finding": "moving the arm in x did not move the tray rigidly: the tray slid in the grip and the -3 mm correction overshot by 0.74 mm. A rigid grasp (or in-hand pose feedback) is required before Cartesian corrections are meaningful"
   },
-  "measured_alignment_requirement_mm": 0.25,
+  "measured_alignment_requirement_mm": 0.4,
   "transport_slip_vs_requirement_mm": {
     "transport_error_mm": 7.117,
-    "requirement_mm": 0.25,
+    "requirement_mm": 0.4,
     "meets_requirement": false
   },
   "failure_class": "TRANSPORT_ERROR",

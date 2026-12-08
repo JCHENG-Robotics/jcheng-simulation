@@ -494,8 +494,8 @@ def main() -> int:
 
     # Geometric clearance tolerance, measured without grasp slip.
     evidence["tolerance_probe"] = []
-    for axis, values in (("x", (0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0)),
-                         ("y", (0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0))):
+    for axis, values in (("x", (0.0, 0.2, 0.25, 0.3, 0.4, 0.5, 0.75, 1.0)),
+                         ("y", (0.0, 0.2, 0.25, 0.3, 0.4, 0.5, 0.75, 1.0))):
         for value in values:
             result = _insertion_tolerance_probe(
                 mujoco, model, value if axis == "x" else 0.0,
