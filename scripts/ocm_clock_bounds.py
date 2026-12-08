@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import asdict, dataclass
+import math
 from pathlib import Path
 import subprocess
 
@@ -57,7 +58,7 @@ class ClockBounds:
         rtt = received_s - sent_s
         if self.faulted:
             return "CLOCK_OFFSET_DISCONTINUITY"
-        if not 0.0 < rtt <= MAX_RTT_S:
+        if not math.isfinite(sensor_reply_s) or not 0.0 < rtt <= MAX_RTT_S:
             return "CLOCK_SYNC_RTT_OVER_BUDGET"
         observed = TimeInterval(sensor_reply_s - received_s, sensor_reply_s - sent_s).grow(DRIFT_BOUND * rtt)
         if self.offset is not None:
@@ -168,6 +169,7 @@ class ClockCamera(AsyncCamera):
         if not packets:
             return None, {"sync": sync, "issue": "CAPTURE_UNAVAILABLE"}
         tick, captured, arrival = packets[0]  # The order is capture sequence, even on arrival inversion.
+        last_arrived = max(packets, key=lambda packet: packet[2])
         local_stamp = self.sensor_time(view, captured)
         mapper = self.clock_bounds[view]
         if self.clock_profile == "raw_local":
@@ -178,8 +180,10 @@ class ClockCamera(AsyncCamera):
             "sync": sync, "device_capture_s": local_stamp, "physical_capture_s": captured, "delivery_s": arrival,
             "issue": issue, "clock_offset_s": asdict(mapper.offset) if mapper.offset is not None else None,
             "sync_age_s": now - mapper.last_receive_s if mapper.last_receive_s is not None else None,
-            "older_packet_arrived_later": any(other[2] > arrival + EPSILON and other[2] >= now - 0.55
-                                              for other in packets[1:]),
+            "selected_capture_sequence_ms": tick,
+            "last_arrival_capture_sequence_ms": last_arrived[0],
+            "last_arrival_s": last_arrived[2],
+            "older_packet_arrived_later": last_arrived[2] > arrival + EPSILON,
         }
         if interval is None:
             return None, trace
