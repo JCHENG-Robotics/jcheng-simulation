@@ -1,0 +1,52 @@
+{
+  "task": "GSH-20261208-G1",
+  "protocol_version": "gsh-g1-confirmatory-2",
+  "supersedes_nothing": true,
+  "reason_for_block_2": "Block 1 registered B7 (oracle pre-grasp centering) and never registered the deployable G0+minimum-jerk configuration, so its selection rule could only return a non-deployable group. Block 2 registers the deployable candidates on a disjoint scenario set. Block 1 results are not re-used for selection here.",
+  "groups": {
+    "B0_original": {
+      "geom": "G0",
+      "trajectory": "step",
+      "correction": false
+    },
+    "B8_smooth_only": {
+      "geom": "G0",
+      "trajectory": "minjerk",
+      "correction": false
+    },
+    "B9_selfcentering_smooth": {
+      "geom": "V20",
+      "trajectory": "minjerk",
+      "correction": false
+    },
+    "B10_oracle_bound": {
+      "geom": "G0",
+      "trajectory": "minjerk",
+      "correction": true
+    }
+  },
+  "scenarios": {
+    "x_mm": [
+      -1.6,
+      -0.6,
+      0.6,
+      1.6
+    ],
+    "y_mm": [
+      0.3,
+      0.45
+    ],
+    "friction": [
+      0.22,
+      0.38
+    ],
+    "n": 64
+  },
+  "primary_metric": "transport_final_translation_error_mm",
+  "success_threshold_mm": 0.4,
+  "selection_rule": "Among groups with grasp success >= 0.90 on this scenario set and that do not use simulator ground truth for the grasp pose, choose the lowest median transport error; break ties by the lower mean peak end-effector speed.",
+  "deployability_filter": "groups with correction=True are excluded from selection",
+  "statistics_plan": "Paired differences per scenario against B0; n, mean, median, sd, IQR, bootstrap 95% CI of the median, Cliff's delta; failures reported as a separate rate.",
+  "replication_note": "Deterministic engine: one run per scenario; the scenario is the independent unit and repeated runs are not independent samples.",
+  "protocol_sha256": "74c4289c15d88259bdc22ba698eb6971ba0ed0152f665d6b6e9d3df3d4ed9e16"
+}

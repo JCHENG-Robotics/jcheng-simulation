@@ -1,0 +1,1436 @@
+{
+  "manifest": {
+    "python": "3.12.3",
+    "mujoco": "3.3.7",
+    "numpy": "2.5.5",
+    "offline_only": true,
+    "real_robot_access": false,
+    "real_robot_safety_verified": "NO",
+    "functional_safety_certified": "NO",
+    "deployment_ready": "NO",
+    "task": "GSH-20261208-G1",
+    "workstreams": [
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "D1",
+      "D3",
+      "D4",
+      "D5"
+    ]
+  },
+  "model_audit": {
+    "scene_file": "scene_3dfedda2298cd768.xml",
+    "fingers": {
+      "gripper_link1": {
+        "parent": "link6",
+        "pos_mm": [
+          0.0,
+          0.0,
+          142.5
+        ],
+        "quat": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "joints": [
+          {
+            "joint": "gripper_joint1",
+            "type": 2,
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "range_m": [
+              0.0,
+              0.05
+            ]
+          }
+        ],
+        "geoms": [
+          {
+            "geom": null,
+            "type": 7,
+            "size_mm": [
+              7.5854,
+              28.0376,
+              38.71
+            ],
+            "pos_mm": [
+              0.0044,
+              -40.0376,
+              8.0319
+            ],
+            "contype": 0,
+            "conaffinity": 0,
+            "condim": 3,
+            "priority": 0,
+            "friction": [
+              0.8,
+              0.02,
+              0.001
+            ],
+            "solref": [
+              0.02,
+              1.0
+            ]
+          },
+          {
+            "geom": null,
+            "type": 7,
+            "size_mm": [
+              1.6099,
+              10.4368,
+              27.1547
+            ],
+            "pos_mm": [
+              0.0137,
+              -12.06,
+              1.3901
+            ],
+            "contype": 0,
+            "conaffinity": 0,
+            "condim": 3,
+            "priority": 0,
+            "friction": [
+              0.8,
+              0.02,
+              0.001
+            ],
+            "solref": [
+              0.02,
+              1.0
+            ]
+          },
+          {
+            "geom": null,
+            "type": 6,
+            "size_mm": [
+              13.5,
+              10.0,
+              1.5
+            ],
+            "pos_mm": [
+              -13.5,
+              -12.1,
+              1.5
+            ],
+            "contype": 1,
+            "conaffinity": 1,
+            "condim": 6,
+            "priority": 1,
+            "friction": [
+              0.3,
+              0.005,
+              0.0005
+            ],
+            "solref": [
+              0.01,
+              1.0
+            ]
+          },
+          {
+            "geom": null,
+            "type": 6,
+            "size_mm": [
+              13.5,
+              10.0,
+              1.5
+            ],
+            "pos_mm": [
+              13.5,
+              -12.1,
+              1.5
+            ],
+            "contype": 1,
+            "conaffinity": 1,
+            "condim": 6,
+            "priority": 1,
+            "friction": [
+              0.3,
+              0.005,
+              0.0005
+            ],
+            "solref": [
+              0.01,
+              1.0
+            ]
+          }
+        ]
+      },
+      "gripper_link2": {
+        "parent": "link6",
+        "pos_mm": [
+          0.0,
+          0.0,
+          142.5
+        ],
+        "quat": [
+          0.50000001,
+          0.50000001,
+          -0.49999999,
+          -0.49999999
+        ],
+        "joints": [
+          {
+            "joint": "gripper_joint2",
+            "type": 2,
+            "axis": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "range_m": [
+              -0.05,
+              0.0
+            ]
+          }
+        ],
+        "geoms": [
+          {
+            "geom": null,
+            "type": 7,
+            "size_mm": [
+              7.5854,
+              28.0376,
+              38.71
+            ],
+            "pos_mm": [
+              0.0044,
+              -40.0376,
+              8.0319
+            ],
+            "contype": 0,
+            "conaffinity": 0,
+            "condim": 3,
+            "priority": 0,
+            "friction": [
+              0.8,
+              0.02,
+              0.001
+            ],
+            "solref": [
+              0.02,
+              1.0
+            ]
+          },
+          {
+            "geom": null,
+            "type": 7,
+            "size_mm": [
+              1.6099,
+              10.4368,
+              27.1547
+            ],
+            "pos_mm": [
+              0.0137,
+              -12.06,
+              1.3901
+            ],
+            "contype": 0,
+            "conaffinity": 0,
+            "condim": 3,
+            "priority": 0,
+            "friction": [
+              0.8,
+              0.02,
+              0.001
+            ],
+            "solref": [
+              0.02,
+              1.0
+            ]
+          },
+          {
+            "geom": null,
+            "type": 6,
+            "size_mm": [
+              13.5,
+              10.0,
+              1.5
+            ],
+            "pos_mm": [
+              -13.5,
+              -12.1,
+              1.5
+            ],
+            "contype": 1,
+            "conaffinity": 1,
+            "condim": 6,
+            "priority": 1,
+            "friction": [
+              0.3,
+              0.005,
+              0.0005
+            ],
+            "solref": [
+              0.01,
+              1.0
+            ]
+          },
+          {
+            "geom": null,
+            "type": 6,
+            "size_mm": [
+              13.5,
+              10.0,
+              1.5
+            ],
+            "pos_mm": [
+              13.5,
+              -12.1,
+              1.5
+            ],
+            "contype": 1,
+            "conaffinity": 1,
+            "condim": 6,
+            "priority": 1,
+            "friction": [
+              0.3,
+              0.005,
+              0.0005
+            ],
+            "solref": [
+              0.01,
+              1.0
+            ]
+          }
+        ]
+      }
+    },
+    "coupling": {
+      "eq0": {
+        "joint1": "gripper_joint1",
+        "joint2": "gripper",
+        "polycoef": [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "solref": [
+          0.005,
+          1.0
+        ]
+      },
+      "eq1": {
+        "joint1": "gripper_joint2",
+        "joint2": "gripper",
+        "polycoef": [
+          0.0,
+          -0.5,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "solref": [
+          0.005,
+          1.0
+        ]
+      }
+    },
+    "end_effector": {
+      "body": "link6",
+      "pos_mm": [
+        340.0096,
+        0.0,
+        170.0153
+      ],
+      "R": [
+        [
+          0.0,
+          -1.0,
+          0.0001
+        ],
+        [
+          -1.0,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          -0.0001,
+          -1.0
+        ]
+      ],
+      "note": "xmat columns are the EE axes expressed in the base frame"
+    },
+    "gripper_actuator": {
+      "name": "act_gripper",
+      "trntype": 0,
+      "gaintype": 0,
+      "biastype": 1,
+      "gainprm": [
+        200.0,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -200.0,
+        -5.0
+      ],
+      "ctrlrange": [
+        0.0,
+        0.1
+      ],
+      "forcerange": [
+        -20.0,
+        20.0
+      ]
+    },
+    "closing_axis": {
+      "separation_mm": [
+        0.0,
+        -90.0,
+        -0.0
+      ],
+      "separation_norm_mm": 90.0,
+      "dominant_base_axis": "y",
+      "note": "the tray's 86 mm wall pair lies along this axis when joint6 = 0"
+    }
+  },
+  "validity": [
+    {
+      "variant": "G0",
+      "pad_face_mm": [
+        54.0,
+        20.0
+      ],
+      "pad_thickness_mm": 3.0,
+      "provenance": "checked-in pads.xml: two 27x20x3 mm boxes (MuJoCo size is HALF-extent)",
+      "shape": "boxes",
+      "initial_penetration": [],
+      "initial_penetration_ok": true,
+      "gap_at_cmd_mm": {
+        "100.0": 100.0,
+        "95.0": 95.0,
+        "90.0": 90.0
+      },
+      "opening_gap_mm": 100.0,
+      "opens_with_command": true,
+      "nominal_stroke_mm": 100.0,
+      "recorded_stroke_mm": 103.08,
+      "closing_symmetry_residual_m": 0.0,
+      "closing_symmetric": true,
+      "joint_limits": {
+        "finger1": [
+          0.0,
+          0.05
+        ],
+        "finger2": [
+          -0.05,
+          0.0
+        ]
+      },
+      "collision_geoms": 4,
+      "scene_file": "scene_3dfedda2298cd768.xml"
+    },
+    {
+      "variant": "G1",
+      "pad_face_mm": [
+        55.25,
+        20.85
+      ],
+      "pad_thickness_mm": 3.0,
+      "provenance": "face 55.25x20.85 mm MEASURED; thickness 3.0 mm ASSUMED (v1.1 pad STL); mounting offset inherited from G0 (UNKNOWN/unmeasured)",
+      "shape": "box",
+      "initial_penetration": [],
+      "initial_penetration_ok": true,
+      "gap_at_cmd_mm": {
+        "100.0": 100.0,
+        "95.0": 95.0,
+        "90.0": 90.0
+      },
+      "opening_gap_mm": 100.0,
+      "opens_with_command": true,
+      "nominal_stroke_mm": 100.0,
+      "recorded_stroke_mm": 103.08,
+      "closing_symmetry_residual_m": 0.0,
+      "closing_symmetric": true,
+      "joint_limits": {
+        "finger1": [
+          0.0,
+          0.05
+        ],
+        "finger2": [
+          -0.05,
+          0.0
+        ]
+      },
+      "collision_geoms": 2,
+      "scene_file": "scene_dc282ebe0ec76466.xml"
+    },
+    {
+      "variant": "G2",
+      "pad_face_mm": [
+        55.25,
+        20.85
+      ],
+      "pad_thickness_mm": 3.0,
+      "provenance": "G1 face as a cylindrical pad (rounded-edge idealisation), ENGINEERING ASSUMPTION - not the real pad",
+      "shape": "capsule",
+      "initial_penetration": [],
+      "initial_penetration_ok": true,
+      "gap_at_cmd_mm": {
+        "100.0": 100.0,
+        "95.0": 95.0,
+        "90.0": 90.0
+      },
+      "opening_gap_mm": 100.0,
+      "opens_with_command": true,
+      "nominal_stroke_mm": 100.0,
+      "recorded_stroke_mm": 103.08,
+      "closing_symmetry_residual_m": 0.0,
+      "closing_symmetric": true,
+      "joint_limits": {
+        "finger1": [
+          0.0,
+          0.05
+        ],
+        "finger2": [
+          -0.05,
+          0.0
+        ]
+      },
+      "collision_geoms": 2,
+      "scene_file": "scene_db3e2f76e03d11fb.xml"
+    }
+  ],
+  "geometry_profiles": [
+    {
+      "variant": "G0",
+      "lift_profile": "step",
+      "lift_height_mm": 117.0153,
+      "hold_slip_mm": 0.1059,
+      "grasp_present": true,
+      "transport_error_mm": 4.9662,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "drift_lift_mm": 2.6344,
+      "drift_transport_mm": 3.1608,
+      "max_sum_normal_N": 38.7404,
+      "max_penetration_mm": 3.849
+    },
+    {
+      "variant": "G0",
+      "lift_profile": "minjerk",
+      "lift_height_mm": 117.8877,
+      "hold_slip_mm": 0.0885,
+      "grasp_present": true,
+      "transport_error_mm": 0.0276,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true
+      },
+      "drift_lift_mm": 0.1573,
+      "drift_transport_mm": 0.2621,
+      "max_sum_normal_N": 38.7404,
+      "max_penetration_mm": 3.849
+    },
+    {
+      "variant": "G1",
+      "lift_profile": "step",
+      "lift_height_mm": 116.7657,
+      "hold_slip_mm": 0.0844,
+      "grasp_present": true,
+      "transport_error_mm": 4.279,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "drift_lift_mm": 2.6356,
+      "drift_transport_mm": 2.7563,
+      "max_sum_normal_N": 38.3506,
+      "max_penetration_mm": 3.962
+    },
+    {
+      "variant": "G1",
+      "lift_profile": "minjerk",
+      "lift_height_mm": 117.6715,
+      "hold_slip_mm": 0.0673,
+      "grasp_present": true,
+      "transport_error_mm": 0.0169,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true
+      },
+      "drift_lift_mm": 0.1882,
+      "drift_transport_mm": 0.1412,
+      "max_sum_normal_N": 38.3506,
+      "max_penetration_mm": 3.962
+    },
+    {
+      "variant": "G2",
+      "lift_profile": "step",
+      "lift_height_mm": 116.8316,
+      "hold_slip_mm": 0.0687,
+      "grasp_present": true,
+      "transport_error_mm": 2.4629,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "drift_lift_mm": 2.2375,
+      "drift_transport_mm": 2.0135,
+      "max_sum_normal_N": 37.9772,
+      "max_penetration_mm": 4.0078
+    },
+    {
+      "variant": "G2",
+      "lift_profile": "minjerk",
+      "lift_height_mm": 117.2679,
+      "hold_slip_mm": 0.0306,
+      "grasp_present": true,
+      "transport_error_mm": 0.2066,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true
+      },
+      "drift_lift_mm": 0.2923,
+      "drift_transport_mm": 0.1897,
+      "max_sum_normal_N": 37.9772,
+      "max_penetration_mm": 4.0078
+    }
+  ],
+  "offset_x": [
+    {
+      "offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        0.0448,
+        -0.0009,
+        -170.2609
+      ],
+      "close_disp_mm": 0.0247,
+      "lift_height_mm": 117.0153,
+      "hold_slip_mm": 0.1059,
+      "grasp_present": true,
+      "transport_error_mm": 4.9662,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 49,
+        "samples": 50,
+        "peak_sum_normal_N": 38.7404,
+        "median_sum_normal_N": 20.0334,
+        "first_contact_time_s": 5.55,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      }
+    },
+    {
+      "offset_mm": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        -0.4553,
+        -0.0009,
+        -170.2645
+      ],
+      "close_disp_mm": 0.0272,
+      "lift_height_mm": 117.011,
+      "hold_slip_mm": 0.1065,
+      "grasp_present": true,
+      "transport_error_mm": 4.5455,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 48,
+        "samples": 50,
+        "peak_sum_normal_N": 38.74,
+        "median_sum_normal_N": 20.0349,
+        "first_contact_time_s": 5.55,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      }
+    },
+    {
+      "offset_mm": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        -0.9556,
+        -0.0009,
+        -170.2682
+      ],
+      "close_disp_mm": 0.0256,
+      "lift_height_mm": 117.0021,
+      "hold_slip_mm": 0.107,
+      "grasp_present": true,
+      "transport_error_mm": 4.1141,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 48,
+        "samples": 50,
+        "peak_sum_normal_N": 38.7395,
+        "median_sum_normal_N": 20.0347,
+        "first_contact_time_s": 5.55,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      }
+    },
+    {
+      "offset_mm": [
+        2.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        -1.9563,
+        -0.0009,
+        -170.2754
+      ],
+      "close_disp_mm": 0.0244,
+      "lift_height_mm": 116.9795,
+      "hold_slip_mm": 0.1081,
+      "grasp_present": true,
+      "transport_error_mm": 3.2357,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 48,
+        "samples": 50,
+        "peak_sum_normal_N": 38.7387,
+        "median_sum_normal_N": 20.0331,
+        "first_contact_time_s": 5.55,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      }
+    },
+    {
+      "offset_mm": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        -2.9568,
+        -0.0009,
+        -170.2829
+      ],
+      "close_disp_mm": 0.0256,
+      "lift_height_mm": 116.9636,
+      "hold_slip_mm": 0.109,
+      "grasp_present": true,
+      "transport_error_mm": 2.3891,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 48,
+        "samples": 50,
+        "peak_sum_normal_N": 38.7378,
+        "median_sum_normal_N": 20.0333,
+        "first_contact_time_s": 5.55,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      }
+    },
+    {
+      "offset_mm": [
+        5.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        -4.958,
+        -0.0009,
+        -170.2981
+      ],
+      "close_disp_mm": 0.0273,
+      "lift_height_mm": 116.9226,
+      "hold_slip_mm": 0.1085,
+      "grasp_present": true,
+      "transport_error_mm": 0.6958,
+      "levels": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 49,
+        "samples": 50,
+        "peak_sum_normal_N": 38.7363,
+        "median_sum_normal_N": 20.0319,
+        "first_contact_time_s": 5.54,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      }
+    }
+  ],
+  "offset_y": [
+    {
+      "offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        0.0448,
+        -0.0009,
+        -170.2609
+      ],
+      "close_disp_mm": 0.0247,
+      "lift_height_mm": 117.0153,
+      "hold_slip_mm": 0.1059,
+      "grasp_present": true,
+      "transport_error_mm": 4.9662,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 49,
+        "samples": 50,
+        "peak_sum_normal_N": 38.7404,
+        "median_sum_normal_N": 20.0334,
+        "first_contact_time_s": 5.55,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      }
+    },
+    {
+      "offset_mm": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        0.0447,
+        -0.4081,
+        -170.2609
+      ],
+      "close_disp_mm": 0.372,
+      "lift_height_mm": 117.0197,
+      "hold_slip_mm": 0.1062,
+      "grasp_present": true,
+      "transport_error_mm": 4.9741,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 49,
+        "samples": 50,
+        "peak_sum_normal_N": 38.6095,
+        "median_sum_normal_N": 20.0448,
+        "first_contact_time_s": 5.55,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      }
+    },
+    {
+      "offset_mm": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        0.0444,
+        -0.8152,
+        -170.2609
+      ],
+      "close_disp_mm": 40.0088,
+      "lift_height_mm": 0.0053,
+      "hold_slip_mm": 0.0,
+      "grasp_present": false,
+      "transport_error_mm": 159.8698,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 48,
+        "samples": 50,
+        "peak_sum_normal_N": 38.3162,
+        "median_sum_normal_N": 2.0567,
+        "first_contact_time_s": 5.55,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      }
+    },
+    {
+      "offset_mm": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        0.0434,
+        -1.7339,
+        -170.2609
+      ],
+      "close_disp_mm": 1.448,
+      "lift_height_mm": 117.2998,
+      "hold_slip_mm": 0.1117,
+      "grasp_present": true,
+      "transport_error_mm": 4.5723,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 49,
+        "samples": 50,
+        "peak_sum_normal_N": 38.188,
+        "median_sum_normal_N": 20.0331,
+        "first_contact_time_s": 5.55,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      }
+    },
+    {
+      "offset_mm": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        0.0427,
+        -2.7448,
+        -170.261
+      ],
+      "close_disp_mm": 45.0038,
+      "lift_height_mm": -0.3894,
+      "hold_slip_mm": 0.0,
+      "grasp_present": false,
+      "transport_error_mm": 160.3842,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 47,
+        "samples": 50,
+        "peak_sum_normal_N": 38.6812,
+        "median_sum_normal_N": 2.7083,
+        "first_contact_time_s": 5.55,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      }
+    }
+  ],
+  "offset_z": [
+    {
+      "offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        0.0448,
+        -0.0009,
+        -170.2609
+      ],
+      "close_disp_mm": 0.0247,
+      "lift_height_mm": 117.0153,
+      "hold_slip_mm": 0.1059,
+      "grasp_present": true,
+      "transport_error_mm": 4.9662,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 49,
+        "samples": 50,
+        "peak_sum_normal_N": 38.7404,
+        "median_sum_normal_N": 20.0334,
+        "first_contact_time_s": 5.55,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      }
+    },
+    {
+      "offset_mm": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "yaw_deg": 0.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        0.0475,
+        -0.0009,
+        -171.2517
+      ],
+      "close_disp_mm": 0.023,
+      "lift_height_mm": 117.0275,
+      "hold_slip_mm": 0.1059,
+      "grasp_present": true,
+      "transport_error_mm": 5.1509,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 48,
+        "samples": 50,
+        "peak_sum_normal_N": 38.7367,
+        "median_sum_normal_N": 20.0325,
+        "first_contact_time_s": 5.55,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      }
+    },
+    {
+      "offset_mm": [
+        0.0,
+        0.0,
+        2.0
+      ],
+      "yaw_deg": 0.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        0.0501,
+        -0.0009,
+        -172.2426
+      ],
+      "close_disp_mm": 0.0236,
+      "lift_height_mm": 117.0353,
+      "hold_slip_mm": 0.1058,
+      "grasp_present": true,
+      "transport_error_mm": 5.3184,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 48,
+        "samples": 50,
+        "peak_sum_normal_N": 38.7331,
+        "median_sum_normal_N": 20.0304,
+        "first_contact_time_s": 5.55,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      }
+    },
+    {
+      "offset_mm": [
+        0.0,
+        0.0,
+        4.0
+      ],
+      "yaw_deg": 0.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        0.055,
+        -0.0009,
+        -174.2242
+      ],
+      "close_disp_mm": 0.0257,
+      "lift_height_mm": 117.051,
+      "hold_slip_mm": 0.1057,
+      "grasp_present": true,
+      "transport_error_mm": 5.6983,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 49,
+        "samples": 50,
+        "peak_sum_normal_N": 38.7999,
+        "median_sum_normal_N": 20.0305,
+        "first_contact_time_s": 5.54,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      }
+    }
+  ],
+  "offset_yaw": [
+    {
+      "offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        0.0448,
+        -0.0009,
+        -170.2609
+      ],
+      "close_disp_mm": 0.0247,
+      "lift_height_mm": 117.0153,
+      "hold_slip_mm": 0.1059,
+      "grasp_present": true,
+      "transport_error_mm": 4.9662,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 49,
+        "samples": 50,
+        "peak_sum_normal_N": 38.7404,
+        "median_sum_normal_N": 20.0334,
+        "first_contact_time_s": 5.55,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      }
+    },
+    {
+      "offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 1.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        0.0148,
+        -0.0006,
+        -170.2197
+      ],
+      "close_disp_mm": 0.1159,
+      "lift_height_mm": 117.0098,
+      "hold_slip_mm": 0.1061,
+      "grasp_present": true,
+      "transport_error_mm": 4.7666,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 48,
+        "samples": 50,
+        "peak_sum_normal_N": 39.8862,
+        "median_sum_normal_N": 20.564,
+        "first_contact_time_s": 5.99,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      }
+    },
+    {
+      "offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 2.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        0.0025,
+        -0.0004,
+        -170.1876
+      ],
+      "close_disp_mm": 0.1494,
+      "lift_height_mm": 117.01,
+      "hold_slip_mm": 0.1063,
+      "grasp_present": true,
+      "transport_error_mm": 4.5582,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 49,
+        "samples": 50,
+        "peak_sum_normal_N": 39.2714,
+        "median_sum_normal_N": 20.5296,
+        "first_contact_time_s": 6.48,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      }
+    },
+    {
+      "offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 5.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        -0.0022,
+        -0.0003,
+        -170.1678
+      ],
+      "close_disp_mm": 0.1193,
+      "lift_height_mm": 117.1135,
+      "hold_slip_mm": 0.1062,
+      "grasp_present": true,
+      "transport_error_mm": 4.5032,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 49,
+        "samples": 50,
+        "peak_sum_normal_N": 36.3422,
+        "median_sum_normal_N": 20.705,
+        "first_contact_time_s": 6.93,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      }
+    }
+  ],
+  "centering_policies": [
+    {
+      "offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        0.0448,
+        -0.0009,
+        -170.2609
+      ],
+      "close_disp_mm": 0.0247,
+      "lift_height_mm": 117.0153,
+      "hold_slip_mm": 0.1059,
+      "grasp_present": true,
+      "transport_error_mm": 4.9662,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 49,
+        "samples": 50,
+        "peak_sum_normal_N": 38.7404,
+        "median_sum_normal_N": 20.0334,
+        "first_contact_time_s": 5.55,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      },
+      "policy": "original"
+    },
+    {
+      "offset_mm": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        -0.9556,
+        -0.0009,
+        -170.2682
+      ],
+      "close_disp_mm": 0.0256,
+      "lift_height_mm": 117.0021,
+      "hold_slip_mm": 0.107,
+      "grasp_present": true,
+      "transport_error_mm": 4.1141,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 48,
+        "samples": 50,
+        "peak_sum_normal_N": 38.7395,
+        "median_sum_normal_N": 20.0347,
+        "first_contact_time_s": 5.55,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      },
+      "policy": "lateral_1mm"
+    },
+    {
+      "offset_mm": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        -2.9568,
+        -0.0009,
+        -170.2829
+      ],
+      "close_disp_mm": 0.0256,
+      "lift_height_mm": 116.9636,
+      "hold_slip_mm": 0.109,
+      "grasp_present": true,
+      "transport_error_mm": 2.3891,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 48,
+        "samples": 50,
+        "peak_sum_normal_N": 38.7378,
+        "median_sum_normal_N": 20.0333,
+        "first_contact_time_s": 5.55,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      },
+      "policy": "lateral_3mm"
+    },
+    {
+      "offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "pad": "G0",
+      "lift_profile": "step",
+      "friction": 0.3,
+      "grasp_offset_mm": [
+        0.0448,
+        -0.0009,
+        -170.2609
+      ],
+      "close_disp_mm": 0.0247,
+      "lift_height_mm": 117.0153,
+      "hold_slip_mm": 0.1059,
+      "grasp_present": true,
+      "transport_error_mm": 4.9662,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "contact_symmetry": {
+        "samples_with_contact": 49,
+        "samples": 50,
+        "peak_sum_normal_N": 38.7404,
+        "median_sum_normal_N": 20.0334,
+        "first_contact_time_s": 5.55,
+        "note": "per-finger split is not logged; sum over manifold points only"
+      },
+      "policy": "oracle_centered",
+      "label": "ORACLE_BASELINE",
+      "note": "centred with simulator ground truth; this is a diagnostic bound, not a perception result"
+    }
+  ]
+}

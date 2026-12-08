@@ -1,0 +1,382 @@
+{
+  "manifest": {
+    "python": "3.12.3",
+    "mujoco": "3.3.7",
+    "numpy": "2.5.5",
+    "offline_only": true,
+    "real_robot_access": false,
+    "real_robot_safety_verified": "NO",
+    "functional_safety_certified": "NO",
+    "deployment_ready": "NO",
+    "task": "GSH-20261208-G1",
+    "workstreams": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ]
+  },
+  "mapping": {
+    "sweep": [
+      {
+        "commanded_aperture_mm": 0.0,
+        "achieved_aperture_mm": 0.0,
+        "pad_face_gap_mm": -5.2878,
+        "finger1_mm": 0.0,
+        "finger2_mm": -0.0
+      },
+      {
+        "commanded_aperture_mm": 10.0,
+        "achieved_aperture_mm": 10.0,
+        "pad_face_gap_mm": 10.0,
+        "finger1_mm": 5.0,
+        "finger2_mm": -5.0
+      },
+      {
+        "commanded_aperture_mm": 20.0,
+        "achieved_aperture_mm": 20.0,
+        "pad_face_gap_mm": 20.0,
+        "finger1_mm": 10.0,
+        "finger2_mm": -10.0
+      },
+      {
+        "commanded_aperture_mm": 30.0,
+        "achieved_aperture_mm": 30.0,
+        "pad_face_gap_mm": 30.0,
+        "finger1_mm": 15.0,
+        "finger2_mm": -15.0
+      },
+      {
+        "commanded_aperture_mm": 40.0,
+        "achieved_aperture_mm": 40.0,
+        "pad_face_gap_mm": 40.0,
+        "finger1_mm": 20.0,
+        "finger2_mm": -20.0
+      },
+      {
+        "commanded_aperture_mm": 50.0,
+        "achieved_aperture_mm": 50.0,
+        "pad_face_gap_mm": 50.0,
+        "finger1_mm": 25.0,
+        "finger2_mm": -25.0
+      },
+      {
+        "commanded_aperture_mm": 60.0,
+        "achieved_aperture_mm": 60.0,
+        "pad_face_gap_mm": 60.0,
+        "finger1_mm": 30.0,
+        "finger2_mm": -30.0
+      },
+      {
+        "commanded_aperture_mm": 70.0,
+        "achieved_aperture_mm": 68.9159,
+        "pad_face_gap_mm": 68.8257,
+        "finger1_mm": 34.4134,
+        "finger2_mm": -34.4123
+      },
+      {
+        "commanded_aperture_mm": 80.0,
+        "achieved_aperture_mm": 85.446,
+        "pad_face_gap_mm": 85.8748,
+        "finger1_mm": 42.9374,
+        "finger2_mm": -42.9374
+      },
+      {
+        "commanded_aperture_mm": 90.0,
+        "achieved_aperture_mm": 90.0,
+        "pad_face_gap_mm": 90.0,
+        "finger1_mm": 45.0,
+        "finger2_mm": -45.0
+      },
+      {
+        "commanded_aperture_mm": 100.0,
+        "achieved_aperture_mm": 100.0,
+        "pad_face_gap_mm": 100.0,
+        "finger1_mm": 50.0,
+        "finger2_mm": -50.0
+      }
+    ],
+    "pad_collision_geoms": [
+      {
+        "geom": null,
+        "half_extent_mm": [
+          13.5,
+          10.0,
+          1.5
+        ],
+        "full_extent_mm": [
+          27.0,
+          20.0,
+          3.0
+        ],
+        "local_pos_mm": [
+          -13.5,
+          -12.1,
+          1.5
+        ]
+      },
+      {
+        "geom": null,
+        "half_extent_mm": [
+          13.5,
+          10.0,
+          1.5
+        ],
+        "full_extent_mm": [
+          27.0,
+          20.0,
+          3.0
+        ],
+        "local_pos_mm": [
+          13.5,
+          -12.1,
+          1.5
+        ]
+      }
+    ],
+    "pad_contact_face_model_mm": [
+      54.0,
+      20.0
+    ],
+    "pad_contact_face_measured_mm": [
+      55.25,
+      20.85
+    ],
+    "pad_thickness_model_mm": 3.0,
+    "pad_thickness_measured": "UNKNOWN",
+    "finger_stroke_model_mm": 100.0,
+    "finger_stroke_recorded_mm": 103.08,
+    "stroke_delta_mm": 3.08,
+    "semantics_note": "MuJoCo box `size` is the HALF-extent. The two G0 pad boxes are 27 x 20 x 3 mm each, so the modelled face is 54 x 20 mm, not the 13.5 x 10 x 1.5 mm stated in the DTC-CRM report.",
+    "scene_file": "scene_3dfedda2298cd768.xml"
+  },
+  "force_chain_overclosure": [
+    {
+      "friction": 0.3,
+      "commanded_aperture_mm": 0.0,
+      "achieved_aperture_mm": 83.171,
+      "overclosure_mm": 2.829,
+      "actuator_force_N": 20.0,
+      "contact_manifold_points": 14,
+      "physical_contacts_est": 3,
+      "sum_normal_force_N": 38.7391,
+      "sum_tangential_force_N": 0.0514,
+      "max_single_point_normal_N": 3.4095,
+      "max_penetration_mm": 3.8459,
+      "tray_disp_during_close_mm": 0.0175,
+      "grasp_present": true
+    },
+    {
+      "friction": 0.3,
+      "commanded_aperture_mm": 20.0,
+      "achieved_aperture_mm": 83.171,
+      "overclosure_mm": 2.829,
+      "actuator_force_N": 16.0,
+      "contact_manifold_points": 14,
+      "physical_contacts_est": 3,
+      "sum_normal_force_N": 29.9179,
+      "sum_tangential_force_N": 0.0364,
+      "max_single_point_normal_N": 2.6695,
+      "max_penetration_mm": 2.9839,
+      "tray_disp_during_close_mm": 0.0178,
+      "grasp_present": true
+    },
+    {
+      "friction": 0.3,
+      "commanded_aperture_mm": 40.0,
+      "achieved_aperture_mm": 83.442,
+      "overclosure_mm": 2.558,
+      "actuator_force_N": 12.0,
+      "contact_manifold_points": 14,
+      "physical_contacts_est": 3,
+      "sum_normal_force_N": 20.989,
+      "sum_tangential_force_N": 0.0292,
+      "max_single_point_normal_N": 1.9083,
+      "max_penetration_mm": 2.5952,
+      "tray_disp_during_close_mm": 0.02,
+      "grasp_present": true
+    },
+    {
+      "friction": 0.3,
+      "commanded_aperture_mm": 80.0,
+      "achieved_aperture_mm": 85.446,
+      "overclosure_mm": 0.554,
+      "actuator_force_N": 4.0,
+      "contact_manifold_points": 14,
+      "physical_contacts_est": 3,
+      "sum_normal_force_N": 3.0192,
+      "sum_tangential_force_N": 0.0014,
+      "max_single_point_normal_N": 0.2528,
+      "max_penetration_mm": 0.4703,
+      "tray_disp_during_close_mm": 0.0138,
+      "grasp_present": true
+    }
+  ],
+  "force_chain_contact_limited": [
+    {
+      "friction": 0.3,
+      "commanded_aperture_mm": 82.0,
+      "achieved_aperture_mm": 85.622,
+      "overclosure_mm": 0.378,
+      "actuator_force_N": 3.6,
+      "contact_manifold_points": 14,
+      "physical_contacts_est": 3,
+      "sum_normal_force_N": 2.0442,
+      "sum_tangential_force_N": 0.0011,
+      "max_single_point_normal_N": 0.1734,
+      "max_penetration_mm": 0.3542,
+      "tray_disp_during_close_mm": 0.0141,
+      "grasp_present": true
+    },
+    {
+      "friction": 0.3,
+      "commanded_aperture_mm": 83.0,
+      "achieved_aperture_mm": 85.714,
+      "overclosure_mm": 0.286,
+      "actuator_force_N": 3.4,
+      "contact_manifold_points": 14,
+      "physical_contacts_est": 3,
+      "sum_normal_force_N": 1.5459,
+      "sum_tangential_force_N": 0.0009,
+      "max_single_point_normal_N": 0.1317,
+      "max_penetration_mm": 0.2762,
+      "tray_disp_during_close_mm": 0.0141,
+      "grasp_present": true
+    },
+    {
+      "friction": 0.3,
+      "commanded_aperture_mm": 84.0,
+      "achieved_aperture_mm": 85.808,
+      "overclosure_mm": 0.192,
+      "actuator_force_N": 3.2,
+      "contact_manifold_points": 14,
+      "physical_contacts_est": 3,
+      "sum_normal_force_N": 1.0405,
+      "sum_tangential_force_N": 0.0007,
+      "max_single_point_normal_N": 0.0884,
+      "max_penetration_mm": 0.1828,
+      "tray_disp_during_close_mm": 0.0141,
+      "grasp_present": true
+    },
+    {
+      "friction": 0.3,
+      "commanded_aperture_mm": 85.0,
+      "achieved_aperture_mm": 85.904,
+      "overclosure_mm": 0.096,
+      "actuator_force_N": 3.0,
+      "contact_manifold_points": 14,
+      "physical_contacts_est": 3,
+      "sum_normal_force_N": 0.5168,
+      "sum_tangential_force_N": 0.0003,
+      "max_single_point_normal_N": 0.0644,
+      "max_penetration_mm": 0.0886,
+      "tray_disp_during_close_mm": 0.0141,
+      "grasp_present": true
+    },
+    {
+      "friction": 0.3,
+      "commanded_aperture_mm": 86.0,
+      "achieved_aperture_mm": 86.0,
+      "overclosure_mm": -0.0,
+      "actuator_force_N": 2.8,
+      "contact_manifold_points": 4,
+      "physical_contacts_est": 1,
+      "sum_normal_force_N": 0.0006,
+      "sum_tangential_force_N": 0.0,
+      "max_single_point_normal_N": 0.0005,
+      "max_penetration_mm": 0.0,
+      "tray_disp_during_close_mm": 0.0,
+      "grasp_present": true
+    },
+    {
+      "friction": 0.3,
+      "commanded_aperture_mm": 87.0,
+      "achieved_aperture_mm": 87.0,
+      "overclosure_mm": -1.0,
+      "actuator_force_N": 2.6,
+      "contact_manifold_points": 0,
+      "physical_contacts_est": 0,
+      "sum_normal_force_N": 0.0,
+      "sum_tangential_force_N": 0.0,
+      "max_single_point_normal_N": 0.0,
+      "max_penetration_mm": 0.0,
+      "tray_disp_during_close_mm": 0.0,
+      "grasp_present": false
+    }
+  ],
+  "closure_policies": [
+    {
+      "policy": "original_overclosure",
+      "close_cmd": 0.0,
+      "lift_height_mm": 117.0153,
+      "grasp_present": true,
+      "hold_slip_mm": 0.1059,
+      "transport_error_mm": 4.9662,
+      "levels": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "tray_disp_during_close_mm": 0.0247,
+      "object_drift_lift_mm": 2.6344,
+      "object_drift_transport_mm": 3.1608,
+      "max_sum_normal_N": 38.7404
+    },
+    {
+      "policy": "dtc_closure_0.04",
+      "close_cmd": 0.04,
+      "lift_height_mm": 116.8925,
+      "grasp_present": true,
+      "hold_slip_mm": 0.1053,
+      "transport_error_mm": 7.2377,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "tray_disp_during_close_mm": 0.0234,
+      "object_drift_lift_mm": 2.669,
+      "object_drift_transport_mm": 4.989,
+      "max_sum_normal_N": 21.6665
+    },
+    {
+      "policy": "contact_limited_85.0",
+      "close_cmd": 0.085,
+      "lift_height_mm": 0.0106,
+      "grasp_present": false,
+      "hold_slip_mm": 0.0,
+      "transport_error_mm": 154.2034,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "tray_disp_during_close_mm": 0.0118,
+      "object_drift_lift_mm": 117.8104,
+      "object_drift_transport_mm": 153.7829,
+      "max_sum_normal_N": 6.3658
+    },
+    {
+      "policy": "contact_limited_85.5",
+      "close_cmd": 0.0855,
+      "lift_height_mm": 0.0074,
+      "grasp_present": false,
+      "hold_slip_mm": 0.0,
+      "transport_error_mm": 154.2117,
+      "levels": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "tray_disp_during_close_mm": 0.0084,
+      "object_drift_lift_mm": 117.8122,
+      "object_drift_transport_mm": 153.7829,
+      "max_sum_normal_N": 6.0743
+    }
+  ]
+}
