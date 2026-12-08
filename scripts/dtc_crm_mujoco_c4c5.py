@@ -136,16 +136,19 @@ def _tray_contacts(mujoco, model, data) -> list[dict]:
     out = []
     for index in range(data.ncon):
         contact = data.contact[index]
-        names = [mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_BODY,
-                                   model.geom_bodyid[g]) or ""
-                 for g in (contact.geom1, contact.geom2)]
-        if "dtc_tray" not in names:
+        bodies = [mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_BODY,
+                                    model.geom_bodyid[g]) or ""
+                  for g in (contact.geom1, contact.geom2)]
+        if "dtc_tray" not in bodies:
             continue
-        other = names[0] if names[1] == "dtc_tray" else names[1]
+        geoms = [mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, g) or ""
+                 for g in (contact.geom1, contact.geom2)]
+        other = 0 if bodies[1] == "dtc_tray" else 1
         force = np.zeros(6)
         mujoco.mj_contactForce(model, data, index, force)
         out.append({
-            "with": other,
+            "with": bodies[other],
+            "with_geom": geoms[other],
             "dist_mm": round(float(contact.dist) * 1000.0, 4),
             "normal_force_N": round(float(force[0]), 4),
             "resultant_force_N": round(float(np.linalg.norm(force[:3])), 4),
@@ -355,8 +358,11 @@ def _insertion_tolerance_probe(mujoco, model, offset_x_mm: float, offset_y_mm: f
             for contact in _tray_contacts(mujoco, model, data):
                 if contact["with"] != "slot_plate":
                     continue
-                if abs(contact["normal_z"]) >= 0.7:
-                    # Pocket-floor (base) contact, not a rim jam.
+                if contact["with_geom"] == "plate_base":
+                    # Pocket-floor contact; the probe stops at the seating
+                    # height and never pushes into the solid floor. Rim tops
+                    # also give a vertical normal, so the geom - not the normal
+                    # direction - identifies the floor.
                     continue
                 jam_force = max(jam_force, contact["normal_force_N"])
         if jam_force > JAM_FORCE_N:
