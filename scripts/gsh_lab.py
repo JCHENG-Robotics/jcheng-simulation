@@ -463,6 +463,47 @@ class Frames:
         self.tray_vadr = int(model.jnt_dofadr[model.body_jntadr[self.tray]])
 
 
+def force_stats(model, data, mujoco, fr: "Frames") -> dict:
+    """Instantaneous finger-tray force chain from the MuJoCo contact frame.
+
+    Contact frame convention: ``f[0]`` normal, ``f[1:3]`` friction,
+    ``f[3:]`` torque. A torque is never reported as a tangential force.
+    """
+    n = 0
+    nrm = tan = pen = 0.0
+    single = 0.0
+    for i in range(data.ncon):
+        contact = data.contact[i]
+        b1, b2 = int(model.geom_bodyid[contact.geom1]), int(model.geom_bodyid[contact.geom2])
+        if fr.tray not in (b1, b2):
+            continue
+        name1 = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_BODY, b1) or ""
+        name2 = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_BODY, b2) or ""
+        if not (name1.startswith("gripper_link") or name2.startswith("gripper_link")):
+            continue
+        force = np.zeros(6)
+        mujoco.mj_contactForce(model, data, i, force)
+        n += 1
+        normal = abs(float(force[0]))
+        nrm += normal
+        tan += float(np.linalg.norm(force[1:3]))
+        single = max(single, normal)
+        pen = max(pen, -float(contact.dist))
+    return {
+        "act": abs(float(data.actuator_force[6])),
+        "nrm": nrm,
+        "tan": tan,
+        "pen": pen,
+        "pairs": n,
+        "single": single,
+    }
+
+
+def _merge_max(accumulator: dict, sample: dict) -> None:
+    for key in ("act", "nrm", "tan", "pen", "pairs", "single"):
+        accumulator[key] = max(accumulator[key], sample[key])
+
+
 def pose(R: np.ndarray, p: np.ndarray) -> np.ndarray:
     T = np.eye(4)
     T[:3, :3] = R
@@ -536,7 +577,8 @@ class RunLogger:
         self.f = frames
         self.decimate = decimate
         self.rows: list[StepRecord] = []
-        self._win = {"n": 0, "nrm": 0.0, "tan": 0.0, "pen": 0.0, "env": 0}
+        self._win = {"n": 0, "nmax": 0, "nrm": 0.0, "tan": 0.0, "pen": 0.0,
+                     "env": 0, "envmax": 0}
 
     def _contact_stats(self):
         """Finger-tray contact force aggregate plus non-finger tray contacts.
@@ -583,8 +625,10 @@ class RunLogger:
         self._win["tan"] = max(self._win["tan"], tan)
         self._win["pen"] = max(self._win["pen"], pen)
         self._win["env"] += env
-        if self._win["n"] == 0 and n > 0:
-            self._win["n"] = self.decimate
+        # Keep the window's maximum simultaneous count as well as the sum: a
+        # one-step contact must not disappear when the window is averaged.
+        self._win["nmax"] = max(self._win.get("nmax", 0), n)
+        self._win["envmax"] = max(self._win.get("envmax", 0), env)
         self._since = getattr(self, "_since", 0) + 1
         if self._since < self.decimate:
             return
@@ -610,14 +654,15 @@ class RunLogger:
                 tray_vel=[round(float(v), 6) for v in self.d.qvel[self.f.tray_vadr:self.f.tray_vadr + 3]],
                 tray_omega=[round(float(v), 6) for v in self.d.qvel[self.f.tray_vadr + 3:self.f.tray_vadr + 6]],
                 teo=[round(float(v), 6) for v in T_E_O.reshape(-1)],
-                n_finger_contacts=int(self._win["n"] // self.decimate),
+                n_finger_contacts=int(self._win["nmax"]),
                 finger_normal_force=round(self._win["nrm"], 5),
                 finger_tangential_force=round(self._win["tan"], 5),
                 penetration_mm=round(self._win["pen"] * 1000.0, 4),
-                env_contacts=int(self._win["env"] // self.decimate),
+                env_contacts=int(self._win["envmax"]),
             )
         )
-        self._win = {"n": 0, "nrm": 0.0, "tan": 0.0, "pen": 0.0, "env": 0}
+        self._win = {"n": 0, "nmax": 0, "nrm": 0.0, "tan": 0.0, "pen": 0.0,
+                     "env": 0, "envmax": 0}
 
     def to_json(self) -> list[dict]:
         return [asdict(r) for r in self.rows]

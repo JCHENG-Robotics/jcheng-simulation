@@ -28,8 +28,12 @@ Every use of simulator ground truth is labelled `ORACLE_*`.
 > self-centering, contact-force, profile, yaw-perturbation and clamp-ceiling
 > numbers must be regenerated on the 5090 host before being cited. This also
 > covers the C1 aperture audit, which now runs without the tray (pure
-> kinematics), and the step-profile motion trace, which is now captured instead
-> of being empty. The static-hold table in Section F **was** re-derived from the
+> kinematics), the step-profile motion trace, which is now captured instead of
+> being empty, the settled-vs-transient force chain, the decimated contact
+> counter (now a window maximum), and the statistics, which are now
+> unconditional over all scenarios (failed grasps included) with a separate
+> success-only block. The B1/B8/B9/B10 error and pass-rate numbers below were
+> computed success-conditioned and will change on regeneration. The static-hold table in Section F **was** re-derived from the
 > committed `E_static.json` (`hold_durations*`) and is current.
 
 ---
@@ -544,7 +548,7 @@ no literature comparison was performed beyond naming the relevant fields.
   interrupt a slip, which completes in 0.2–0.5 s. No rate requirement exists for
   the static regime.
 * **Observability vs controllability:** authority over the object is high when
-  the grasp is intact (T_E_O constant to 0.03 mm, EE accurate to 0.02–0.28 mm),
+  the grasp is intact (T_E_O drifts ≈56 µm/s in a static hold, EE accurate to 0.02–0.28 mm),
   zero for a slip already taken, and zero when the object is externally
   constrained. Object-centric feedback is for *offset estimation and recovery*,
   not for stiffening a soft grasp.

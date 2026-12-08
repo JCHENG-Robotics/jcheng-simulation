@@ -153,13 +153,15 @@ def main() -> int:
     rng = np.random.default_rng(20261208)
     for g in GROUPS:
         rs = [r for r in rows if r["group"] == g]
+        # Unconditional error statistics: failed grasps stay in the sample.
         ok = [r["transport_error_mm"] for r in rs if r["grasp_present"]]
-        arr = np.array(ok) if ok else np.array([])
+        arr = np.array([r["transport_error_mm"] for r in rs])
+        ok_arr = np.array(ok) if ok else np.array([])
         paired = []
         for r in rs:
             key = (round(r["x_mm"], 6), round(r["y_mm"], 6), round(r["friction"], 6))
             b = base.get(key)
-            if b and b["grasp_present"] and r["grasp_present"]:
+            if b is not None:
                 paired.append(r["transport_error_mm"] - b["transport_error_mm"])
         entry = {
             "n_scenarios": len(rs),
@@ -172,6 +174,12 @@ def main() -> int:
                        round(float(np.percentile(arr, 75)), 4)] if len(arr) else None,
             "max_mm": round(float(arr.max()), 4) if len(arr) else None,
             "pass_level_D": round(float((arr <= 0.4).mean()), 4) if len(arr) else None,
+            "success_only": {
+                "mean_mm": round(float(ok_arr.mean()), 4) if len(ok_arr) else None,
+                "median_mm": round(float(np.median(ok_arr)), 4) if len(ok_arr) else None,
+                "max_mm": round(float(ok_arr.max()), 4) if len(ok_arr) else None,
+                "pass_level_D": round(float((ok_arr <= 0.4).mean()), 4) if len(ok_arr) else None,
+            },
             "deployable": not GROUPS[g]["correction"],
             "mean_peak_speed": round(float(np.mean(
                 [r["peak_speed_mm_s"] or 0.0 for r in rs if r["grasp_present"]])), 4),
