@@ -298,7 +298,7 @@ lineage suite tests attribution, not independent samples.
 
 | PR | Base | Head | State |
 |---|---|---|---|
-| simulation #26 | G1 #24 | `dd34e61` | open, CI pending |
+| simulation #26 | G1 #24 | see PR head | open, CI pending |
 | learning #73 | G1 #72 | `378acd6` | open, CI pending |
 | benchmark #25 | G1 #23 | `0bf01cb` | open, CI pending |
 | research #56 | G1 #54 | `ebab56d` | open, CI pending |
