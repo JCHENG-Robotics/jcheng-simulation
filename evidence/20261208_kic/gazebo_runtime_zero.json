@@ -1,0 +1,67 @@
+{
+  "configuration": "zero",
+  "description": "Real gz sim process, gravity disabled, one pose/info message at the zero joint configuration. It is not an arbitrary-state or dynamics test.",
+  "failure_count": 0,
+  "failures": [],
+  "gazebo": {
+    "gz": "/opt/ros/jazzy/opt/gz_tools_vendor/bin/gz",
+    "log": "/tmp/kic_gazebo_runtime_zero/gazebo.log",
+    "log_tail": [
+      "\u001b[1;31m[Err] [Physics.cc:1906] \u001b[0m\u001b[1;31mAttempting to create a mimic constraint for joint [\u001b[0m\u001b[1;31mgripper_joint1\u001b[0m\u001b[1;31m] but the chosen physics engine does not support \u001b[0m\u001b[1;31mmimic constraints, so no constraint will be \u001b[0m\u001b[1;31mcreated.\u001b[0m\u001b[1;31m\u001b[0m"
+    ],
+    "partition": "kic-g1-zero-2900265",
+    "sdf": "/tmp/kic_gazebo/piper_x.sdf",
+    "world": "/tmp/kic_gazebo_runtime_zero/kic_zero_world.sdf"
+  },
+  "hardware_access": false,
+  "limitations": [
+    "Only the zero configuration is verified; arbitrary static joint states need a Gazebo joint setter or a dedicated plugin.",
+    "The Gazebo build logs that Bullet Featherstone does not create mimic constraints; finger joints do not follow the master joint in physics.",
+    "This is a model-conversion/runtime-pose check, not physical calibration or dynamics."
+  ],
+  "links": {
+    "gripper_link1": {
+      "orientation_error_rad": 0.0,
+      "translation_error_m": 1.748957684928713e-10
+    },
+    "gripper_link2": {
+      "orientation_error_rad": 0.0,
+      "translation_error_m": 1.748957684928713e-10
+    },
+    "link1": {
+      "orientation_error_rad": 0.0,
+      "translation_error_m": 0.0
+    },
+    "link2": {
+      "orientation_error_rad": 0.0,
+      "translation_error_m": 6.162975822039153e-33
+    },
+    "link3": {
+      "orientation_error_rad": 0.0,
+      "translation_error_m": 4.523730854567566e-16
+    },
+    "link4": {
+      "orientation_error_rad": 2.9802322387695312e-08,
+      "translation_error_m": 5.47392280785154e-16
+    },
+    "link5": {
+      "orientation_error_rad": 0.0,
+      "translation_error_m": 3.4189694686240155e-16
+    },
+    "link6": {
+      "orientation_error_rad": 0.0,
+      "translation_error_m": 3.4486531674199196e-11
+    }
+  },
+  "motion_authority": "none",
+  "offline_only": true,
+  "schema": "jcheng.kic.engine_consistency.v1",
+  "task": "KIC-20261208-G1",
+  "test_kind": "GAZEBO_RUNTIME_ZERO_STATE",
+  "thresholds": {
+    "orientation_rad": 0.0001,
+    "protocol": "jcheng-simulation/docs/KIC-ACCEPTANCE-PROTOCOL.md",
+    "translation_m": 0.0001
+  },
+  "verdict": "PASS"
+}

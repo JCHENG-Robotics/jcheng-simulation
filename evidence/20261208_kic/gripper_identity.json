@@ -1,0 +1,238 @@
+{
+  "discrepancies": [
+    {
+      "effect": "A raw command or model q cannot be compared to a physical gap until the closed offset is measured.",
+      "id": "KIC-GRIP-001",
+      "kind": "closed-gap offset",
+      "model": "0.0 m at q=0",
+      "physical_claim": 0.0254,
+      "status": "UNRESOLVED"
+    },
+    {
+      "effect": "Two 27 x 20 mm boxes per finger under-cover the measured pad by ~1.25 x 0.85 mm; contact pressure is not calibrated.",
+      "id": "KIC-GRIP-002",
+      "kind": "contact footprint",
+      "measured": {
+        "length_m": 0.05525,
+        "width_m": 0.02085
+      },
+      "model": {
+        "length_m": 0.054,
+        "width_m": 0.020000000000000004
+      },
+      "status": "MODEL_APPROXIMATION"
+    },
+    {
+      "effect": "The recorder's 0..99.5 mm domain and the 103.08 mm caliper value are different quantities until the measurement definition is recorded.",
+      "historical_canonical_min_m": 0.000699996528625485,
+      "id": "KIC-GRIP-003",
+      "kind": "recorded maximum vs measured stroke",
+      "measured_stroke_m": 0.10308,
+      "status": "AMBIGUOUS"
+    }
+  ],
+  "hardware_access": false,
+  "historical_1127_20": {
+    "canonical_gripper_max_m": 0.09929999999843539,
+    "canonical_gripper_min_m": 0.000699996528625485,
+    "dataset_fingerprint": "sha256:9d28574ba57ea12c5abe6709c73914288460e4e6bcf9580cccff7b29bf33bdee",
+    "interpretation": "raw low = open, raw high = closed",
+    "mapping_id": "piper_m100_100_calibrated_inverted_gripper_v1",
+    "physical_calibration": "NO",
+    "raw_gripper_max": 99.2964859008789,
+    "raw_gripper_min": 0.2010050266981125
+  },
+  "limitations": [
+    "No physical gripper motion, force or gap measurement was taken in KIC.",
+    "The 25.4/126.53 mm physical gap is a profile comment, not an independently verified measurement in this task.",
+    "The gripper model uses a zero closed-gap convention; historical command columns are not physical gaps."
+  ],
+  "measured_stroke_103_08_mm": {
+    "consequence": "Do not widen the URDF limit on this number alone.",
+    "definition": "AMBIGUOUS",
+    "possible_definitions": [
+      "inner tip-to-tip gap at full open",
+      "outer width of the two fingers",
+      "total travel of one finger",
+      "other unrecorded definition"
+    ],
+    "value_m": 0.10308
+  },
+  "model": {
+    "master_joint": {
+      "axis_in_joint_frame": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "lower_m": 0.0,
+      "name": "gripper",
+      "type": "prismatic",
+      "upper_m": 0.1
+    },
+    "mjcf": {
+      "contact_boxes": [
+        {
+          "body": "gripper_link1",
+          "condim": "6",
+          "friction": "1 0.005 0.0005",
+          "pos": [
+            -0.0135,
+            -0.0121,
+            0.0015
+          ],
+          "size": [
+            0.0135,
+            0.01,
+            0.0015
+          ]
+        },
+        {
+          "body": "gripper_link1",
+          "condim": "6",
+          "friction": "1 0.005 0.0005",
+          "pos": [
+            0.0135,
+            -0.0121,
+            0.0015
+          ],
+          "size": [
+            0.0135,
+            0.01,
+            0.0015
+          ]
+        },
+        {
+          "body": "gripper_link2",
+          "condim": "6",
+          "friction": "1 0.005 0.0005",
+          "pos": [
+            -0.0135,
+            -0.0121,
+            0.0015
+          ],
+          "size": [
+            0.0135,
+            0.01,
+            0.0015
+          ]
+        },
+        {
+          "body": "gripper_link2",
+          "condim": "6",
+          "friction": "1 0.005 0.0005",
+          "pos": [
+            0.0135,
+            -0.0121,
+            0.0015
+          ],
+          "size": [
+            0.0135,
+            0.01,
+            0.0015
+          ]
+        }
+      ],
+      "equalities": [
+        {
+          "joint1": "gripper_joint1",
+          "joint2": "gripper",
+          "polycoef": "0 0.5 0 0 0"
+        },
+        {
+          "joint1": "gripper_joint2",
+          "joint2": "gripper",
+          "polycoef": "0 -0.5 0 0 0"
+        }
+      ]
+    },
+    "mjcf_pad_footprint_m": {
+      "length_m": 0.054,
+      "width_m": 0.020000000000000004
+    },
+    "opening_definition": "Euclidean distance between gripper_link1 and gripper_link2 body origins; the model contact-box inner faces are at those origins",
+    "openings": [
+      {
+        "centre_m": [
+          0.23859792818418696,
+          8.440952760080627e-09,
+          0.22919951724549473
+        ],
+        "command_m": 0.0,
+        "model_finger_origin_separation_m": 0.0
+      },
+      {
+        "centre_m": [
+          0.2385979284887203,
+          8.44095278049184e-09,
+          0.22919951760829488
+        ],
+        "command_m": 0.025,
+        "model_finger_origin_separation_m": 0.02499999999999999
+      },
+      {
+        "centre_m": [
+          0.2385979287932537,
+          8.440952801308521e-09,
+          0.22919951797109506
+        ],
+        "command_m": 0.05,
+        "model_finger_origin_separation_m": 0.04999999999999998
+      },
+      {
+        "centre_m": [
+          0.23859792909778704,
+          8.440952822125203e-09,
+          0.22919951833389524
+        ],
+        "command_m": 0.075,
+        "model_finger_origin_separation_m": 0.07499999999999997
+      },
+      {
+        "centre_m": [
+          0.23859792939622973,
+          8.440952842941885e-09,
+          0.22919951868943939
+        ],
+        "command_m": 0.0995,
+        "model_finger_origin_separation_m": 0.09949999999999995
+      },
+      {
+        "centre_m": [
+          0.23859792940232039,
+          8.440952846411331e-09,
+          0.22919951869669536
+        ],
+        "command_m": 0.1,
+        "model_finger_origin_separation_m": 0.09999999999999996
+      }
+    ],
+    "reference_fingerprint": "sha256:004c8d1277ce20288011eabf36111fb6c259ebe5aff96eedf08d51e3f473e80a"
+  },
+  "motion_authority": "none",
+  "offline_only": true,
+  "physical_claims": {
+    "closed_m": 0.0254,
+    "open_m": 0.12653,
+    "source": "/home/jerichocheng/01_Projects/jcheng-robotics/jcheng-system/configs/robots/piper_x/profile.yaml",
+    "status": "DECLARED_IN_PROFILE_COMMENT_NOT_INDEPENDENTLY_VERIFIED"
+  },
+  "physical_gripper_calibration": "NOT_VERIFIED",
+  "quantities": {
+    "measured_pad_face": {
+      "length_m": 0.05525,
+      "source": "physical_parameters.yaml MEASURED",
+      "width_m": 0.02085
+    },
+    "model_finger_origin_separation": "q_master, 0..0.1 m",
+    "model_physical_gap": "NOT_CALIBRATED; equals q_master only under the zero-closed-gap model",
+    "one_finger_travel": "UNKNOWN / definition of 103.08 mm not recorded",
+    "outer_width": "UNKNOWN",
+    "pad_to_pad_gap": "model gap reported; physical gap UNKNOWN",
+    "recorder_gripper_command": "raw 0..100 over 0.0995 m; not a gap",
+    "sdk_reported_opening": "UNKNOWN in this task"
+  },
+  "schema": "jcheng.kic.gripper_identity.v1",
+  "task": "KIC-20261208-G1",
+  "verdict": "MODEL_MAPPING_READY"
+}

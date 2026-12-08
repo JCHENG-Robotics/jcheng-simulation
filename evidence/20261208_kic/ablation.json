@@ -1,0 +1,207 @@
+{
+  "conclusion": "Unit interpretation is the dominant factor. Normalized mapping keeps every frame inside the recorder/firmware envelope and above the base plane; degree and radian interpretations do not. Signs, offsets and TCP alternatives cannot be selected without an independent observation, and one model-limit-fitting J4 offset is recorded only as a counterexample, not adopted.",
+  "dataset_fingerprint": "sha256:9d28574ba57ea12c5abe6709c73914288460e4e6bcf9580cccff7b29bf33bdee",
+  "groups": {
+    "K0_raw_radians": {
+      "firmware_violation_frames": 9173,
+      "frames": 1920,
+      "frames_below_base_plane": 685,
+      "link6_z_max_m": 0.7533559047714595,
+      "link6_z_min_m": -0.5218129766235521,
+      "tcp150_path_length_m": 556.0396295331685,
+      "tcp150_z_max_m": 0.7533559047714595,
+      "tcp150_z_min_m": -0.5218129766235521,
+      "urdf_violation_frames": 8859
+    },
+    "K1_unit_normalized": {
+      "firmware_violation_frames": 0,
+      "frames": 1920,
+      "frames_below_base_plane": 0,
+      "link6_z_max_m": 0.4479340237293569,
+      "link6_z_min_m": 0.14789814064578655,
+      "tcp150_path_length_m": 29.526971676737123,
+      "tcp150_z_max_m": 0.4479340237293569,
+      "tcp150_z_min_m": 0.14789814064578655,
+      "urdf_violation_frames": 13
+    },
+    "K1b_unit_degrees": {
+      "firmware_violation_frames": 3287,
+      "frames": 1920,
+      "frames_below_base_plane": 1352,
+      "link6_z_max_m": 0.1723273411320168,
+      "link6_z_min_m": -0.23324261776560604,
+      "tcp150_path_length_m": 29.33292359164509,
+      "tcp150_z_max_m": 0.1723273411320168,
+      "tcp150_z_min_m": -0.23324261776560604,
+      "urdf_violation_frames": 3300
+    },
+    "K2_ordering": {
+      "reason": "Field names joint1..joint6 are explicit; no permutation candidate is supported by the recorder metadata.",
+      "status": "NOT_APPLICABLE"
+    },
+    "K3_signs_all_positive": {
+      "firmware_violation_frames": 0,
+      "frames": 1920,
+      "frames_below_base_plane": 0,
+      "link6_z_max_m": 0.4479340237293569,
+      "link6_z_min_m": 0.14789814064578655,
+      "tcp150_path_length_m": 29.526971676737123,
+      "tcp150_z_max_m": 0.4479340237293569,
+      "tcp150_z_min_m": 0.14789814064578655,
+      "urdf_violation_frames": 13
+    },
+    "K3b_sign_flip_j1": {
+      "firmware_violation_frames": 0,
+      "frames": 1920,
+      "frames_below_base_plane": 0,
+      "link6_z_max_m": 0.4479340237293569,
+      "link6_z_min_m": 0.14789814064578655,
+      "tcp150_path_length_m": 29.549895921263495,
+      "tcp150_z_max_m": 0.4479340237293569,
+      "tcp150_z_min_m": 0.14789814064578655,
+      "urdf_violation_frames": 13
+    },
+    "K3c_sign_flip_j4": {
+      "firmware_violation_frames": 0,
+      "frames": 1920,
+      "frames_below_base_plane": 0,
+      "link6_z_max_m": 0.6388693807471236,
+      "link6_z_min_m": 0.1515222768985371,
+      "tcp150_path_length_m": 42.221022547145225,
+      "tcp150_z_max_m": 0.6388693807471236,
+      "tcp150_z_min_m": 0.1515222768985371,
+      "urdf_violation_frames": 13
+    },
+    "K3d_sign_flip_j1_j4_j5_j6": {
+      "firmware_violation_frames": 0,
+      "frames": 1920,
+      "frames_below_base_plane": 0,
+      "link6_z_max_m": 0.6388693805402993,
+      "link6_z_min_m": 0.15152227694135606,
+      "tcp150_path_length_m": 42.22102283077726,
+      "tcp150_z_max_m": 0.6388693805402993,
+      "tcp150_z_min_m": 0.15152227694135606,
+      "urdf_violation_frames": 13
+    },
+    "K4_zero_offsets": {
+      "firmware_violation_frames": 0,
+      "frames": 1920,
+      "frames_below_base_plane": 0,
+      "link6_z_max_m": 0.4479340237293569,
+      "link6_z_min_m": 0.14789814064578655,
+      "tcp150_path_length_m": 29.526971676737123,
+      "tcp150_z_max_m": 0.4479340237293569,
+      "tcp150_z_min_m": 0.14789814064578655,
+      "urdf_violation_frames": 13
+    },
+    "K4b_j4_minus_5deg": {
+      "firmware_violation_frames": 0,
+      "frames": 1920,
+      "frames_below_base_plane": 0,
+      "link6_z_max_m": 0.45634382390828143,
+      "link6_z_min_m": 0.14666046938298144,
+      "tcp150_path_length_m": 30.00618452560914,
+      "tcp150_z_max_m": 0.45634382390828143,
+      "tcp150_z_min_m": 0.14666046938298144,
+      "urdf_violation_frames": 0
+    },
+    "K4c_j4_minus_1deg": {
+      "firmware_violation_frames": 0,
+      "frames": 1920,
+      "frames_below_base_plane": 0,
+      "link6_z_max_m": 0.4495836333967053,
+      "link6_z_min_m": 0.1475844999060967,
+      "tcp150_path_length_m": 29.61889167274029,
+      "tcp150_z_max_m": 0.4495836333967053,
+      "tcp150_z_min_m": 0.1475844999060967,
+      "urdf_violation_frames": 11
+    },
+    "K5_frame_candidates": {
+      "candidates": {
+        "flange": {
+          "firmware_violation_frames": 0,
+          "frames": 1920,
+          "frames_below_base_plane": 0,
+          "link6_z_max_m": 0.4479340237293569,
+          "link6_z_min_m": 0.14789814064578655,
+          "tcp150_path_length_m": 29.526971676737123,
+          "tcp150_z_max_m": 0.4479340237293569,
+          "tcp150_z_min_m": 0.14789814064578655,
+          "urdf_violation_frames": 13
+        },
+        "gripper_base": {
+          "firmware_violation_frames": 0,
+          "frames": 1920,
+          "frames_below_base_plane": 0,
+          "link6_z_max_m": 0.4479340237293569,
+          "link6_z_min_m": 0.14789814064578655,
+          "tcp150_path_length_m": 29.396684860616656,
+          "tcp150_z_max_m": 0.4456186063123642,
+          "tcp150_z_min_m": 0.14347619716991894,
+          "urdf_violation_frames": 13
+        },
+        "tool_150mm": {
+          "firmware_violation_frames": 0,
+          "frames": 1920,
+          "frames_below_base_plane": 0,
+          "link6_z_max_m": 0.4479340237293569,
+          "link6_z_min_m": 0.14789814064578655,
+          "tcp150_path_length_m": 27.498491294832874,
+          "tcp150_z_max_m": 0.3770260545083484,
+          "tcp150_z_min_m": 0.00050002478353256,
+          "urdf_violation_frames": 13
+        }
+      },
+      "note": "Different TCP definitions shift the trajectory; no independent observation selects one.",
+      "status": "NOT_IDENTIFIABLE_WITHOUT_INDEPENDENT_POSE"
+    },
+    "K6_gripper_normal": {
+      "arm_metrics": {
+        "firmware_violation_frames": 0,
+        "frames": 1920,
+        "frames_below_base_plane": 0,
+        "link6_z_max_m": 0.4479340237293569,
+        "link6_z_min_m": 0.14789814064578655,
+        "tcp150_path_length_m": 29.526971676737123,
+        "tcp150_z_max_m": 0.4479340237293569,
+        "tcp150_z_min_m": 0.14789814064578655,
+        "urdf_violation_frames": 13
+      },
+      "opening_max_m": 0.09880000347137452,
+      "opening_min_m": 0.00020000000156462195
+    },
+    "K6b_gripper_inverted": {
+      "arm_metrics": {
+        "firmware_violation_frames": 0,
+        "frames": 1920,
+        "frames_below_base_plane": 0,
+        "link6_z_max_m": 0.4479340237293569,
+        "link6_z_min_m": 0.14789814064578655,
+        "tcp150_path_length_m": 29.526971676737123,
+        "tcp150_z_max_m": 0.4479340237293569,
+        "tcp150_z_min_m": 0.14789814064578655,
+        "urdf_violation_frames": 13
+      },
+      "grasp_raw_max_opening_m": 0.000699996528625485,
+      "opening_max_m": 0.09929999999843539,
+      "opening_min_m": 0.000699996528625485
+    },
+    "K7_independent_validation": {
+      "reason": "No independent historical pose/object observation.",
+      "verdict": "BLOCKED"
+    }
+  },
+  "hardware_access": false,
+  "limitations": [
+    "No independent end-effector or object pose observation.",
+    "The data are the measured candidate stream, not a controlled excitation.",
+    "The model limits and base plane are necessary conditions, not physical truth.",
+    "No dynamics or contact comparison is performed."
+  ],
+  "mapping_applicability": "INFERRED",
+  "motion_authority": "none",
+  "offline_only": true,
+  "sample_stride": 5,
+  "schema": "jcheng.kic.ablation.v1",
+  "task": "KIC-20261208-G1"
+}
