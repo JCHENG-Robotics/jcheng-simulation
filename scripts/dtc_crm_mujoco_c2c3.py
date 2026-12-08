@@ -92,12 +92,20 @@ def _contact_pairs(mujoco, model, data) -> list[dict]:
         pairs.append({
             "finger_body": finger[0],
             "dist_mm": round(float(contact.dist) * 1000.0, 4),
-            "normal_force_N": round(float(np.linalg.norm(force[:3])), 4),
+            "normal_force_N": round(float(force[0]), 4),
+            "resultant_force_N": round(float(np.linalg.norm(force[:3])), 4),
         })
     return pairs
 
 
-def _run_trial(mujoco, model, friction: float, close_cmd: float, record=None) -> dict:
+def _run_trial(
+    mujoco,
+    model,
+    friction: float,
+    close_cmd: float,
+    record=None,
+    render=None,
+) -> dict:
     data = mujoco.MjData(model)
     mujoco.mj_forward(model, data)
     tray_qpos = model.jnt_qposadr[model.body_jntadr[
@@ -137,20 +145,32 @@ def _run_trial(mujoco, model, friction: float, close_cmd: float, record=None) ->
 
     for _ in range(500):
         mujoco.mj_step(model, data)  # settle, nothing commanded
+    if render is not None:
+        render(data, "00_start")
 
     log = []
     phases = []
     phases.append(drive(WAYPOINTS["pre_grasp"], GRIPPER_OPEN, 3000, "pre_grasp", settle=True))
+    if render is not None:
+        render(data, "01_pre_grasp")
     phases.append(drive(WAYPOINTS["grasp"], GRIPPER_OPEN, 3000, "descend", settle=True))
+    if render is not None:
+        render(data, "02_grasp_pose")
     at_close = tray()
     phases.append(drive(WAYPOINTS["grasp"], close_cmd, 500, "close"))
+    if render is not None:
+        render(data, "03_closed")
     after_close = tray()
     phases.append(drive(WAYPOINTS["lift"], close_cmd, 3000, "lift", settle=True))
+    if render is not None:
+        render(data, "04_lifted")
     after_lift = tray()
     hold_start = tray()
     phases.append(drive(WAYPOINTS["lift"], close_cmd, 500, "hold"))
     hold_end = tray()
     phases.append(drive(WAYPOINTS["lift"], GRIPPER_OPEN, 500, "release"))
+    if render is not None:
+        render(data, "05_released")
     after_release = tray()
 
     lift = round(after_lift[2] - after_close[2], 5)
@@ -212,7 +232,7 @@ def _classify(trial: dict) -> dict:
 
 
 def _render_frames(mujoco, model, out_dir: Path, friction: float, close_cmd: float) -> list[str]:
-    frames = []
+    frames: list[str] = []
     try:
         renderer = mujoco.Renderer(model, 480, 640)
     except Exception as error:  # headless / no GL
@@ -223,30 +243,16 @@ def _render_frames(mujoco, model, out_dir: Path, friction: float, close_cmd: flo
     camera.distance = 0.55
     camera.azimuth = 145.0
     camera.elevation = -22.0
-    data = mujoco.MjData(model)
-    mujoco.mj_forward(model, data)
-    for _ in range(500):
-        mujoco.mj_step(model, data)
 
-    def shot(tag):
+    def render(data, tag):
         renderer.update_scene(data, camera=camera)
         path = out_dir / f"crm_c2c3_{tag}.ppm"
         path.write_bytes(b"P6\n640 480\n255\n" + renderer.render().tobytes())
         frames.append(str(path))
 
-    shot("00_start")
-    for positions, gripper, steps, tag in (
-        (WAYPOINTS["pre_grasp"], GRIPPER_OPEN, 500, "01_pre_grasp"),
-        (WAYPOINTS["grasp"], GRIPPER_OPEN, 500, "02_grasp_pose"),
-        (WAYPOINTS["grasp"], close_cmd, 500, "03_closed"),
-        (WAYPOINTS["lift"], close_cmd, 900, "04_lifted"),
-        (WAYPOINTS["lift"], GRIPPER_OPEN, 500, "05_released"),
-    ):
-        data.ctrl[:6] = np.asarray(positions, dtype=float)
-        data.ctrl[6] = gripper
-        for _ in range(steps):
-            mujoco.mj_step(model, data)
-        shot(tag)
+    # Render the same run that produced the C2/C3 measurements, so the frames
+    # and the evidence tables describe one sequence rather than two.
+    _run_trial(mujoco, model, friction, close_cmd, render=render)
     renderer.close()
     return frames
 

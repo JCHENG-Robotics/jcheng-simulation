@@ -144,8 +144,13 @@ def _tray_contacts(mujoco, model, data) -> list[dict]:
         other = names[0] if names[1] == "dtc_tray" else names[1]
         force = np.zeros(6)
         mujoco.mj_contactForce(model, data, index, force)
-        out.append({"with": other, "dist_mm": round(float(contact.dist) * 1000.0, 4),
-                    "normal_force_N": round(float(np.linalg.norm(force[:3])), 4)})
+        out.append({
+            "with": other,
+            "dist_mm": round(float(contact.dist) * 1000.0, 4),
+            "normal_force_N": round(float(force[0]), 4),
+            "resultant_force_N": round(float(np.linalg.norm(force[:3])), 4),
+            "normal_z": round(float(contact.frame[2]), 4),
+        })
     return out
 
 
@@ -335,19 +340,25 @@ def _insertion_tolerance_probe(mujoco, model, offset_x_mm: float, offset_y_mm: f
     mujoco.mj_forward(model, data)
     # A contact force above JAM_FORCE means the tray is riding the rim: the
     # carrier cannot push it further, so the attempt is recorded as jammed and is
-    # NOT released into a penetrated pose.
+    # NOT released into a penetrated pose. Contacts with a mostly vertical
+    # normal are the pocket floor, not the rim; the probe stops at the seating
+    # height and never pushes into the solid floor.
     jam_force = 0.0
     jamming = False
     z = start_z
-    while z > 0.0005:
-        z -= step_m
+    while z > POCKET_FLOOR + 1e-6:
+        z = max(POCKET_FLOOR, z - step_m)
         for _ in range(steps_per_step):
             data.qpos[qadr + 2] = z
             data.qvel[:] = 0.0
             mujoco.mj_forward(model, data)
             for contact in _tray_contacts(mujoco, model, data):
-                if contact["with"] == "slot_plate":
-                    jam_force = max(jam_force, contact["normal_force_N"])
+                if contact["with"] != "slot_plate":
+                    continue
+                if abs(contact["normal_z"]) >= 0.7:
+                    # Pocket-floor (base) contact, not a rim jam.
+                    continue
+                jam_force = max(jam_force, contact["normal_force_N"])
         if jam_force > JAM_FORCE_N:
             jamming = True
             break

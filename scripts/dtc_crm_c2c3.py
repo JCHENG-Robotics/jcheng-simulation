@@ -228,6 +228,11 @@ def main() -> int:
         node = C2C3()
         steps = []
         try:
+            # A fresh Gazebo launch starts with the fingers closed; open them
+            # before the descent so the grasp procedure matches the MuJoCo
+            # trial (closed fingers would push the tray instead of
+            # surrounding its walls).
+            steps.append(("gripper_open_initial", node.send(node.grip, [0.095], 1.5, ["gripper"])))
             steps.append(("pre_grasp", node.send(node.arm, poses["pre_grasp"], 3.0, JOINTS)))
             steps.append(("grasp_pose", node.send(node.arm, poses["grasp"], 3.0, JOINTS)))
             steps.append(("gripper_close", node.send(node.grip, [0.0], 1.5, ["gripper"])))

@@ -300,3 +300,14 @@ grasp loss; the failure taxonomy above.
 Forbidden: grip-force calibration; PETG-HF friction measurement; real-robot grasp
 or insertion capability; seating accuracy on the real fixture; Gazebo↔MuJoCo
 agreement; cycle time or reliability; any chamfer/lead-in benefit.
+
+## 10. Review corrections pending re-measurement
+
+The scripts were corrected after review to (a) report the contact-frame normal
+component instead of the resultant force, (b) stop the clearance probe at the
+pocket floor and classify base versus rim contacts, (c) open the Gazebo gripper
+before the descent and (d) render the same settled sequence that is measured.
+The JSON snapshots above were produced by the earlier code. Re-run both scripts
+on the 5090 host before citing the affected force, clearance, Gazebo and frame
+numbers; until then they are historical measurements, not results of the
+current scripts.
