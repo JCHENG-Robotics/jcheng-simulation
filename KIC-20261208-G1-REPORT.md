@@ -382,7 +382,7 @@ verified. No handoff grants motion authority.
 
 | Repository | Initial SHA | Final SHA | KIC branch | Worktree | PR | CI/gate | Merge status | Post-merge |
 |---|---|---|---|---|---|---|---|---|
-| `jcheng-simulation` | `cd3eceb` | `9aef8a9` | `kic/g1-kinematic-identity-20261208` | `.worktrees/kic-g1-sim` | [#24](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/24) | local pytest/gate pass; CI rerun after numpy test dependency | not merged | not run |
+| `jcheng-simulation` | `cd3eceb` | see PR head | `kic/g1-kinematic-identity-20261208` | `.worktrees/kic-g1-sim` | [#24](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/24) | local pytest/gate pass; CI rerun after numpy test dependency | not merged | not run |
 | `jcheng-learning` | `b1fe0b5` | `5ad8ad7` | same | `.worktrees/kic-g1-learning` | [#72](https://github.com/JCHENG-Robotics/jcheng-learning/pull/72) | local pytest/gate pass; CI | not merged | not run |
 | `jcheng-benchmark` | `9dabf14` | `49a3a93` | same | `.worktrees/kic-g1-bench` | [#23](https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/23) | local pytest/gate pass; CI pass | not merged | not run |
 | `jcheng-research` | `c17936f` | `981d0ae` | same | `.worktrees/kic-g1-research` | [#54](https://github.com/JCHENG-Robotics/jcheng-research/pull/54) | research-gate pass | not merged | not run |
