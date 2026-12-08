@@ -1,0 +1,49 @@
+{
+  "campaigns": {
+    "c5-clean": {
+      "artifacts": 2,
+      "differences": [],
+      "merged_manifest_sha256": "397df20fefbc995e73772a708adeed559e17fe9f4f7c9227c4ba5fd8e6cff1dd",
+      "reviewed_manifest_sha256": "ac319c8c918e4c782b17095f8af1bded1bd0bd87f2db1210b038ebaf3bb7c0ac"
+    },
+    "c5-top_shift": {
+      "artifacts": 2,
+      "differences": [],
+      "merged_manifest_sha256": "f1f1b3541fd1781e44864487728be1a729a71633edec55f87ce42c422e262222",
+      "reviewed_manifest_sha256": "7b7c260b47383b136c11a37c810635532a8961d46b95f989e8b0fbb8550fdc9e"
+    },
+    "clean": {
+      "artifacts": 8,
+      "differences": [],
+      "merged_manifest_sha256": "75a971aaed9ec90a62bc40f8dd52253a78e8e823db4da1ceccb6109ae702486c",
+      "reviewed_manifest_sha256": "49bcb667bc9d5e24b764f3d8170050321a3e5945e8bf195d4fe76e316c517d5e"
+    },
+    "side_unavailable": {
+      "artifacts": 8,
+      "differences": [],
+      "merged_manifest_sha256": "46a829f7e43ce67b27b4f18d056c2372458420a27b263f2e4332e17505eb9024",
+      "reviewed_manifest_sha256": "4c0f44e55ca9d1be6351dffc388391800059ceda32547be3a3054eff98f372fc"
+    },
+    "top_shift": {
+      "artifacts": 8,
+      "differences": [],
+      "merged_manifest_sha256": "a1709e52d33d2ca58c59063a5b8b718d663ed021ee266814b820397ee524990b",
+      "reviewed_manifest_sha256": "9f3f92919dd95c616933356c7cbb1fd9e2ef31944fe696ec821e3731c94824f4"
+    },
+    "top_yaw": {
+      "artifacts": 8,
+      "differences": [],
+      "merged_manifest_sha256": "0cd42b9c82fba2d1c05ef21b16f1e9b1ae7688171430a09f5fb8e64a5c6c93e9",
+      "reviewed_manifest_sha256": "2e639795b0512d896a278a077af67b4d8a76bbf89f186dc7454741a27259ed52"
+    }
+  },
+  "excluded_field": "render_estimate_ms (wall clock)",
+  "main_revision": "92ed0df62555da65101182cdb8459081582499ac",
+  "replay_sha256": "c69daaba13906dfccd191ab8e989fc52b7cfcfa14923d94449f35cf91b4fa9c0",
+  "replay_source_delta": [
+    "ocm_same_view.py"
+  ],
+  "replay_source_delta_reason": "Single-case C5 CLI added after original replay.",
+  "reproduced_replay_observations": 380,
+  "reproduced_simulation_records": 36
+}
