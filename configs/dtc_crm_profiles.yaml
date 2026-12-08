@@ -1,0 +1,33 @@
+# DTC-CRM-20261208-G1 experiment parameter profiles.
+# Every run must record which profile it used.
+schema: jcheng.simulation.parameter_profile.v1
+updated_at: "2026-12-08T00:00:00+00:00"
+registry: ros2_ws/src/jcheng_simulation_robots/robots/piper_x/physical_parameters.yaml
+profiles:
+  measured-confirmed:
+    description: only CONFIRMED parameters; friction and contact stiffness remain unknown
+    overrides: {}
+    claims_allowed: [geometry, mass, kinematic reach]
+    claims_forbidden: [grasp success, insertion success, calibrated contact]
+  measured-plus-assumptions:
+    description: confirmed geometry/mass plus declared contact assumptions
+    overrides:
+      finger_friction: 0.30
+      tray_friction: 0.30
+      contact_stiffness: engine-default
+      contact_damping: engine-default
+    claims_allowed: [model-conditional C2/C3/C4/C5]
+    claims_forbidden: [hardware grasp performance, calibrated digital twin]
+  uncertainty-sweep:
+    description: sensitivity study over the literature friction range
+    overrides:
+      finger_friction: [0.20, 0.30, 0.40]
+      tray_friction: [0.20, 0.30, 0.40]
+    claims_allowed: [parameter sensitivity, failure boundaries]
+    claims_forbidden: [single success probability]
+  synthetic-diagnostic:
+    description: idealized attachment or teleported objects, for controller/framework checks only
+    overrides:
+      idealized_attachment: true
+    claims_allowed: [pipeline wiring, UI, benchmark format]
+    claims_forbidden: [contact evidence, grasp evidence, physical validity]
