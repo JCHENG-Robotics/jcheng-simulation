@@ -8,6 +8,8 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 import subprocess
 
+import numpy as np
+
 import ocm_mujoco as ocm
 from ocm_async_vision import AsyncCamera, CLOCKS_MS, CaptureHistory, HISTORY_MS, MAX_SKEW_S, WITNESS
 from ocm_dual_view import CANDIDATES, NEW_CASE
@@ -121,9 +123,8 @@ class ClockCamera(AsyncCamera):
 
     def sensor_time(self, view, t):
         offset, ppm, _, _ = CLOCK_MODEL[view]
-        jumped = self.clock_profile == ("primary_jump" if view == PRIMARY else "witness_jump") and view in {
-            PRIMARY, WITNESS
-        }
+        jumped = (view == PRIMARY and self.clock_profile == "primary_jump"
+                  or view == WITNESS and self.clock_profile == "witness_jump")
         step = 0.100 if jumped and self.fault_at is not None and t >= self.fault_at else 0.0
         return t + offset + t * ppm / 1e6 + step
 
