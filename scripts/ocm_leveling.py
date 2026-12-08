@@ -18,6 +18,9 @@ from ocm_same_view import ExperimentCamera, c5_budget
 
 CALIBRATION_CASES = ("center_step", "center_smooth", "y_pos")
 HOLDOUT_CASES = ("held_xy_yaw", "held_yaw_smooth", "x_pos_step", "low_friction")
+BACKOFF_FOUND_CASES = ("center_step", "y_pos")
+BACKOFF_CONFIRM_CASES = ("x_neg_step", "x_pos_smooth", "held_friction_yaw")
+BACKOFF_SCALES = (1.0, 0.5, 0.25)
 PROBES_DEG = {
     "zero": (0.0, 0.0),
     "x_plus": (0.55, 0.0), "x_minus": (-0.55, 0.0),
@@ -113,7 +116,7 @@ def attempt(plant, camera, policy):
             break
         angular, lateral = np.zeros(2), np.zeros(2)
         observation = current["observation"]
-        if policy == "level":
+        if policy in {"level", "backoff"}:
             pose = np.asarray(observation["T_S_O"])
             error = tilt_deg(pose[:3, :3])
             tilt = float(np.linalg.norm(error))
@@ -130,13 +133,20 @@ def attempt(plant, camera, policy):
         elif policy != "hold":
             angular = np.asarray(PROBES_DEG[policy])
         moving = bool(np.any(angular) or np.any(lateral))
-        q = command(plant, observation, angular, lateral) if moving else plant.data.ctrl[:6].copy()
+        scale = 1.0
+        q = plant.data.ctrl[:6].copy()
+        if moving:
+            for scale in BACKOFF_SCALES if policy == "backoff" else (1.0,):
+                q = command(plant, observation, scale * angular, scale * lateral)
+                if q is not None:
+                    break
         if q is None:
             stop = "BOUNDED_IK_REJECTED"
             break
         commands.append({
-            "tick": tick, "source": ocm.VISION, "tilt_request_deg": angular.tolist(),
-            "xy_request_m": lateral.tolist(), "joint_targets_rad": q.tolist(), "moving": moving,
+            "tick": tick, "source": ocm.VISION, "tilt_request_deg": (scale * angular).tolist(),
+            "xy_request_m": (scale * lateral).tolist(), "joint_targets_rad": q.tolist(),
+            "moving": moving, "request_scale": scale,
         })
         stop = plant.drive(q, plant.scenario.close, DRIVE_STEPS, "leveling", smooth=True, protect=True)
         records.append(sample(plant, camera, "leveling_measured"))
@@ -199,7 +209,7 @@ def run(args, mujoco):
             "max_joint_shift_rad": MAX_JOINT_SHIFT_RAD, "max_flange_shift_m": MAX_FLANGE_SHIFT_M,
             "minimum_observed_bottom_z_m": MIN_BOTTOM_Z_M,
             "calibration_cases": CALIBRATION_CASES, "holdout_cases": HOLDOUT_CASES,
-            "empirical_clearance_pad_mm": EMPIRICAL_PAD_MM,
+            "empirical_clearance_pad_mm": EMPIRICAL_PAD_MM, "backoff_scales": BACKOFF_SCALES,
         },
         "artifacts": {path.name: ocm.sha(path.read_bytes()) for path in sorted(args.out.glob("*.json"))},
     })
@@ -207,8 +217,8 @@ def run(args, mujoco):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", choices=(*CALIBRATION_CASES, *HOLDOUT_CASES), required=True)
-    parser.add_argument("--policy", choices=(*PROBES_DEG, "hold", "level"))
+    parser.add_argument("--case", choices=(*CALIBRATION_CASES, *HOLDOUT_CASES, *BACKOFF_CONFIRM_CASES), required=True)
+    parser.add_argument("--policy", choices=(*PROBES_DEG, "hold", "level", "backoff"))
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     import mujoco
