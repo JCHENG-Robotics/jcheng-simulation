@@ -36,3 +36,30 @@ def test_shadow_camera_restores_controller_views_when_rendering_fails(monkeypatc
     with pytest.raises(RuntimeError, match="rendering failed"):
         dual.observation(None, camera, shadow_views, {})
     assert camera.calibration is ocm.CALIBRATION
+
+
+def test_confirmation_case_must_reach_every_station():
+    import ocm_dual_view_analysis as analysis
+
+    stations = [{"station_mm": value} for value in analysis.STATION_MM]
+    assert analysis.complete_stations({"stations": stations})
+    assert not analysis.complete_stations({"stations": stations[:2]})
+    assert not analysis.complete_stations({"stations": []})
+    assert not analysis.complete_stations({"stations": list(reversed(stations))})
+
+
+def test_camera_config_must_match_across_campaigns():
+    import ocm_dual_view_analysis as analysis
+
+    layout = dict(ocm.CAMERAS)
+    screen = {"camera_layout": layout, "camera_fovy_deg": ocm.FOVY}
+    moved = dict(layout)
+    name = next(iter(dict(ocm.CAMERAS)))
+    moved[name] = ((0.7, 0.1, 0.4), moved[name][1])
+    confirm = {"camera_layout": moved, "camera_fovy_deg": ocm.FOVY}
+    assert analysis.camera_config(screen) == analysis.camera_config(dict(screen))
+    assert analysis.camera_config(screen) != analysis.camera_config(confirm)
+    zoomed = {"camera_layout": layout, "camera_fovy_deg": ocm.FOVY + 1.0}
+    assert analysis.camera_config(screen) != analysis.camera_config(zoomed)
+    with pytest.raises(ValueError):
+        analysis.camera_config({"camera_layout": layout})

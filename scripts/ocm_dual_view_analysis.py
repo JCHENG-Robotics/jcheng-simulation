@@ -68,6 +68,22 @@ def choose(screen_case):
     return {"selected": rank[0], "rank": rank, "metrics": metrics}
 
 
+def camera_config(manifest):
+    """Physical camera setup a campaign declares: layout and intrinsics."""
+    try:
+        return {
+            "camera_layout": manifest["camera_layout"],
+            "camera_fovy_deg": manifest["camera_fovy_deg"],
+        }
+    except KeyError as error:
+        raise ValueError(f"campaign manifest lacks {error.args[0]!r}") from error
+
+
+def complete_stations(case):
+    """A confirmation case counts only if it reached the full station list."""
+    return [row["station_mm"] for row in case["stations"]] == STATION_MM
+
+
 def frozen_route(case, previous):
     stations = previous["result"]["stations"]
     original = [previous["result"]["records"][row["record_index"]]["truth"] for row in stations]
@@ -114,14 +130,18 @@ def run(args):
         for station in case["stations"]:
             for policy, row in station["readings"].items():
                 all_policies.setdefault(policy, []).append(row)
-    holdout_reached = [name for name in HOLDOUT if cases[name]["stations"]]
-    reached = [case for case in cases.values() if case["stations"]]
+    holdout_reached = [name for name in HOLDOUT if complete_stations(cases[name])]
     checks = {
         "frozen_routes_preserved": all(frozen.values()),
-        "declared_independent_holdout_reached": bool(holdout_reached),
-        "all_reached_cases_cover_declared_stations": all(
-            [row["station_mm"] for row in case["stations"]] == STATION_MM for case in reached
+        # Every declared confirmation case, not just the ones that produced
+        # rows, must reach all four stations: an early stop must fail here.
+        "declared_independent_holdout_reached": set(holdout_reached) == set(HOLDOUT),
+        "all_confirmation_cases_cover_declared_stations": all(
+            complete_stations(case) for case in cases.values()
         ),
+        # The selected mount must be the same physical configuration that was
+        # screened; checksums only prove consistency within each campaign.
+        "selected_camera_config_matches_screen": camera_config(manifest) == camera_config(screen_manifest),
         "both_single_camera_paths_within_pose_limits": all(
             pose_error_within_limit(all_policies[policy]) for policy in ("primary_only", "backup_only")
         ),
