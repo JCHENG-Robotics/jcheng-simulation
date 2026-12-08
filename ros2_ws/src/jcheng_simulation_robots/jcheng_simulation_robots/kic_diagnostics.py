@@ -9,6 +9,7 @@ CLI consumer.
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -19,7 +20,14 @@ def _read(path: str | Path | None) -> dict[str, Any] | None:
     target = Path(path)
     if not target.is_file():
         return None
-    return json.loads(target.read_text(encoding="utf-8"))
+    payload = json.loads(target.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict):
+        raise ValueError(f"expected a JSON object: {target}")
+    return payload
+
+
+def _object(value: object) -> dict[str, Any]:
+    return value if isinstance(value, dict) else {}
 
 
 def build_diagnostic_report(
@@ -37,15 +45,26 @@ def build_diagnostic_report(
     gazebo_data = _read(gazebo)
     if audit is None:
         raise FileNotFoundError(dataset_audit)
-    if fk is None:
-        raise FileNotFoundError(reference_fk)
     candidates = audit.get("mapping_candidates", {})
     preferred = "piper_m100_100_calibrated_inverted_gripper_v1"
     preferred_data = candidates.get(preferred, {})
-    model = fk.get("model", {})
-    zero = fk.get("configurations", {}).get("zero", {})
-    limits = model.get("joints", {})
+    fk_evidence = fk or {}
+    model = _object(fk_evidence.get("model"))
+    zero = _object(_object(fk_evidence.get("configurations")).get("zero"))
+    limits = _object(model.get("joints"))
+    zero_link6 = _object(_object(zero.get("links")).get("link6")).get("translation_m")
+    valid_translation = isinstance(zero_link6, list) and len(zero_link6) == 3 and all(
+        type(value) in (int, float) and math.isfinite(value) for value in zero_link6
+    )
+    fingerprint = model.get("fingerprint")
+    fk_ready = (
+        isinstance(fingerprint, str) and bool(fingerprint.strip())
+        and bool(limits) and all(isinstance(joint, dict) for joint in limits.values())
+        and valid_translation
+    )
     blocked = []
+    if not fk_ready:
+        blocked.append("REFERENCE_FK_NOT_PROVIDED" if fk is None else "REFERENCE_FK_EVIDENCE_INCOMPLETE")
     if audit.get("mapping_applicability") != "VERIFIED":
         blocked.append("DATASET_MAPPING_NOT_VERIFIED")
     if not uncertainty_data:
@@ -84,7 +103,7 @@ def build_diagnostic_report(
             "fingerprint": model.get("fingerprint"),
             "joint_count": len(limits),
             "joint_limits": limits,
-            "zero_link6_m": zero.get("links", {}).get("link6", {}).get("translation_m"),
+            "zero_link6_m": zero_link6 if valid_translation else None,
             "zero_gripper": zero.get("gripper"),
         },
         "engines": {
@@ -113,7 +132,7 @@ def build_diagnostic_report(
         "blocked": blocked,
         "status": {
             "data_semantics": "INFERRED" if audit.get("mapping_applicability") != "VERIFIED" else "VERIFIED",
-            "reference_fk": "READY",
+            "reference_fk": "READY" if fk_ready else "BLOCKED",
             "mujoco": "PASS" if mujoco_data and mujoco_data.get("verdict") == "PASS" else "NOT_PROVIDED_OR_BLOCKED",
             "gazebo": "PASS" if gazebo_data and gazebo_data.get("verdict") == "PASS" else "NOT_PROVIDED_OR_BLOCKED",
             "physical_calibration": "NO",

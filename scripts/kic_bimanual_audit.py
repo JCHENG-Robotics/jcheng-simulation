@@ -67,6 +67,31 @@ def _summary(values: np.ndarray) -> dict[str, float]:
     }
 
 
+def _position_displacement(first: np.ndarray, second: np.ndarray) -> np.ndarray:
+    return np.linalg.norm(second[:, :3, 3] - first[:, :3, 3], axis=1)
+
+
+def _extrinsic_perturbation(left_inverse: np.ndarray, right: np.ndarray) -> dict[str, object]:
+    translation = 0.010
+    angle = math.radians(1.0)
+    cosine, sine = math.cos(angle), math.sin(angle)
+    delta = np.eye(4)
+    delta[:2, :2] = [[cosine, -sine], [sine, cosine]]
+    delta[0, 3] = translation
+    relative = left_inverse @ right
+    perturbed = left_inverse @ delta @ right
+    return {
+        "translation_m": translation,
+        "translation_axis": "+X in model-default left base",
+        "rotation_rad": angle,
+        "rotation_axis": "+Z in model-default left base",
+        "relative_translation_change_m": _summary(_position_displacement(relative, perturbed)),
+        "relative_rotation_change_rad": _summary(
+            np.asarray([orientation_error(before, after) for before, after in zip(relative, perturbed)])
+        ),
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", action="append", required=True)
@@ -105,21 +130,11 @@ def main() -> int:
             right_tcp.append(_tcp(chain, q))
         left_tcp = np.asarray(left_tcp)
         right_tcp = np.asarray(right_tcp)
-        relative = []
-        for left_pose, right_pose in zip(left_tcp, right_tcp):
-            relative.append(np.linalg.inv(left_pose) @ right_pose)
-        relative = np.asarray(relative)
+        left_inverse = np.linalg.inv(left_tcp)
+        relative = left_inverse @ right_tcp
         relative_translation = relative[:, :3, 3]
-        relative_rotation = relative[:, :3, :3]
-        # Swap ablation: swap the two 7-D blocks and measure how much the
-        # per-arm wrist positions move in the shared model frame.
-        swapped_left = _arm_rad(state[:, 7:13])
-        swapped_left_tcp = np.asarray([_tcp(chain, q) for q in swapped_left])
-        swap_displacement = np.linalg.norm(swapped_left_tcp - left_tcp, axis=1)
-        # Extrinsic perturbation: a 10 mm / 1 deg right-base offset changes
-        # every relative pose almost one-for-one; this is a sensitivity check.
-        perturbation_translation = 0.010
-        perturbation_angle = math.radians(1.0)
+        # Both blocks use the same chain in the shared model frame.
+        swap_displacement = _position_displacement(left_tcp, right_tcp)
         # Left/right physical activity: standard deviation of normalized joints.
         left_std = float(np.max(np.std(state[:, :6], axis=0)))
         right_std = float(np.max(np.std(state[:, 7:13], axis=0)))
@@ -164,12 +179,7 @@ def main() -> int:
                     "max_displacement_m": float(swap_displacement.max()),
                     "interpretation": "Swapping the 7-D blocks produces a different arm assignment; no independent evidence selects left/right.",
                 },
-                "extrinsic_perturbation": {
-                    "translation_m": perturbation_translation,
-                    "rotation_rad": perturbation_angle,
-                    "relative_translation_sensitivity": perturbation_translation,
-                    "relative_rotation_sensitivity": perturbation_angle,
-                },
+                "extrinsic_perturbation": _extrinsic_perturbation(left_inverse, right_tcp),
                 "synchronization": {
                     "left_right_share_vector": True,
                     "independent_sync_evidence": False,
@@ -179,7 +189,7 @@ def main() -> int:
             }
         )
     payload = {
-        "schema": "jcheng.kic.bimanual_audit.v1",
+        "schema": "jcheng.kic.bimanual_audit.v2",
         "task": "KIC-20261208-G1.2",
         "model_fingerprint": chain.fingerprint,
         "frame": "link6 per arm; relative pose uses model-default identity base transform",

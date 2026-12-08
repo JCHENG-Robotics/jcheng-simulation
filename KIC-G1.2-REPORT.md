@@ -1,6 +1,7 @@
 # KIC G1.2 — integration, lineage and G2 readiness report
 
-**Task:** `TASK-KIC-20260812-G12-G2R1`  
+**Task:** `TASK-KIC-20261208-G12-G2R1`
+
 **Predecessors:** KIC G1, KIC G1.1/G2R  
 **Status:** G1.2 evidence closure **PASS** · G2 offline readiness **PARTIAL** ·
 K1 **PASS** · K2 **BLOCKED** · K3 **BLOCKED** · physical calibration **NO**.
@@ -111,18 +112,18 @@ analysis; no stale solver result is reused.
 | Dropped, unique state | 94 |
 | Native episodes with matching kept count | 51 / 51 |
 | Episodes with matching state sequence | 51 / 51 |
-| Sample PNG-vs-raw image hash | match |
+| Sample top-camera PNG-vs-raw image hashes | 51 / 51 |
 | Duplicate camera counts | top 381, left wrist 242 |
 | Unique drops during gripper motion | 5 |
 | Total native timeline compression | 19.533 s |
 | Max per-episode compression | 0.933 s |
-| Unique-drop state jump p95 / max | 1.38e−3 / 9.16e−3 |
+| Unique-drop state jump p95 / max | 1.69e−2 / 3.61e−2 |
 | Baseline one-frame step median | 1.446e−2 |
 
-The 94 unique-state drops are isolated frames; the state jumps across them are
-below the baseline one-frame step. Static kinematic identity is unaffected, but
-the native training timeline is compressed and five gripper-motion frames are
-not represented. This is a **temporal dataset bias**, not a kinematic error.
+The norm over all seven coordinates gives a unique-drop p95 of 0.01694, above
+the one-frame baseline median of 0.01446. The norm mixes radians and metres
+and is descriptive. Kept states match in order. Re-timing compresses the native
+timeline, and five unique-state drops occur during gripper motion.
 
 The exact image hashes for dropped events and sampled native PNGs are in the
 audit JSON. The script can regenerate all video hashes.
@@ -217,8 +218,8 @@ Failures are retained; no failed bound was relaxed.
 - `1119`: both arms active; `1123-50`: right arm inactive; `1124-100`: right
   arm partially active.
 - Per-arm FK: zero limit violations under inferred mapping.
-- Left/right identity: AMBIGUOUS; swap changes wrist positions by 0.50–0.77 m
-  mean.
+- Left/right identity: AMBIGUOUS; swap changes model-frame wrist positions by
+  0.188–0.201 m on average across the three datasets.
 - Inter-arm extrinsic: UNKNOWN; relative pose under model-default bases spans
   up to ~0.45 m / 2.5 rad and is not physical.
 - Synchronization: shared 14-D row only; hardware sync unknown.

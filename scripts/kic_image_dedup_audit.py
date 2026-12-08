@@ -107,8 +107,10 @@ def main() -> int:
                 continue
             path = raw_root / "videos" / camera / "chunk-000" / f"file-{file_index:03d}.mp4"
             video_hashes[key] = _video_hashes(path)
-            video_files[key] = str(path)
+            video_files[key] = path.relative_to(raw_root).as_posix()
     native_episodes = _native(native_root)
+    if sorted(meta) != list(range(len(native_episodes))) or set(episode_index) != set(meta):
+        parser.error("raw rows, raw episode metadata and native episode counts must agree")
     native_all = np.concatenate([np.asarray([f["observation"]["state"] for f in episode["frames"]], dtype=np.float64) for episode in native_episodes])
     native_keys = {tuple(np.round(row, 8)) for row in native_all}
     episodes = []
@@ -150,7 +152,8 @@ def main() -> int:
                         "timestamp_s": float(timestamps[raw_index]),
                         "duplicate_cameras": duplicate_cameras,
                         "hash": hashes,
-                        "previous_frame": {camera: previous_frame[camera] for camera in CAMERAS},
+                        "previous_frame": dict(previous_frame),
+                        "previous_kept_hash": dict(previous),
                     }
                 )
                 continue
@@ -164,8 +167,7 @@ def main() -> int:
             and (len(kept_states) == 0 or np.allclose(kept_states, native_states, atol=1e-9, rtol=0))
         )
         kept_steps = []
-        kept_states_for_steps = canonicalize(states[kept]) if kept else np.zeros((0, 7))
-        for first, second in zip(kept_states_for_steps, kept_states_for_steps[1:]):
+        for first, second in zip(kept_states, kept_states[1:]):
             kept_steps.append(float(np.linalg.norm(second - first)))
         baseline_step = float(np.median(kept_steps)) if kept_steps else 0.0
         for item in dropped:
@@ -173,8 +175,8 @@ def main() -> int:
             canonical_raw = canonicalize(states[raw_index])
             previous_kept = max((index for index in kept if index < raw_index), default=None)
             next_kept = min((index for index in kept if index > raw_index), default=None)
-            previous_state = canonicalize(states[previous_kept])[0] if previous_kept is not None else None
-            next_state = canonicalize(states[next_kept])[0] if next_kept is not None else None
+            previous_state = canonicalize(states[previous_kept]) if previous_kept is not None else None
+            next_state = canonicalize(states[next_kept]) if next_kept is not None else None
             jump = (
                 float(np.linalg.norm(next_state - previous_state))
                 if previous_state is not None and next_state is not None
@@ -220,13 +222,14 @@ def main() -> int:
             start_s = float(raw_row["videos/observation.images.top/from_timestamp"])
             frame_index = int(round((start_s + float(timestamps[kept[0]])) * fps))
             raw_hash = video_hashes[("observation.images.top", file_index)][frame_index]
+            native_hash = _hash_frame(image) if image is not None else None
             sample_checks.append(
                 {
                     "episode": int(episode),
-                    "path": str(image_path),
-                    "native_hash": _hash_frame(image),
+                    "path": image_path.relative_to(native_root).as_posix(),
+                    "native_hash": native_hash,
                     "raw_hash": raw_hash,
-                    "equal": _hash_frame(image) == raw_hash,
+                    "equal": native_hash == raw_hash,
                 }
             )
         episodes.append(
@@ -254,11 +257,21 @@ def main() -> int:
     ]
     jumps = [event["state_jump_prev_next"] for event in unique_dropped_events if event["state_jump_prev_next"] is not None]
     gripper_motion = sum(1 for event in unique_dropped_events if event["dropped_during_gripper_motion"])
+    counts_match = bool(episodes) and all(item["kept_count_matches_native"] for item in episodes)
+    sequences_match = bool(episodes) and all(item["kept_state_sequence_matches_native"] for item in episodes)
+    images_match = len(sample_checks) == len(episodes) and bool(episodes) and all(
+        item["equal"] for item in sample_checks
+    )
+    reproduced = (
+        counts_match and sequences_match and images_match
+        and (len(episodes), len(states), total_kept, total_dropped, total_unique_dropped)
+        == (51, 26127, 25541, 586, 94)
+    )
     payload = {
-        "schema": "jcheng.kic.image_dedup_audit.v1",
+        "schema": "jcheng.kic.image_dedup_audit.v2",
         "task": "KIC-20261208-G1.2",
-        "raw_dataset": str(raw_root),
-        "native_dataset": str(native_root),
+        "raw_dataset": raw_root.name,
+        "native_dataset": native_root.name,
         "video_files": {f"{camera}:{index}": path for (camera, index), path in video_files.items()},
         "camera_count": len(CAMERAS),
         "raw_frames": int(len(states)),
@@ -268,12 +281,10 @@ def main() -> int:
         "duplicate_camera_counts": total_duplicate_camera,
         "episodes": episodes,
         "sample_image_hash_checks": sample_checks,
-        "sample_image_hash_match": bool(sample_checks) and all(item["equal"] for item in sample_checks),
-        "all_kept_counts_match": all(item["kept_count_matches_native"] for item in episodes),
-        "all_kept_state_sequences_match": all(item["kept_state_sequence_matches_native"] for item in episodes),
-        "image_dedup_reproduced": bool(
-            total_kept == 25541 and total_dropped == 586 and total_unique_dropped == 94
-        ),
+        "sample_image_hash_match": images_match,
+        "all_kept_counts_match": counts_match,
+        "all_kept_state_sequences_match": sequences_match,
+        "image_dedup_reproduced": reproduced,
         "temporal_loss": {
             "unique_dropped_events": len(unique_dropped_events),
             "unique_dropped_by_episode": {
@@ -290,10 +301,10 @@ def main() -> int:
             else None,
             "dropped_during_gripper_motion": int(gripper_motion),
             "total_temporal_compression_s": float(sum(episode["temporal_compression_s"] for episode in episodes)),
-            "max_episode_compression_s": float(max(episode["temporal_compression_s"] for episode in episodes)),
+            "max_episode_compression_s": float(max((episode["temporal_compression_s"] for episode in episodes), default=0)),
             "note": (
-                "Native frames are re-timed on the nominal 30 fps grid after dedup. "
-                "Static joint states remain exact; temporal training data is compressed."
+                "Compression is the raw duration minus the native duration. State jumps are "
+                "descriptive norms of six coordinates in radians and one in metres."
             ),
         },
         "interpretation": (
@@ -301,6 +312,9 @@ def main() -> int:
             "with the actual video frames. It explains the 586 dropped frames and "
             "the 94 unique-state drops. This is a lineage/temporal-dataset result, "
             "not a physical validation."
+            if reproduced else
+            "The reference counts, state sequences or sampled decoded pixels did not agree. "
+            "Image-level reproduction is unverified."
         ),
         "limitations": [
             "cv2 decoding is used, while the importer used PyAV; the sampled native PNG hash match checks the decoded pixels.",
@@ -327,7 +341,7 @@ def main() -> int:
             indent=2,
         )
     )
-    return 0 if payload["all_kept_counts_match"] and payload["all_kept_state_sequences_match"] else 1
+    return 0 if reproduced else 1
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 # KIC G1.2 — Studio integration status
 
-Task: `TASK-KIC-20260812-G12-G2R1`  
+Task: `TASK-KIC-20261208-G12-G2R1`
+
 Decision: **stable CLI/API ready; no Studio production code changed.**
 
 ## 1. Why no direct Studio edit
@@ -38,7 +39,7 @@ connect a device or apply a calibration.
 - preferred mapping, applicability, source unit, gripper direction;
 - candidate mapping status;
 - model fingerprint, joint count and limits;
-- zero link6 and gripper state;
+- zero link6 and gripper state; missing or incomplete reference FK is blocked;
 - MuJoCo and Gazebo evidence/verdict when provided;
 - TCP candidate set and 1° zero-offset TCP p95;
 - explicit blocked/unverified list;

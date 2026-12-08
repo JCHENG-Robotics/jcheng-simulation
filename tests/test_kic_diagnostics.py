@@ -43,11 +43,26 @@ def test_missing_evidence_is_blocked_not_passed(tmp_path):
     )
     report = build_diagnostic_report(dataset_audit=audit, reference_fk=fk)
     assert report["status"]["physical_calibration"] == "NO"
+    assert report["status"]["reference_fk"] == "READY"
     assert "MUJOCO_EVIDENCE_NOT_PROVIDED" in report["blocked"]
     assert "GAZEBO_EVIDENCE_NOT_PROVIDED" in report["blocked"]
     markdown = render_markdown(report)
     assert "Physical calibration: **NO**" in markdown
     assert "not a calibration certificate" in markdown
+
+
+def test_missing_or_incomplete_reference_fk_is_blocked(tmp_path):
+    audit = _write(tmp_path / "audit.json", {})
+    missing = tmp_path / "missing.json"
+    incomplete = _write(tmp_path / "incomplete.json", {})
+    for path, blocker in (
+        (missing, "REFERENCE_FK_NOT_PROVIDED"),
+        (incomplete, "REFERENCE_FK_EVIDENCE_INCOMPLETE"),
+    ):
+        report = build_diagnostic_report(dataset_audit=audit, reference_fk=path)
+        assert report["status"]["reference_fk"] == "BLOCKED"
+        assert blocker in report["blocked"]
+        assert "Reference FK: **BLOCKED**" in render_markdown(report)
 
 
 def test_engine_pass_is_only_numeric(tmp_path):

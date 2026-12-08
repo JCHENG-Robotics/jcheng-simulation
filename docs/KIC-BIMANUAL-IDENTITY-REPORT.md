@@ -1,6 +1,7 @@
 # KIC G1.2 — bimanual kinematic identity report
 
-Task: `TASK-KIC-20260812-G12-G2R1`  
+Task: `TASK-KIC-20261208-G12-G2R1`
+
 Datasets: `1119`, `1123-50`, `1124-100` (14-D `bi_piper_follower`)  
 Frame: per-arm `link6`; relative pose uses the model-default identity base
 transform and is **not** a physical inter-arm calibration.
@@ -54,9 +55,11 @@ These large ranges are expected for two independently mounted arms; they are
 **not** evidence of a physical base separation or a common world frame. No
 inter-arm extrinsic measurement exists.
 
-A 10 mm / 1° perturbation of the right base changes the relative translation /
-rotation by the same order; the relative pose is directly sensitive to the
-missing extrinsic.
+Applying +10 mm along X and +1° about Z to the right base in the
+model-default left-base frame changes the per-frame relative wrist poses.
+The mean translation change is 10.55, 10.23 and 9.90 mm for the three
+datasets in table order. The maximum changes are 13.83, 10.23 and 10.14 mm.
+Rotation changes by 1° in each case.
 
 ## 4. Ablations
 
@@ -66,9 +69,9 @@ Swapping the two 7-D blocks changes the per-arm wrist positions by:
 
 | Dataset | Mean displacement | Max displacement |
 |---|---:|---:|
-| `1119` | 0.495 m | 1.763 m |
-| `1123-50` | 0.765 m | 1.697 m |
-| `1124-100` | 0.680 m | 1.871 m |
+| `1119` | 0.188 m | 0.484 m |
+| `1123-50` | 0.201 m | 0.348 m |
+| `1124-100` | 0.201 m | 0.457 m |
 
 The swap is clearly distinguishable numerically, but no independent physical
 observation selects which block is left. The identity remains **AMBIGUOUS**.

@@ -13,9 +13,21 @@
     {
       "dataset_id": "1119",
       "extrinsic_perturbation": {
-        "relative_rotation_sensitivity": 0.017453292519943295,
-        "relative_translation_sensitivity": 0.01,
+        "relative_rotation_change_rad": {
+          "max": 0.017453292520043337,
+          "mean": 0.017453292519940784,
+          "min": 0.017453292519852493,
+          "p95_abs": 0.01745329251997972
+        },
+        "relative_translation_change_m": {
+          "max": 0.013828041266782349,
+          "mean": 0.010554745188099977,
+          "min": 0.007223909797805985,
+          "p95_abs": 0.012748993904786123
+        },
+        "rotation_axis": "+Z in model-default left base",
         "rotation_rad": 0.017453292519943295,
+        "translation_axis": "+X in model-default left base",
         "translation_m": 0.01
       },
       "fps": 30,
@@ -98,8 +110,8 @@
       "stride": 10,
       "swap_ablation": {
         "interpretation": "Swapping the 7-D blocks produces a different arm assignment; no independent evidence selects left/right.",
-        "max_displacement_m": 1.7630847910783458,
-        "mean_displacement_m": 0.4953990286178194
+        "max_displacement_m": 0.4843203160458301,
+        "mean_displacement_m": 0.18784566594657218
       },
       "synchronization": {
         "independent_sync_evidence": false,
@@ -110,9 +122,21 @@
     {
       "dataset_id": "1123-50",
       "extrinsic_perturbation": {
-        "relative_rotation_sensitivity": 0.017453292519943295,
-        "relative_translation_sensitivity": 0.01,
+        "relative_rotation_change_rad": {
+          "max": 0.017453292520005166,
+          "mean": 0.017453292519929813,
+          "min": 0.017453292519865216,
+          "p95_abs": 0.017453292519954276
+        },
+        "relative_translation_change_m": {
+          "max": 0.01023366088616691,
+          "mean": 0.010233600503276855,
+          "min": 0.010233389972482795,
+          "p95_abs": 0.010233638641422096
+        },
+        "rotation_axis": "+Z in model-default left base",
         "rotation_rad": 0.017453292519943295,
+        "translation_axis": "+X in model-default left base",
         "translation_m": 0.01
       },
       "fps": 30,
@@ -195,8 +219,8 @@
       "stride": 10,
       "swap_ablation": {
         "interpretation": "Swapping the 7-D blocks produces a different arm assignment; no independent evidence selects left/right.",
-        "max_displacement_m": 1.6974390791521,
-        "mean_displacement_m": 0.7654799769303826
+        "max_displacement_m": 0.34774459047098577,
+        "mean_displacement_m": 0.20113828754516166
       },
       "synchronization": {
         "independent_sync_evidence": false,
@@ -207,9 +231,21 @@
     {
       "dataset_id": "1124-100",
       "extrinsic_perturbation": {
-        "relative_rotation_sensitivity": 0.017453292519943295,
-        "relative_translation_sensitivity": 0.01,
+        "relative_rotation_change_rad": {
+          "max": 0.01745329252001789,
+          "mean": 0.0174532925199481,
+          "min": 0.017453292519865216,
+          "p95_abs": 0.01745329251997972
+        },
+        "relative_translation_change_m": {
+          "max": 0.01014446167444718,
+          "mean": 0.00990225351687796,
+          "min": 0.009842947511245323,
+          "p95_abs": 0.01010366461950472
+        },
+        "rotation_axis": "+Z in model-default left base",
         "rotation_rad": 0.017453292519943295,
+        "translation_axis": "+X in model-default left base",
         "translation_m": 0.01
       },
       "fps": 30,
@@ -292,8 +328,8 @@
       "stride": 10,
       "swap_ablation": {
         "interpretation": "Swapping the 7-D blocks produces a different arm assignment; no independent evidence selects left/right.",
-        "max_displacement_m": 1.8707666583916487,
-        "mean_displacement_m": 0.6795947359523062
+        "max_displacement_m": 0.4572588462965871,
+        "mean_displacement_m": 0.20125400884552141
       },
       "synchronization": {
         "independent_sync_evidence": false,
@@ -311,6 +347,6 @@
     "No physical calibration is performed."
   ],
   "model_fingerprint": "sha256:004c8d1277ce20288011eabf36111fb6c259ebe5aff96eedf08d51e3f473e80a",
-  "schema": "jcheng.kic.bimanual_audit.v1",
+  "schema": "jcheng.kic.bimanual_audit.v2",
   "task": "KIC-20261208-G1.2"
 }
