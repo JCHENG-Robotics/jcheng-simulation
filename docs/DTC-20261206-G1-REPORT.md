@@ -558,3 +558,21 @@ Recommended (host-level, requires owner action): run Isaac in the official
 kernel/driver pair; or use a different workstation. **Isaac Sim remains
 BLOCKED**; no scene ran. Eight attempts across four configurations were made
 before stopping.
+
+### Is there a newer Isaac Sim that targets this host?
+
+No. `pip index versions isaacsim` (through the proxy) lists **5.1.0.0 (latest)**
+and 5.0.0.0 only; 5.1.0 is already installed. So this is not a "wrong version"
+problem.
+
+The remaining hypothesis was CPU CET / shadow stack: the CPU exposes `shstk`,
+and the crash is in `make_fcontext` (fiber context switching), where shadow-stack
+handling commonly breaks. The minimal scene was retried with
+`GLIBC_TUNABLES=glibc.cpu.hwcaps=-SHSTK`; it still crashes at the same
+`make_fcontext+0x39` frame. Disabling shadow stack at the libc level does not
+fix it.
+
+Conclusion: Isaac Sim 5.1.0 (the newest release) is not compatible with this
+host's **kernel 7.0.0-43 / driver 595.99.02** stack, and no newer release exists
+to try. Viable paths are a validated kernel/driver, a different workstation, or
+waiting for an Isaac release that supports kernel 7.0. Isaac stays BLOCKED.
