@@ -73,7 +73,8 @@ def run(args, mujoco):
     args.out.mkdir(parents=True, exist_ok=False)
     selected = {case.name: case for case in (*ocm.CONFIRM, *ocm.HELD_OUT)}
     calibration = experiment_calibration(args.fault)
-    for name in SCENARIOS:
+    cases = (args.case,) if args.case else SCENARIOS
+    for name in cases:
         scenario = selected[name]
         for policy in POLICIES:
             plant = ocm.Plant(mujoco, ocm.base_model_path(), scenario)
@@ -118,6 +119,7 @@ def run(args, mujoco):
             "production_control": False, "real_motion_authority": False, "fallback": "none",
         },
         "policies": POLICIES,
+        "cases": cases,
         "fault": args.fault,
         "calibration": {name: transform.tolist() for name, (transform, _) in calibration.items()},
         "assumed_differential_translation_reserve_m": DIFFERENTIAL_TRANSLATION_RESERVE_M,
@@ -128,6 +130,8 @@ def run(args, mujoco):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fault", choices=FAULTS, required=True)
+    parser.add_argument("--case", choices=("center_step", *SCENARIOS),
+                        help="run a single case, including the prior Level D positive control")
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
     import mujoco
