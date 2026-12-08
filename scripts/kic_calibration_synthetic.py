@@ -116,8 +116,8 @@ def main() -> int:
         "do not treat the low residual as parameter accuracy."
     )
 
-    short_obs, _ = synthetic_observations(chain, seed=20261211, count=8, noise_m=1e-4, noise_rad=1e-4)
-    ranking = sign_search(short_obs, chain, estimate_base=False)
+    short_obs, _ = synthetic_observations(chain, seed=20261211, count=6, noise_m=1e-4, noise_rad=1e-4)
+    ranking = sign_search(short_obs, chain, estimate_base=False, masks=range(8))
     payload["cases"]["sign_search"] = {
         "candidates": len(ranking),
         "top": ranking[:5],

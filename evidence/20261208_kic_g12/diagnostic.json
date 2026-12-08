@@ -1,0 +1,211 @@
+{
+  "blocked": [
+    "DATASET_MAPPING_NOT_VERIFIED",
+    "GAZEBO_EVIDENCE_NOT_PROVIDED"
+  ],
+  "dataset": {
+    "detected_state_names": [
+      "joint1.pos",
+      "joint2.pos",
+      "joint3.pos",
+      "joint4.pos",
+      "joint5.pos",
+      "joint6.pos",
+      "gripper.pos"
+    ],
+    "episodes": 20,
+    "fingerprint": "sha256:9d28574ba57ea12c5abe6709c73914288460e4e6bcf9580cccff7b29bf33bdee",
+    "frames": 9600,
+    "representation": "single_arm_7d",
+    "root": "/media/jerichocheng/E344EDF7C74259F9/ckwdata/02-Areas-\u9886\u57df/PiPER-ums-piper-real-machine/datasets/1127-20"
+  },
+  "engines": {
+    "gazebo": {
+      "max_orientation_rad": null,
+      "max_translation_m": null,
+      "provided": false,
+      "test_kind": null,
+      "verdict": "NOT_PROVIDED"
+    },
+    "mujoco": {
+      "max_orientation_rad": 8.885891148970165e-07,
+      "max_translation_m": 4.7430460166539644e-07,
+      "provided": true,
+      "verdict": "PASS"
+    }
+  },
+  "hardware_access": false,
+  "limitations": [
+    "This report consumes evidence; it does not create new physical evidence.",
+    "A missing section is not a pass.",
+    "No candidate calibration is applied to a model or controller."
+  ],
+  "mapping": {
+    "applicability": "INFERRED",
+    "candidates": {
+      "piper_m100_100_calibrated_inverted_gripper_v1": "EVALUATED",
+      "piper_m100_100_calibrated_v1": "EVALUATED",
+      "raw_degrees_hypothesis": "EVALUATED",
+      "raw_radians_hypothesis": "EVALUATED"
+    },
+    "gripper_inverted": true,
+    "preferred": "piper_m100_100_calibrated_inverted_gripper_v1",
+    "preferred_status": "EVALUATED",
+    "source_unit": "normalized_m100_100"
+  },
+  "model": {
+    "fingerprint": "sha256:004c8d1277ce20288011eabf36111fb6c259ebe5aff96eedf08d51e3f473e80a",
+    "id": "world",
+    "joint_count": 12,
+    "joint_limits": {
+      "flange_joint": {
+        "effort": null,
+        "lower": null,
+        "type": "fixed",
+        "upper": null,
+        "velocity": null
+      },
+      "gripper": {
+        "effort": 10.0,
+        "lower": 0.0,
+        "type": "prismatic",
+        "upper": 0.1,
+        "velocity": 3.0
+      },
+      "gripper_base_joint": {
+        "effort": null,
+        "lower": null,
+        "type": "fixed",
+        "upper": null,
+        "velocity": null
+      },
+      "gripper_joint1": {
+        "effort": 10.0,
+        "lower": 0.0,
+        "type": "prismatic",
+        "upper": 0.05,
+        "velocity": 3.0
+      },
+      "gripper_joint2": {
+        "effort": 10.0,
+        "lower": -0.05,
+        "type": "prismatic",
+        "upper": 0.0,
+        "velocity": 3.0
+      },
+      "joint1": {
+        "effort": 100.0,
+        "lower": -2.6179938,
+        "type": "revolute",
+        "upper": 2.6179938,
+        "velocity": 5.0
+      },
+      "joint2": {
+        "effort": 100.0,
+        "lower": 0.0,
+        "type": "revolute",
+        "upper": 3.1415926,
+        "velocity": 5.0
+      },
+      "joint3": {
+        "effort": 100.0,
+        "lower": -2.9670597,
+        "type": "revolute",
+        "upper": 0.0,
+        "velocity": 5.0
+      },
+      "joint4": {
+        "effort": 100.0,
+        "lower": -1.553343,
+        "type": "revolute",
+        "upper": 1.553343,
+        "velocity": 5.0
+      },
+      "joint5": {
+        "effort": 100.0,
+        "lower": -1.553343,
+        "type": "revolute",
+        "upper": 1.553343,
+        "velocity": 5.0
+      },
+      "joint6": {
+        "effort": 100.0,
+        "lower": -2.9670597,
+        "type": "revolute",
+        "upper": 2.9670597,
+        "velocity": 5.0
+      },
+      "world_to_base_link": {
+        "effort": null,
+        "lower": null,
+        "type": "fixed",
+        "upper": null,
+        "velocity": null
+      }
+    },
+    "zero_gripper": {
+      "available": true,
+      "centre_m": [
+        0.23859792818418696,
+        8.440952760080627e-09,
+        0.22919951724549473
+      ],
+      "definition": "Euclidean distance between gripper_link1 and gripper_link2 origins",
+      "finger_origin_separation_m": 0.0,
+      "left_origin_m": [
+        0.23859792818418696,
+        8.440952760080627e-09,
+        0.22919951724549473
+      ],
+      "physical_calibration": "NO",
+      "right_origin_m": [
+        0.23859792818418696,
+        8.440952760080627e-09,
+        0.22919951724549473
+      ]
+    },
+    "zero_link6_m": [
+      0.09663801909453429,
+      3.778696676240578e-09,
+      0.21680459040998976
+    ]
+  },
+  "motion_authority": "none",
+  "offline_only": true,
+  "schema": "jcheng.kic.diagnostic.v1",
+  "status": {
+    "data_semantics": "INFERRED",
+    "gazebo": "NOT_PROVIDED_OR_BLOCKED",
+    "mujoco": "PASS",
+    "physical_calibration": "NO",
+    "reference_fk": "READY"
+  },
+  "uncertainty": {
+    "monte_carlo_1deg_p95_m": 0.020558603121557713,
+    "provided": true,
+    "tcp_candidates": {
+      "candidates_m": [
+        0.1425,
+        0.15,
+        0.1065
+      ],
+      "interpretation": "Orientation-only observations cannot distinguish these TCP candidates; position-only observations can only if the measurement uncertainty is smaller than the pairwise separation.",
+      "orientation_difference": 0.0,
+      "pairwise_m": {
+        "0.1425_vs_0.1065": {
+          "max": 0.03600000000000004,
+          "median": 0.03599999999999998
+        },
+        "0.1425_vs_0.1500": {
+          "max": 0.007500000000000081,
+          "median": 0.007500000000000008
+        },
+        "0.1500_vs_0.1065": {
+          "max": 0.04350000000000003,
+          "median": 0.04349999999999999
+        }
+      }
+    },
+    "uncertainty_type": "DECLARED_SENSITIVITY_RANGE_AND_GAUGE_ANALYSIS"
+  }
+}

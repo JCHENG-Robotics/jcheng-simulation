@@ -73,3 +73,25 @@ No large architecture rewrite or new repository is implied.
 - Unresolved parameters remain UNKNOWN/BLOCKED.
 - Thresholds are frozen before confirmatory runs.
 - Post-merge regression is required after authorized merges.
+
+---
+
+## G1.2 update (2026-12-08)
+
+- Historical lineage is now image-level verified: 586 dedup drops, 94 unique
+  states, 0 native mismatch; native re-timing compresses the timeline by
+  19.53 s.
+- Bimanual 14-D data is per-arm FK partial; inter-arm extrinsic and
+  synchronization remain unknown; `1123-50` is single-arm-dominant.
+- Calibration solver is synthetic-validated with per-unit errors, covariance
+  coverage, multi-start, robust loss and held-out residuals.
+- Gazebo arbitrary-state runtime remains BLOCKED; no joint setter service or
+  topic.
+- A read-only diagnostic CLI/API is ready for Studio review; no Studio motion
+  code was changed.
+- Cross-robot contract/FK is tested with a synthetic mixed-DOF model; the real
+  Gate-2 2-DOF model is tested when `xacro` is available.
+
+G2 still requires a recorder manifest/calibration, independent 6D poses,
+measured TCP/gripper geometry, and an authorized safe pose set. K2/K3 remain
+BLOCKED.

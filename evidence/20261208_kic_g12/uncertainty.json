@@ -1,0 +1,143 @@
+{
+  "base_tcp_coupling": {
+    "interpretation": "Fixed-orientation position-only observations gauge-couple base and TCP translation (rank 3); orientation diversity can raise the stacked rank toward 6.",
+    "poses": 200,
+    "position_jacobian_shape": [
+      600,
+      12
+    ],
+    "rank": 11,
+    "singular_values": [
+      20.254437812951178,
+      19.960679135495255,
+      19.431206666695985,
+      5.644132628496543,
+      5.582568446618807,
+      1.5959999789765476,
+      1.1357996222876146,
+      0.7612438117592727,
+      0.7242287705783726,
+      0.17544760443949697,
+      0.08140202034063584,
+      2.1092737541371824e-17
+    ]
+  },
+  "dataset_fingerprint": "sha256:9d28574ba57ea12c5abe6709c73914288460e4e6bcf9580cccff7b29bf33bdee",
+  "jacobian_samples": 200,
+  "joint_sensitivity_per_degree": {
+    "joint1": {
+      "max_rotation_rad": 0.017456005817696393,
+      "max_translation_m": 0.007240741614236179,
+      "median_rotation_rad": 0.01745406830663901,
+      "median_translation_m": 0.004306233275058372
+    },
+    "joint2": {
+      "max_rotation_rad": 0.017456005817696397,
+      "max_translation_m": 0.0072743628498983404,
+      "median_rotation_rad": 0.017454068306639012,
+      "median_translation_m": 0.004572457644701421
+    },
+    "joint3": {
+      "max_rotation_rad": 0.017456974492585053,
+      "max_translation_m": 0.006689449676918034,
+      "median_rotation_rad": 0.017454068306639012,
+      "median_translation_m": 0.005753778426766515
+    },
+    "joint4": {
+      "max_rotation_rad": 0.017456974492585053,
+      "max_translation_m": 0.0019139280580540666,
+      "median_rotation_rad": 0.01745406830663901,
+      "median_translation_m": 0.001913662797447149
+    },
+    "joint5": {
+      "max_rotation_rad": 0.017456974492585056,
+      "max_translation_m": 0.0006108652384599313,
+      "median_rotation_rad": 0.01745406830663901,
+      "median_translation_m": 0.0006108652381985127
+    },
+    "joint6": {
+      "max_rotation_rad": 0.01745794311372563,
+      "max_translation_m": 0.0,
+      "median_rotation_rad": 0.01745406830663901,
+      "median_translation_m": 0.0
+    }
+  },
+  "limitations": [
+    "No physical calibration covariance exists.",
+    "The Monte Carlo scales are declared sensitivity values, not measured distributions.",
+    "The base/TCP gauge result is structural for position-only observations.",
+    "The historical states themselves use an inferred mapping."
+  ],
+  "mapping_applicability": "INFERRED",
+  "mapping_fingerprint": "sha256:0321c056a93f0276c6c7cba07bdb631287729b45afed8529a55d7febdcb5bf4c",
+  "monte_carlo": {
+    "0.25deg": {
+      "interpretation": "Declared sensitivity range, not a calibrated probability model.",
+      "rotation_p95_rad": 0.017740135409627333,
+      "samples_per_state": 300,
+      "sigma_rad": 0.004363323129985824,
+      "states": 40,
+      "translation_max_m": 0.009451876001754678,
+      "translation_p50_m": 0.0024282710735965283,
+      "translation_p95_m": 0.00509947551656353
+    },
+    "0.5deg": {
+      "interpretation": "Declared sensitivity range, not a calibrated probability model.",
+      "rotation_p95_rad": 0.03534943893041159,
+      "samples_per_state": 300,
+      "sigma_rad": 0.008726646259971648,
+      "states": 40,
+      "translation_max_m": 0.024731606026873163,
+      "translation_p50_m": 0.004856736254622917,
+      "translation_p95_m": 0.010273151467478892
+    },
+    "1deg": {
+      "interpretation": "Declared sensitivity range, not a calibrated probability model.",
+      "rotation_p95_rad": 0.07037036460602158,
+      "samples_per_state": 300,
+      "sigma_rad": 0.017453292519943295,
+      "states": 40,
+      "translation_max_m": 0.040594420888427046,
+      "translation_p50_m": 0.009649707188670625,
+      "translation_p95_m": 0.020558603121557713
+    },
+    "2deg": {
+      "interpretation": "Declared sensitivity range, not a calibrated probability model.",
+      "rotation_p95_rad": 0.14149544134322997,
+      "samples_per_state": 300,
+      "sigma_rad": 0.03490658503988659,
+      "states": 40,
+      "translation_max_m": 0.08941316429586312,
+      "translation_p50_m": 0.019225751552097464,
+      "translation_p95_m": 0.04118448845480845
+    }
+  },
+  "probability_model": false,
+  "schema": "jcheng.kic.uncertainty.v1",
+  "state_samples": 9600,
+  "task": "KIC-20261208-G1.1",
+  "tcp_candidates": {
+    "candidates_m": [
+      0.1425,
+      0.15,
+      0.1065
+    ],
+    "interpretation": "Orientation-only observations cannot distinguish these TCP candidates; position-only observations can only if the measurement uncertainty is smaller than the pairwise separation.",
+    "orientation_difference": 0.0,
+    "pairwise_m": {
+      "0.1425_vs_0.1065": {
+        "max": 0.03600000000000004,
+        "median": 0.03599999999999998
+      },
+      "0.1425_vs_0.1500": {
+        "max": 0.007500000000000081,
+        "median": 0.007500000000000008
+      },
+      "0.1500_vs_0.1065": {
+        "max": 0.04350000000000003,
+        "median": 0.04349999999999999
+      }
+    }
+  },
+  "uncertainty_type": "DECLARED_SENSITIVITY_RANGE_AND_GAUGE_ANALYSIS"
+}

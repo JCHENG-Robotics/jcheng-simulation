@@ -1,0 +1,163 @@
+{
+  "covariance_coverage": {
+    "interpretation": "Coverage is empirical synthetic coverage; values far from 0.68/0.95/0.997 indicate an over/under-confident covariance.",
+    "standardized_samples": 90,
+    "within_1sigma": 0.7777777777777778,
+    "within_2sigma": 0.9888888888888889,
+    "within_3sigma": 1.0
+  },
+  "held_out": {
+    "holdout_poses": 16,
+    "orientation_max_rad": 0.0006140838107387463,
+    "orientation_rmse_rad": 0.00037270279548676786,
+    "position_max_m": 0.0006091308705423948,
+    "position_rmse_m": 0.0004018175059875741,
+    "train_poses": 16
+  },
+  "limitations": [
+    "Synthetic observations, not a physical calibration.",
+    "Covariance coverage is limited by the small synthetic trial count.",
+    "The model is the same URDF used to generate the observations; model mismatch is not tested here.",
+    "No candidate parameters were applied to a model or controller."
+  ],
+  "multi_start": {
+    "consistent": true,
+    "cost_max": 1.6020931620640101e-06,
+    "cost_min": 1.6020930812821972e-06,
+    "max_joint_spread_rad": 2.622743571737904e-06,
+    "max_parameter_spread": [
+      9.848794870620514e-08,
+      1.1254410751566912e-06,
+      2.622743571737904e-06,
+      1.5027384826955814e-06,
+      9.810703391517628e-08,
+      9.856468885863223e-09,
+      5.169608014169764e-08,
+      3.668310664139927e-07,
+      2.577284763660703e-07
+    ],
+    "max_tcp_spread_m": 3.668310664139927e-07,
+    "starts": 5
+  },
+  "noise": {
+    "orientation_sigma_rad": 0.0002,
+    "position_sigma_m": 0.0002
+  },
+  "parameter_specific_error": {
+    "joint_zero_offset_rad": {
+      "max_abs": 0.001477384078695923,
+      "mean_abs": 0.00028456354568251994,
+      "p95_abs": 0.0009888517912382472
+    },
+    "note": "The G1.1 4.9e-4 mixed maximum is primarily a joint radian error; do not label it metres.",
+    "tcp_offset_m": {
+      "max_abs": 0.000278579452619776,
+      "mean_abs": 9.427951543468466e-05,
+      "p95_abs": 0.00020381091696912532
+    }
+  },
+  "real_observation": false,
+  "robust_loss": {
+    "huber": {
+      "cost": 0.00025062106292161017,
+      "joint_error_rad_max": 0.001966823519371677,
+      "tcp_error_m_max": 0.00021981750950098022
+    },
+    "linear": {
+      "cost": 0.0024641024108040355,
+      "joint_error_rad_max": 0.01881793933622758,
+      "tcp_error_m_max": 0.005321342725460713
+    },
+    "soft_l1": {
+      "cost": 0.0002439335627184733,
+      "joint_error_rad_max": 0.002016838308382316,
+      "tcp_error_m_max": 0.000241715735555037
+    }
+  },
+  "schema": "jcheng.kic.calibration_validation.v1",
+  "synthetic_only": true,
+  "task": "KIC-20261208-G1.2",
+  "trials": 10,
+  "trials_detail": [
+    {
+      "condition_number": 43.927034369525366,
+      "covariance_available": true,
+      "joint_error_rad_max": 0.0009849691924598593,
+      "rank": 9,
+      "tcp_error_m_max": 0.00019586185889837842,
+      "trial": 0
+    },
+    {
+      "condition_number": 46.40215911067197,
+      "covariance_available": true,
+      "joint_error_rad_max": 0.0008509411091863137,
+      "rank": 9,
+      "tcp_error_m_max": 0.0001319560681826426,
+      "trial": 1
+    },
+    {
+      "condition_number": 50.848330178029194,
+      "covariance_available": true,
+      "joint_error_rad_max": 0.00013928409131570667,
+      "rank": 9,
+      "tcp_error_m_max": 5.107535939896657e-05,
+      "trial": 2
+    },
+    {
+      "condition_number": 46.17230923862698,
+      "covariance_available": true,
+      "joint_error_rad_max": 0.00027300787307754475,
+      "rank": 9,
+      "tcp_error_m_max": 9.70170786085689e-05,
+      "trial": 3
+    },
+    {
+      "condition_number": 65.43285052900792,
+      "covariance_available": true,
+      "joint_error_rad_max": 0.00039432928971115146,
+      "rank": 9,
+      "tcp_error_m_max": 7.513330870498692e-05,
+      "trial": 4
+    },
+    {
+      "condition_number": 43.78042311981791,
+      "covariance_available": true,
+      "joint_error_rad_max": 0.00044196560601475823,
+      "rank": 9,
+      "tcp_error_m_max": 0.0001132233379771419,
+      "trial": 5
+    },
+    {
+      "condition_number": 51.535503477267895,
+      "covariance_available": true,
+      "joint_error_rad_max": 0.001477384078695923,
+      "rank": 9,
+      "tcp_error_m_max": 0.00021031469175428197,
+      "trial": 6
+    },
+    {
+      "condition_number": 46.88921146290138,
+      "covariance_available": true,
+      "joint_error_rad_max": 0.0006018041670807668,
+      "rank": 9,
+      "tcp_error_m_max": 0.00015947466887450412,
+      "trial": 7
+    },
+    {
+      "condition_number": 59.004649946724236,
+      "covariance_available": true,
+      "joint_error_rad_max": 0.001328436708553156,
+      "rank": 9,
+      "tcp_error_m_max": 0.000278579452619776,
+      "trial": 8
+    },
+    {
+      "condition_number": 46.61950509136974,
+      "covariance_available": true,
+      "joint_error_rad_max": 0.00037566767018530275,
+      "rank": 9,
+      "tcp_error_m_max": 0.0001922958327724767,
+      "trial": 9
+    }
+  ]
+}
