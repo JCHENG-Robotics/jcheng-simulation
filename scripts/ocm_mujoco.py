@@ -114,7 +114,7 @@ def as_json(path, payload):
     path.write_text(json.dumps(payload, indent=2, sort_keys=True, allow_nan=False) + "\n")
 
 
-def scene_text(model_text, scenario, marked=True):
+def scene_text(model_text, scenario, marked=True, *, extra_cameras=None):
     xml = ET.fromstring(crm._build(model_text))
     world = xml.find("worldbody")
     tray = world.find("body[@name='dtc_tray']")
@@ -135,17 +135,22 @@ def scene_text(model_text, scenario, marked=True):
         for name, (position, _) in CAMERAS.items():
             ET.SubElement(world, "camera", name=name, pos=vector_str(position),
                           xyaxes=vector_str(CALIBRATION[name][1]), fovy=str(FOVY))
+        for name, (position, target) in (extra_cameras or {}).items():
+            if name in CAMERAS:
+                raise ValueError(f"duplicate OCM camera: {name}")
+            ET.SubElement(world, "camera", name=name, pos=vector_str(position),
+                          xyaxes=vector_str(calibration(position, target)[1]), fovy=str(FOVY))
     return ET.tostring(xml, encoding="unicode")
 
 
 class Plant:
     """Actuate only the seven CRM position servos in a freshly simulated episode."""
 
-    def __init__(self, mujoco, path, scenario, marked=True):
+    def __init__(self, mujoco, path, scenario, marked=True, *, extra_cameras=None):
         self.mj = mujoco
         self.scenario = scenario
         source = path.read_text()
-        xml = scene_text(source, scenario, marked=marked)
+        xml = scene_text(source, scenario, marked=marked, extra_cameras=extra_cameras)
         meshdir = (path.parent / "../../agx_arm_urdf").resolve()
         # Run-local XML with a canonical fingerprint independent of its host path.
         self.scene_sha = sha(xml.encode())
