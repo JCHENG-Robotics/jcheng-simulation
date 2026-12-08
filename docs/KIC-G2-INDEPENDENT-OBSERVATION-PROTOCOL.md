@@ -95,6 +95,8 @@ Interpretation:
 
 ## 5. Calibration / validation separation
 
+Before collection, use the [capture design check](KIC-G2-CAPTURE-DESIGN.md)
+to review nominal pose diversity and reserve the two partitions.
 Use the [offline intake](KIC-G2-OBSERVATION-INTAKE.md) to check and freeze the
 standard protocol's fit and held-out membership before fitting.
 
