@@ -121,17 +121,8 @@ def information_matrix(
     return weighted.T @ weighted
 
 
-def assess_protocol(chain: KicChain, protocol: ObservationProtocol, seed: int) -> dict[str, object]:
-    poses = _candidate_poses(chain, protocol.poses, protocol.joint_span_rad, seed)
-    information = information_matrix(
-        chain,
-        poses,
-        position_sigma_m=protocol.position_sigma_m,
-        orientation_sigma_rad=protocol.orientation_sigma_rad,
-        use_position=protocol.use_position,
-        use_orientation=protocol.use_orientation,
-        tcp_offset_m=protocol.tcp_offset_m,
-    )
+def summarize_information(information: np.ndarray) -> dict[str, object]:
+    """Report normalized rank and uncertainty for the nine-parameter model."""
     column_norm = np.sqrt(np.diag(information))
     column_norm = np.maximum(column_norm, 1e-15)
     normalized = information / np.outer(column_norm, column_norm)
@@ -143,13 +134,6 @@ def assess_protocol(chain: KicChain, protocol: ObservationProtocol, seed: int) -
     if rank == information.shape[0] and np.linalg.matrix_rank(information) == information.shape[0]:
         covariance = np.linalg.inv(information)
     return {
-        "protocol_id": protocol.protocol_id,
-        "poses": protocol.poses,
-        "joint_span_rad": protocol.joint_span_rad,
-        "position_sigma_m": protocol.position_sigma_m,
-        "orientation_sigma_rad": protocol.orientation_sigma_rad,
-        "use_position": protocol.use_position,
-        "use_orientation": protocol.use_orientation,
         "rank": rank,
         "condition_number": condition,
         "logdet_normalized_information": logdet,
@@ -169,6 +153,29 @@ def assess_protocol(chain: KicChain, protocol: ObservationProtocol, seed: int) -
         "max_tcp_sigma_m": (
             float(np.sqrt(np.max(np.diag(covariance)[6:]))) if covariance is not None else None
         ),
+    }
+
+
+def assess_protocol(chain: KicChain, protocol: ObservationProtocol, seed: int) -> dict[str, object]:
+    poses = _candidate_poses(chain, protocol.poses, protocol.joint_span_rad, seed)
+    information = information_matrix(
+        chain,
+        poses,
+        position_sigma_m=protocol.position_sigma_m,
+        orientation_sigma_rad=protocol.orientation_sigma_rad,
+        use_position=protocol.use_position,
+        use_orientation=protocol.use_orientation,
+        tcp_offset_m=protocol.tcp_offset_m,
+    )
+    return {
+        "protocol_id": protocol.protocol_id,
+        "poses": protocol.poses,
+        "joint_span_rad": protocol.joint_span_rad,
+        "position_sigma_m": protocol.position_sigma_m,
+        "orientation_sigma_rad": protocol.orientation_sigma_rad,
+        "use_position": protocol.use_position,
+        "use_orientation": protocol.use_orientation,
+        **summarize_information(information),
         "interpretation": (
             "Synthetic information only. Rank<9 or condition>1e6 means the protocol "
             "does not identify all nine parameters; a low residual is not calibration."

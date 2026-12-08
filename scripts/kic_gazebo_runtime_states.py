@@ -8,6 +8,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -26,21 +27,39 @@ from jcheng_simulation_robots.kic_kinematics import (
 )
 
 ARM_JOINTS = tuple(f"joint{i}" for i in range(1, 7))
-JOINTS = (*ARM_JOINTS, "gripper", "gripper_joint1", "gripper_joint2")
+GRIPPER_FOLLOWERS = ("gripper_joint1", "gripper_joint2")
+JOINTS = (*ARM_JOINTS, "gripper", *GRIPPER_FOLLOWERS)
 MEASURED_LINKS = ("base_link", *LINKS)
 JOINT_TOL_RAD = 1e-5
 JOINT_TOL_M = 1e-5
 STEP_S = 1e-5
 PHYSICS = "gz-physics-bullet-featherstone-plugin"
+PHYSICS_ENGINES = {"bullet-featherstone": PHYSICS, "dartsim": "gz-physics-dartsim-plugin"}
+NATIVE_STEP_S = 0.001
 
 
-def _write_world(sdf: bytes, sdf_directory: Path, resource_root: Path, target: Path) -> None:
+def _write_world(
+    sdf: bytes, sdf_directory: Path, resource_root: Path, target: Path,
+    *, physics: str = PHYSICS, mimic_chain: KicChain | None = None,
+) -> None:
     parsed = ET.fromstring(sdf)
     if parsed.tag != "sdf" or len(parsed) != 1 or parsed[0].tag != "model":
         raise ValueError("expected an SDF document with a single model")
     model = parsed[0]
     if model.get("name") != "piper_x" or model.findall(".//plugin") or model.findall(".//include"):
         raise ValueError("expected a standalone PiPER X model without nested includes or plugins")
+    if mimic_chain is not None:
+        for follower in GRIPPER_FOLLOWERS:
+            rule = model.find(f"./joint[@name='{follower}']/axis/mimic")
+            joint = mimic_chain.joints[follower]
+            if (
+                rule is None or joint.mimic_joint != "gripper"
+                or rule.get("joint") != joint.mimic_joint
+                or not math.isclose(float(rule.findtext("multiplier", "1")), joint.mimic_multiplier)
+                or float(rule.findtext("offset", "0")) != joint.mimic_offset
+                or float(rule.findtext("reference", "0")) != 0.0
+            ):
+                raise ValueError(f"SDF mimic for {follower} does not match the PiPER X reference")
     for element in model.findall(".//uri"):
         uri = urlsplit((element.text or "").strip())
         if uri.scheme in {"model", "package"} and uri.netloc:
@@ -56,16 +75,17 @@ def _write_world(sdf: bytes, sdf_directory: Path, resource_root: Path, target: P
             raise ValueError(f"missing local SDF resource: {element.text}")
         element.text = local.as_uri()
 
+    step_s = NATIVE_STEP_S if mimic_chain is not None else STEP_S
     world = ET.fromstring(
         f"""<sdf version="1.11">
         <world name="kic_runtime">
           <gravity>0 0 0</gravity>
           <physics name="kic_step" type="ignored">
-            <max_step_size>{STEP_S}</max_step_size>
+            <max_step_size>{step_s}</max_step_size>
             <real_time_factor>0</real_time_factor>
           </physics>
           <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics">
-            <engine><filename>{PHYSICS}</filename></engine>
+            <engine><filename>{physics}</filename></engine>
           </plugin>
         </world>
         </sdf>"""
@@ -148,24 +168,58 @@ def _compare(cases: dict, samples: list[dict], chain: KicChain) -> dict:
     }
 
 
+def _mimic_result(result: dict, chain: KicChain) -> dict:
+    leader_ok = True
+    max_follower_error_m = 0.0
+    for case in result["cases"].values():
+        actual = case["readback"]
+        expected = chain.resolve_configuration(actual)
+        follower_positions = {joint: expected[joint] for joint in GRIPPER_FOLLOWERS}
+        relation_errors = {joint: abs(actual[joint] - position) for joint, position in follower_positions.items()}
+        case["expected_follower_positions_m"] = follower_positions
+        case["mimic_error_m"] = relation_errors
+        # The reference FK includes modeled followers, but no command set their positions.
+        case["commanded"] = {
+            joint: value for joint, value in case["commanded"].items() if joint not in GRIPPER_FOLLOWERS
+        }
+        leader_ok &= abs(actual["gripper"] - case["commanded"]["gripper"]) <= JOINT_TOL_M
+        leader_ok &= case["max_arm_joint_error_rad"] <= JOINT_TOL_RAD
+        max_follower_error_m = max(max_follower_error_m, *relation_errors.values())
+    if not leader_ok:
+        return {
+            "native_mimic": "BLOCKED", "verdict": "BLOCKED",
+            "reason": "leader or arm readback did not establish the requested test state",
+            "max_mimic_error_m": max_follower_error_m,
+        }
+    native_mimic = "PASS" if max_follower_error_m <= JOINT_TOL_M else "FAIL"
+    return {
+        "native_mimic": native_mimic,
+        "verdict": result["verdict"] if native_mimic == "PASS" else "FAIL",
+        "max_mimic_error_m": max_follower_error_m,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--probe", required=True, type=Path)
     parser.add_argument("--sdf", required=True, type=Path)
     parser.add_argument("--arm-urdf", type=Path)
     parser.add_argument("--gripper-xacro", type=Path)
+    parser.add_argument("--native-mimic", action="store_true", help="drive only the gripper leader")
+    parser.add_argument("--physics", choices=PHYSICS_ENGINES, default="bullet-featherstone")
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
     assets = Path(os.environ.get("JCHENG_ASSET_ROOT", Path.home() / ".local/share/jcheng/assets"))
     vendor = assets / "piper_x/agx_arm_urdf-680fa925/piper_x/urdf"
     arm = args.arm_urdf or vendor / "piper_x_description.urdf"
     gripper = args.gripper_xacro or vendor / "piper_x_with_gripper_description.xacro"
+    physics = PHYSICS_ENGINES[args.physics]
     report = {
         "schema": "jcheng.kic.engine_consistency.v1",
-        "test_kind": "GAZEBO_RUNTIME_JOINT_STATE_RESET",
+        "test_kind": "GAZEBO_RUNTIME_NATIVE_MIMIC" if args.native_mimic else "GAZEBO_RUNTIME_JOINT_STATE_RESET",
         "offline_only": True, "hardware_access": False, "motion_authority": "none",
         "physical_calibration": "NO", "native_mimic": "NOT_EVALUATED",
-        "physics": PHYSICS, "step_s": STEP_S,
+        "physics": physics, "step_s": NATIVE_STEP_S if args.native_mimic else STEP_S,
         "thresholds": {
             "arm_joint_rad": JOINT_TOL_RAD, "gripper_joint_m": JOINT_TOL_M,
             "translation_m": TRANSLATION_TOL_M, "orientation_rad": ORIENTATION_TOL_RAD,
@@ -176,6 +230,11 @@ def main() -> int:
         chain = KicChain.from_urdf(arm, gripper)
         report["model"] = {"reference_fingerprint": chain.fingerprint, "sdf_sha256": hashlib.sha256(sdf).hexdigest()}
         cases = deterministic_configurations(chain)
+        if args.native_mimic:
+            cases = {name: values for name, values in cases.items() if name.startswith("gripper_")}
+            cases["close_to_050mm"] = cases["gripper_050mm"]
+            cases["close_to_000mm"] = cases["gripper_000mm"]
+            report["gripper_drive"] = "leader_velocity_only"
         if not any(any(abs(values.get(joint, 0)) > 0 for joint in ARM_JOINTS) for values in cases.values()):
             raise ValueError("fixture has no nonzero arm case")
         probe = args.probe.resolve()
@@ -186,7 +245,10 @@ def main() -> int:
             work = Path(directory)
             world, inputs, output = work / "world.sdf", work / "states.txt", work / "measurements.txt"
             resource_root = assets / "piper_x/prefix/share"
-            _write_world(sdf, args.sdf.parent, resource_root, world)
+            _write_world(
+                sdf, args.sdf.parent, resource_root, world,
+                physics=physics, mimic_chain=chain if args.native_mimic else None,
+            )
             with inputs.open("w", encoding="utf-8") as handle:
                 for values in cases.values():
                     resolved = chain.resolve_configuration(values)
@@ -196,16 +258,25 @@ def main() -> int:
                 GZ_PARTITION=f"kic-{uuid.uuid4().hex}", GZ_IP="127.0.0.1",
                 GZ_SIM_RESOURCE_PATH=str(resource_root),
             )
-            result = subprocess.run(
-                [str(probe), str(world), str(inputs), str(output)],
-                env=env, text=True, capture_output=True, timeout=40,
-            )
+            command = [str(probe), str(world), str(inputs), str(output)]
+            if args.native_mimic:
+                command.append("--native-mimic")
+            result = subprocess.run(command, env=env, text=True, capture_output=True, timeout=40)
+            if args.native_mimic:
+                logs = re.sub(r"\x1b\[[0-9;]*m", "", result.stderr + "\n" + result.stdout)
+                report["backend_mimic_diagnostics"] = [
+                    line for line in logs.splitlines() if "mimic constraint" in line.lower()
+                ]
             if result.returncode != 0:
                 print(result.stderr, file=sys.stderr)
                 raise ValueError(f"physics probe failed with status {result.returncode}")
             report.update(_compare(cases, _read_probe(output, len(cases)), chain))
+            if args.native_mimic:
+                report.update(_mimic_result(report, chain))
     except (ET.ParseError, OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
         report.update(verdict="BLOCKED", reason=str(exc))
+        if args.native_mimic:
+            report["native_mimic"] = "BLOCKED"
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
     print(f"{report['verdict']} {args.out}")

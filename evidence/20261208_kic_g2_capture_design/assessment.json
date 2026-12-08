@@ -1,0 +1,43 @@
+{
+  "assumed_orientation_sigma_rad": 0.002,
+  "assumed_position_sigma_m": 0.0005,
+  "blockers": [],
+  "design_sha256": "sha256:4e8d2b0aa4c5f1a1481ec5690f58ddceca7deae476f349a4f8e7ab3aabde3b50",
+  "design_status": "PASS",
+  "fit_information": {
+    "condition_number": 151.28497491183967,
+    "logdet_normalized_information": -7.94444380346858,
+    "max_joint_sigma_rad": 0.0013019111024154613,
+    "max_tcp_sigma_m": 0.00032040950689984205,
+    "parameter_sigma": {
+      "tcp_x": 0.00017072541995679453,
+      "tcp_y": 0.000198932015921337,
+      "tcp_z": 0.00032040950689984205,
+      "zero_joint1": 0.0005629803070466531,
+      "zero_joint2": 0.0007718566837821765,
+      "zero_joint3": 0.0011938767656866328,
+      "zero_joint4": 0.0013019111024154613,
+      "zero_joint5": 0.0005536643996771079,
+      "zero_joint6": 0.0006253639523551805
+    },
+    "rank": 9
+  },
+  "fit_joint_span_rad": {
+    "joint1": 1.181587900271209,
+    "joint2": 2.0319821379292584,
+    "joint3": 1.7716837410099908,
+    "joint4": 0.9666855642011083,
+    "joint5": 0.4453207696318926,
+    "joint6": 1.7489071806227645
+  },
+  "fit_tool_orientation_span_rad": 2.220149740625647,
+  "model_fingerprint": "sha256:004c8d1277ce20288011eabf36111fb6c259ebe5aff96eedf08d51e3f473e80a",
+  "motion_authority": "none",
+  "nominal_pose_counts": {
+    "fit": 20,
+    "held_out": 5
+  },
+  "nominal_tcp_offset_m": 0.15,
+  "physical_capture": "NOT_EVALUATED",
+  "schema": "jcheng.kic.capture_design_assessment.v1"
+}

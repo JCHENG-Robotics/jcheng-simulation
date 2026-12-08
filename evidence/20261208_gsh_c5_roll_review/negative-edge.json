@@ -1,0 +1,206 @@
+{
+  "study": "Disjoint negative-edge C5 seating roll holdout near the previously failing Y band",
+  "frozen_at_utc": "2026-12-08T09:43:55.600357+00:00",
+  "factors": {
+    "x_mm": [
+      -0.35,
+      -0.345,
+      -0.335,
+      -0.325
+    ],
+    "y_mm": [
+      -0.12,
+      -0.045,
+      0.06
+    ],
+    "friction": [
+      0.275,
+      0.325
+    ]
+  },
+  "prior_sources": [
+    {
+      "path": "gsh-review-rerun-20261208/evidence/H_ablation/H_ablation.json",
+      "sha256": "a0f5290a74e1f1d14c08b0b074c6a35b3c377bcc77fb3c8f8b83b3a9c67042ec",
+      "distinct_tuples": 46
+    },
+    {
+      "path": "gsh-review-rerun-20261208/evidence/H2_confirmatory_block2/H2_confirmatory.json",
+      "sha256": "28a768eada5ec0f69372bbd25b5974a14babee87052f08ac82218c92f551c8f5",
+      "distinct_tuples": 16
+    },
+    {
+      "path": "gsh-review-rerun-20261208/holdout/holdout-report.json",
+      "sha256": "2fcacfd9cd9764eb12fd53326b71123befc1761b9d4330826b563aa2b35c2b34",
+      "distinct_tuples": 30
+    },
+    {
+      "path": "gsh-c5-pitch-20261208/evidence/c5-report.json",
+      "sha256": "9343b70b957651c13c9d9d8a1a0dc8b82d40169cc8e98f8edcf422ddddfb0e70",
+      "distinct_tuples": 18
+    },
+    {
+      "path": "gsh-c5-holdout-20261208/evidence/c5-case-grid.json",
+      "sha256": "0f9a40a059afa1f69f5f01082fcc75eb03195749927983d51b29ff2959aa0625",
+      "distinct_tuples": 36
+    },
+    {
+      "path": "gsh-c5-reference-holdout-20261208/evidence/c5-case-grid.json",
+      "sha256": "b55940a44f1c0166b7a85b58d66f42d9ec48cd7dff2a330117c019d93362483f",
+      "distinct_tuples": 36
+    },
+    {
+      "path": "gsh-c5-bias-transfer-holdout-20261208/evidence/c5-case-grid.json",
+      "sha256": "cdc2c441a7ab3ff85662fe50982a03d9535b71527d60279dbb44ec3261159c51",
+      "distinct_tuples": 24
+    }
+  ],
+  "prior_distinct_tuples": 188,
+  "overlapping_tuples": 0,
+  "cases": [
+    {
+      "id": "B9-401",
+      "x_mm": -0.35,
+      "y_mm": -0.12,
+      "friction": 0.275
+    },
+    {
+      "id": "B9-402",
+      "x_mm": -0.35,
+      "y_mm": -0.12,
+      "friction": 0.325
+    },
+    {
+      "id": "B9-403",
+      "x_mm": -0.35,
+      "y_mm": -0.045,
+      "friction": 0.275
+    },
+    {
+      "id": "B9-404",
+      "x_mm": -0.35,
+      "y_mm": -0.045,
+      "friction": 0.325
+    },
+    {
+      "id": "B9-405",
+      "x_mm": -0.35,
+      "y_mm": 0.06,
+      "friction": 0.275
+    },
+    {
+      "id": "B9-406",
+      "x_mm": -0.35,
+      "y_mm": 0.06,
+      "friction": 0.325
+    },
+    {
+      "id": "B9-407",
+      "x_mm": -0.345,
+      "y_mm": -0.12,
+      "friction": 0.275
+    },
+    {
+      "id": "B9-408",
+      "x_mm": -0.345,
+      "y_mm": -0.12,
+      "friction": 0.325
+    },
+    {
+      "id": "B9-409",
+      "x_mm": -0.345,
+      "y_mm": -0.045,
+      "friction": 0.275
+    },
+    {
+      "id": "B9-410",
+      "x_mm": -0.345,
+      "y_mm": -0.045,
+      "friction": 0.325
+    },
+    {
+      "id": "B9-411",
+      "x_mm": -0.345,
+      "y_mm": 0.06,
+      "friction": 0.275
+    },
+    {
+      "id": "B9-412",
+      "x_mm": -0.345,
+      "y_mm": 0.06,
+      "friction": 0.325
+    },
+    {
+      "id": "B9-413",
+      "x_mm": -0.335,
+      "y_mm": -0.12,
+      "friction": 0.275
+    },
+    {
+      "id": "B9-414",
+      "x_mm": -0.335,
+      "y_mm": -0.12,
+      "friction": 0.325
+    },
+    {
+      "id": "B9-415",
+      "x_mm": -0.335,
+      "y_mm": -0.045,
+      "friction": 0.275
+    },
+    {
+      "id": "B9-416",
+      "x_mm": -0.335,
+      "y_mm": -0.045,
+      "friction": 0.325
+    },
+    {
+      "id": "B9-417",
+      "x_mm": -0.335,
+      "y_mm": 0.06,
+      "friction": 0.275
+    },
+    {
+      "id": "B9-418",
+      "x_mm": -0.335,
+      "y_mm": 0.06,
+      "friction": 0.325
+    },
+    {
+      "id": "B9-419",
+      "x_mm": -0.325,
+      "y_mm": -0.12,
+      "friction": 0.275
+    },
+    {
+      "id": "B9-420",
+      "x_mm": -0.325,
+      "y_mm": -0.12,
+      "friction": 0.325
+    },
+    {
+      "id": "B9-421",
+      "x_mm": -0.325,
+      "y_mm": -0.045,
+      "friction": 0.275
+    },
+    {
+      "id": "B9-422",
+      "x_mm": -0.325,
+      "y_mm": -0.045,
+      "friction": 0.325
+    },
+    {
+      "id": "B9-423",
+      "x_mm": -0.325,
+      "y_mm": 0.06,
+      "friction": 0.275
+    },
+    {
+      "id": "B9-424",
+      "x_mm": -0.325,
+      "y_mm": 0.06,
+      "friction": 0.325
+    }
+  ]
+}
