@@ -40,7 +40,7 @@ connect a device or apply a calibration.
 - candidate mapping status;
 - model fingerprint, joint count and limits;
 - zero link6 and gripper state; missing or incomplete reference FK is blocked;
-- MuJoCo and Gazebo evidence/verdict when provided;
+- MuJoCo and Gazebo verdicts with a matching reference-model fingerprint;
 - TCP candidate set and 1° zero-offset TCP p95;
 - explicit blocked/unverified list;
 - `PHYSICAL CALIBRATION = NO` in every report.

@@ -30,6 +30,27 @@ def _object(value: object) -> dict[str, Any]:
     return value if isinstance(value, dict) else {}
 
 
+def _engine_verdict(
+    evidence: dict[str, Any] | None,
+    reference_fingerprint: str | None,
+    engine: str,
+    blocked: list[str],
+) -> str:
+    if not evidence:
+        blocked.append(f"{engine}_EVIDENCE_NOT_PROVIDED")
+        return "NOT_PROVIDED"
+    verdict = evidence.get("verdict", "BLOCKED")
+    evidence_fingerprint = _object(evidence.get("model")).get("reference_fingerprint")
+    if verdict == "PASS" or evidence_fingerprint:
+        if not reference_fingerprint or not evidence_fingerprint:
+            blocked.append(f"{engine}_REFERENCE_FINGERPRINT_MISSING")
+            return "BLOCKED"
+        if evidence_fingerprint != reference_fingerprint:
+            blocked.append(f"{engine}_REFERENCE_FINGERPRINT_MISMATCH")
+            return "BLOCKED"
+    return verdict
+
+
 def build_diagnostic_report(
     *,
     dataset_audit: str | Path,
@@ -69,10 +90,11 @@ def build_diagnostic_report(
         blocked.append("DATASET_MAPPING_NOT_VERIFIED")
     if not uncertainty_data:
         blocked.append("TCP_UNCERTAINTY_NOT_PROVIDED")
-    if not mujoco_data:
-        blocked.append("MUJOCO_EVIDENCE_NOT_PROVIDED")
-    if not gazebo_data:
-        blocked.append("GAZEBO_EVIDENCE_NOT_PROVIDED")
+    reference_fingerprint = fingerprint if fk_ready else None
+    mujoco_verdict = _engine_verdict(mujoco_data, reference_fingerprint, "MUJOCO", blocked)
+    gazebo_verdict = _engine_verdict(gazebo_data, reference_fingerprint, "GAZEBO", blocked)
+    mujoco_metrics = mujoco_data if mujoco_verdict != "BLOCKED" and mujoco_data else {}
+    gazebo_metrics = gazebo_data if gazebo_verdict != "BLOCKED" and gazebo_data else {}
     if preferred_data.get("status") != "EVALUATED":
         blocked.append("PREFERRED_MAPPING_NOT_EVALUATED")
     return {
@@ -109,16 +131,16 @@ def build_diagnostic_report(
         "engines": {
             "mujoco": {
                 "provided": mujoco_data is not None,
-                "verdict": mujoco_data.get("verdict") if mujoco_data else "NOT_PROVIDED",
-                "max_translation_m": (mujoco_data or {}).get("translation_error", {}).get("max_m"),
-                "max_orientation_rad": (mujoco_data or {}).get("orientation_error", {}).get("max_rad"),
+                "verdict": mujoco_verdict,
+                "max_translation_m": mujoco_metrics.get("translation_error", {}).get("max_m"),
+                "max_orientation_rad": mujoco_metrics.get("orientation_error", {}).get("max_rad"),
             },
             "gazebo": {
                 "provided": gazebo_data is not None,
-                "verdict": gazebo_data.get("verdict") if gazebo_data else "NOT_PROVIDED",
+                "verdict": gazebo_verdict,
                 "test_kind": (gazebo_data or {}).get("test_kind"),
-                "max_translation_m": (gazebo_data or {}).get("translation_error", {}).get("max_m"),
-                "max_orientation_rad": (gazebo_data or {}).get("orientation_error", {}).get("max_rad"),
+                "max_translation_m": gazebo_metrics.get("translation_error", {}).get("max_m"),
+                "max_orientation_rad": gazebo_metrics.get("orientation_error", {}).get("max_rad"),
             },
         },
         "uncertainty": {
@@ -133,8 +155,8 @@ def build_diagnostic_report(
         "status": {
             "data_semantics": "INFERRED" if audit.get("mapping_applicability") != "VERIFIED" else "VERIFIED",
             "reference_fk": "READY" if fk_ready else "BLOCKED",
-            "mujoco": "PASS" if mujoco_data and mujoco_data.get("verdict") == "PASS" else "NOT_PROVIDED_OR_BLOCKED",
-            "gazebo": "PASS" if gazebo_data and gazebo_data.get("verdict") == "PASS" else "NOT_PROVIDED_OR_BLOCKED",
+            "mujoco": "PASS" if mujoco_verdict == "PASS" else "NOT_PROVIDED_OR_BLOCKED",
+            "gazebo": "PASS" if gazebo_verdict == "PASS" else "NOT_PROVIDED_OR_BLOCKED",
             "physical_calibration": "NO",
         },
         "limitations": [

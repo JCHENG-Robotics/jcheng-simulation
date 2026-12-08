@@ -12,6 +12,18 @@ def _write(path, payload):
     return path
 
 
+def _reference_fk(path):
+    return _write(
+        path,
+        {
+            "model": {"root": "world", "fingerprint": "sha256:model", "joints": {"joint1": {}}},
+            "configurations": {
+                "zero": {"links": {"link6": {"translation_m": [0, 0, 0.2]}}, "gripper": {"available": True}}
+            },
+        },
+    )
+
+
 def test_missing_evidence_is_blocked_not_passed(tmp_path):
     audit = _write(
         tmp_path / "audit.json",
@@ -32,15 +44,7 @@ def test_missing_evidence_is_blocked_not_passed(tmp_path):
             },
         },
     )
-    fk = _write(
-        tmp_path / "fk.json",
-        {
-            "model": {"root": "world", "fingerprint": "sha256:model", "joints": {"joint1": {}}},
-            "configurations": {
-                "zero": {"links": {"link6": {"translation_m": [0, 0, 0.2]}}, "gripper": {"available": True}}
-            },
-        },
-    )
+    fk = _reference_fk(tmp_path / "fk.json")
     report = build_diagnostic_report(dataset_audit=audit, reference_fk=fk)
     assert report["status"]["physical_calibration"] == "NO"
     assert report["status"]["reference_fk"] == "READY"
@@ -80,10 +84,29 @@ def test_engine_pass_is_only_numeric(tmp_path):
             },
         },
     )
-    fk = _write(tmp_path / "fk.json", {"model": {"joints": {}}, "configurations": {"zero": {}}})
-    mujoco = _write(tmp_path / "mujoco.json", {"verdict": "PASS", "translation_error": {"max_m": 1e-7}, "orientation_error": {"max_rad": 1e-7}})
-    gazebo = _write(tmp_path / "gazebo.json", {"verdict": "PASS", "test_kind": "URDF_TO_SDF_CONVERSION"})
+    fk = _reference_fk(tmp_path / "fk.json")
+    model = {"reference_fingerprint": "sha256:model"}
+    mujoco = _write(tmp_path / "mujoco.json", {"model": model, "verdict": "PASS", "translation_error": {"max_m": 1e-7}, "orientation_error": {"max_rad": 1e-7}})
+    gazebo = _write(tmp_path / "gazebo.json", {"model": model, "verdict": "PASS", "test_kind": "URDF_TO_SDF_CONVERSION"})
     report = build_diagnostic_report(dataset_audit=audit, reference_fk=fk, mujoco=mujoco, gazebo=gazebo)
     assert report["status"]["mujoco"] == "PASS"
+    assert report["status"]["gazebo"] == "PASS"
     assert report["status"]["physical_calibration"] == "NO"
     assert report["engines"]["gazebo"]["test_kind"] == "URDF_TO_SDF_CONVERSION"
+
+
+def test_engine_pass_requires_matching_reference_fingerprint(tmp_path):
+    audit = _write(tmp_path / "audit.json", {})
+    fk = _reference_fk(tmp_path / "fk.json")
+    mujoco = _write(tmp_path / "mujoco.json", {
+        "model": {"reference_fingerprint": "sha256:different-model"},
+        "verdict": "PASS",
+        "translation_error": {"max_m": 1e-7},
+    })
+    gazebo = _write(tmp_path / "gazebo.json", {"verdict": "PASS"})
+    report = build_diagnostic_report(dataset_audit=audit, reference_fk=fk, mujoco=mujoco, gazebo=gazebo)
+    assert report["status"]["reference_fk"] == "READY"
+    assert report["engines"]["mujoco"]["verdict"] == report["engines"]["gazebo"]["verdict"] == "BLOCKED"
+    assert report["engines"]["mujoco"]["max_translation_m"] is None
+    assert "MUJOCO_REFERENCE_FINGERPRINT_MISMATCH" in report["blocked"]
+    assert "GAZEBO_REFERENCE_FINGERPRINT_MISSING" in report["blocked"]
