@@ -103,9 +103,11 @@ PiPER X convention.
 
 ### B.3 Recorder provenance
 
-The reference raw dataset has a manifest; `1127-20` does not. The exact
-first-frame conversion from the reference raw capture to the canonical own-real
-dataset proves the reference mapping arithmetic. Applying the same arithmetic
+The reference raw dataset has a manifest; `1127-20` does not. The documented mapping reproduces 26,033 / 26,127 raw frames (99.64%) at
+five-decimal rounding, and the first frame exactly, against the canonical
+native dataset. The residual is consistent with the documented 586-frame image
+dedup and floating-point rounding; this is a record-level check, not physical
+validation. Applying the same arithmetic
 to `1127-20` is supported by the identical schema, `robot_type`, feature names
 and 30 fps, but is **not** proof that the same calibration was used. It remains
 `INFERRED`.
