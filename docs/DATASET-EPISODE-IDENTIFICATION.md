@@ -151,3 +151,40 @@ residual 1–8° spread is approach repeatability, not a different target.
 This upgrades the earlier "candidate" to: **release frame = insertion station
 (pose-cluster evidence)**. It still does **not** prove how deep the tray seats,
 which needs the slot geometry or a positive frame annotation.
+
+---
+
+# 1127-20 joint-convention check (DTC-CRM, 2026-12-08)
+
+The per-episode grasp/release detection above is gripper-channel only. To use the
+same episodes for a joint-trajectory sim-to-real comparison, the arm joint
+convention has to match `jcheng_system_core.kinematics`.
+
+What the data shows:
+
+- `observation.state[0:6]` is in **degrees** (clipped at ±100 on j2/j3), not
+  radians. `observation.state[6]` is the gripper in **mm** (0.2–99.3, consistent
+  with the measured 103.08 mm full open).
+- Feeding those values through the URDF convention as radians gives TCP
+  z between −0.28 m and −0.04 m for every episode, i.e. the tool below its own
+  base — not physical for an arm standing on a table.
+- A brute-force sign search over j2..j6 (32 combinations, subsampled frames)
+  peaks at j2, j4, j5 negated: 92 % of frames in a plausible band, but the floor
+  is still −0.106 m. No sign combination makes the trajectory physical.
+
+Consequence: the 1127-20 joint states cannot yet be mapped onto the repo model
+with confidence. The sim-to-real *trajectory* comparison for the CRM tray task
+therefore stays **BLOCKED**, for a second, independent reason beyond the earlier
+"no tray-placement trajectory" finding.
+
+Needed from the field, in order of usefulness:
+
+1. The PiPER SDK's joint sign and zero-offset conventions for the arm joints
+   (j1..j6) as used by the recorder.
+2. One short recording whose product ends in the 128 × 86 tray, with the same
+   logging.
+
+Both are small, and either one unblocks the comparison.
+
+No claim is made here that the recorded episodes contain a tray insertion. The
+release frames are kinematic candidates only.
