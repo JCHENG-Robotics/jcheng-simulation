@@ -296,9 +296,16 @@ lineage suite tests attribution, not independent samples.
 
 ## 15. Repository changes, PRs, CI
 
-G1.1 branches are stacked as described in §2. Final values are recorded in the
-PR descriptions and CI, not predicted here. No post-merge regression is claimed
-because the G1.1 PRs are not merged.
+| PR | Base | Head | State |
+|---|---|---|---|
+| simulation #26 | G1 #24 | `dd34e61` | open, CI pending |
+| learning #73 | G1 #72 | `378acd6` | open, CI pending |
+| benchmark #25 | G1 #23 | `0bf01cb` | open, CI pending |
+| research #56 | G1 #54 | `ebab56d` | open, CI pending |
+| ops #67 | main | `7e822e3` | open, CI pending |
+
+The four G1.1 PRs are **stacked**: they must not merge before their G1 base.
+No post-merge regression is claimed because none is merged.
 
 ---
 
