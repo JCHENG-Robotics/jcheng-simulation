@@ -723,6 +723,7 @@ def drive(
     mode: str = "settle",
     trace: list | None = None,
     trace_every: int = 5,
+    command_filter=None,
 ) -> PhaseResult:
     """Drive the arm to `targets` and the gripper to `gripper`.
 
@@ -748,6 +749,8 @@ def drive(
     trace_ee = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "link6")
     trace_tray = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "dtc_tray")
     for step in range(limit):
+        if command_filter is not None:
+            data.ctrl[:6] = command_filter(target)
         mujoco.mj_step(model, data)
         if logger is not None:
             logger.step(phase)
@@ -770,7 +773,7 @@ def drive(
             if logger is not None and logger.rows:
                 max_pen = max(max_pen, logger.rows[-1].penetration_mm)
             if mode == "settle":
-                err = float(np.max(np.abs(data.qpos[:6] - target)))
+                err = float(np.max(np.abs(data.qpos[:6] - data.ctrl[:6])))
                 vel = float(np.max(np.abs(data.qvel[:6])))
                 grip_err = abs(float(data.qpos[6]) - gripper)
                 grip_vel = abs(float(data.qvel[6]))
@@ -798,7 +801,7 @@ def drive(
         tray_quat=[round(float(v), 6) for v in data.xquat[tray_id]],
         teo=[round(float(v), 6) for v in T_E_O.reshape(-1)],
         ee_pos=[round(float(v), 6) for v in T_B_E[:3, 3]],
-        max_joint_err=round(float(np.max(np.abs(data.qpos[:6] - target))), 5),
+        max_joint_err=round(float(np.max(np.abs(data.qpos[:6] - data.ctrl[:6]))), 5),
         max_pad_force=round(max_force, 4),
         max_penetration_mm=round(max_pen, 4),
         contacts=contacts,
@@ -913,12 +916,14 @@ def cartesian_targets(model, mujoco, q0, p1, R1, *, duration_s: float,
 
 def execute_targets(model, data, mujoco, targets: np.ndarray, gripper: float,
                     *, phase: str, logger: RunLogger | None = None,
-                    trace: list | None = None, trace_every: int = 5) -> PhaseResult:
+                    trace: list | None = None, trace_every: int = 5,
+                    stop_when=None, command_filter=None) -> PhaseResult:
     """Step the physics while replaying precomputed joint targets.
 
     `trace` (optional) collects realised end-effector velocity so that
     acceleration and jerk are derived from the simulated motion, never from the
-    commanded target (Workstream F2).
+    commanded target (Workstream F2). A stop predicate is sampled after
+    observing each physics step.
     """
     data.ctrl[:6] = targets[0]
     data.ctrl[6] = gripper
@@ -926,8 +931,10 @@ def execute_targets(model, data, mujoco, targets: np.ndarray, gripper: float,
     tray_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "dtc_tray")
     max_force = 0.0
     max_pen = 0.0
+    stopped = False
     for k in range(len(targets)):
-        data.ctrl[:6] = targets[k]
+        target = targets[k]
+        data.ctrl[:6] = target if command_filter is None else command_filter(target)
         mujoco.mj_step(model, data)
         if logger is not None:
             logger.step(phase)
@@ -945,20 +952,23 @@ def execute_targets(model, data, mujoco, targets: np.ndarray, gripper: float,
                 "ee_ang_vel": [round(float(v), 6) for v in res[:3]],
                 "tray_pos": [round(float(v), 6) for v in data.xpos[tray_id]],
             })
+        if stop_when is not None and stop_when():
+            stopped = True
+            break
     T_B_E = pose(data.xmat[ee].reshape(3, 3), data.xpos[ee])
     T_B_O = pose(data.xmat[tray_id].reshape(3, 3), data.xpos[tray_id])
     T_E_O = rel_pose(T_B_E, T_B_O)
     return PhaseResult(
         name=phase,
-        steps=len(targets),
+        steps=k + 1,
         converged=True,
-        reason="trajectory",
+        reason="stop_condition" if stopped else "trajectory",
         duration_s=round(float(data.time), 4),
         tray_pos=[round(float(v), 6) for v in T_B_O[:3, 3]],
         tray_quat=[round(float(v), 6) for v in data.xquat[tray_id]],
         teo=[round(float(v), 6) for v in T_E_O.reshape(-1)],
         ee_pos=[round(float(v), 6) for v in T_B_E[:3, 3]],
-        max_joint_err=round(float(np.max(np.abs(data.qpos[:6] - targets[-1]))), 5),
+        max_joint_err=round(float(np.max(np.abs(data.qpos[:6] - data.ctrl[:6]))), 5),
         max_pad_force=round(max_force, 4),
         max_penetration_mm=round(max_pen, 4),
         contacts=data.ncon,
@@ -1182,7 +1192,8 @@ def _contact_summary(rows) -> dict:
 
 
 def run_episode(spec: EpisodeSpec, out_dir: Path, *, decimate: int = 10,
-                drift_only: bool = False) -> tuple[dict, RunLogger]:
+                drift_only: bool = False, scene_loader=load_model,
+                logger_type=RunLogger) -> tuple[dict, RunLogger]:
     """Run one complete pick/lift/hold/transport episode and return metrics.
 
     Phase boundaries are convergence-gated. The `settle` phase after the lift
@@ -1192,7 +1203,7 @@ def run_episode(spec: EpisodeSpec, out_dir: Path, *, decimate: int = 10,
     import mujoco
 
     cfg = spec.scene_config()
-    model, path = load_model(cfg, out_dir / "scenes")
+    model, path = scene_loader(cfg, out_dir / "scenes")
     _LAST_MODEL[0], _LAST_MODEL[1] = model, mujoco
     if spec.close_stiffness is not None:
         aid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, "act_gripper")
@@ -1200,7 +1211,7 @@ def run_episode(spec: EpisodeSpec, out_dir: Path, *, decimate: int = 10,
         model.actuator_biasprm[aid, 1] = -spec.close_stiffness
     data = mujoco.MjData(model)
     fr = Frames(model, mujoco)
-    log = RunLogger(model, data, mujoco, fr, decimate=decimate)
+    log = logger_type(model, data, mujoco, fr, decimate=decimate)
     log.setup()
     for _ in range(1500):
         mujoco.mj_step(model, data)
