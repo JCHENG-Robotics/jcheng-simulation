@@ -51,8 +51,10 @@ What was established:
    the smooth lift). Creep is friction-flat; the transport residual is not.
 3. **Trajectory shaping alone removes ~85 % of the error.** C4 transport median
    error fell from **7.36 mm to 1.08 mm** (paired median difference −5.82 mm,
-   95 % CI [−10.57, −2.31], Cliff's δ = −0.75) on a held-out scenario set, with
-   no geometry, friction, force or controller change.
+   95 % CI [−10.57, −2.31], Cliff's δ = −0.75) on the block-2 selection set, with
+   no geometry, friction, force or controller change. The block-2 grid was used
+   for candidate selection and for these statistics, so this is a
+   **selection-set** result, not an untouched held-out confirmation.
 4. **What remains is not continuous slip — it is pre-grasp centering.** Once the
    motion transient has settled (a smooth profile), the transport residual
    correlates with the initial grasp offset at **r = 0.998** (median |offset|
@@ -322,7 +324,7 @@ result.
 
 **Graded levels** (pre-registered; 0.4 mm = the measured clearance tolerance):
 
-| level | threshold | T0 | T3 + smooth lift | B8 deployable (held-out 2) |
+| level | threshold | T0 | T3 + smooth lift | B8 deployable (block-2 selection set) |
 |---|---|---|---|---|
 | A | ≤ 5.0 mm | pass | pass | **16/16** |
 | B | ≤ 2.0 mm | fail | pass | **16/16** |
@@ -330,7 +332,7 @@ result.
 | D | ≤ 0.4 mm | fail | pass | **0/16** |
 
 The single-run 0.028 mm that passes level D was measured at **zero grasp
-offset**. On a held-out offset distribution the deployable configuration lands
+offset**. On the block-2 offset distribution the deployable configuration lands
 at 1.08 mm median and level D is **not met**. Reporting that distinction is the
 difference between a real capability and a favourable single run.
 
@@ -463,7 +465,7 @@ grasp success ≥ 0.9).
 Declared outcome against the frozen DTC-CRM baseline: **contract pass,
 performance fail**. Measured GSH result recorded in the limitations block so the
 suite is not silently re-based: the trajectory-shaped configuration reaches
-1.08 mm median on held-out scenarios (level C, 8/16 at 1.0 mm) and 0.028 mm only
+1.08 mm median on the block-2 selection set (level C, 8/16 at 1.0 mm) and 0.028 mm only
 with oracle centering. The suite does not claim level D for a deployable system.
 
 No second evaluation system was created and the existing schema was reused.
@@ -697,13 +699,13 @@ protocol predates the runs" is checkable rather than asserted.
 | STATIC GRASP STABILITY VERIFIED | **PARTIAL** (simulation) | 0.027 → 0.564 mm over 0.5 → 10 s at ≈56 µm/s; creep is real and exceeds 0.4 mm after ≈7 s |
 | DYNAMIC SLIP CHARACTERIZED | **YES** | impulsive, phase-attributed, 2.63 + 3.16 mm |
 | DYNAMIC SLIP REDUCED | **YES** | 7.36 → 1.08 mm median, paired −5.82 mm, δ = −0.75 |
-| C4 TRANSPORT LEVEL A (≤ 5 mm) | **YES** | 16/16 held-out |
-| C4 TRANSPORT LEVEL B (≤ 2 mm) | **YES** | 16/16 held-out |
-| C4 TRANSPORT LEVEL C (≤ 1 mm) | **PARTIAL** | 8/16 held-out; median 1.08 mm |
+| C4 TRANSPORT LEVEL A (≤ 5 mm) | **YES** | 16/16 block-2 selection set |
+| C4 TRANSPORT LEVEL B (≤ 2 mm) | **YES** | 16/16 block-2 selection set |
+| C4 TRANSPORT LEVEL C (≤ 1 mm) | **PARTIAL** | 8/16 block-2 selection set; median 1.08 mm |
 | C4 TRANSPORT LEVEL D (≤ 0.4 mm) | **NO** | 0/16 deployable; 16/16 only with oracle centering |
 | SELF-CENTERING CONCEPT VERIFIED IN SIMULATION | **PARTIAL** | 1/5 → 5/5 grasp success, but accuracy cost; not hardware |
 | ABLATION STUDY COMPLETE | **YES** | two pre-registered blocks, 336 confirmatory runs |
-| INDEPENDENT VALIDATION COMPLETE | **PARTIAL** | block 2 held-out is clean; block 1's group set had a disclosed design error |
+| INDEPENDENT VALIDATION COMPLETE | **NO** | block 2's scenarios were used for candidate selection; no untouched evaluation grid exists |
 | C4 PLACEMENT VERIFIED | **NO** | seat stage not re-run; vertical error 1–4 mm |
 | C5 INSERTION READINESS | **NO** | prerequisites 1–4 met, prerequisite 5 not re-validated |
 | CROSS-ENGINE CONSISTENCY VERIFIED | **NO / BLOCKED** | collision geometry non-equivalent; X-002 reclassified |
