@@ -292,6 +292,14 @@ Post-merge regression is PASS for simulation main (G1+G1.1), learning main (G1),
 benchmark main and ops main; NOT RUN for unmerged research KIC and the open
 learning G1.1 PR.
 
+| G1.2 PR | Base | Head |
+|---|---|---|
+| simulation #28 | main | see PR head |
+| learning #74 | G1.1 #73 | `6d59a80` |
+| benchmark #26 | main | `a6f8e32` |
+| research #57 | G1.1 #56 | `9aba880` |
+| ops #68 | main | `bdeef5e` |
+
 ---
 
 ## 16. Remainders, limitations, blockers
@@ -323,7 +331,7 @@ Gazebo joint setter, hardware authorization/safety review, bimanual extrinsic.
 | Item | Status |
 |---|---|
 | G1/G1.1 INTEGRATION STATUS | **PARTIAL** |
-| POST-MERGE REGRESSION | **PASS for merged learning/benchmark/ops; NOT RUN for open KIC PRs** |
+| POST-MERGE REGRESSION | **PASS for merged simulation/learning/benchmark/ops; NOT RUN for research/open G1.1** |
 | HISTORICAL DATASET VERIFICATION COVERAGE | **10/10 inventoried; 1 raw mapping verified; 8 inferred/unknown** |
 | HISTORICAL LINEAGE VERIFICATION | **PASS (image-level)** |
 | BIMANUAL CANONICAL RECONSTRUCTION | **PARTIAL** |
