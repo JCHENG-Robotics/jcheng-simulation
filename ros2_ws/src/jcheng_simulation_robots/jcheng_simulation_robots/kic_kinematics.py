@@ -207,10 +207,14 @@ class KicChain:
             if joint.mimic_joint is None:
                 resolved[name] = float(values.get(name, 0.0))
         pending = [joint for joint in self.joints.values() if joint.movable and joint.mimic_joint]
+        # A chain declared in reverse dependency order needs one pass per link;
+        # bound the passes by the original pending count, not the shrinking one,
+        # so declaration order cannot reject a resolvable chain.
+        max_passes = len(pending) + 1
         guard = 0
         while pending:
             guard += 1
-            if guard > len(pending) + 1:
+            if guard > max_passes:
                 raise ValueError("unresolved mimic chain")
             remaining: list[Joint] = []
             for joint in pending:

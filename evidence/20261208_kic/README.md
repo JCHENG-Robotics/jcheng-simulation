@@ -15,6 +15,13 @@ model/engine results are declared in `docs/KIC-ACCEPTANCE-PROTOCOL.md`.
 | `identifiability.json` | 64 sign candidates, 26 plausible offsets, 6×6 Jacobian | signs/offsets/TCP not identifiable |
 | `ablation.json` | K0/K1/K1b/K3/K4/K5/K6 groups | unit correction dominates |
 
+> **Pending re-measurement:** `ablation.json` was produced before
+> `scripts/kic_ablation.py` named its TCP fields after the evaluated offset. Its
+> `tcp150_*` keys were computed with `tcp_offset=0.0`, i.e. at the flange, so
+> they must not be read as 150 mm tool values. The current script exports
+> offset-neutral `tcp_*` fields plus `tcp_offset_m`, and defaults to the 150 mm
+> tool; regenerate this file before citing those numbers.
+
 The canonical reconstruction inputs (raw audit, mapping, per-frame arrays) are
 in `jcheng-learning/evidence/20261208_kic/`. The benchmark reports are in
 `jcheng-benchmark/evidence/benchmark_20261208_kic/`.

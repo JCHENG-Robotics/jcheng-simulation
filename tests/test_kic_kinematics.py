@@ -81,6 +81,41 @@ def test_mimic_joint_uses_parent_value(tmp_path):
     assert poses["right"][2, 3] == pytest.approx(0.04)
 
 
+def test_reverse_order_mimic_chain_resolves(tmp_path):
+    # f3 -> f2 -> f1 -> gripper, declared with the dependants first: resolving
+    # the chain takes one pass per link even though `pending` shrinks each pass.
+    urdf = _write(
+        tmp_path / "mimic_chain.urdf",
+        """<robot name="mimic_chain">
+  <link name="base"/><link name="l1"/><link name="l2"/><link name="l3"/><link name="l4"/>
+  <joint name="f3" type="prismatic">
+    <parent link="l3"/><child link="l4"/>
+    <axis xyz="0 0 1"/><limit lower="0" upper="1" effort="1" velocity="1"/>
+    <mimic joint="f2" multiplier="1" offset="0"/>
+  </joint>
+  <joint name="f2" type="prismatic">
+    <parent link="l2"/><child link="l3"/>
+    <axis xyz="0 0 1"/><limit lower="0" upper="1" effort="1" velocity="1"/>
+    <mimic joint="f1" multiplier="1" offset="0"/>
+  </joint>
+  <joint name="f1" type="prismatic">
+    <parent link="l1"/><child link="l2"/>
+    <axis xyz="0 0 1"/><limit lower="0" upper="1" effort="1" velocity="1"/>
+    <mimic joint="gripper" multiplier="1" offset="0"/>
+  </joint>
+  <joint name="gripper" type="prismatic">
+    <parent link="base"/><child link="l1"/>
+    <axis xyz="0 0 1"/><limit lower="0" upper="1" effort="1" velocity="1"/>
+  </joint>
+</robot>""",
+    )
+    chain = KicChain.from_urdf(urdf)
+    resolved = chain.resolve_configuration({"gripper": 0.25})
+    assert resolved["f1"] == pytest.approx(0.25)
+    assert resolved["f2"] == pytest.approx(0.25)
+    assert resolved["f3"] == pytest.approx(0.25)
+
+
 def test_pose_errors_are_zero_for_identity_and_pi_for_flip():
     eye = np.eye(4)
     assert translation_error(eye, eye) == 0.0

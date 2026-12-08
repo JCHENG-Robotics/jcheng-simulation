@@ -78,7 +78,7 @@ def _map(values: np.ndarray, candidate: dict[str, object], *, signs=None, offset
 def _metrics(
     chain: KicChain,
     canonical: np.ndarray,
-    tcp_offset: float = 0.0,
+    tcp_offset: float = 0.15,
     episodes: np.ndarray | None = None,
 ) -> dict[str, object]:
     firmware_violations = 0
@@ -133,9 +133,13 @@ def _metrics(
         "frames_below_base_plane": below,
         "link6_z_min_m": z_min,
         "link6_z_max_m": z_max,
-        "tcp150_z_min_m": tcp_z_min,
-        "tcp150_z_max_m": tcp_z_max,
-        "tcp150_path_length_m": path,
+        # The TCP fields are named by the point they measure, not by a fixed
+        # 150 mm tool: `tcp_offset_m` states the evaluated offset so a 0 mm
+        # flange result is never mistaken for a tool result.
+        "tcp_offset_m": tcp_offset,
+        "tcp_z_min_m": tcp_z_min,
+        "tcp_z_max_m": tcp_z_max,
+        "tcp_path_length_m": path,
     }
 
 
