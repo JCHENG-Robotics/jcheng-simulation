@@ -14,8 +14,10 @@ import numpy as np
 import ocm_mujoco as ocm
 from ocm_c5_geometry_budget import directional_clearance
 from ocm_c5_sensor_capture import CASES, NEW_SCENARIOS
-from ocm_preinsert_approach import HARD_FLOOR_M
+from ocm_dual_view import PRIMARY
+from ocm_preinsert_approach import HARD_FLOOR_M, STATIONS_M
 from ocm_rgbd import Intrinsics, MARKERS, estimate
+from ocm_view_handover import BACKUP
 
 
 @dataclass(frozen=True)
@@ -93,6 +95,14 @@ def replay_frame(rgb, depth, profile, camera, scene, sample, prior_reserve):
     }
 
 
+def require_station_coverage(capture, case):
+    expected = Counter((round(station * 1000), view)
+                       for station in STATIONS_M for view in (PRIMARY, BACKUP))
+    actual = Counter((sample["station_mm"], sample["view"]) for sample in capture["samples"])
+    if capture["frozen_route"]["terminal"] != "STATIONS_COMPLETE" or actual != expected:
+        raise ValueError(f"incomplete air station/view coverage: {case}")
+
+
 def campaign_frames(directory, case):
     manifest = load(directory / "manifest.json")
     if manifest["case"] != case or manifest["campaign"] != "ocm-c5-sensor-reserve-capture":
@@ -106,6 +116,7 @@ def campaign_frames(directory, case):
     capture = load(valid.pop("capture.json"))
     if len(valid) != len(capture["samples"]) or set(valid) != {row["file"] for row in capture["samples"]}:
         raise ValueError(f"frame manifest and captures disagree: {case}")
+    require_station_coverage(capture, case)
     return manifest, capture, valid
 
 
@@ -167,8 +178,6 @@ def run(args):
         "collision_aperture_and_tray_unchanged_between_scenarios": all(
             geometry == geometries[0] for geometry in geometries
         ),
-        "three_existing_reference_cases_complete": all(cases[case]["terminal"] == "STATIONS_COMPLETE"
-                                                        for case in CASES if case not in new),
         "clean_replay_matches_all_same_camera_controller_frames": bool(reference_frames) and all(
             row["replay"]["clean"].get("matches_clean_controller_pose") is True for row in reference_frames
         ),

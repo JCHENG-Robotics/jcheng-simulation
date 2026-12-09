@@ -26,17 +26,17 @@
       "frames": 40,
       "invalid": {},
       "max_axis_overstatement_mm": [
-        0.01243622144318779,
-        0.02847433700254448
+        0.012436221443132278,
+        0.028474337002440397
       ],
-      "max_relative_position_error_mm": 0.03654936788686794,
-      "max_wall_overstatement_mm": 0.02847433700254448,
+      "max_relative_position_error_mm": 0.03654936788683351,
+      "max_wall_overstatement_mm": 0.028474337002440397,
       "original_shadow_positive": 0,
       "valid": 40,
       "worst_overstatement_frame": {
         "axis_overstatement_mm": [
-          0.006091417124542975,
-          0.02847433700254448
+          0.006091417124529097,
+          0.028474337002440397
         ],
         "case": "held_sensor_xy",
         "station_mm": 80.0,
@@ -52,17 +52,17 @@
       "frames": 40,
       "invalid": {},
       "max_axis_overstatement_mm": [
-        0.050593484134692224,
-        -0.06539035652625841
+        0.0505934841345812,
+        -0.06539035652613351
       ],
-      "max_relative_position_error_mm": 0.21090639238476103,
-      "max_wall_overstatement_mm": 0.14558411834911944,
+      "max_relative_position_error_mm": 0.21090639238471962,
+      "max_wall_overstatement_mm": 0.1455841183491472,
       "original_shadow_positive": 0,
       "valid": 40,
       "worst_overstatement_frame": {
         "axis_overstatement_mm": [
-          0.050593484134692224,
-          -0.10772943290045939
+          0.0505934841345812,
+          -0.10772943290034143
         ],
         "case": "held_sensor_friction",
         "station_mm": 60.0,
@@ -80,17 +80,17 @@
       "frames": 40,
       "invalid": {},
       "max_axis_overstatement_mm": [
-        0.08404408879220115,
-        -0.050476598281327945
+        0.08404408879213177,
+        -0.05047659828109896
       ],
-      "max_relative_position_error_mm": 0.2296946689693198,
-      "max_wall_overstatement_mm": 0.20272886109119764,
+      "max_relative_position_error_mm": 0.2296946689691499,
+      "max_wall_overstatement_mm": 0.2027288610912114,
       "original_shadow_positive": 0,
       "valid": 40,
       "worst_overstatement_frame": {
         "axis_overstatement_mm": [
-          0.08404408879220115,
-          -0.07974754548440571
+          0.08404408879213177,
+          -0.07974754548428775
         ],
         "case": "y_pos",
         "station_mm": 80.0,
@@ -108,17 +108,17 @@
         "missing_tray_fit": 2
       },
       "max_axis_overstatement_mm": [
-        0.04585455569125485,
-        0.03053460959799581
+        0.04585455569124097,
+        0.03053460959786397
       ],
-      "max_relative_position_error_mm": 0.08097242115951109,
-      "max_wall_overstatement_mm": 0.05560189249773084,
+      "max_relative_position_error_mm": 0.08097242115958139,
+      "max_wall_overstatement_mm": 0.05560189249774483,
       "original_shadow_positive": 0,
       "valid": 38,
       "worst_overstatement_frame": {
         "axis_overstatement_mm": [
-          0.04585455569125485,
-          0.0004964889372544024
+          0.04585455569124097,
+          0.0004964889371225634
         ],
         "case": "held_view_xy",
         "station_mm": 60.0,
@@ -137,16 +137,16 @@
       "invalid": {},
       "max_axis_overstatement_mm": [
         0.06987601487948303,
-        0.013086484596115666
+        0.013086484596122605
       ],
-      "max_relative_position_error_mm": 0.07848429795034025,
+      "max_relative_position_error_mm": 0.07848429795038366,
       "max_wall_overstatement_mm": 0.06987601487948303,
       "original_shadow_positive": 0,
       "valid": 40,
       "worst_overstatement_frame": {
         "axis_overstatement_mm": [
           0.06987601487948303,
-          0.012559212324951552
+          0.01255921232495849
         ],
         "case": "center_step",
         "station_mm": 80.0,
@@ -162,17 +162,17 @@
       "frames": 40,
       "invalid": {},
       "max_axis_overstatement_mm": [
-        0.029073218611466722,
-        0.017208170949328805
+        0.0290732186114806,
+        0.0172081709492386
       ],
-      "max_relative_position_error_mm": 0.2587898872464097,
-      "max_wall_overstatement_mm": 0.029073218611466722,
+      "max_relative_position_error_mm": 0.25878988724630353,
+      "max_wall_overstatement_mm": 0.0290732186114806,
       "original_shadow_positive": 0,
       "valid": 40,
       "worst_overstatement_frame": {
         "axis_overstatement_mm": [
-          0.029073218611466722,
-          0.0019295173649680475
+          0.0290732186114806,
+          0.001929517364863964
         ],
         "case": "held_view_xy",
         "station_mm": 40.0,
@@ -205,17 +205,17 @@
       "frames": 40,
       "invalid": {},
       "max_axis_overstatement_mm": [
-        0.041645157694447654,
-        0.03594466824700243
+        0.04164515769435051,
+        0.035944668247113454
       ],
-      "max_relative_position_error_mm": 0.21537810265174062,
-      "max_wall_overstatement_mm": 0.045998157749777,
+      "max_relative_position_error_mm": 0.21537810265190527,
+      "max_wall_overstatement_mm": 0.04599815774973537,
       "original_shadow_positive": 0,
       "valid": 40,
       "worst_overstatement_frame": {
         "axis_overstatement_mm": [
-          0.041645157694447654,
-          0.015796364413803166
+          0.04164515769435051,
+          0.015796364413477038
         ],
         "case": "y_pos",
         "station_mm": 80.0,
@@ -678,8 +678,7 @@
     "blackout_never_yields_pose": true,
     "clean_replay_matches_all_same_camera_controller_frames": true,
     "collision_aperture_and_tray_unchanged_between_scenarios": true,
-    "original_physics_air_floor_and_insertion_denial": true,
-    "three_existing_reference_cases_complete": true
+    "original_physics_air_floor_and_insertion_denial": true
   },
   "final_30mm_station": {
     "blank_rgb": {
@@ -708,17 +707,17 @@
       "frames": 10,
       "invalid": {},
       "max_axis_overstatement_mm": [
-        -0.0016534938871159977,
-        0.015382660624091438
+        -0.0016534938870604865,
+        0.015382660623973476
       ],
-      "max_relative_position_error_mm": 0.01987232125595791,
-      "max_wall_overstatement_mm": 0.015382660624091438,
+      "max_relative_position_error_mm": 0.019872321255903994,
+      "max_wall_overstatement_mm": 0.015382660623973476,
       "original_shadow_positive": 0,
       "valid": 10,
       "worst_overstatement_frame": {
         "axis_overstatement_mm": [
           -0.002887979365540083,
-          0.015382660624091438
+          0.015382660623973476
         ],
         "case": "center_step",
         "station_mm": 30.0,
@@ -734,17 +733,17 @@
       "frames": 10,
       "invalid": {},
       "max_axis_overstatement_mm": [
-        0.039172031908465965,
-        -0.06539035652625841
+        0.03917203190843821,
+        -0.06539035652613351
       ],
-      "max_relative_position_error_mm": 0.12613504982464777,
-      "max_wall_overstatement_mm": 0.08528279405028294,
+      "max_relative_position_error_mm": 0.1261350498245369,
+      "max_wall_overstatement_mm": 0.08528279405015105,
       "original_shadow_positive": 0,
       "valid": 10,
       "worst_overstatement_frame": {
         "axis_overstatement_mm": [
-          0.039172031908465965,
-          -0.06539035652625841
+          0.03917203190843821,
+          -0.06539035652613351
         ],
         "case": "held_view_xy",
         "station_mm": 30.0,
@@ -760,17 +759,17 @@
       "frames": 10,
       "invalid": {},
       "max_axis_overstatement_mm": [
-        -0.03314413149312079,
-        -0.050476598281327945
+        -0.03314413149310691,
+        -0.05047659828109896
       ],
-      "max_relative_position_error_mm": 0.12432749650760733,
-      "max_wall_overstatement_mm": 0.11260238678683504,
+      "max_relative_position_error_mm": 0.12432749650748046,
+      "max_wall_overstatement_mm": 0.11260238678671708,
       "original_shadow_positive": 0,
       "valid": 10,
       "worst_overstatement_frame": {
         "axis_overstatement_mm": [
-          -0.03314413149312079,
-          -0.06407117382916522
+          -0.03314413149310691,
+          -0.06407117382904032
         ],
         "case": "y_pos",
         "station_mm": 30.0,
@@ -786,17 +785,17 @@
       "frames": 10,
       "invalid": {},
       "max_axis_overstatement_mm": [
-        0.030998018529904137,
-        0.011733022394183612
+        0.030998018529834748,
+        0.011733022394301573
       ],
-      "max_relative_position_error_mm": 0.06473935195894556,
-      "max_wall_overstatement_mm": 0.033445573416959695,
+      "max_relative_position_error_mm": 0.0647393519591293,
+      "max_wall_overstatement_mm": 0.033445573417119345,
       "original_shadow_positive": 0,
       "valid": 10,
       "worst_overstatement_frame": {
         "axis_overstatement_mm": [
-          0.030998018529904137,
-          -0.025127342663328056
+          0.030998018529834748,
+          -0.0251273426635501
         ],
         "case": "held_sensor_xy",
         "station_mm": 30.0,
@@ -812,17 +811,17 @@
       "frames": 10,
       "invalid": {},
       "max_axis_overstatement_mm": [
-        -0.03949903178238068,
-        0.0010931164832334028
+        -0.0394990317823668,
+        0.001093116483157075
       ],
-      "max_relative_position_error_mm": 0.04630875480364679,
+      "max_relative_position_error_mm": 0.04630875480365863,
       "max_wall_overstatement_mm": 0.03850068967913012,
       "original_shadow_positive": 0,
       "valid": 10,
       "worst_overstatement_frame": {
         "axis_overstatement_mm": [
-          -0.042728952313372814,
-          0.0010931164832334028
+          -0.042728952313303425,
+          0.001093116483157075
         ],
         "case": "held_sensor_xy",
         "station_mm": 30.0,
@@ -838,17 +837,17 @@
       "frames": 10,
       "invalid": {},
       "max_axis_overstatement_mm": [
-        0.027737475561354086,
-        0.0031685019730651187
+        0.027737475561367964,
+        0.003168501972988791
       ],
-      "max_relative_position_error_mm": 0.1506205534474231,
-      "max_wall_overstatement_mm": 0.028956234320004492,
+      "max_relative_position_error_mm": 0.1506205534475948,
+      "max_wall_overstatement_mm": 0.028956234319990615,
       "original_shadow_positive": 0,
       "valid": 10,
       "worst_overstatement_frame": {
         "axis_overstatement_mm": [
-          0.027737475561354086,
-          -0.006351419120635693
+          0.027737475561367964,
+          -0.006351419120732837
         ],
         "case": "held_view_xy",
         "station_mm": 30.0,
@@ -881,17 +880,17 @@
       "frames": 10,
       "invalid": {},
       "max_axis_overstatement_mm": [
-        -0.03226273297736448,
-        0.018411284884868595
+        -0.03226273297739224,
+        0.018411284884979617
       ],
-      "max_relative_position_error_mm": 0.13181193710165204,
-      "max_wall_overstatement_mm": 0.04167920602864139,
+      "max_relative_position_error_mm": 0.13181193710138184,
+      "max_wall_overstatement_mm": 0.041679206028558125,
       "original_shadow_positive": 0,
       "valid": 10,
       "worst_overstatement_frame": {
         "axis_overstatement_mm": [
-          -0.03226273297736448,
-          0.018411284884868595
+          -0.03226273297739224,
+          0.018411284884979617
         ],
         "case": "y_pos",
         "station_mm": 30.0,
@@ -950,17 +949,17 @@
       "frames": 16,
       "invalid": {},
       "max_axis_overstatement_mm": [
-        0.010977390629191008,
-        0.02847433700254448
+        0.01097739062912162,
+        0.028474337002440397
       ],
-      "max_relative_position_error_mm": 0.036347932837367286,
-      "max_wall_overstatement_mm": 0.02847433700254448,
+      "max_relative_position_error_mm": 0.03634793283754375,
+      "max_wall_overstatement_mm": 0.028474337002440397,
       "original_shadow_positive": 0,
       "valid": 16,
       "worst_overstatement_frame": {
         "axis_overstatement_mm": [
-          0.006091417124542975,
-          0.02847433700254448
+          0.006091417124529097,
+          0.028474337002440397
         ],
         "case": "held_sensor_xy",
         "station_mm": 80.0,
@@ -976,17 +975,17 @@
       "frames": 16,
       "invalid": {},
       "max_axis_overstatement_mm": [
-        0.050593484134692224,
-        -0.06900083144994323
+        0.0505934841345812,
+        -0.06900083144979752
       ],
-      "max_relative_position_error_mm": 0.2083817949801079,
+      "max_relative_position_error_mm": 0.20838179498007034,
       "max_wall_overstatement_mm": 0.14404330390577902,
       "original_shadow_positive": 0,
       "valid": 16,
       "worst_overstatement_frame": {
         "axis_overstatement_mm": [
-          0.050593484134692224,
-          -0.10772943290045939
+          0.0505934841345812,
+          -0.10772943290034143
         ],
         "case": "held_sensor_friction",
         "station_mm": 60.0,
@@ -1004,17 +1003,17 @@
       "frames": 16,
       "invalid": {},
       "max_axis_overstatement_mm": [
-        0.08235853691530848,
-        -0.050476598281327945
+        0.08235853691526684,
+        -0.05047659828109896
       ],
-      "max_relative_position_error_mm": 0.22956653564829374,
-      "max_wall_overstatement_mm": 0.20272886109119764,
+      "max_relative_position_error_mm": 0.22956653564831092,
+      "max_wall_overstatement_mm": 0.2027288610912114,
       "original_shadow_positive": 0,
       "valid": 16,
       "worst_overstatement_frame": {
         "axis_overstatement_mm": [
-          0.08235853691530848,
-          -0.08073929059213697
+          0.08235853691526684,
+          -0.08073929059189411
         ],
         "case": "held_sensor_friction",
         "station_mm": 80.0,
@@ -1032,17 +1031,17 @@
         "missing_tray_fit": 1
       },
       "max_axis_overstatement_mm": [
-        0.04200412724490732,
-        0.026348459739450325
+        0.04200412724487956,
+        0.026348459739332364
       ],
-      "max_relative_position_error_mm": 0.07593711071155419,
-      "max_wall_overstatement_mm": 0.05336988059986836,
+      "max_relative_position_error_mm": 0.07593711071157891,
+      "max_wall_overstatement_mm": 0.05336988059988235,
       "original_shadow_positive": 0,
       "valid": 15,
       "worst_overstatement_frame": {
         "axis_overstatement_mm": [
-          0.04200412724490732,
-          0.02140249726755722
+          0.04200412724487956,
+          0.021402497267439258
         ],
         "case": "held_sensor_friction",
         "station_mm": 60.0,
@@ -1060,17 +1059,17 @@
       "frames": 16,
       "invalid": {},
       "max_axis_overstatement_mm": [
-        0.06965557993704463,
-        0.013086484596115666
+        0.06965557993705851,
+        0.013086484596122605
       ],
-      "max_relative_position_error_mm": 0.07848429795034025,
-      "max_wall_overstatement_mm": 0.06965557993704463,
+      "max_relative_position_error_mm": 0.07848429795038366,
+      "max_wall_overstatement_mm": 0.06965557993705851,
       "original_shadow_positive": 0,
       "valid": 16,
       "worst_overstatement_frame": {
         "axis_overstatement_mm": [
-          0.06965557993704463,
-          0.01223052555015397
+          0.06965557993705851,
+          0.012230525550160909
         ],
         "case": "held_sensor_xy",
         "station_mm": 80.0,
@@ -1086,17 +1085,17 @@
       "frames": 16,
       "invalid": {},
       "max_axis_overstatement_mm": [
-        0.02875396620481696,
-        0.017208170949328805
+        0.028753966204719816,
+        0.0172081709492386
       ],
-      "max_relative_position_error_mm": 0.2573820241092029,
-      "max_wall_overstatement_mm": 0.02875396620481696,
+      "max_relative_position_error_mm": 0.2573820241090923,
+      "max_wall_overstatement_mm": 0.028753966204719816,
       "original_shadow_positive": 0,
       "valid": 16,
       "worst_overstatement_frame": {
         "axis_overstatement_mm": [
-          0.02875396620481696,
-          0.0054960742557966236
+          0.028753966204719816,
+          0.00549607425569254
         ],
         "case": "held_sensor_xy",
         "station_mm": 40.0,
@@ -1129,17 +1128,17 @@
       "frames": 16,
       "invalid": {},
       "max_axis_overstatement_mm": [
-        0.039913141793287976,
-        0.03376829775165319
+        0.03991314179324634,
+        0.033768297751736454
       ],
-      "max_relative_position_error_mm": 0.21447421920756146,
-      "max_wall_overstatement_mm": 0.04494348848328722,
+      "max_relative_position_error_mm": 0.21447421920763898,
+      "max_wall_overstatement_mm": 0.04494348848320395,
       "original_shadow_positive": 0,
       "valid": 16,
       "worst_overstatement_frame": {
         "axis_overstatement_mm": [
-          0.039913141793287976,
-          0.017943113644676434
+          0.03991314179324634,
+          0.01794311364456541
         ],
         "case": "held_sensor_friction",
         "station_mm": 80.0,
@@ -1228,5 +1227,5 @@
     }
   },
   "same_camera_controller_frames": 20,
-  "source_sha256": "b2b04ad9e64c28ce0edecc2f174558f7dc562cb94ba2006e15adb43b93c54154"
+  "source_sha256": "83bda8152fcd279243966f87bac70f7cc3d42bd82021d922407f9725f7722298"
 }

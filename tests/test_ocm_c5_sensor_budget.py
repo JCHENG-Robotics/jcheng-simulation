@@ -4,9 +4,10 @@ from pathlib import Path
 import sys
 
 import numpy as np
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from ocm_c5_sensor_budget import PROFILES, perturb
+from ocm_c5_sensor_budget import BACKUP, PRIMARY, PROFILES, perturb, require_station_coverage
 
 
 def test_scale_and_offset_modify_depth_only():
@@ -36,3 +37,19 @@ def test_blackout_keeps_depth_but_cannot_leave_color_markers():
     dark, unchanged = perturb(rgb, depth, PROFILES["blank_rgb"])
     assert not dark.any()
     np.testing.assert_array_equal(unchanged, depth)
+
+
+@pytest.mark.parametrize("fault", ("missing_camera", "duplicate_camera", "early_stop"))
+def test_incomplete_held_out_capture_cannot_pass_replay(fault):
+    samples = [{"station_mm": station, "view": view}
+               for station in (80.0, 60.0, 40.0, 30.0) for view in (PRIMARY, BACKUP)]
+    capture = {"samples": samples, "frozen_route": {"terminal": "STATIONS_COMPLETE"}}
+    require_station_coverage(capture, "held_sensor_xy")
+    if fault == "missing_camera":
+        samples.pop()
+    elif fault == "duplicate_camera":
+        samples[-1] = samples[-2]
+    else:
+        capture["frozen_route"]["terminal"] = "TIMEOUT"
+    with pytest.raises(ValueError, match="incomplete air station/view coverage: held_sensor_xy"):
+        require_station_coverage(capture, "held_sensor_xy")
