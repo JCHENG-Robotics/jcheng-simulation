@@ -15,6 +15,10 @@
 > **No hardware was accessed and no hardware motion was commanded.** L5 is not
 > applicable because this repository has no hardware path.
 
+## PiPER X simulation evidence (2026-12-08)
+
+[GSH seating study](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/43) reports 24/24 negative-edge holdout cases for each of its two observation bias settings with the revised model controller. [OCM C5 geometry audit](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/44) reproduced the original C5 rejection across eight completed air-approach endpoints. These results have separate protocols. KIC G1.2 records no physical calibration and K2/K3 remain blocked.
+
 ## DTC simulation evidence (2026-12-07)
 
 The 2026-12-07 [DTC report](docs/DTC-20261206-G1-REPORT.md) records a centered seating baseline and different 2 mm offset outcomes between Gazebo/Bullet and MuJoCo. No Isaac Sim scene ran. The results are simulator-specific and add no hardware acceptance.
