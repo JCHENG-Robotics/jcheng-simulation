@@ -12,9 +12,37 @@
 > mobile base, the second gripper finger, the external camera model and the
 > contract revision are not started.
 
-## PiPER X simulation evidence (2026-12-08)
+## PiPER X simulation evidence (2026-12-08, synced 2026-12-10)
 
-[KIC G1.2](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/28) adds offline image lineage, a bimanual audit and diagnostics. [GSH seating study](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/43) records simulated seating improvement in the pinned MuJoCo fixture. The separate [OCM C5 geometry audit](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/44) still rejects C5 for its frozen air-approach cases. [Isaac Sim diagnosis](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/22) remains blocked after a clean installation. Reproduce the engine-specific contact findings independently and retain the separate OCM clearance gate. Physical calibration, contact validation and Isaac Sim remain open.
+Offline MuJoCo only; simulated motion commands, no device opened. The OCM
+pre-insertion chain (MuJoCo 3.17.0, EGL, simulated CRM fixture) links six studies:
+same-camera pose selection, 27-run tray levelling, 9 approach trials through
+80/60/40/30 mm stations (lowest air gap 30.725 mm), 12 dual-view station checks,
+15 camera-handover trials (three main-camera failures, 11 backup windows each),
+12 fixture-witness trials, 13 asynchronous trials (25/32/40 ms sampling, 50 ms
+maximum frame age) and 13 camera-clock trials (+85/−70/+35 ms offset,
+140/−180/+90 ppm drift). The C5 gate returned `NO_POSITIVE_ALIGNMENT_MARGIN`
+everywhere with **0 insertion commands**: 129×87 mm slot, 0.50 mm per side,
+against a 0.727–0.738 mm observation budget giving X margins of
+−0.555 to −0.481 mm; levelling alone reaches 0.144° nominal tilt (XY 0.191 mm)
+but −0.449/−0.270 mm after budget. GSH C5 seating (MuJoCo 3.3.7) raises the
+negative-edge 24-case grid from 18/24 and 14/24 in the control arms to 24/24
+with world-X seat feedback, while central and positive 12-case grids stay 12/12
+in both arms. KIC G1.2 records image lineage dedup (586 drops, 94 unique-state
+drops), a partial bimanual audit, a passing 34-case Gazebo 8.15.0
+Bullet-Featherstone snapshot check and a native mimic check that passes on
+Bullet Featherstone and fails on DART; G2 offline readiness is PARTIAL and
+physical calibration is NO. DTC-CRM C2–C5 (MuJoCo 3.17) keeps its negative
+result: 16 contact pairs per sweep, 5/6 lifts, 7.12 mm transport error against a
+0.40 mm tolerance, no seating, 0/27 carry scenarios at 0.40 mm, with the force
+and clearance snapshots awaiting re-measurement after the review corrections.
+
+Next: re-measure the DTC-CRM force/clearance numbers with the corrected
+scripts, reproduce the engine-specific contact findings independently, and keep
+the OCM clearance gate separate from any alignment improvement. Physical
+calibration, contact validation and Isaac Sim
+([still blocked](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/22))
+remain open.
 
 ## DTC simulation evidence (2026-12-07)
 

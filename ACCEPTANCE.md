@@ -15,9 +15,31 @@
 > **No hardware was accessed and no hardware motion was commanded.** L5 is not
 > applicable because this repository has no hardware path.
 
-## PiPER X simulation evidence (2026-12-08)
+## PiPER X simulation evidence (2026-12-08, synced 2026-12-10)
 
-[GSH seating study](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/43) reports 24/24 negative-edge holdout cases for each of its two observation bias settings with the revised model controller. [OCM C5 geometry audit](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/44) reproduced the original C5 rejection across eight completed air-approach endpoints. These results have separate protocols. KIC G1.2 records no physical calibration and K2/K3 remain blocked.
+Offline MuJoCo only, with simulated motion commands. These records extend the
+acceptance scope; they do not change L5. Scene, engine and episode counts are
+stated per study so no result is quoted outside its fixture.
+
+| Study | Scene / engine | Trials | Result | Status |
+|---|---|---|---|---|
+| OCM same-view alignment | MuJoCo 3.17.0/EGL, simulated CRM fixture, marker cameras | 190 pose estimates per strategy (10 captures × 19 perturbations); 32 closed-loop runs (4 cases × 4 faults × 2 strategies); 4 C5 diagnostics | same-camera max XY 0.038 mm vs 0.366 mm independent view; C4 endpoint 0.091 mm; tilted tray margin −1.167 mm; 0 insertion commands | offline, pass for diagnosis only |
+| OCM tray levelling | same | 27 runs (5 probes, 14 paired, 8 refinement) | nominal tilt 2.097° → 0.144°, XY 0.191 mm; C5 gate −0.449/−0.270 mm; 0 insertion commands | offline |
+| OCM pre-insertion approach | same | 9 trials, 33 windows (18.15 s sim) per descent | four stations 80/60/40/30 mm; lowest air gap 30.725 mm; 68 valid RGB-D observations, Z error ≤ 0.0293 mm; 0 insertion commands | offline |
+| OCM backup view | same | 3 cases × 4 stations | backup `south_east_high` 12/12 stations alone and paired; top view alone 0/12 | offline |
+| OCM camera handover | same | 15 trials | 3 main-camera failures, 11 backup windows each; double failure stops at 58.322/58.341 mm; lowest gap 30.719 mm; 0 insertion commands | offline |
+| OCM fixture witness | same | 12 trials | common +3 mm offset detected only with the third view (stop at 80.780–80.791 mm); all-three-route +3 mm still passes; lowest gap 30.725 mm | offline |
+| OCM asynchronous delivery | same | 13 trials | sampling 25/32/40 ms; max frame age 50 ms, max per-decision span 30 ms; lowest gap 30.624 mm | offline |
+| OCM camera clocks | same | 13 cases | offsets +85/−70/+35 ms, drift 140/−180/+90 ppm; max frame interval 12.506 ms, max authorization span 46.497 ms; lowest gap 30.624 mm; 0 insertion commands | offline |
+| OCM C5 geometry budget | same | 13 mainline trials, 8 scored endpoints, 3 scenes | 129×87 mm slot, 0.50 mm/side, 4.89 mm depth; observation budget 0.727–0.738 mm; X margin −0.555 to −0.481 mm; 8/13 geometry rejections `NO_POSITIVE_ALIGNMENT_MARGIN`; other 5 blocked: 1 `C4_LEVEL_D_NOT_MET`, 4 `WITNESS_TIME_OR_VISIBILITY_UNAVAILABLE` (13/13 blocked total) | offline |
+| GSH C5 seating | MuJoCo 3.3.7, 1 ms steps, pinned CRM fixture | six scenario/bias pairs (24 + 24 + 12 + 12 + 12 + 12 cases) | negative edge: control 18/24 and 14/24, world-X feedback 24/24 in both bias settings; central and positive 12/12 in both arms; lowest treated margin 0.01282 mm | offline; physical reproduction pending |
+| KIC G1.2 | NumPy/Python offline analysis; Gazebo Sim 8.15.0 snapshots | 586 drops / 94 unique states; 34 Gazebo cases; 7 mimic cases | lineage dedup reproduced; bimanual audit partial; snapshot pass (1.04e-7 rad); mimic PASS Bullet Featherstone, FAIL DART | offline; physical calibration NO, K2/K3 BLOCKED |
+| DTC-CRM C2–C5 | MuJoCo 3.17 | 6 C2/C3 sweeps, 27 carry scenarios, 15 clearance probes, 1 Gazebo pair | C2 16 contact pairs/sweep; C3 5/6 lifted; C4 7.12 mm; C5 no seating (2.45 mm high); 0/27 at 0.40 mm | offline; force/clearance numbers await re-measurement after review corrections |
+
+Unverified across all of the above: real fixture tolerances, physical
+calibration, contact and insertion on the robot, true camera timestamp chains
+and network queuing, and every result below the 30 mm station. No mock, replay
+or simulation result is promoted to hardware. [Isaac Sim diagnosis](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/22) remains blocked after a clean installation.
 
 ## DTC simulation evidence (2026-12-07)
 
@@ -27,7 +49,7 @@ The 2026-12-07 [DTC report](docs/DTC-20261206-G1-REPORT.md) records a centered s
 
 | Gate | Command | Level | Result | Evidence |
 |---|---|---|---|---|
-| Contract, boundary and unit tests | `python3 -m pytest -q tests` | L0/L1 | pass (95 passed, 7 skipped in the gate environment, 2026-12-03; 86 passed + 2 skipped without ROS sourced) | `tests/` |
+| Contract, boundary and unit tests | `python3 -m pytest -q tests` | L0/L1 | pass (264 passed, 9 skipped in the gate environment, 2026-12-10) | `tests/` |
 | PiPER X MuJoCo replay/RL/DSRL pipeline | `bash scripts/check_repo_gate.sh`; replay on 1124-100 | L1 | pass, offline — 64/101 picked / 68/101 placed with `--scene-variant analysis`; raw `action` 0/9 | `pipelines/piper_x_mujoco/` |
 | PiPER X MuJoCo analysis-scene reproduction | full 101-episode replay with `--scene-variant analysis` | L1 | pass, offline — 64 picked / 68 placed / 0 dropped / 0 errors; per-episode equality with the 2026-12-03 run; scene/part hashes in `results.json` | `pipelines/piper_x_mujoco/wyt/tools/replay_kit.py`; `pipelines/piper_x_mujoco/README.md` |
 | PiPER X MuJoCo baseline-scene full-101 | replay on the checked-in 124×82×45 scene | L1 | not measured; ep0 smoke 1/1; do not quote 64/101 for the baseline | `pipelines/piper_x_mujoco/README.md` |

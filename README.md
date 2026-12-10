@@ -28,9 +28,49 @@ Everything is confined to ROS domain 43. Nothing opens a device, joins domains
 > offline simulation, not hardware validation.
 > English canonical; the Chinese README is a translation.
 
-## PiPER X simulation evidence (2026-12-08)
+## PiPER X simulation evidence (2026-12-08, synced 2026-12-10)
 
-[KIC G1.2](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/28) adds offline image lineage, a bimanual audit and diagnostics. [GSH seating study](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/43) records simulated seating improvement in the pinned MuJoCo fixture. The separate [OCM C5 geometry audit](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/44) still rejects C5 for its frozen air-approach cases. [Isaac Sim diagnosis](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/22) remains blocked after a clean installation.
+Everything below is offline simulation on the operator workstation with
+simulated motion commands. No device was opened and no hardware motion occurred.
+
+- **OCM pre-insertion chain** (MuJoCo 3.17.0, EGL, simulated PiPER X CRM fixture
+  with marker cameras). Six linked studies start from same-camera pose
+  selection, level the tray, descend through 80/60/40/30 mm air stations, add a
+  backup view, hand closed-loop control between cameras, check the fixture datum
+  with an independent third view, and finally give each camera an independent
+  clock (+85/−70/+35 ms offset, 140/−180/+90 ppm drift). Sizes are per study:
+  9 approach trials (lowest air gap 30.725 mm), 12 dual-view station checks,
+  15 handover trials (three main-camera failures, 11 backup windows each),
+  12 fixture-witness trials, 13 asynchronous trials (25/32/40 ms sampling, 50 ms
+  maximum frame age), 13 clock-bound cases, and 8 scored endpoints out of
+  13 mainline trials in the geometry budget. Every study blocked before
+  insertion (13/13 trials) and **no insertion command was sent**; the eight
+  scored geometry endpoints returned `NO_POSITIVE_ALIGNMENT_MARGIN`, while the
+  other five stopped as `C4_LEVEL_D_NOT_MET` (1) or
+  `WITNESS_TIME_OR_VISIBILITY_UNAVAILABLE` (4). The
+  measured 129×87 mm slot leaves 0.50 mm per side against a 0.727–0.738 mm
+  observation budget, so X margins are −0.555 to −0.481 mm. Tray levelling alone
+  cut nominal tilt from 2.097° to 0.144° (XY 0.191 mm) and still ends at
+  −0.449/−0.270 mm after budget.
+- **GSH C5 seating** (MuJoCo 3.3.7, 1 ms steps, pinned CRM fixture): on the
+  negative-edge 24-case grid the control arm seats 18/24 at 0 mm bias and 14/24
+  at +0.010 mm, while world-X seat feedback reaches 24/24 in both arms; the
+  central and positive 12-case grids stay 12/12 in both arms. Physical
+  reproduction is pending.
+- **KIC G1.2**: image lineage dedup (586 drops, 94 unique-state drops), a
+  bimanual audit that stays partial, a 34-case Gazebo 8.15.0
+  Bullet-Featherstone joint-state snapshot check (pass, 1.04e-7 rad arm
+  readback), and a native gripper mimic check that passes on Bullet Featherstone
+  and fails on DART. G2 offline readiness is PARTIAL; physical calibration is NO
+  and K2/K3 stay BLOCKED.
+- **DTC-CRM C2–C5** (MuJoCo 3.17): C2 contact in 16 pairs per sweep, C3 lifts in
+  5/6 sweeps (the failure is friction 0.20 with 0.04 closure), C4 arrives
+  7.12 mm off against a 0.40 mm tolerance, C5 seats nothing (2.45 mm high), and
+  0 of 27 carry scenarios reach 0.40 mm. Those force and clearance snapshots
+  predate the 2026-12-08 review corrections and must be re-measured before
+  citation.
+- [Isaac Sim diagnosis](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/22)
+  remains blocked after a clean installation.
 
 ## DTC simulation evidence (2026-12-07)
 
@@ -267,7 +307,7 @@ when ROS 2 is sourced and skip otherwise.
 
 | Claim | Level | Result | Evidence |
 |---|---|---|---|
-| Contract, catalog, boundary and unit tests | L0/L1 | pass (95 passed, 7 skipped in the gate environment, 2026-12-03; 86 passed + 2 skipped with `pytest` without ROS sourced) | `tests/` |
+| Contract, catalog, boundary and unit tests | L0/L1 | pass (264 passed, 9 skipped in the gate environment, 2026-12-10) | `tests/` |
 | Contract pin `jcheng-interfaces` `>=0.3,<0.4` | L0 | pass (2026-11-29) | `capability.yaml`; `tests/test_contract.py` |
 | PiPER X MuJoCo replay semantics (state arms + action gripper) | L1 | pass, offline — 64/101 picked / 68/101 placed on 1124-100 (analysis scene); raw `action` 0/9 | `pipelines/piper_x_mujoco/`; `references/manipulation/piper-v11-replay.md` (research) |
 | PiPER X MuJoCo baseline-scene caveat | Unverified for full-101 | ep0 smoke 1/1 on the checked-in 124×82×45 / 25 mm scene; full rate not re-measured | `pipelines/piper_x_mujoco/README.md` |
