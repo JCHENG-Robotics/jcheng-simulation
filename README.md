@@ -43,8 +43,11 @@ simulated motion commands. No device was opened and no hardware motion occurred.
   15 handover trials (three main-camera failures, 11 backup windows each),
   12 fixture-witness trials, 13 asynchronous trials (25/32/40 ms sampling, 50 ms
   maximum frame age), 13 clock-bound cases, and 8 scored endpoints out of
-  13 mainline trials in the geometry budget. Every study ended with the C5 gate
-  at `NO_POSITIVE_ALIGNMENT_MARGIN` and **no insertion command was sent**: the
+  13 mainline trials in the geometry budget. Every study blocked before
+  insertion (13/13 trials) and **no insertion command was sent**; the eight
+  scored geometry endpoints returned `NO_POSITIVE_ALIGNMENT_MARGIN`, while the
+  other five stopped as `C4_LEVEL_D_NOT_MET` (1) or
+  `WITNESS_TIME_OR_VISIBILITY_UNAVAILABLE` (4). The
   measured 129×87 mm slot leaves 0.50 mm per side against a 0.727–0.738 mm
   observation budget, so X margins are −0.555 to −0.481 mm. Tray levelling alone
   cut nominal tilt from 2.097° to 0.144° (XY 0.191 mm) and still ends at
