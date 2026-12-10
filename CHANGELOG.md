@@ -6,6 +6,39 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- **2026-12-10 (sync).** Documentation sync through 2026-12-10 covering the 24
+  commits after the 2026-12-06 sync. All results are offline MuJoCo simulation
+  with simulated motion commands; no device was opened.
+
+  - OCM pre-insertion chain (MuJoCo 3.17.0, EGL, simulated PiPER X CRM fixture,
+    marker cameras) links six studies: same-camera pose selection, tray levelling
+    (27 runs; nominal tilt 2.097° → 0.144°, XY 0.191 mm), approach through
+    80/60/40/30 mm air stations (9 trials, 33 windows each, lowest air gap
+    30.725 mm, 68 valid RGB-D observations), a backup view (12/12 stations
+    against 0/12 for the top view alone), main/backup handover (15 trials, three
+    main-camera failures with 11 backup windows each), an independent fixture
+    witness (12 trials; a common +3 mm offset is caught only when the third view
+    is enabled), asynchronous delivery (13 trials, 25/32/40 ms sampling, 50 ms
+    maximum frame age) and independent camera clocks (13 cases, +85/−70/+35 ms
+    offsets, 140/−180/+90 ppm drift, 46.497 ms maximum authorization span). Each
+    study ended at `NO_POSITIVE_ALIGNMENT_MARGIN` with **0 insertion commands**.
+    The measured 129×87 mm slot leaves 0.50 mm per side against a
+    0.727–0.738 mm observation budget, so the geometry budget reports X margins
+    of −0.555 to −0.481 mm.
+  - GSH C5 seating (MuJoCo 3.3.7, 1 ms steps): negative-edge 24-case grid moves
+    from 18/24 (0 mm bias) and 14/24 (+0.010 mm) to 24/24 in both arms with
+    world-X seat feedback; central and positive 12-case grids stay 12/12.
+    Physical reproduction pending.
+  - KIC G1.2: image lineage dedup (586 drops, 94 unique-state drops), partial
+    bimanual audit, 34-case Gazebo 8.15.0 Bullet-Featherstone joint-state
+    snapshot pass (1.04e-7 rad arm readback), native gripper mimic pass on Bullet
+    Featherstone and FAIL on DART, G2 offline readiness PARTIAL, physical
+    calibration NO, K2/K3 BLOCKED.
+  - DTC-CRM C2–C5 (MuJoCo 3.17): C2 16 contact pairs per sweep, C3 5/6 lifts,
+    C4 7.12 mm transport error against a 0.40 mm tolerance, C5 no seating
+    (2.45 mm high), 0/27 carry scenarios at 0.40 mm. Force and clearance
+    snapshots predate the review corrections and need re-measurement.
+
 - **2026-12-08.** [KIC G1.2](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/28) adds offline image lineage, a bimanual audit and diagnostics. [GSH seating study](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/43) records simulated seating improvement in the pinned MuJoCo fixture. The separate [OCM C5 geometry audit](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/44) still rejects C5 for its frozen air-approach cases. [Isaac Sim diagnosis](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/22) remains blocked after a clean installation.
 
 - The [DTC report](docs/DTC-20261206-G1-REPORT.md) records measured-geometry models, offline contact experiments and RTX 5090 MuJoCo renders. Isaac Sim startup remains blocked.
