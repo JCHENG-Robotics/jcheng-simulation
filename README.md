@@ -30,6 +30,8 @@ Everything is confined to ROS domain 43. Nothing opens a device, joins domains
 
 ## PiPER X simulation evidence (2026-12-08, synced 2026-12-10)
 
+The [RGB-D reserve stress test and fixture-depth diagnostic](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/d050e1e5b023cff7efec913f6e9fb2fcbd78fd41/docs/OCM-C5-FIXTURE-DEPTH-CHECK.md) reached Simulation main through [PR #45](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/45) on 2026-12-10. The diagnostic flagged all 13 previously observed reserve exceedances across 520 offline replay combinations, and all 40 clean frames passed. C5 remains blocked. Physical camera calibration and insertion remain unverified.
+
 Everything below is offline simulation on the operator workstation with
 simulated motion commands. No device was opened and no hardware motion occurred.
 
