@@ -15,9 +15,17 @@
 > **No hardware was accessed and no hardware motion was commanded.** L5 is not
 > applicable because this repository has no hardware path.
 
-## PiPER X simulation evidence (2026-12-08, synced 2026-12-10)
+## PiPER X simulation evidence (2026-12-08, synced 2026-12-16)
 
 The [RGB-D reserve stress test and fixture-depth diagnostic](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/d050e1e5b023cff7efec913f6e9fb2fcbd78fd41/docs/OCM-C5-FIXTURE-DEPTH-CHECK.md) reached Simulation main through [PR #45](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/45) on 2026-12-10. The diagnostic flagged all 13 previously observed reserve exceedances across 520 offline replay combinations, and all 40 clean frames passed. C5 remains blocked. Physical camera calibration and insertion remain unverified.
+
+Synced 2026-12-16. The merged RGB-D reserve stress test and fixture-depth
+diagnostic above (PR #45, recorded by PR #49) is the only change since the
+2026-12-10 sync. Repository gate: **272 passed, 9 skipped** (local run
+2026-12-16); all 64 relative links resolve. Everything remains offline MuJoCo
+with simulated motion commands; no device was opened, C5 remains blocked, and
+physical camera calibration and insertion remain unverified.
+
 
 Offline MuJoCo only, with simulated motion commands. These records extend the
 acceptance scope; they do not change L5. Scene, engine and episode counts are
@@ -51,7 +59,7 @@ The 2026-12-07 [DTC report](docs/DTC-20261206-G1-REPORT.md) records a centered s
 
 | Gate | Command | Level | Result | Evidence |
 |---|---|---|---|---|
-| Contract, boundary and unit tests | `python3 -m pytest -q tests` | L0/L1 | pass (264 passed, 9 skipped in the gate environment, 2026-12-10) | `tests/` |
+| Contract, boundary and unit tests | `python3 -m pytest -q tests` | L0/L1 | pass (272 passed, 9 skipped in the gate environment, 2026-12-16) | `tests/` |
 | PiPER X MuJoCo replay/RL/DSRL pipeline | `bash scripts/check_repo_gate.sh`; replay on 1124-100 | L1 | pass, offline — 64/101 picked / 68/101 placed with `--scene-variant analysis`; raw `action` 0/9 | `pipelines/piper_x_mujoco/` |
 | PiPER X MuJoCo analysis-scene reproduction | full 101-episode replay with `--scene-variant analysis` | L1 | pass, offline — 64 picked / 68 placed / 0 dropped / 0 errors; per-episode equality with the 2026-12-03 run; scene/part hashes in `results.json` | `pipelines/piper_x_mujoco/wyt/tools/replay_kit.py`; `pipelines/piper_x_mujoco/README.md` |
 | PiPER X MuJoCo baseline-scene full-101 | replay on the checked-in 124×82×45 scene | L1 | not measured; ep0 smoke 1/1; do not quote 64/101 for the baseline | `pipelines/piper_x_mujoco/README.md` |
