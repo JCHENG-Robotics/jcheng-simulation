@@ -12,9 +12,17 @@
 > mobile base, the second gripper finger, the external camera model and the
 > contract revision are not started.
 
-## PiPER X simulation evidence (2026-12-08, synced 2026-12-10)
+## PiPER X simulation evidence (2026-12-08, synced 2026-12-16)
 
 The [RGB-D reserve stress test and fixture-depth diagnostic](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/d050e1e5b023cff7efec913f6e9fb2fcbd78fd41/docs/OCM-C5-FIXTURE-DEPTH-CHECK.md) reached Simulation main through [PR #45](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/45) on 2026-12-10. The diagnostic flagged all 13 previously observed reserve exceedances across 520 offline replay combinations, and all 40 clean frames passed. C5 remains blocked. Physical camera calibration and insertion remain unverified.
+
+Synced 2026-12-16. The merged RGB-D reserve stress test and fixture-depth
+diagnostic above (PR #45, recorded by PR #49) is the only change since the
+2026-12-10 sync. Repository gate: **272 passed, 9 skipped** (local run
+2026-12-16); all 64 relative links resolve. Everything remains offline MuJoCo
+with simulated motion commands; no device was opened, C5 remains blocked, and
+physical camera calibration and insertion remain unverified.
+
 
 Offline MuJoCo only; simulated motion commands, no device opened. The OCM
 pre-insertion chain (MuJoCo 3.17.0, EGL, simulated CRM fixture) links six studies:

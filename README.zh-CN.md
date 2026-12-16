@@ -22,9 +22,15 @@ JCHENG 生态的离线仿真被控对象。它是一个**多机器人引擎**：
 > 这仍是离线仿真，不是硬件验证。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
-## PiPER X 仿真证据（2026-12-08，2026-12-10 同步）
+## PiPER X 仿真证据（2026-12-08，2026-12-16 同步）
 
 [RGB-D 余量压力测试与夹具深度诊断](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/d050e1e5b023cff7efec913f6e9fb2fcbd78fd41/docs/OCM-C5-FIXTURE-DEPTH-CHECK.md)已于 2026-12-10 随 [#45](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/45) 进入 Simulation 主线。离线诊断覆盖 520 组回放，标记此前全部 13 个超出余量的案例，40 张干净帧均通过。C5 仍受阻，实机相机标定与插入待验证。
+
+2026-12-16 同步。自 2026-12-10 同步以来唯一变更是上方已合并的 RGB-D 余量压力
+测试与夹具深度诊断（PR #45，由 PR #49 记录）。仓库门禁：**272 通过、9 跳过**
+（2026-12-16 本地运行）；64 份文档相对链接均可解析。全部仍为离线 MuJoCo 与仿真
+运动指令，未打开任何设备；C5 仍受阻，实机相机标定与插入仍未验证。
+
 
 以下全部是工作站上的离线仿真，运动指令也来自仿真。没有打开任何设备，也没有真实硬件运动。
 
@@ -243,7 +249,7 @@ bash scripts/check_repo_gate.sh
 
 | 声明 | 级别 | 结果 | 证据 |
 |---|---|---|---|
-| 契约、目录、边界与单元测试 | L0/L1 | 通过（gate 环境 264 通过、9 跳过，2026-12-10） | `tests/` |
+| 契约、目录、边界与单元测试 | L0/L1 | 通过（gate 环境 272 通过、9 跳过，2026-12-16） | `tests/` |
 | 契约 pin `jcheng-interfaces` `>=0.3,<0.4` | L0 | 通过（2026-11-29） | `capability.yaml`；`tests/test_contract.py` |
 | PiPER X MuJoCo replay/RL/DSRL 流水线 | L1 | 通过（离线）：1124-100 上 64/101 抓取、68/101 放置（分析场景）；原始 `action` 0/9 | `pipelines/piper_x_mujoco/` |
 | PiPER X MuJoCo 基线场景全 101 | L1 | 未重测：仓库内 124×82×45 场景仅 ep0 1/1 烟测 | `pipelines/piper_x_mujoco/README.md` |

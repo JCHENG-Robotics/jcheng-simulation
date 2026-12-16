@@ -28,9 +28,17 @@ Everything is confined to ROS domain 43. Nothing opens a device, joins domains
 > offline simulation, not hardware validation.
 > English canonical; the Chinese README is a translation.
 
-## PiPER X simulation evidence (2026-12-08, synced 2026-12-10)
+## PiPER X simulation evidence (2026-12-08, synced 2026-12-16)
 
 The [RGB-D reserve stress test and fixture-depth diagnostic](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/d050e1e5b023cff7efec913f6e9fb2fcbd78fd41/docs/OCM-C5-FIXTURE-DEPTH-CHECK.md) reached Simulation main through [PR #45](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/45) on 2026-12-10. The diagnostic flagged all 13 previously observed reserve exceedances across 520 offline replay combinations, and all 40 clean frames passed. C5 remains blocked. Physical camera calibration and insertion remain unverified.
+
+Synced 2026-12-16. The merged RGB-D reserve stress test and fixture-depth
+diagnostic above (PR #45, recorded by PR #49) is the only change since the
+2026-12-10 sync. Repository gate: **272 passed, 9 skipped** (local run
+2026-12-16); all 64 relative links resolve. Everything remains offline MuJoCo
+with simulated motion commands; no device was opened, C5 remains blocked, and
+physical camera calibration and insertion remain unverified.
+
 
 Everything below is offline simulation on the operator workstation with
 simulated motion commands. No device was opened and no hardware motion occurred.
@@ -309,7 +317,7 @@ when ROS 2 is sourced and skip otherwise.
 
 | Claim | Level | Result | Evidence |
 |---|---|---|---|
-| Contract, catalog, boundary and unit tests | L0/L1 | pass (264 passed, 9 skipped in the gate environment, 2026-12-10) | `tests/` |
+| Contract, catalog, boundary and unit tests | L0/L1 | pass (272 passed, 9 skipped in the gate environment, 2026-12-16) | `tests/` |
 | Contract pin `jcheng-interfaces` `>=0.3,<0.4` | L0 | pass (2026-11-29) | `capability.yaml`; `tests/test_contract.py` |
 | PiPER X MuJoCo replay semantics (state arms + action gripper) | L1 | pass, offline — 64/101 picked / 68/101 placed on 1124-100 (analysis scene); raw `action` 0/9 | `pipelines/piper_x_mujoco/`; `references/manipulation/piper-v11-replay.md` (research) |
 | PiPER X MuJoCo baseline-scene caveat | Unverified for full-101 | ep0 smoke 1/1 on the checked-in 124×82×45 / 25 mm scene; full rate not re-measured | `pipelines/piper_x_mujoco/README.md` |
