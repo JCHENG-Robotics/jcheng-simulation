@@ -75,6 +75,7 @@ def main():
     print(f"  顶架横梁底面 Z           = {beam_bot_mm:.2f} mm (净空 {beam_bot_mm - max_tip_z_mm:.2f} mm)")
     print(f"  顶相机底面参考 Z         = {cam_bot_mm:.2f} mm (净空 {cam_bot_mm - max_tip_z_mm:.2f} mm)")
     print(f"  带夹爪指尖最大理论重叠   = {overlap_mm:.2f} mm (关于 Y=600 对称 ±{overlap_mm/2:.2f} mm)")
+    assert beam_bot_mm > max_tip_z_mm + 50, "Gantry beam clearance < 50 mm!"
     assert cam_bot_mm > max_tip_z_mm + 50, "Top camera clearance < 50 mm!"
 
     # 4. Verify XML syntax of URDF/Xacro and both MJCF files

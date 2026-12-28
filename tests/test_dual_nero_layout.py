@@ -19,6 +19,18 @@ def test_layout_verifier_passes(capsys):
     assert "ALL CHECKS PASSED" in capsys.readouterr().out
 
 
+@pytest.mark.parametrize("part", ("beam", "camera"))
+def test_layout_verifier_rejects_low_overhead_parts(part):
+    pytest.importorskip("numpy")
+    script = runpy.run_path(str(PIPELINE / "scripts" / "verify_layout.py"))
+    if part == "beam":
+        script["cfg"]["gantry"]["beam_bottom_z_m"] = 0.85
+    else:
+        script["cfg"]["cameras"]["arm2_top_cam_nominal"]["xyz_m"][2] = 0.9
+    with pytest.raises(AssertionError, match=f"(?i){part} clearance"):
+        script["main"]()
+
+
 @pytest.mark.parametrize("name", SCENES)
 def test_scenes_are_mesh_free_with_two_seven_joint_arms(name):
     root = ET.parse(PIPELINE / "sim" / "mjcf" / name).getroot()
