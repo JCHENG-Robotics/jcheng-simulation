@@ -63,7 +63,7 @@ def main():
     print(f"  translation_mm = {[round(v*1000, 3) for v in T12[:3, 3]]} (dist = {dist_mm:.2f} mm)")
 
     # 3. Verify clearances from official URDF/STL constants
-    z_base_mm = cfg["arms"]["arm1"]["base_xyz_m"][2] * 1000
+    z_base_mm = max(cfg["arms"][a]["base_xyz_m"][2] for a in ("arm1", "arm2")) * 1000  # 取较高的一台
     max_tip_z_mm = z_base_mm + 893.01  # gripper_tip Z=138+6+749.01
     shoulder_to_tip_mm = 755.01
     beam_bot_mm = cfg["gantry"]["beam_bottom_z_m"] * 1000
@@ -88,9 +88,8 @@ def main():
         tree = ET.parse(p)
         print(f"  OK {p.relative_to(ROOT)} (root=<{tree.getroot().tag}>)")
 
-    # 5. Cross-check arm1_gripper_tip FK inside MJCF equals URDF zero pose
+    # 5. Cross-check both gripper_tip FKs inside MJCF equal URDF zero pose above the configured base
     mj = ET.parse(ROOT / "sim" / "mjcf" / "dual_nero_scene.xml").getroot()
-    arm1_root = mj.find("./worldbody/body[@name=\"arm1_base_link\"]")
 
     def quat_to_mat(q):
         w, x, y, z = q
@@ -100,21 +99,23 @@ def main():
             [2*(x*z-w*y),   2*(y*z+w*x),   1-2*(x*x+y*y)],
         ])
 
-    T = np.eye(4)
-    node = arm1_root
-    while True:
-        pos = [float(v) for v in node.attrib["pos"].split()]
-        quat = [float(v) for v in node.attrib["quat"].split()]
-        T = T @ make_T(quat_to_mat(quat), np.array(pos))
-        if node.attrib["name"] == "arm1_gripper_base":
-            tip_site = node.find("./site[@name=\"arm1_gripper_tip\"]")
-            spos = [float(v) for v in tip_site.attrib["pos"].split()]
-            tip_w = (T @ np.array(spos + [1.0]))[:3]
-            print(f"\n=== 5. MJCF 零位 FK 交叉校验 ===")
-            print(f"  arm1_gripper_tip world = {[round(v*1000, 2) for v in tip_w]} mm (期望 [600.0, 57.5, 905.01])")
-            assert np.linalg.norm(tip_w - np.array([0.600, 0.0575, 0.90501])) < 1e-4
-            break
-        node = node.find("./body")
+    print(f"\n=== 5. MJCF 零位 FK 交叉校验 ===")
+    for arm in ("arm1", "arm2"):
+        T = np.eye(4)
+        node = mj.find(f"./worldbody/body[@name='{arm}_base_link']")
+        while True:
+            pos = [float(v) for v in node.attrib["pos"].split()]
+            quat = [float(v) for v in node.attrib["quat"].split()]
+            T = T @ make_T(quat_to_mat(quat), np.array(pos))
+            if node.attrib["name"] == f"{arm}_gripper_base":
+                break
+            node = node.find("./body")
+        tip_site = node.find(f"./site[@name='{arm}_gripper_tip']")
+        spos = [float(v) for v in tip_site.attrib["pos"].split()]
+        tip_w = (T @ np.array(spos + [1.0]))[:3]
+        expected = np.array(cfg["arms"][arm]["base_xyz_m"]) + [0.0, 0.0, 0.89301]
+        print(f"  {arm}_gripper_tip world = {[round(v*1000, 2) for v in tip_w]} mm (期望 {[round(v*1000, 2) for v in expected]})")
+        assert np.linalg.norm(tip_w - expected) < 1e-4, f"{arm} scene does not match the layout file!"
 
     print("\nALL CHECKS PASSED.")
 

@@ -31,6 +31,16 @@ def test_layout_verifier_rejects_low_overhead_parts(part):
         script["main"]()
 
 
+@pytest.mark.parametrize("arm", ("arm1", "arm2"))
+@pytest.mark.parametrize("height, message", ((0.2, "beam clearance"), (0.03, "scene does not match")))
+def test_layout_verifier_checks_the_height_of_each_arm(arm, height, message):
+    pytest.importorskip("numpy")
+    script = runpy.run_path(str(PIPELINE / "scripts" / "verify_layout.py"))
+    script["cfg"]["arms"][arm]["base_xyz_m"][2] = height
+    with pytest.raises(AssertionError, match=message):
+        script["main"]()
+
+
 @pytest.mark.parametrize("name", SCENES)
 def test_scenes_are_mesh_free_with_two_seven_joint_arms(name):
     root = ET.parse(PIPELINE / "sim" / "mjcf" / name).getroot()
