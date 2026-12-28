@@ -2,6 +2,8 @@
 
 import json
 import runpy
+import sys
+import types
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -41,3 +43,36 @@ def test_readme_quotes_the_recorded_collision_rates():
     ):
         box, bridge = (rates[scene].get(key, 0.0) for scene in ("box_frame", "bridge"))
         assert f"| {label} | {box:.2f}% | {bridge:.2f}% |" in readme
+
+
+def test_overhead_cameras_are_not_counted_as_arms(monkeypatch):
+    pytest.importorskip("numpy")
+    # The classifier is pure string logic; a stub keeps MuJoCo optional.
+    monkeypatch.setitem(sys.modules, "mujoco", types.ModuleType("mujoco"))
+    classify = runpy.run_path(str(PIPELINE / "scripts" / "sim_collision_scan.py"))["classify_contact"]
+    for camera in ("arm1_top_cam_body", "arm2_top_cam_body"):
+        assert classify("arm1_finger1_geom", camera) == "arm_top_cam"
+        assert classify(camera, "arm2_link4_capsule_0") == "arm_top_cam"
+    assert classify("arm1_finger1_geom", "arm1_link2_capsule_0") == "self_collision"
+    assert classify("arm1_finger1_geom", "arm2_finger1_geom") == "arm_arm"
+
+
+def test_bridge_beams_follow_the_layout_file():
+    pytest.importorskip("numpy")
+    yaml = pytest.importorskip("yaml")
+    build = runpy.run_path(str(PIPELINE / "scripts" / "generate_mjcf.py"))["build_gantry_xml"]
+    cfg = yaml.safe_load((PIPELINE / "config" / "mount_layout.yaml").read_text(encoding="utf-8"))
+
+    def beams():
+        root = ET.fromstring(f"<g>{build(cfg, 'bridge')}</g>")
+        return {g.get("name"): (g.get("pos"), g.get("size")) for g in root.iter("geom")}
+
+    scene = ET.parse(PIPELINE / "sim" / "mjcf" / "dual_nero_bridge.xml").getroot()
+    recorded = {g.get("name"): (g.get("pos"), g.get("size")) for g in scene.iter("geom")}
+    for name in ("gantry_main_beam", "gantry_cantilever"):
+        assert beams()[name] == recorded[name]
+
+    cfg["gantry"]["bridge"].update(center_beam_y_m=0.65, cantilever_arm_length_m=0.4)
+    assert beams()["gantry_main_beam"][0].split()[1] == "0.650"
+    assert beams()["gantry_cantilever"][0].split()[1] == "0.650"
+    assert beams()["gantry_cantilever"][1].split()[1] == "0.420"

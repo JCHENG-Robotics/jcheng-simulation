@@ -34,14 +34,15 @@ def get_arm_joint_ids(model, prefix):
 
 
 def geom_group_name(name: str) -> str:
+    # 顶部相机名为 arm1_top_cam_body / arm2_top_cam_body, 必须先于手臂前缀判断
+    if "top_cam" in name:
+        return "top_cam"
     if name.startswith("arm1_"):
         return "arm1"
     if name.startswith("arm2_"):
         return "arm2"
     if name.startswith("gantry_"):
         return "gantry"
-    if "top_cam" in name:
-        return "top_cam"
     if name == "table":
         return "table"
     return "env"

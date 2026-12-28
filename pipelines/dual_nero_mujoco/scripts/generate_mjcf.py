@@ -206,10 +206,13 @@ def build_gantry_xml(cfg, gantry_type: str):
         for i, by in enumerate(g["box_frame"]["camera_beam_y_m"]):
             lines.append(f"    <geom name=\"gantry_cam_beam_{i}\" type=\"box\" pos=\"0.600 {by:.3f} {z_ctr:.3f}\" size=\"0.560 {half:.3f} {half:.3f}\" material=\"alu\"/>")
     else:
+        beam_y = g["bridge"]["center_beam_y_m"]
+        # 悬臂长度从主梁中心起算, 末端再加半个型材宽
+        arm_half = g["bridge"]["cantilever_arm_length_m"] + half
         for i, (px, py) in enumerate(g["bridge"]["posts_xy_m"]):
             lines.append(f"    <geom name=\"gantry_post_{i}\" type=\"box\" pos=\"{px:.3f} {py:.3f} {post_zc:.3f}\" size=\"{half:.3f} {half:.3f} {post_zc:.3f}\" material=\"alu\"/>")
-        lines.append(f"    <geom name=\"gantry_main_beam\" type=\"box\" pos=\"0.600 0.600 {z_ctr:.3f}\" size=\"0.560 {half:.3f} {half:.3f}\" material=\"alu\"/>")
-        lines.append(f"    <geom name=\"gantry_cantilever\" type=\"box\" pos=\"0.600 0.600 {z_ctr:.3f}\" size=\"{half:.3f} 0.320 {half:.3f}\" material=\"alu\"/>")
+        lines.append(f"    <geom name=\"gantry_main_beam\" type=\"box\" pos=\"0.600 {beam_y:.3f} {z_ctr:.3f}\" size=\"0.560 {half:.3f} {half:.3f}\" material=\"alu\"/>")
+        lines.append(f"    <geom name=\"gantry_cantilever\" type=\"box\" pos=\"0.600 {beam_y:.3f} {z_ctr:.3f}\" size=\"{half:.3f} {arm_half:.3f} {half:.3f}\" material=\"alu\"/>")
     # Top camera placeholder bodies & sites
     for key in ("arm1_top_cam_nominal", "arm2_top_cam_nominal"):
         cx, cy, cz = cfg["cameras"][key]["xyz_m"]
