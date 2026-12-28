@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  双臂 AgileX NERO (7-DoF) + agx_gripper 前后对向仿真场景 (ROS 2 / MoveIt2 / RViz2)
+  坐标系与参数来自 config/mount_layout.yaml (方案 A: 底板外框居中垫板, 垫板高 12 mm)
+  依赖: agx_arm_description 包 (含 agilexrobotics/agx_arm_urdf @ 680fa925cd)
+  注: 因官方 nero_with_gripper_description.xacro 未带 prefix 宏参数, 本文件提供
+      双臂独立命名空间场景装配模板; 直接使用前若需同树加载两臂, 请在 xacro 中
+      为单臂加前缀或使用独立 robot_state_publisher + TF 静态发布.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="dual_nero_scene">
+
+  <!-- 顶架方案切换: box_frame (推荐, 四角框式零悬臂) | bridge (跨桌门字桥架) -->
+  <xacro:arg name="gantry_type" default="box_frame"/>
+  <xacro:arg name="beam_bottom_z" default="1.100"/>
+  <xacro:property name="gantry_type" value="$(arg gantry_type)"/>
+  <xacro:property name="prof" value="0.040"/>
+  <xacro:property name="beam_z_bot" value="$(arg beam_bottom_z)"/>
+  <xacro:property name="beam_z_ctr" value="${beam_z_bot + prof / 2.0}"/>
+  <xacro:property name="post_h" value="${beam_z_bot + prof}"/>
+  <xacro:property name="post_z_ctr" value="${post_h / 2.0}"/>
+
+  <material name="mat_table"><color rgba="0.34 0.36 0.39 1.0"/></material>
+  <material name="mat_riser"><color rgba="0.72 0.75 0.79 1.0"/></material>
+  <material name="mat_alu"><color rgba="0.62 0.65 0.69 1.0"/></material>
+  <material name="mat_cam"><color rgba="0.16 0.19 0.24 1.0"/></material>
+
+  <link name="world"/>
+
+  <!-- 桌板: 1200 x 1200 x 235 mm, 顶面 Z = 0 -->
+  <link name="table_link">
+    <visual>
+      <origin xyz="0.600 0.600 -0.1175" rpy="0 0 0"/>
+      <geometry><box size="1.200 1.200 0.235"/></geometry>
+      <material name="mat_table"/>
+    </visual>
+    <collision>
+      <origin xyz="0.600 0.600 -0.1175" rpy="0 0 0"/>
+      <geometry><box size="1.200 1.200 0.235"/></geometry>
+    </collision>
+  </link>
+  <joint name="world_to_table" type="fixed">
+    <parent link="world"/><child link="table_link"/>
+  </joint>
+
+  <!-- 垫板 1 & 2: 260 x 100 x 12 mm -->
+  <link name="arm1_riser_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.260 0.100 0.012"/></geometry>
+      <material name="mat_riser"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.260 0.100 0.012"/></geometry>
+    </collision>
+  </link>
+  <joint name="world_to_arm1_riser" type="fixed">
+    <parent link="world"/><child link="arm1_riser_link"/>
+    <origin xyz="0.600 0.050 0.006" rpy="0 0 0"/>
+  </joint>
+
+  <link name="arm2_riser_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.260 0.100 0.012"/></geometry>
+      <material name="mat_riser"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.260 0.100 0.012"/></geometry>
+    </collision>
+  </link>
+  <joint name="world_to_arm2_riser" type="fixed">
+    <parent link="world"/><child link="arm2_riser_link"/>
+    <origin xyz="0.600 1.150 0.006" rpy="0 0 0"/>
+  </joint>
+
+  <!-- 臂 1 / 臂 2 base_link 挂载锚点 (方案 A: 底板外框居中于垫板) -->
+  <link name="arm1_mount_frame"/>
+  <joint name="world_to_arm1_mount" type="fixed">
+    <parent link="world"/><child link="arm1_mount_frame"/>
+    <origin xyz="0.600 0.0575 0.012" rpy="0 0 1.5707963267948966"/>
+  </joint>
+
+  <link name="arm2_mount_frame"/>
+  <joint name="world_to_arm2_mount" type="fixed">
+    <parent link="world"/><child link="arm2_mount_frame"/>
+    <origin xyz="0.600 1.1425 0.012" rpy="0 0 -1.5707963267948966"/>
+  </joint>
+
+  <!-- 四角框式顶架 (推荐: 零悬臂) -->
+  <xacro:if value="${gantry_type == 'box_frame'}">
+    <xacro:macro name="post" params="name x y">
+      <link name="${name}">
+        <visual><geometry><box size="${prof} ${prof} ${post_h}"/></geometry><material name="mat_alu"/></visual>
+        <collision><geometry><box size="${prof} ${prof} ${post_h}"/></geometry></collision>
+      </link>
+      <joint name="world_to_${name}" type="fixed">
+        <parent link="world"/><child link="${name}"/>
+        <origin xyz="${x} ${y} ${post_z_ctr}" rpy="0 0 0"/>
+      </joint>
+    </xacro:macro>
+    <xacro:post name="post_fl" x="0.020" y="0.020"/>
+    <xacro:post name="post_fr" x="1.180" y="0.020"/>
+    <xacro:post name="post_bl" x="0.020" y="1.180"/>
+    <xacro:post name="post_br" x="1.180" y="1.180"/>
+
+    <link name="top_frame_beams">
+      <visual><origin xyz="0.600 0.020 ${beam_z_ctr}"/><geometry><box size="1.120 ${prof} ${prof}"/></geometry><material name="mat_alu"/></visual>
+      <visual><origin xyz="0.600 1.180 ${beam_z_ctr}"/><geometry><box size="1.120 ${prof} ${prof}"/></geometry><material name="mat_alu"/></visual>
+      <visual><origin xyz="0.020 0.600 ${beam_z_ctr}"/><geometry><box size="${prof} 1.120 ${prof}"/></geometry><material name="mat_alu"/></visual>
+      <visual><origin xyz="1.180 0.600 ${beam_z_ctr}"/><geometry><box size="${prof} 1.120 ${prof}"/></geometry><material name="mat_alu"/></visual>
+      <visual><origin xyz="0.600 0.300 ${beam_z_ctr}"/><geometry><box size="1.120 ${prof} ${prof}"/></geometry><material name="mat_alu"/></visual>
+      <visual><origin xyz="0.600 0.900 ${beam_z_ctr}"/><geometry><box size="1.120 ${prof} ${prof}"/></geometry><material name="mat_alu"/></visual>
+      <collision><origin xyz="0.600 0.020 ${beam_z_ctr}"/><geometry><box size="1.120 ${prof} ${prof}"/></geometry></collision>
+      <collision><origin xyz="0.600 1.180 ${beam_z_ctr}"/><geometry><box size="1.120 ${prof} ${prof}"/></geometry></collision>
+      <collision><origin xyz="0.020 0.600 ${beam_z_ctr}"/><geometry><box size="${prof} 1.120 ${prof}"/></geometry></collision>
+      <collision><origin xyz="1.180 0.600 ${beam_z_ctr}"/><geometry><box size="${prof} 1.120 ${prof}"/></geometry></collision>
+      <collision><origin xyz="0.600 0.300 ${beam_z_ctr}"/><geometry><box size="1.120 ${prof} ${prof}"/></geometry></collision>
+      <collision><origin xyz="0.600 0.900 ${beam_z_ctr}"/><geometry><box size="1.120 ${prof} ${prof}"/></geometry></collision>
+    </link>
+    <joint name="world_to_top_frame" type="fixed">
+      <parent link="world"/><child link="top_frame_beams"/>
+    </joint>
+  </xacro:if>
+
+  <!-- 跨桌门字桥架 (备选: 省料) -->
+  <xacro:if value="${gantry_type == 'bridge'}">
+    <link name="bridge_gantry">
+      <visual><origin xyz="0.020 0.600 ${post_z_ctr}"/><geometry><box size="${prof} ${prof} ${post_h}"/></geometry><material name="mat_alu"/></visual>
+      <visual><origin xyz="1.180 0.600 ${post_z_ctr}"/><geometry><box size="${prof} ${prof} ${post_h}"/></geometry><material name="mat_alu"/></visual>
+      <visual><origin xyz="0.600 0.600 ${beam_z_ctr}"/><geometry><box size="1.120 ${prof} ${prof}"/></geometry><material name="mat_alu"/></visual>
+      <visual><origin xyz="0.600 0.600 ${beam_z_ctr}"/><geometry><box size="${prof} 0.640 ${prof}"/></geometry><material name="mat_alu"/></visual>
+      <collision><origin xyz="0.020 0.600 ${post_z_ctr}"/><geometry><box size="${prof} ${prof} ${post_h}"/></geometry></collision>
+      <collision><origin xyz="1.180 0.600 ${post_z_ctr}"/><geometry><box size="${prof} ${prof} ${post_h}"/></geometry></collision>
+      <collision><origin xyz="0.600 0.600 ${beam_z_ctr}"/><geometry><box size="1.120 ${prof} ${prof}"/></geometry></collision>
+      <collision><origin xyz="0.600 0.600 ${beam_z_ctr}"/><geometry><box size="${prof} 0.640 ${prof}"/></geometry></collision>
+    </link>
+    <joint name="world_to_bridge_gantry" type="fixed">
+      <parent link="world"/><child link="bridge_gantry"/>
+    </joint>
+  </xacro:if>
+
+  <!-- 顶相机占位 (型号/FOV/外参待定) -->
+  <link name="arm1_top_cam_mount">
+    <visual><geometry><box size="0.090 0.030 0.030"/></geometry><material name="mat_cam"/></visual>
+  </link>
+  <joint name="world_to_arm1_top_cam_mount" type="fixed">
+    <parent link="world"/><child link="arm1_top_cam_mount"/>
+    <origin xyz="0.600 0.300 ${beam_z_bot - 0.030}" rpy="0 0 0"/>
+  </joint>
+
+  <link name="arm2_top_cam_mount">
+    <visual><geometry><box size="0.090 0.030 0.030"/></geometry><material name="mat_cam"/></visual>
+  </link>
+  <joint name="world_to_arm2_top_cam_mount" type="fixed">
+    <parent link="world"/><child link="arm2_top_cam_mount"/>
+    <origin xyz="0.600 0.900 ${beam_z_bot - 0.030}" rpy="0 0 0"/>
+  </joint>
+</robot>
