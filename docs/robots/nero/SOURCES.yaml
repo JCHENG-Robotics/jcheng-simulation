@@ -1,0 +1,23 @@
+# NERO asset sources. The vendor files are not in this repository; fetch them
+# with scripts/fetch_nero_assets.sh.
+schema: jcheng.nero_asset_sources.v1
+generated: "2026-12-28"
+asset_root:
+  default: "~/.local/share/jcheng/assets/nero"
+  env_override: JCHENG_ASSET_ROOT  # parent directory; "nero/" is appended
+sources:
+  - id: agx_arm_urdf
+    repo: https://github.com/agilexrobotics/agx_arm_urdf
+    commit: 680fa925cd00db7e2628563d2edc5540963045de
+    license: MIT
+    copyright: "Copyright (c) 2026 aalicecc"
+    destination: agx_arm_urdf-680fa925
+    paths: [nero/urdf, agx_gripper/urdf]
+    role: "NERO and AGX gripper kinematics, inertials and joint limits"
+    key_hashes:
+      nero_description.urdf: "sha256:40a01570071775a1c76acc4aa047f3db8d0c2e9daa7b1cabd750c62a90975477"
+      nero_with_flange_description.xacro: "sha256:9029e40c95ccc29474bc16a487908313259b49df4d257eb07aab4dd020af480e"
+      agx_gripper_description.urdf: "sha256:e8ca1a5dad852e4afc88a56430b3f9a005b719c1c4fe648203b2bee0cff3b4c5"
+    derived_in_repo:
+      - pipelines/dual_nero_mujoco/sim/mjcf/dual_nero_scene.xml
+      - pipelines/dual_nero_mujoco/sim/mjcf/dual_nero_bridge.xml

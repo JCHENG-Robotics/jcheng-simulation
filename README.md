@@ -128,6 +128,10 @@ owner's 5090 `rjx/`/`wyt/` work; the `rjx`/`wyt` MuJoCo asset provenance
 records a read-only copy of a colleague tree, and `agx_arm_sim` is excluded
 because it has no LICENSE — confirm or obtain permission before publication.
 
+A second MuJoCo pipeline, [`pipelines/dual_nero_mujoco/`](pipelines/dual_nero_mujoco/README.md),
+checks mounting clearance and collisions for two facing AgileX NERO arms. It is
+offline, has no catalog profile and publishes no ROS topic.
+
 Both `/sim` naming, the `jcheng-sim` Gazebo partition and domain 43 apply to
 every robot. Run **one plant at a time**: each claims `/sim/controller_manager`
 and its controller actions. The Gazebo backends publish `/sim/truth/source`;
@@ -321,6 +325,7 @@ when ROS 2 is sourced and skip otherwise.
 | Contract pin `jcheng-interfaces` `>=0.3,<0.4` | L0 | pass (2026-11-29) | `capability.yaml`; `tests/test_contract.py` |
 | PiPER X MuJoCo replay semantics (state arms + action gripper) | L1 | pass, offline — 64/101 picked / 68/101 placed on 1124-100 (analysis scene); raw `action` 0/9 | `pipelines/piper_x_mujoco/`; `references/manipulation/piper-v11-replay.md` (research) |
 | PiPER X MuJoCo baseline-scene caveat | Unverified for full-101 | ep0 smoke 1/1 on the checked-in 124×82×45 / 25 mm scene; full rate not re-measured | `pipelines/piper_x_mujoco/README.md` |
+| Dual NERO layout and collision scan (MuJoCo 4.2.0) | L1 | partially verified, offline — simplified collision shapes; arm–gantry contact 5.97% (`box_frame`) and 0.00% (`bridge`) of 10,000 random poses | `pipelines/dual_nero_mujoco/`; `tests/test_dual_nero_layout.py` |
 | Repository gate (all catalog profiles) | L0 | pass (3 robots, 4 controller profiles) | `scripts/check_repo_gate.sh` |
 | Catalog URDF/SDF (all robots) | L0 | pass (armpi_ultra, gate2_arm, piper_x external assets) | [evidence](evidence/20261126_multi_robot_engine/README.md) |
 | `armpi_ultra` mock backend end-to-end | L2 | pass | same evidence |

@@ -1,0 +1,114 @@
+# 双臂 AgileX NERO (7-DoF) + agx_gripper 前后对向安装布局配置 (Single Source of Truth)
+# 单位约定: 长度 m, 角度 rad (注释放置 mm / deg 便于查阅)
+# 来源: docs/mount-and-calibration-spec.md & agilexrobotics/agx_arm_urdf @ 680fa925cd
+
+meta:
+  project: dual-piper-nero-mount
+  robot_model: agilex_nero_7dof
+  end_effector: agx_gripper
+  urdf_source_repo: https://github.com/agilexrobotics/agx_arm_urdf
+  urdf_source_commit: 680fa925cd00db7e2628563d2edc5540963045de
+  alignment_scheme: A  # 底板外框居中于垫板
+
+world_frame:
+  name: world
+  description: "右手系, 原点位于靠近臂 1 侧左后角桌板顶面; +X 向右, +Y 指向臂 2, +Z 竖直向上"
+
+table:
+  size_m: [1.200, 1.200, 0.235]     # 1200 x 1200 x 235 mm
+  top_z_m: 0.0
+  center_m: [0.600, 0.600, -0.1175]
+  outer_wall_clearance_note: "Y=0 和 Y=1200 外侧不靠墙, 空间充足"
+  mat:
+    status: TBD
+    thickness_m: 0.0
+
+riser:
+  size_m: [0.260, 0.100, 0.012]     # 260 x 100 x 12 mm
+  arm1_center_m: [0.600, 0.050, 0.006]
+  arm2_center_m: [0.600, 1.150, 0.006]
+
+base_plate_geometry:
+  # 提取自官方 nero/meshes/base_link.stl
+  footprint_x_range_m: [-0.055, 0.040]   # 95.0 mm (+X_base 为正面, -X_base 为插头背面)
+  footprint_y_range_m: [-0.040, 0.040]   # 80.0 mm
+  footprint_center_offset_m: [-0.0075, 0.0, 0.0]
+  rear_connector_min_x_m: -0.069         # 顶部插头后凸 14 mm (超出底板后沿)
+  height_m: 0.086
+  mounting_holes_local_m:                # 4 x M5 (通孔 Ø5.4 mm), 孔距 70 x 70 mm
+    - [-0.040, -0.035]
+    - [-0.040,  0.035]
+    - [ 0.030, -0.035]
+    - [ 0.030,  0.035]
+  hole_diameter_m: 0.0054
+
+arms:
+  arm1:
+    prefix: arm1_
+    base_xyz_m: [0.600, 0.0575, 0.012]   # 方案 A: 底板占 Y ∈ [2.5, 97.5] mm
+    base_rpy_rad: [0.0, 0.0, 1.5707963267948966]  # +90 deg (+X_base 朝 +Y_world)
+    mounting_holes_world_m:
+      - [0.635, 0.0175]
+      - [0.565, 0.0175]
+      - [0.635, 0.0875]
+      - [0.565, 0.0875]
+  arm2:
+    prefix: arm2_
+    base_xyz_m: [0.600, 1.1425, 0.012]   # 方案 A: 底板占 Y ∈ [1102.5, 1197.5] mm
+    base_rpy_rad: [0.0, 0.0, -1.5707963267948966] # -90 deg (+X_base 朝 -Y_world)
+    mounting_holes_world_m:
+      - [0.565, 1.1825]
+      - [0.635, 1.1825]
+      - [0.565, 1.1125]
+      - [0.635, 1.1125]
+
+gantry:
+  status: TBD  # 候选: box_frame (推荐, 零悬臂) | bridge (省料)
+  default_type: box_frame
+  profile_size_m: 0.040                  # 4040 铝型材
+  beam_bottom_z_m: 1.100                 # 建议 ≥ 1.050~1.150 m (避开指尖竖直全伸 Z=0.905 m)
+  box_frame:
+    posts_xy_m:
+      - [0.020, 0.020]
+      - [1.180, 0.020]
+      - [0.020, 1.180]
+      - [1.180, 1.180]
+    camera_beam_y_m: [0.300, 0.900]
+  bridge:
+    posts_xy_m:
+      - [0.020, 0.600]
+      - [1.180, 0.600]
+    center_beam_y_m: 0.600
+    cantilever_arm_length_m: 0.300       # 对称各向 -Y / +Y 伸出 300 mm
+
+cameras:
+  status: TBD  # 型号、FOV、内参、精确俯角与外参均待定/待标定
+  optical_frame_convention: "+Z along optical axis, +X right, +Y down (ROS/OpenCV)"
+  target_midline_overlap_m: [0.150, 0.200]
+  arm1_top_cam_nominal:
+    xyz_m: [0.600, 0.300, 1.070]         # 暂定位于 Y=300 横梁下方 30 mm
+    pitch_from_horizontal_deg: 72.0      # 推荐范围 65~80 deg
+    look_target_m: [0.600, 0.420, 0.0]
+  arm2_top_cam_nominal:
+    xyz_m: [0.600, 0.900, 1.070]         # 暂定位于 Y=900 横梁下方 30 mm
+    pitch_from_horizontal_deg: 72.0
+    look_target_m: [0.600, 0.780, 0.0]
+  wrist_cam_nominal:
+    pitch_deg_range: [15.0, 25.0]
+    mount_transform_status: TBD
+
+calibration:
+  eye_in_hand:
+    sample_count_range: [15, 25]
+    distance_m_range: [0.200, 0.450]
+    rpy_exc_deg_min: 30.0
+    target_pos_err_m: 0.003
+    target_rot_err_deg: 0.5
+  eye_to_hand:
+    sample_count_range: [20, 30]
+    height_z_m_range: [0.100, 0.500]
+    target_pos_err_m: 0.003
+    target_rot_err_deg: 0.5
+  board:
+    type: ChArUco
+    status: TBD

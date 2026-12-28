@@ -73,6 +73,10 @@ JCHENG 生态的离线仿真被控对象。它是一个**多机器人引擎**：
 `piper_x` 需要已物化的资产包（`JCHENG_ASSET_ROOT`）及其 ament prefix；缺失时它仍会被
 目录收录并通过校验，但拒绝启动。见 [docs/robots/piper_x/](docs/robots/piper_x/README.md)。
 
+另一条 MuJoCo 流水线 [`pipelines/dual_nero_mujoco/`](pipelines/dual_nero_mujoco/README.md)
+用于检查两台对向安装的 AgileX NERO 的安装净空与碰撞。它只离线运行，不在机器人目录中，
+也不发布 ROS 话题。
+
 `/sim` 命名、`jcheng-sim` Gazebo 分区与域 43 对每个机器人都适用。**一次只运行一个
 植物**：每个植物都占用 `/sim/controller_manager` 及其控制器 action。Gazebo 后端发布
 `/sim/truth/source`，mock 后端也发布。
@@ -253,6 +257,7 @@ bash scripts/check_repo_gate.sh
 | 契约 pin `jcheng-interfaces` `>=0.3,<0.4` | L0 | 通过（2026-11-29） | `capability.yaml`；`tests/test_contract.py` |
 | PiPER X MuJoCo replay/RL/DSRL 流水线 | L1 | 通过（离线）：1124-100 上 64/101 抓取、68/101 放置（分析场景）；原始 `action` 0/9 | `pipelines/piper_x_mujoco/` |
 | PiPER X MuJoCo 基线场景全 101 | L1 | 未重测：仓库内 124×82×45 场景仅 ep0 1/1 烟测 | `pipelines/piper_x_mujoco/README.md` |
+| 双臂 NERO 布局与碰撞扫描（MuJoCo 4.2.0） | L1 | 部分验证（离线）：简化碰撞体；10,000 组随机姿态中臂与顶架接触率为 5.97%（`box_frame`）和 0.00%（`bridge`） | `pipelines/dual_nero_mujoco/`；`tests/test_dual_nero_layout.py` |
 | 仓库 gate（全部目录 profile） | L0 | 通过（3 个机器人、4 个控制器 profile） | `scripts/check_repo_gate.sh` |
 | 目录 URDF/SDF（全部机器人） | L0 | 通过（armpi_ultra、gate2_arm、piper_x 外部资产） | [证据](evidence/20261126_multi_robot_engine/README.md) |
 | `armpi_ultra` mock 后端端到端 | L2 | 通过 | 同上 |

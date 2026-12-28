@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>双臂 AgileX NERO + agx_gripper 3D 安装结构图</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--background, #f8fafc);
+    color: var(--foreground, #0f172a);
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    padding: 10px 0 8px;
+    border-bottom: 1px solid var(--border, #e2e8f0);
+  }
+  .group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
+  .glabel {
+    font-size: 11px;
+    color: var(--muted-foreground, #64748b);
+    margin-right: 2px;
+    white-space: nowrap;
+  }
+  button.btn {
+    border: 1px solid var(--border, #cbd5e1);
+    background: var(--card, #ffffff);
+    color: var(--foreground, #0f172a);
+    border-radius: var(--radius, 6px);
+    padding: 4px 9px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  button.btn:hover {
+    background: var(--accent, #e2e8f0);
+    color: var(--accent-foreground, #0f172a);
+  }
+  button.btn.active {
+    background: var(--primary, #2563eb);
+    color: var(--primary-foreground, #ffffff);
+    border-color: var(--primary, #2563eb);
+  }
+  input[type="range"] {
+    width: 110px;
+    accent-color: var(--primary, #2563eb);
+    vertical-align: middle;
+  }
+  label.chk {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--foreground, #0f172a);
+    cursor: pointer;
+    user-select: none;
+  }
+  .stage-wrap {
+    margin-top: 8px;
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: var(--radius, 8px);
+    background: var(--card, #ffffff);
+    overflow: hidden;
+    position: relative;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 460px;
+    cursor: grab;
+    touch-action: none;
+  }
+  canvas:active { cursor: grabbing; }
+  .hud {
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    pointer-events: none;
+    font-size: 11px;
+    color: var(--muted-foreground, #475569);
+    background: color-mix(in srgb, var(--card, #fff) 86%, transparent);
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border, #e2e8f0);
+  }
+  .legend {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    pointer-events: none;
+    font-size: 11px;
+    color: var(--foreground, #0f172a);
+    background: color-mix(in srgb, var(--card, #fff) 88%, transparent);
+    padding: 6px 9px;
+    border-radius: 6px;
+    border: 1px solid var(--border, #e2e8f0);
+    display: grid;
+    gap: 3px;
+  }
+  .lrow { display: flex; align-items: center; gap: 6px; }
+  .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .mcard {
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: var(--radius, 8px);
+    padding: 9px 12px;
+  }
+  .mcard .mk {
+    font-size: 11px;
+    color: var(--muted-foreground, #64748b);
+  }
+  .mcard .mv {
+    font-size: 15px;
+    font-weight: 600;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    margin-top: 2px;
+  }
+  .mcard .ms {
+    font-size: 11px;
+    color: var(--muted-foreground, #64748b);
+    margin-top: 2px;
+  }
+  .ok { color: #16a34a; }
+  .warn { color: #d97706; }
+  .bad { color: #dc2626; }
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-top: 10px;
+    border-bottom: 1px solid var(--border, #e2e8f0);
+    padding-bottom: 6px;
+  }
+  .panel {
+    margin-top: 8px;
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: var(--radius, 8px);
+    padding: 12px 16px;
+  }
+  .hidden { display: none; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  th, td {
+    text-align: left;
+    padding: 5px 8px;
+    border-bottom: 1px solid var(--border, #e2e8f0);
+    font-family: inherit;
+  }
+  th {
+    color: var(--muted-foreground, #64748b);
+    font-weight: 600;
+    font-size: 11px;
+  }
+  td.mono { font-family: var(--font-mono, ui-monospace, Menlo, monospace); }
+  .note {
+    font-size: 11.5px;
+    color: var(--muted-foreground, #64748b);
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="group">
+    <span class="glabel">顶架方案:</span>
+    <button class="btn active" id="g-box" onclick="setGantry('box')">四角框式(推荐)</button>
+    <button class="btn" id="g-bridge" onclick="setGantry('bridge')">门字桥架(省料)</button>
+  </div>
+  <div class="group">
+    <span class="glabel">姿态:</span>
+    <button class="btn" id="p-zero" onclick="setPose('zero')">竖直全伸(905mm)</button>
+    <button class="btn active" id="p-work" onclick="setPose('work')">作业俯抓姿态</button>
+    <button class="btn" id="p-reach" onclick="setPose('reach')">水平对伸(重叠)</button>
+  </div>
+  <div class="group">
+    <span class="glabel">视角:</span>
+    <button class="btn active" id="v-iso" onclick="setView('iso')">3D 轴测</button>
+    <button class="btn" id="v-top" onclick="setView('top')">俯视 XY</button>
+    <button class="btn" id="v-side" onclick="setView('side')">侧视 YZ</button>
+    <button class="btn" id="v-front" onclick="setView('front')">正视 XZ</button>
+  </div>
+  <div class="group">
+    <span class="glabel">横梁底 Z: <strong id="z-val" style="font-family:var(--font-mono,monospace)">1100</strong> mm</span>
+    <input type="range" id="z-slider" min="950" max="1300" step="10" value="1100" oninput="setBeamZ(+this.value)" />
+  </div>
+  <div class="group">
+    <label class="chk"><input type="checkbox" id="c-overlap" checked onchange="draw()" />重叠区</label>
+    <label class="chk"><input type="checkbox" id="c-fov" checked onchange="draw()" />顶相机视野(示意)</label>
+    <label class="chk"><input type="checkbox" id="c-dims" checked onchange="draw()" />尺寸标注</label>
+  </div>
+</div>
+
+<div class="stage-wrap">
+  <canvas id="cv"></canvas>
+  <div class="hud">左键拖拽旋转 · 滚轮缩放 · 单位 mm（方案 A：垫板高 12 mm，官方 NERO + agx_gripper）</div>
+  <div class="legend" id="legend"></div>
+</div>
+
+<div class="metrics">
+  <div class="mcard">
+    <div class="mk">两臂 J1 中心距 (方案 A)</div>
+    <div class="mv">1085.0 mm</div>
+    <div class="ms">Y = 57.5 / 1142.5 mm，底板内退 2.5 mm</div>
+  </div>
+  <div class="mcard">
+    <div class="mk">指尖竖直全伸最高 Z</div>
+    <div class="mv">905.0 mm</div>
+    <div class="ms">垫板 12 + 臂高 749.0 + 夹爪 144.0</div>
+  </div>
+  <div class="mcard">
+    <div class="mk">横梁底 / 相机底净空</div>
+    <div class="mv" id="m-clear">195 / 150 mm</div>
+    <div class="ms" id="m-clear-status"><span class="ok">净空充足 (建议 ≥100 mm)</span></div>
+  </div>
+  <div class="mcard">
+    <div class="mk">两臂指尖最大理论重叠</div>
+    <div class="mv">425.0 mm</div>
+    <div class="ms">中线 Y=600 ±212.5 mm（需软限位防撞）</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="btn active" id="t-spec" onclick="setTab('spec')">安装坐标与孔位表</button>
+  <button class="btn" id="t-bom" onclick="setTab('bom')">4040 型材参考下料单</button>
+</div>
+
+<div class="panel" id="panel-spec">
+  <table>
+    <thead>
+      <tr><th>部件</th><th>world 坐标 / 范围 (mm)</th><th>备注</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>桌面实体</td><td class="mono">X∈[0,1200], Y∈[0,1200], Z∈[-235,0]</td><td>普通厚桌板，Y=0 / 1200 两侧不靠墙</td></tr>
+      <tr><td>臂 1 垫板</td><td class="mono">X∈[470,730], Y∈[0,100], Z∈[0,12]</td><td>260×100×12 mm，紧贴 Y=0 边</td></tr>
+      <tr><td>臂 1 base_link (J1)</td><td class="mono">(600.0, 57.5, 12.0), yaw=+90°</td><td>底板 Y∈[2.5,97.5]；插头后凸至 Y=-11.5</td></tr>
+      <tr><td>臂 1 4×M5 孔 (Ø5.4)</td><td class="mono">(565/635, 17.5) &amp; (565/635, 87.5)</td><td>70×70 mm 孔距（已从官方 base_link.stl 验证）</td></tr>
+      <tr><td>臂 2 垫板</td><td class="mono">X∈[470,730], Y∈[1100,1200], Z∈[0,12]</td><td>260×100×12 mm，紧贴 Y=1200 边</td></tr>
+      <tr><td>臂 2 base_link (J1)</td><td class="mono">(600.0, 1142.5, 12.0), yaw=-90°</td><td>底板 Y∈[1102.5,1197.5]；插头后凸至 Y=1211.5</td></tr>
+      <tr><td>臂 2 4×M5 孔 (Ø5.4)</td><td class="mono">(565/635, 1112.5) &amp; (565/635, 1182.5)</td><td>70×70 mm 孔距</td></tr>
+      <tr><td>顶相机 1 / 2 参考点</td><td class="mono" id="td-cam">(600, 300, 1070) / (600, 900, 1070)</td><td>型号/FOV/外参待定；目标中线重叠 150~200 mm</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="panel hidden" id="panel-bom">
+  <table id="bom-table"></table>
+  <div class="note">注：4040 铝型材（40×40 mm）长度随上方「横梁底 Z」滑块实时更新；锁在 235 mm 厚普通桌板时建议采用「顶面法兰 + 侧立面加厚 L 型角铁」双向锁死。</div>
+</div>
+
+<script>
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+
+let state = {
+  gantry: 'box',
+  pose: 'work',
+  view: 'iso',
+  beamZ: 1100,
+  yaw: -0.68,
+  pitch: 0.48,
+  zoom: 0.92,
+  target: [600, 600, 420]
+};
+
+function tok(name, fb) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fb;
+}
+
+function getColors() {
+  return {
+    fg: tok('--foreground', '#0f172a'),
+    muted: tok('--muted-foreground', '#64748b'),
+    border: tok('--border', '#cbd5e1'),
+    bg: tok('--card', '#ffffff'),
+    c1: tok('--chart-1', '#2563eb'),
+    c2: tok('--chart-2', '#ea580c'),
+    c3: tok('--chart-3', '#0ea5e9'),
+    c4: tok('--chart-4', '#16a34a'),
+    c5: tok('--chart-5', '#eab308'),
+    danger: '#dc2626'
+  };
+}
+
+// 4x4 homogeneous math
+function matI() { return [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]]; }
+function matMul(A, B) {
+  const C = [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+  for (let i=0;i<4;i++) for (let j=0;j<4;j++) for (let k=0;k<4;k++) C[i][j]+=A[i][k]*B[k][j];
+  return C;
+}
+function rotRPY(r, p, y) {
+  const cr=Math.cos(r), sr=Math.sin(r), cp=Math.cos(p), sp=Math.sin(p), cy=Math.cos(y), sy=Math.sin(y);
+  return [
+    [cy*cp, cy*sp*sr - sy*cr, cy*sp*cr + sy*sr, 0],
+    [sy*cp, sy*sp*sr + cy*cr, sy*sp*cr - cy*sr, 0],
+    [-sp,   cp*sr,            cp*cr,            0],
+    [0,     0,                0,                1]
+  ];
+}
+function trans(x,y,z) { return [[1,0,0,x],[0,1,0,y],[0,0,1,z],[0,0,0,1]]; }
+function rotZ(a) {
+  const c=Math.cos(a), s=Math.sin(a);
+  return [[c,-s,0,0],[s,c,0,0],[0,0,1,0],[0,0,0,1]];
+}
+function tpt(T, p) {
+  return [
+    T[0][0]*p[0]+T[0][1]*p[1]+T[0][2]*p[2]+T[0][3],
+    T[1][0]*p[0]+T[1][1]*p[1]+T[1][2]*p[2]+T[1][3],
+    T[2][0]*p[0]+T[2][1]*p[1]+T[2][2]*p[2]+T[2][3]
+  ];
+}
+
+// Official AgileX NERO 7-DoF + flange + agx_gripper kinematic chain (mm, rad)
+const NERO_CHAIN = [
+  { xyz:[0,0,138], rpy:[0,0,0], q:0 },
+  { xyz:[0,0,0], rpy:[1.5707963,3.1415926,0], q:1 },
+  { xyz:[0,-310,0], rpy:[-1.5707963,0,3.1415926926], q:2 },
+  { xyz:[0,0,0], rpy:[-1.5707963,0,3.1415926926], q:3 },
+  { xyz:[0,-270.01,0], rpy:[1.5707963,-1.5707963,0], q:4 },
+  { xyz:[0,0,0], rpy:[1.5707963,-1.5707963,0], q:5 },
+  { xyz:[0,-23.5,0], rpy:[1.5707963,0,0], q:6 },
+  { xyz:[31,0,-23.5], rpy:[-1.5708,0,-1.5708], q:-1 }, // flange_link
+  { xyz:[0,0,6], rpy:[0,0,0], q:-1 },                 // gripper_base
+  { xyz:[0,0,138], rpy:[0,0,0], q:-1 }                // gripper_tip
+];
+
+const POSES = {
+  zero:  [0, 0, 0, 0, 0, 0, 0],
+  work:  [0, -0.45, 2.70, 1.75, 1.57, 0.80, 0],
+  reach: [0, -1.5708, 0, 0, 0, 0, 0]
+};
+
+function computeArmPoints(baseXYZ, baseYaw, q) {
+  let T = matMul(trans(baseXYZ[0], baseXYZ[1], baseXYZ[2]), rotZ(baseYaw));
+  const pts = [tpt(T, [0,0,0])];
+  const frames = [T];
+  for (const j of NERO_CHAIN) {
+    T = matMul(T, matMul(trans(j.xyz[0], j.xyz[1], j.xyz[2]), rotRPY(j.rpy[0], j.rpy[1], j.rpy[2])));
+    if (j.q >= 0) T = matMul(T, rotZ(q[j.q]));
+    pts.push(tpt(T, [0,0,0]));
+    frames.push(T);
+  }
+  return { pts, frames };
+}
+
+function project(p, W, H) {
+  const dx = p[0] - state.target[0];
+  const dy = p[1] - state.target[1];
+  const dz = p[2] - state.target[2];
+  const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
+  const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+  // Rotate around Z by yaw, then tilt by pitch
+  const x1 = dx * cy - dy * sy;
+  const y1 = dx * sy + dy * cy;
+  const z1 = dz;
+  const x2 = x1;
+  const y2 = y1 * sp + z1 * cp;   // screen up
+  const z2 = y1 * cp - z1 * sp;   // depth into screen
+  const scale = (Math.min(W, H) / 1720) * state.zoom;
+  const persp = 1 / (1 + z2 * 0.00024);
+  return {
+    x: W * 0.5 + x2 * scale * persp,
+    y: H * 0.54 - y2 * scale * persp,
+    z: z2,
+    s: scale * persp
+  };
+}
+
+function boxFaces(x0,y0,z0,x1,y1,z1, fill, stroke, alpha=1) {
+  const v = [
+    [x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],
+    [x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]
+  ];
+  const idx = [
+    [0,1,2,3], [4,5,6,7], [0,1,5,4], [2,3,7,6], [0,3,7,4], [1,2,6,5]
+  ];
+  return idx.map(f => ({
+    type: 'poly',
+    pts: f.map(i => v[i]),
+    fill, stroke, alpha
+  }));
+}
+
+function draw() {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = cv.getBoundingClientRect();
+  const W = Math.max(300, rect.width);
+  const H = 460;
+  if (cv.width !== Math.round(W*dpr) || cv.height !== Math.round(H*dpr)) {
+    cv.width = Math.round(W*dpr);
+    cv.height = Math.round(H*dpr);
+  }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const C = getColors();
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = C.bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const items = [];
+  const zB = state.beamZ;
+  const prof = 40;
+  const zTop = zB + prof;
+
+  // Table (1200 x 1200 x 235)
+  items.push(...boxFaces(0,0,-235, 1200,1200,0, '#94a3b828', '#64748b88', 1));
+  // Subtle grid on table top
+  for (let i=200; i<=1000; i+=200) {
+    items.push({ type:'line', a:[i,0,0.5], b:[i,1200,0.5], color:'#94a3b844', w:1 });
+    items.push({ type:'line', a:[0,i,0.5], b:[1200,i,0.5], color:'#94a3b844', w:1 });
+  }
+  // Midline Y=600
+  items.push({ type:'line', a:[0,600,1.2], b:[1200,600,1.2], color:C.c5, w:2, dash:[8,5] });
+
+  // Overlap warning zone (±212.5 mm around Y=600)
+  if (document.getElementById('c-overlap').checked) {
+    items.push({
+      type:'poly',
+      pts:[[20,387.5,0.8],[1180,387.5,0.8],[1180,812.5,0.8],[20,812.5,0.8]],
+      fill:'#dc26261f', stroke:'#dc262677', alpha:1
+    });
+  }
+
+  // Risers (260 x 100 x 12)
+  items.push(...boxFaces(470,0,0, 730,100,12, '#cbd5e1cc', '#475569', 1));
+  items.push(...boxFaces(470,1100,0, 730,1200,12, '#cbd5e1cc', '#475569', 1));
+
+  // Base plate footprints (95x80, scheme A) + rear connector bulge (14 mm)
+  items.push(...boxFaces(560,2.5,12, 640,97.5,28, '#334155cc', C.c1, 1));
+  items.push(...boxFaces(574,-11.5,42, 626,2.5,74, '#334155aa', C.c1, 1));
+  items.push(...boxFaces(560,1102.5,12, 640,1197.5,28, '#334155cc', C.c2, 1));
+  items.push(...boxFaces(574,1197.5,42, 626,1211.5,74, '#334155aa', C.c2, 1));
+
+  // M5 mounting holes markers (scheme A)
+  const holes = [
+    [565,17.5],[635,17.5],[565,87.5],[635,87.5],
+    [565,1112.5],[635,1112.5],[565,1182.5],[635,1182.5]
+  ];
+  for (const [hx, hy] of holes) {
+    items.push({ type:'dot', p:[hx, hy, 13], r:3.2, fill:C.c5, stroke:'#0f172a' });
+  }
+
+  // Gantry (4040)
+  const af = '#94a3b855', as = '#475569aa';
+  if (state.gantry === 'box') {
+    for (const [px, py] of [[0,0],[1160,0],[0,1160],[1160,1160]]) {
+      items.push(...boxFaces(px,py,0, px+prof,py+prof,zTop, af, as));
+    }
+    items.push(...boxFaces(40,0,zB, 1160,40,zTop, af, as));
+    items.push(...boxFaces(40,1160,zB, 1160,1200,zTop, af, as));
+    items.push(...boxFaces(0,40,zB, 40,1160,zTop, af, as));
+    items.push(...boxFaces(1160,40,zB, 1200,1160,zTop, af, as));
+    items.push(...boxFaces(40,280,zB, 1160,320,zTop, '#64748b66', '#334155cc'));
+    items.push(...boxFaces(40,880,zB, 1160,920,zTop, '#64748b66', '#334155cc'));
+  } else {
+    items.push(...boxFaces(0,580,0, 40,620,zTop, af, as));
+    items.push(...boxFaces(1160,580,0, 1200,620,zTop, af, as));
+    items.push(...boxFaces(40,580,zB, 1160,620,zTop, '#64748b66', '#334155cc'));
+    items.push(...boxFaces(580,280,zB, 620,920,zTop, '#64748b66', '#334155cc'));
+  }
+
+  // Top cameras (placeholder)
+  const camZ = zB - 30;
+  for (const [cy, col, ty] of [[300, C.c1, 450], [900, C.c2, 750]]) {
+    items.push(...boxFaces(555, cy-15, camZ-15, 645, cy+15, camZ+15, '#1e293b', col));
+    if (document.getElementById('c-fov').checked) {
+      const org = [600, cy, camZ-15];
+      const yMin = cy === 300 ? 150 : 520;
+      const yMax = cy === 300 ? 680 : 1050;
+      const xMin = 240, xMax = 960;
+      const corners = [[xMin,yMin,1],[xMax,yMin,1],[xMax,yMax,1],[xMin,yMax,1]];
+      for (const cn of corners) {
+        items.push({ type:'line', a:org, b:cn, color:col+'66', w:1, dash:[4,4] });
+      }
+      items.push({ type:'poly', pts:corners, fill:col+'12', stroke:col+'55', alpha:1 });
+    }
+  }
+
+  // Arms FK
+  const q = POSES[state.pose];
+  const a1 = computeArmPoints([600, 57.5, 12], Math.PI/2, q);
+  const a2 = computeArmPoints([600, 1142.5, 12], -Math.PI/2, q);
+
+  function pushArm(arm, color) {
+    const p = arm.pts;
+    // base->j1, j1->j3, j3->j5, j5->j7, j7->flange, flange->gripper_base, gripper_base->tip
+    const segs = [
+      [p[0], p[1], 14, '#475569'],
+      [p[1], p[3], 13, color],
+      [p[3], p[5], 11, color],
+      [p[5], p[7], 9,  '#64748b'],
+      [p[7], p[8], 8,  '#334155'],
+      [p[8], p[9], 9,  '#334155'],
+      [p[9], p[10], 7, '#1e293b']
+    ];
+    for (const [s, e, rad, col] of segs) {
+      items.push({ type:'capsule', a:s, b:e, r:rad, color:col });
+    }
+    // gripper two jaws visual near tip (z=61.5..138 relative to gripper_base)
+    const Tgb = arm.frames[9];
+    for (const sign of [-1, 1]) {
+      items.push({
+        type:'capsule',
+        a: tpt(Tgb, [sign*28, 0, 62]),
+        b: tpt(Tgb, [sign*28, 0, 138]),
+        r: 4.5,
+        color: '#64748b'
+      });
+    }
+    // joints dots
+    for (const idx of [1,3,5,7]) {
+      items.push({ type:'dot', p:p[idx], r:4.5, fill:'#f8fafc', stroke:'#0f172a' });
+    }
+    items.push({ type:'dot', p:p[10], r:4.5, fill:C.danger, stroke:'#ffffff' });
+  }
+  pushArm(a1, C.c1);
+  pushArm(a2, C.c2);
+
+  // World origin Triad
+  items.push({ type:'line', a:[0,0,2], b:[160,0,2], color:'#ef4444', w:2.2 });
+  items.push({ type:'line', a:[0,0,2], b:[0,160,2], color:'#22c55e', w:2.2 });
+  items.push({ type:'line', a:[0,0,2], b:[0,0,160], color:'#3b82f6', w:2.2 });
+
+  // Depth sort items by projected centroid z (back to front)
+  const projected = items.map(it => {
+    if (it.type === 'poly') {
+      const ps = it.pts.map(pt => project(pt, W, H));
+      const z = ps.reduce((s,v)=>s+v.z, 0) / ps.length;
+      return { it, ps, z };
+    } else if (it.type === 'line' || it.type === 'capsule') {
+      const pa = project(it.a, W, H), pb = project(it.b, W, H);
+      return { it, pa, pb, z: (pa.z + pb.z) * 0.5 + (it.type==='capsule' ? -30 : 0) };
+    } else {
+      const pp = project(it.p, W, H);
+      return { it, pp, z: pp.z - 35 };
+    }
+  });
+  projected.sort((a, b) => b.z - a.z);
+
+  for (const obj of projected) {
+    const it = obj.it;
+    if (it.type === 'poly') {
+      ctx.save();
+      ctx.globalAlpha = it.alpha;
+      ctx.beginPath();
+      obj.ps.forEach((p,i)=> i ? ctx.lineTo(p.x,p.y) : ctx.moveTo(p.x,p.y));
+      ctx.closePath();
+      if (it.fill) { ctx.fillStyle = it.fill; ctx.fill(); }
+      if (it.stroke) { ctx.strokeStyle = it.stroke; ctx.lineWidth = 1; ctx.stroke(); }
+      ctx.restore();
+    } else if (it.type === 'line') {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(obj.pa.x, obj.pa.y); ctx.lineTo(obj.pb.x, obj.pb.y);
+      ctx.strokeStyle = it.color; ctx.lineWidth = it.w || 1;
+      if (it.dash) ctx.setLineDash(it.dash);
+      ctx.stroke();
+      ctx.restore();
+    } else if (it.type === 'capsule') {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(obj.pa.x, obj.pa.y); ctx.lineTo(obj.pb.x, obj.pb.y);
+      ctx.strokeStyle = it.color;
+      ctx.lineCap = 'round';
+      ctx.lineWidth = Math.max(2.5, it.r * (obj.pa.s + obj.pb.s));
+      ctx.stroke();
+      ctx.strokeStyle = '#0f172a33';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.restore();
+    } else if (it.type === 'dot') {
+      ctx.beginPath();
+      ctx.arc(obj.pp.x, obj.pp.y, it.r, 0, Math.PI*2);
+      ctx.fillStyle = it.fill; ctx.fill();
+      ctx.strokeStyle = it.stroke; ctx.lineWidth = 1.2; ctx.stroke();
+    }
+  }
+
+  // Labels & dimensions overlay
+  if (document.getElementById('c-dims').checked) {
+    ctx.font = '600 11px ui-monospace, Menlo, monospace';
+    function label(p, txt, col) {
+      const pp = project(p, W, H);
+      ctx.fillStyle = col || C.fg;
+      const w = ctx.measureText(txt).width;
+      ctx.fillStyle = 'rgba(255,255,255,0.82)';
+      ctx.fillRect(pp.x - w/2 - 3, pp.y - 10, w + 6, 15);
+      ctx.fillStyle = col || C.fg;
+      ctx.fillText(txt, pp.x - w/2, pp.y + 1.5);
+    }
+    label([185, 0, 8], '+X', '#ef4444');
+    label([0, 185, 8], '+Y', '#16a34a');
+    label([0, 0, 185], '+Z', '#2563eb');
+    label([600, 57.5, -60], '臂1 (600, 57.5, 12)', C.c1);
+    label([600, 1142.5, -60], '臂2 (600, 1142.5, 12)', C.c2);
+    label([600, 300, zTop + 45], `顶相机1 Z=${camZ}`, C.c1);
+    label([600, 900, zTop + 45], `顶相机2 Z=${camZ}`, C.c2);
+    label([1185, 600, zB * 0.5], `Z_beam=${zB}`, C.fg);
+    label([600, 600, 10], '中线 Y=600 (重叠±212.5)', '#b45309');
+    if (state.pose === 'zero') {
+      label([600, 57.5, 938], '指尖 Z=905.0', C.danger);
+    }
+    if (state.pose === 'reach') {
+      label([600, 600, 195], '对伸重叠 425 mm!', C.danger);
+    }
+  }
+
+  // Update legend
+  document.getElementById('legend').innerHTML = `
+    <div class="lrow"><span class="swatch" style="background:${C.c1}"></span>臂 1 (yaw +90°)</div>
+    <div class="lrow"><span class="swatch" style="background:${C.c2}"></span>臂 2 (yaw -90°)</div>
+    <div class="lrow"><span class="swatch" style="background:#dc262655;border:1px solid #dc2626"></span>指尖理论重叠区</div>
+    <div class="lrow"><span class="swatch" style="background:${C.c5}"></span>4×M5 孔 / 中线</div>
+    <div class="lrow"><span class="swatch" style="background:${C.danger}"></span>gripper_tip</div>
+  `;
+}
+
+function updateMetricsAndBOM() {
+  const zB = state.beamZ;
+  const camBot = zB - 45;
+  const cBeam = zB - 905.01;
+  const cCam = camBot - 905.01;
+  document.getElementById('z-val').textContent = zB;
+  document.getElementById('m-clear').textContent = `${cBeam.toFixed(0)} / ${cCam.toFixed(0)} mm`;
+  const st = document.getElementById('m-clear-status');
+  if (cCam >= 100) st.innerHTML = '<span class="ok">净空充足 (建议 ≥100 mm)</span>';
+  else if (cCam >= 0) st.innerHTML = '<span class="warn">净空偏紧 (夹标定板易碰)</span>';
+  else st.innerHTML = '<span class="bad">竖直全伸会撞顶相机!</span>';
+  const camZ = zB - 30;
+  document.getElementById('td-cam').textContent = `(600, 300, ${camZ}) / (600, 900, ${camZ})`;
+
+  const postLen = zB + 40;
+  const tb = document.getElementById('bom-table');
+  if (state.gantry === 'box') {
+    tb.innerHTML = `
+      <thead><tr><th>部件 (4040 铝型材)</th><th>数量</th><th>单根长度 (mm)</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td>四角立柱</td><td class="mono">4</td><td class="mono">${postLen}</td><td>贴齐桌面四角 (20/1180, 20/1180)</td></tr>
+        <tr><td>顶部外框横梁</td><td class="mono">4</td><td class="mono">1120</td><td>内净 1120×1120 mm</td></tr>
+        <tr><td>相机直挂横梁</td><td class="mono">2</td><td class="mono">1120</td><td>位于 Y=300 与 Y=900（零悬臂）</td></tr>
+        <tr><td><b>型材总长</b></td><td class="mono"><b>10</b></td><td class="mono"><b>${4*postLen + 6*1120}</b></td><td>不含角码/法兰/L 型钢角铁</td></tr>
+      </tbody>`;
+  } else {
+    tb.innerHTML = `
+      <thead><tr><th>部件 (4040 铝型材)</th><th>数量</th><th>单根长度 (mm)</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td>左右立柱</td><td class="mono">2</td><td class="mono">${postLen}</td><td>锁在 (20, 600) 与 (1180, 600)</td></tr>
+        <tr><td>跨桌主横梁</td><td class="mono">1</td><td class="mono">1120</td><td>沿 X 轴跨接</td></tr>
+        <tr><td>对称短臂 (含跨接)</td><td class="mono">1</td><td class="mono">640</td><td>或 2×300 mm 对称向 ±Y 伸出</td></tr>
+        <tr><td><b>型材总长</b></td><td class="mono"><b>4</b></td><td class="mono"><b>${2*postLen + 1120 + 640}</b></td><td>省料，但相机位置有 300 mm 短悬臂</td></tr>
+      </tbody>`;
+  }
+}
+
+function setGantry(g) {
+  state.gantry = g;
+  document.getElementById('g-box').classList.toggle('active', g==='box');
+  document.getElementById('g-bridge').classList.toggle('active', g==='bridge');
+  updateMetricsAndBOM();
+  draw();
+}
+function setPose(p) {
+  state.pose = p;
+  for (const k of ['zero','work','reach']) document.getElementById('p-'+k).classList.toggle('active', p===k);
+  draw();
+}
+function setView(v) {
+  state.view = v;
+  for (const k of ['iso','top','side','front']) document.getElementById('v-'+k).classList.toggle('active', v===k);
+  if (v === 'iso')   { state.yaw = -0.68; state.pitch = 0.48; state.zoom = 0.92; state.target = [600,600,420]; }
+  if (v === 'top')   { state.yaw = 0.0;   state.pitch = 1.56; state.zoom = 1.05; state.target = [600,600,0]; }
+  if (v === 'side')  { state.yaw = -Math.PI/2; state.pitch = 0.0; state.zoom = 0.96; state.target = [600,600,460]; }
+  if (v === 'front') { state.yaw = 0.0;   state.pitch = 0.0;  state.zoom = 0.96; state.target = [600,600,460]; }
+  draw();
+}
+function setBeamZ(z) {
+  state.beamZ = z;
+  updateMetricsAndBOM();
+  draw();
+}
+function setTab(t) {
+  document.getElementById('t-spec').classList.toggle('active', t==='spec');
+  document.getElementById('t-bom').classList.toggle('active', t==='bom');
+  document.getElementById('panel-spec').classList.toggle('hidden', t!=='spec');
+  document.getElementById('panel-bom').classList.toggle('hidden', t!=='bom');
+}
+
+// Drag & zoom controls
+let dragging = false, lx = 0, ly = 0;
+cv.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  const dx = e.clientX - lx, dy = e.clientY - ly;
+  lx = e.clientX; ly = e.clientY;
+  state.yaw -= dx * 0.008;
+  state.pitch = Math.max(-0.25, Math.min(1.56, state.pitch + dy * 0.008));
+  draw();
+});
+cv.addEventListener('pointerup', () => { dragging = false; });
+cv.addEventListener('wheel', e => {
+  e.preventDefault();
+  state.zoom = Math.max(0.5, Math.min(2.2, state.zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
+  draw();
+}, { passive: false });
+
+window.addEventListener('resize', draw);
+updateMetricsAndBOM();
+draw();
+</script>
+</body>
+</html>

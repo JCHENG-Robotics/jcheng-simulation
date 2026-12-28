@@ -1,0 +1,518 @@
+{
+  "mujoco_version": "4.2.0",
+  "scenes": {
+    "box_frame": {
+      "xml_path": "sim/mjcf/dual_nero_scene.xml",
+      "nq": 18,
+      "nv": 18,
+      "nu": 14,
+      "ngeom": 51,
+      "nbody": 25,
+      "total_mass_kg": 10.2578,
+      "dynamic_scenarios": [
+        {
+          "scenario": "zero_vertical",
+          "duration_s": 2.0,
+          "steps": 1000,
+          "stable_no_nan": true,
+          "steady_max_joint_err_deg": {
+            "arm1": 0.009,
+            "arm2": 0.009
+          },
+          "final_tip_mm": {
+            "arm1": [
+              599.99,
+              57.65,
+              905.01
+            ],
+            "arm2": [
+              600.01,
+              1142.35,
+              905.01
+            ]
+          },
+          "tip_distance_mm": 1084.71,
+          "first_contact_t_s": null,
+          "max_penetration_mm": 0.0,
+          "max_contact_force_N": 0.0,
+          "contact_categories": {},
+          "top_contact_pairs": [],
+          "final_active_contacts": 0
+        },
+        {
+          "scenario": "work_grasp",
+          "duration_s": 2.0,
+          "steps": 1000,
+          "stable_no_nan": true,
+          "steady_max_joint_err_deg": {
+            "arm1": 3.684,
+            "arm2": 3.684
+          },
+          "final_tip_mm": {
+            "arm1": [
+              757.74,
+              388.36,
+              83.24
+            ],
+            "arm2": [
+              442.26,
+              811.64,
+              83.24
+            ]
+          },
+          "tip_distance_mm": 527.9,
+          "first_contact_t_s": 0.102,
+          "max_penetration_mm": -47.92,
+          "max_contact_force_N": 425.7,
+          "contact_categories": {
+            "arm_table": 60
+          },
+          "top_contact_pairs": [
+            [
+              "table <-> arm1_finger1_geom",
+              14
+            ],
+            [
+              "table <-> arm1_finger2_geom",
+              14
+            ],
+            [
+              "table <-> arm2_finger1_geom",
+              14
+            ],
+            [
+              "table <-> arm2_finger2_geom",
+              14
+            ],
+            [
+              "table <-> arm1_gripper_base_box_0",
+              2
+            ],
+            [
+              "table <-> arm2_gripper_base_box_0",
+              2
+            ]
+          ],
+          "final_active_contacts": 0
+        },
+        {
+          "scenario": "horizontal_reach_collision",
+          "duration_s": 2.0,
+          "steps": 1000,
+          "stable_no_nan": true,
+          "steady_max_joint_err_deg": {
+            "arm1": 28.659,
+            "arm2": 28.659
+          },
+          "final_tip_mm": {
+            "arm1": [
+              617.27,
+              614.98,
+              639.63
+            ],
+            "arm2": [
+              582.66,
+              585.03,
+              639.63
+            ]
+          },
+          "tip_distance_mm": 45.76,
+          "first_contact_t_s": 0.122,
+          "max_penetration_mm": -37.329,
+          "max_contact_force_N": 1270.28,
+          "contact_categories": {
+            "arm_arm": 739,
+            "self_collision": 13
+          },
+          "top_contact_pairs": [
+            [
+              "arm1_gripper_base_box_0 <-> arm2_gripper_base_box_1",
+              191
+            ],
+            [
+              "arm1_gripper_base_box_1 <-> arm2_gripper_base_box_0",
+              190
+            ],
+            [
+              "arm1_gripper_base_box_0 <-> arm2_finger1_geom",
+              106
+            ],
+            [
+              "arm1_finger1_geom <-> arm2_gripper_base_box_0",
+              99
+            ],
+            [
+              "arm1_gripper_base_box_1 <-> arm2_finger1_geom",
+              25
+            ],
+            [
+              "arm1_gripper_base_box_0 <-> arm2_gripper_base_box_0",
+              20
+            ]
+          ],
+          "final_active_contacts": 6
+        }
+      ],
+      "collision_scan": {
+        "n_samples": 10000,
+        "collision_sample_rates_pct": {
+          "arm_arm": 0.04,
+          "arm_gantry": 5.97,
+          "arm_table": 9.77,
+          "self_collision": 0.01
+        },
+        "collision_sample_counts": {
+          "arm_arm": 4,
+          "arm_gantry": 597,
+          "arm_table": 977,
+          "self_collision": 1
+        },
+        "top_pairs": [
+          [
+            "[arm_table] table <-> arm1_finger2_geom",
+            1402
+          ],
+          [
+            "[arm_table] table <-> arm1_finger1_geom",
+            1400
+          ],
+          [
+            "[arm_table] table <-> arm2_finger2_geom",
+            1322
+          ],
+          [
+            "[arm_table] table <-> arm2_finger1_geom",
+            1314
+          ],
+          [
+            "[arm_table] table <-> arm1_gripper_base_box_1",
+            1302
+          ],
+          [
+            "[arm_table] table <-> arm2_gripper_base_box_1",
+            1262
+          ],
+          [
+            "[arm_table] table <-> arm2_gripper_base_box_0",
+            1256
+          ],
+          [
+            "[arm_table] table <-> arm1_gripper_base_box_0",
+            1243
+          ],
+          [
+            "[arm_table] arm2_link6_cylinder_0 <-> table",
+            293
+          ],
+          [
+            "[arm_table] arm2_link4_capsule_0 <-> table",
+            282
+          ],
+          [
+            "[arm_table] arm2_flange_link_cylinder_0 <-> table",
+            273
+          ],
+          [
+            "[arm_table] arm2_link5_cylinder_0 <-> table",
+            272
+          ]
+        ],
+        "workspace_extremes_mm": {
+          "arm1_max_z_tip": 896.89,
+          "arm1_max_y_tip": 791.64,
+          "arm2_min_y_tip": 407.84,
+          "q2_sweep_max_z_tip": 905.01
+        },
+        "q2_sweep_hits": {
+          "gantry": 0,
+          "top_cam": 0
+        },
+        "arm_arm_earliest_tip_y_mm": {
+          "arm1_min_y_on_hit": 599.76,
+          "arm2_max_y_on_hit": 592.08
+        },
+        "midline_30mm_tip_rule": {
+          "eligible_samples": 8918,
+          "arm_arm_collisions_despite_rule": 0
+        },
+        "gantry_hit_examples": [
+          {
+            "pair": "arm2_link4_capsule_0 <-> gantry_post_3",
+            "dist_mm": -2.27,
+            "pos_mm": [
+              1160.7,
+              1160.9,
+              346.9
+            ]
+          },
+          {
+            "pair": "arm2_link5_cylinder_0 <-> gantry_post_3",
+            "dist_mm": -7.82,
+            "pos_mm": [
+              1160.0,
+              1163.9,
+              354.3
+            ]
+          },
+          {
+            "pair": "arm2_link5_cylinder_0 <-> gantry_post_3",
+            "dist_mm": -7.85,
+            "pos_mm": [
+              1161.3,
+              1163.9,
+              354.9
+            ]
+          }
+        ],
+        "self_hit_examples": [
+          {
+            "pair": "arm2_riser <-> arm2_finger2_geom",
+            "dist_mm": -18.13
+          }
+        ]
+      }
+    },
+    "bridge": {
+      "xml_path": "sim/mjcf/dual_nero_bridge.xml",
+      "nq": 18,
+      "nv": 18,
+      "nu": 14,
+      "ngeom": 45,
+      "nbody": 25,
+      "total_mass_kg": 10.2578,
+      "dynamic_scenarios": [
+        {
+          "scenario": "zero_vertical",
+          "duration_s": 2.0,
+          "steps": 1000,
+          "stable_no_nan": true,
+          "steady_max_joint_err_deg": {
+            "arm1": 0.009,
+            "arm2": 0.009
+          },
+          "final_tip_mm": {
+            "arm1": [
+              599.99,
+              57.65,
+              905.01
+            ],
+            "arm2": [
+              600.01,
+              1142.35,
+              905.01
+            ]
+          },
+          "tip_distance_mm": 1084.71,
+          "first_contact_t_s": null,
+          "max_penetration_mm": 0.0,
+          "max_contact_force_N": 0.0,
+          "contact_categories": {},
+          "top_contact_pairs": [],
+          "final_active_contacts": 0
+        },
+        {
+          "scenario": "work_grasp",
+          "duration_s": 2.0,
+          "steps": 1000,
+          "stable_no_nan": true,
+          "steady_max_joint_err_deg": {
+            "arm1": 3.684,
+            "arm2": 3.684
+          },
+          "final_tip_mm": {
+            "arm1": [
+              757.74,
+              388.36,
+              83.24
+            ],
+            "arm2": [
+              442.26,
+              811.64,
+              83.24
+            ]
+          },
+          "tip_distance_mm": 527.9,
+          "first_contact_t_s": 0.102,
+          "max_penetration_mm": -47.92,
+          "max_contact_force_N": 425.7,
+          "contact_categories": {
+            "arm_table": 60
+          },
+          "top_contact_pairs": [
+            [
+              "table <-> arm1_finger1_geom",
+              14
+            ],
+            [
+              "table <-> arm1_finger2_geom",
+              14
+            ],
+            [
+              "table <-> arm2_finger1_geom",
+              14
+            ],
+            [
+              "table <-> arm2_finger2_geom",
+              14
+            ],
+            [
+              "table <-> arm1_gripper_base_box_0",
+              2
+            ],
+            [
+              "table <-> arm2_gripper_base_box_0",
+              2
+            ]
+          ],
+          "final_active_contacts": 0
+        },
+        {
+          "scenario": "horizontal_reach_collision",
+          "duration_s": 2.0,
+          "steps": 1000,
+          "stable_no_nan": true,
+          "steady_max_joint_err_deg": {
+            "arm1": 28.659,
+            "arm2": 28.659
+          },
+          "final_tip_mm": {
+            "arm1": [
+              617.27,
+              614.98,
+              639.63
+            ],
+            "arm2": [
+              582.66,
+              585.03,
+              639.63
+            ]
+          },
+          "tip_distance_mm": 45.76,
+          "first_contact_t_s": 0.122,
+          "max_penetration_mm": -37.329,
+          "max_contact_force_N": 1270.28,
+          "contact_categories": {
+            "arm_arm": 739,
+            "self_collision": 13
+          },
+          "top_contact_pairs": [
+            [
+              "arm1_gripper_base_box_0 <-> arm2_gripper_base_box_1",
+              191
+            ],
+            [
+              "arm1_gripper_base_box_1 <-> arm2_gripper_base_box_0",
+              190
+            ],
+            [
+              "arm1_gripper_base_box_0 <-> arm2_finger1_geom",
+              106
+            ],
+            [
+              "arm1_finger1_geom <-> arm2_gripper_base_box_0",
+              99
+            ],
+            [
+              "arm1_gripper_base_box_1 <-> arm2_finger1_geom",
+              25
+            ],
+            [
+              "arm1_gripper_base_box_0 <-> arm2_gripper_base_box_0",
+              20
+            ]
+          ],
+          "final_active_contacts": 6
+        }
+      ],
+      "collision_scan": {
+        "n_samples": 10000,
+        "collision_sample_rates_pct": {
+          "arm_arm": 0.04,
+          "arm_table": 9.77,
+          "self_collision": 0.01
+        },
+        "collision_sample_counts": {
+          "arm_arm": 4,
+          "arm_table": 977,
+          "self_collision": 1
+        },
+        "top_pairs": [
+          [
+            "[arm_table] table <-> arm1_finger2_geom",
+            1402
+          ],
+          [
+            "[arm_table] table <-> arm1_finger1_geom",
+            1400
+          ],
+          [
+            "[arm_table] table <-> arm2_finger2_geom",
+            1322
+          ],
+          [
+            "[arm_table] table <-> arm2_finger1_geom",
+            1314
+          ],
+          [
+            "[arm_table] table <-> arm1_gripper_base_box_1",
+            1302
+          ],
+          [
+            "[arm_table] table <-> arm2_gripper_base_box_1",
+            1262
+          ],
+          [
+            "[arm_table] table <-> arm2_gripper_base_box_0",
+            1256
+          ],
+          [
+            "[arm_table] table <-> arm1_gripper_base_box_0",
+            1243
+          ],
+          [
+            "[arm_table] arm2_link6_cylinder_0 <-> table",
+            293
+          ],
+          [
+            "[arm_table] arm2_link4_capsule_0 <-> table",
+            282
+          ],
+          [
+            "[arm_table] arm2_flange_link_cylinder_0 <-> table",
+            273
+          ],
+          [
+            "[arm_table] arm2_link5_cylinder_0 <-> table",
+            272
+          ]
+        ],
+        "workspace_extremes_mm": {
+          "arm1_max_z_tip": 896.89,
+          "arm1_max_y_tip": 791.64,
+          "arm2_min_y_tip": 407.84,
+          "q2_sweep_max_z_tip": 905.01
+        },
+        "q2_sweep_hits": {
+          "gantry": 0,
+          "top_cam": 0
+        },
+        "arm_arm_earliest_tip_y_mm": {
+          "arm1_min_y_on_hit": 599.76,
+          "arm2_max_y_on_hit": 592.08
+        },
+        "midline_30mm_tip_rule": {
+          "eligible_samples": 8918,
+          "arm_arm_collisions_despite_rule": 0
+        },
+        "gantry_hit_examples": [],
+        "self_hit_examples": [
+          {
+            "pair": "arm2_riser <-> arm2_finger2_geom",
+            "dist_mm": -18.13
+          }
+        ]
+      }
+    }
+  },
+  "elapsed_s": 1.68
+}
