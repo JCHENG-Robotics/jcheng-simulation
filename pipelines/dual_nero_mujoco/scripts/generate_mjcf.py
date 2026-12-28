@@ -195,29 +195,35 @@ def build_gantry_xml(cfg, gantry_type: str):
     z_ctr = z_bot + half
     post_h = z_bot + prof
     post_zc = post_h / 2.0
+    # 横梁位置和长度由立柱中心推出, 梁端止于立柱内侧面
+    posts = g[gantry_type]["posts_xy_m"]
+    x0, x1 = min(p[0] for p in posts), max(p[0] for p in posts)
+    y0, y1 = min(p[1] for p in posts), max(p[1] for p in posts)
+    xc, yc = (x0 + x1) / 2.0, (y0 + y1) / 2.0
+    xh, yh = (x1 - x0) / 2.0 - half, (y1 - y0) / 2.0 - half
     lines = []
     if gantry_type == "box_frame":
-        for i, (px, py) in enumerate(g["box_frame"]["posts_xy_m"]):
+        for i, (px, py) in enumerate(posts):
             lines.append(f"    <geom name=\"gantry_post_{i}\" type=\"box\" pos=\"{px:.3f} {py:.3f} {post_zc:.3f}\" size=\"{half:.3f} {half:.3f} {post_zc:.3f}\" material=\"alu\"/>")
-        lines.append(f"    <geom name=\"gantry_beam_y0\" type=\"box\" pos=\"0.600 0.020 {z_ctr:.3f}\" size=\"0.560 {half:.3f} {half:.3f}\" material=\"alu\"/>")
-        lines.append(f"    <geom name=\"gantry_beam_y1\" type=\"box\" pos=\"0.600 1.180 {z_ctr:.3f}\" size=\"0.560 {half:.3f} {half:.3f}\" material=\"alu\"/>")
-        lines.append(f"    <geom name=\"gantry_beam_x0\" type=\"box\" pos=\"0.020 0.600 {z_ctr:.3f}\" size=\"{half:.3f} 0.560 {half:.3f}\" material=\"alu\"/>")
-        lines.append(f"    <geom name=\"gantry_beam_x1\" type=\"box\" pos=\"1.180 0.600 {z_ctr:.3f}\" size=\"{half:.3f} 0.560 {half:.3f}\" material=\"alu\"/>")
+        lines.append(f"    <geom name=\"gantry_beam_y0\" type=\"box\" pos=\"{xc:.3f} {y0:.3f} {z_ctr:.3f}\" size=\"{xh:.3f} {half:.3f} {half:.3f}\" material=\"alu\"/>")
+        lines.append(f"    <geom name=\"gantry_beam_y1\" type=\"box\" pos=\"{xc:.3f} {y1:.3f} {z_ctr:.3f}\" size=\"{xh:.3f} {half:.3f} {half:.3f}\" material=\"alu\"/>")
+        lines.append(f"    <geom name=\"gantry_beam_x0\" type=\"box\" pos=\"{x0:.3f} {yc:.3f} {z_ctr:.3f}\" size=\"{half:.3f} {yh:.3f} {half:.3f}\" material=\"alu\"/>")
+        lines.append(f"    <geom name=\"gantry_beam_x1\" type=\"box\" pos=\"{x1:.3f} {yc:.3f} {z_ctr:.3f}\" size=\"{half:.3f} {yh:.3f} {half:.3f}\" material=\"alu\"/>")
         for i, by in enumerate(g["box_frame"]["camera_beam_y_m"]):
-            lines.append(f"    <geom name=\"gantry_cam_beam_{i}\" type=\"box\" pos=\"0.600 {by:.3f} {z_ctr:.3f}\" size=\"0.560 {half:.3f} {half:.3f}\" material=\"alu\"/>")
+            lines.append(f"    <geom name=\"gantry_cam_beam_{i}\" type=\"box\" pos=\"{xc:.3f} {by:.3f} {z_ctr:.3f}\" size=\"{xh:.3f} {half:.3f} {half:.3f}\" material=\"alu\"/>")
     else:
         beam_y = g["bridge"]["center_beam_y_m"]
         # 悬臂长度从主梁中心起算, 末端再加半个型材宽
         arm_half = g["bridge"]["cantilever_arm_length_m"] + half
-        for i, (px, py) in enumerate(g["bridge"]["posts_xy_m"]):
+        for i, (px, py) in enumerate(posts):
             lines.append(f"    <geom name=\"gantry_post_{i}\" type=\"box\" pos=\"{px:.3f} {py:.3f} {post_zc:.3f}\" size=\"{half:.3f} {half:.3f} {post_zc:.3f}\" material=\"alu\"/>")
-        lines.append(f"    <geom name=\"gantry_main_beam\" type=\"box\" pos=\"0.600 {beam_y:.3f} {z_ctr:.3f}\" size=\"0.560 {half:.3f} {half:.3f}\" material=\"alu\"/>")
-        lines.append(f"    <geom name=\"gantry_cantilever\" type=\"box\" pos=\"0.600 {beam_y:.3f} {z_ctr:.3f}\" size=\"{half:.3f} {arm_half:.3f} {half:.3f}\" material=\"alu\"/>")
+        lines.append(f"    <geom name=\"gantry_main_beam\" type=\"box\" pos=\"{xc:.3f} {beam_y:.3f} {z_ctr:.3f}\" size=\"{xh:.3f} {half:.3f} {half:.3f}\" material=\"alu\"/>")
+        lines.append(f"    <geom name=\"gantry_cantilever\" type=\"box\" pos=\"{xc:.3f} {beam_y:.3f} {z_ctr:.3f}\" size=\"{half:.3f} {arm_half:.3f} {half:.3f}\" material=\"alu\"/>")
     # Top camera placeholder bodies & sites
     for key in ("arm1_top_cam_nominal", "arm2_top_cam_nominal"):
         cx, cy, cz = cfg["cameras"][key]["xyz_m"]
         name = key.replace("_nominal", "")
-        lines.append(f"    <geom name=\"{name}_body\" type=\"box\" pos=\"{cx:.3f} {cy:.3f} {z_bot - 0.030:.3f}\" size=\"0.045 0.015 0.015\" material=\"cam\"/>")
+        lines.append(f"    <geom name=\"{name}_body\" type=\"box\" pos=\"{cx:.3f} {cy:.3f} {cz:.3f}\" size=\"0.045 0.015 0.015\" material=\"cam\"/>")
         lines.append(f"    <site name=\"{name}_optical_tbd\" pos=\"{cx:.3f} {cy:.3f} {cz:.3f}\" size=\"0.012\" rgba=\"0.15 0.72 0.96 0.9\"/>")
     return "\n".join(lines)
 

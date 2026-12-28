@@ -57,22 +57,52 @@ def test_overhead_cameras_are_not_counted_as_arms(monkeypatch):
     assert classify("arm1_finger1_geom", "arm2_finger1_geom") == "arm_arm"
 
 
-def test_bridge_beams_follow_the_layout_file():
+@pytest.fixture
+def gantry():
+    """Return the layout and a function that builds its gantry geometry."""
     pytest.importorskip("numpy")
     yaml = pytest.importorskip("yaml")
     build = runpy.run_path(str(PIPELINE / "scripts" / "generate_mjcf.py"))["build_gantry_xml"]
     cfg = yaml.safe_load((PIPELINE / "config" / "mount_layout.yaml").read_text(encoding="utf-8"))
+    return cfg, lambda kind: _boxes(ET.fromstring(f"<g>{build(cfg, kind)}</g>"))
 
-    def beams():
-        root = ET.fromstring(f"<g>{build(cfg, 'bridge')}</g>")
-        return {g.get("name"): (g.get("pos"), g.get("size")) for g in root.iter("geom")}
 
-    scene = ET.parse(PIPELINE / "sim" / "mjcf" / "dual_nero_bridge.xml").getroot()
-    recorded = {g.get("name"): (g.get("pos"), g.get("size")) for g in scene.iter("geom")}
-    for name in ("gantry_main_beam", "gantry_cantilever"):
-        assert beams()[name] == recorded[name]
+def _boxes(root):
+    return {
+        geom.get("name"): tuple([float(v) for v in geom.get(key).split()] for key in ("pos", "size"))
+        for geom in root.iter("geom")
+        if "gantry" in geom.get("name") or "top_cam" in geom.get("name")
+    }
 
-    cfg["gantry"]["bridge"].update(center_beam_y_m=0.65, cantilever_arm_length_m=0.4)
-    assert beams()["gantry_main_beam"][0].split()[1] == "0.650"
-    assert beams()["gantry_cantilever"][0].split()[1] == "0.650"
-    assert beams()["gantry_cantilever"][1].split()[1] == "0.420"
+
+@pytest.mark.parametrize("kind, name", zip(("box_frame", "bridge"), SCENES))
+def test_recorded_gantry_matches_the_layout_file(gantry, kind, name):
+    _, boxes = gantry
+    assert boxes(kind) == _boxes(ET.parse(PIPELINE / "sim" / "mjcf" / name).getroot())
+
+
+def test_bridge_beams_follow_the_layout_file(gantry):
+    cfg, boxes = gantry
+    cfg["gantry"]["bridge"].update(
+        posts_xy_m=[[-0.08, 0.65], [1.18, 0.65]], center_beam_y_m=0.65, cantilever_arm_length_m=0.4
+    )
+    built = boxes("bridge")
+    assert built["gantry_main_beam"] == ([0.55, 0.65, 1.12], [0.61, 0.02, 0.02])
+    assert built["gantry_cantilever"] == ([0.55, 0.65, 1.12], [0.02, 0.42, 0.02])
+
+
+def test_box_frame_beams_follow_the_posts(gantry):
+    cfg, boxes = gantry
+    cfg["gantry"]["box_frame"]["posts_xy_m"] = [[-0.08, -0.18], [1.28, -0.18], [-0.08, 1.38], [1.28, 1.38]]
+    built = boxes("box_frame")
+    assert built["gantry_beam_y0"] == ([0.6, -0.18, 1.12], [0.66, 0.02, 0.02])
+    assert built["gantry_beam_x1"] == ([1.28, 0.6, 1.12], [0.02, 0.76, 0.02])
+    assert built["gantry_cam_beam_0"] == ([0.6, 0.3, 1.12], [0.66, 0.02, 0.02])
+
+
+def test_camera_collision_body_follows_the_configured_height(gantry):
+    cfg, boxes = gantry
+    cfg["cameras"]["arm1_top_cam_nominal"]["xyz_m"][2] = 0.8
+    for kind in ("box_frame", "bridge"):
+        assert boxes(kind)["arm1_top_cam_body"][0][2] == 0.8
+        assert boxes(kind)["arm2_top_cam_body"][0][2] == 1.07

@@ -67,7 +67,8 @@ def main():
     max_tip_z_mm = z_base_mm + 893.01  # gripper_tip Z=138+6+749.01
     shoulder_to_tip_mm = 755.01
     beam_bot_mm = cfg["gantry"]["beam_bottom_z_m"] * 1000
-    cam_bot_mm = beam_bot_mm - 45.0  # beam_bottom - 30mm mount - 15mm half camera body
+    # 相机中心高度取自配置, 减去 15 mm 半个相机高
+    cam_bot_mm = min(cfg["cameras"][f"{a}_top_cam_nominal"]["xyz_m"][2] for a in ("arm1", "arm2")) * 1000 - 15.0
     overlap_mm = 2 * shoulder_to_tip_mm - dist_mm
     print(f"\n=== 3. 净空与重叠分析 ===")
     print(f"  竖直全伸指尖最高 Z       = {max_tip_z_mm:.2f} mm")
