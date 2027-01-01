@@ -283,8 +283,6 @@ Gazebo 运行发生在操作员主机的 Jazzy/Harmonic 上，不在机器人上
 
 ## 许可
 
-**待定。** 在组织审查关闭前，本仓库有意不提供 `LICENSE`，与 `jcheng-interfaces`、
-`jcheng-system`、`jcheng-perception`、`jcheng-ops` 和 `.github` 一致。见
-[LICENSE-REVIEW.md](LICENSE-REVIEW.md)。从 MIT 许可的 `jcheng-manipulation` 基线
-迁移的代码保留其 MIT 声明，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)；
-仓库中不含任何厂商资产。
+MIT，见 [LICENSE](LICENSE)。从 MIT 许可的 `jcheng-manipulation` 基线迁移的
+代码保留其 MIT 声明，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)；仓库中
+不含任何厂商资产。依赖清单见 [LICENSE-REVIEW.md](LICENSE-REVIEW.md)。

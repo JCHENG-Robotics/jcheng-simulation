@@ -121,7 +121,8 @@ The 2026-12-07 [DTC report](docs/DTC-20261206-G1-REPORT.md) records a centered s
 - The camera mount and world dimensions are provisional.
 - The Gazebo run emitted a `libEGL` headless-rendering warning; sensor topics
   still published, but rendering fidelity is unverified.
-- License status is pending; there is intentionally no `LICENSE` file.
+- The repository is MIT; third-party license items in `LICENSE-REVIEW.md` are
+  not all verified.
 
 ## 5. Sign-off
 
