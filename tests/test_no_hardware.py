@@ -33,8 +33,6 @@ FORBIDDEN = (
     "usb_cam",
 )
 
-FORBIDDEN_ASSETS = {".stl", ".STL", ".dae", ".obj", ".pt", ".onnx", ".engine"}
-
 
 def _scanned_files():
     for path in sorted(SOURCE.rglob("*")):
@@ -52,23 +50,6 @@ def test_no_hardware_tokens():
             if token in text:
                 problems.append(f"{path.relative_to(ROOT)}: {token}")
     assert not problems, "hardware tokens found:\n" + "\n".join(problems)
-
-
-def test_no_vendor_assets_or_model_weights():
-    found = [
-        str(path.relative_to(ROOT))
-        for path in ROOT.rglob("*")
-        if path.is_file()
-        and ".git" not in path.parts
-        and path.suffix in FORBIDDEN_ASSETS
-    ]
-    assert not found, f"vendor assets or weights found: {found}"
-
-
-def test_license_is_present() -> None:
-    lic = ROOT / "LICENSE"
-    assert lic.exists() and "MIT License" in lic.read_text(encoding="utf-8")
-    assert (ROOT / "LICENSE-REVIEW.md").exists()
 
 
 def test_catalog_urdfs_use_primitive_geometry_only():

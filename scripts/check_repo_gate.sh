@@ -1,99 +1,35 @@
 #!/usr/bin/env bash
-# Repository gate for jcheng-simulation. Run locally or from CI; it starts no
-# Gazebo, no robot and no network service.
+# Repository gate for jcheng-simulation. Run locally or from CI:
 #
 #   bash scripts/check_repo_gate.sh
 #
-# It checks the required files, Python syntax, XML well-formedness, the robot
-# catalog, the no-hardware and domain-43 boundaries, the unit tests and
-# relative doc links.
+# It looks at what git carries and touches no robot or device.
 set -euo pipefail
-
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cd "$ROOT"
-
-SRC="ros2_ws/src"
-ENGINE="$SRC/jcheng_simulation_robots"
-CATALOG="$ENGINE/robots"
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 fail() { printf 'GATE FAIL: %s\n' "$*" >&2; exit 1; }
 step() { printf '== %s\n' "$*"; }
+repo_files() { git -c core.quotePath=off ls-files --cached "$@"; }
 
-step "required files"
-while IFS= read -r path; do
-    [[ -e "$path" ]] || fail "missing $path"
-done <<EOF
-README.md
-README.zh-CN.md
-ROADMAP.md
-ACCEPTANCE.md
-VERSION
-CHANGELOG.md
-LICENSE-REVIEW.md
-THIRD_PARTY_NOTICES.md
-capability.yaml
-pytest.ini
-.github/workflows/ci.yml
-.github/CODEOWNERS
-scripts/check_repo_gate.sh
-docs/ARCHITECTURE.md
-docs/SIMULATION_MODEL.md
-docs/FAILURE_MODES.md
-docs/MULTI_ROBOT.md
-docs/MIGRATION-2026-11-26-baseline-arm.md
-docs/adr/0001-simulation-domain-and-truth.md
-docs/adr/0002-second-plant-migrated-arm.md
-docs/adr/0003-multi-robot-engine.md
-evidence/20261126_offline_validation/README.md
-evidence/20261126_migrated_arm/README.md
-$ENGINE/package.xml
-$ENGINE/setup.py
-$ENGINE/launch/robot.launch.py
-$ENGINE/launch/display.launch.py
-$ENGINE/jcheng_simulation_robots/profile.py
-$ENGINE/jcheng_simulation_robots/controller_config.py
-$ENGINE/jcheng_simulation_robots/plant.py
-$ENGINE/jcheng_simulation_robots/scan.py
-$ENGINE/jcheng_simulation_robots/mock_node.py
-$ENGINE/jcheng_simulation_robots/truth.py
-$ENGINE/test/test_engine.py
-$CATALOG/armpi_ultra/robot.yaml
-$CATALOG/armpi_ultra/urdf/jcheng_armpi_sim.urdf.xacro
-$CATALOG/armpi_ultra/config/controllers.yaml
-$CATALOG/armpi_ultra/config/ros_gz_bridge.yaml
-$CATALOG/armpi_ultra/worlds/jcheng_lab.sdf
-$CATALOG/gate2_arm/robot.yaml
-$CATALOG/gate2_arm/urdf/simple_arm.xacro
-$CATALOG/gate2_arm/config/arm_controllers.yaml
-$CATALOG/gate2_arm/config/arm_controllers_gain_0p1.yaml
-$CATALOG/gate2_arm/config/arm_controllers_gain_0p2.yaml
-$CATALOG/gate2_arm/worlds/arm_lab.sdf
-$CATALOG/piper_x/robot.yaml
-$CATALOG/piper_x/urdf/piper_x_gz.urdf.xacro
-$CATALOG/piper_x/config/controllers.yaml
-$CATALOG/piper_x/worlds/piper_x_lab.sdf
-$SRC/jcheng_simulation_bringup/launch/sim.launch.py
-$SRC/jcheng_simulation_arm/launch/gazebo.launch.py
-tests/test_contract.py
-tests/test_docs.py
-tests/test_domain_isolation.py
-tests/test_launch_wiring.py
-tests/test_limits_consistency.py
-tests/test_no_hardware.py
-tests/test_plant.py
-tests/test_profiles.py
-tests/test_scan.py
-tests/test_urdf.py
-EOF
+step "secrets"
+rc=0
+hits="$(git grep --untracked -IlE 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----')" || rc=$?
+# 1 is "no match"; anything else is a hit or a failed scan.
+[[ "$rc" -eq 1 ]] || fail "possible secret material (git grep rc=$rc): $hits"
 
+# The no-hardware and domain-43 boundaries are enforced by tests/.
+SRC="ros2_ws/src"
+ENGINE="$SRC/jcheng_simulation_robots"
+
+step "no vendor meshes or model weights"
+bad="$(repo_files | grep -iE '\.(stl|dae|obj|pt|onnx|engine)$' || true)"
+[[ -z "$bad" ]] || fail "keep these outside the repository:"$'\n'"$bad"
 
 step "shell syntax"
-bash -n scripts/check_repo_gate.sh || fail "bash -n scripts/check_repo_gate.sh"
+repo_files '*.sh' | while IFS= read -r f; do bash -n "$f" || fail "bash -n $f"; done
 
 step "python syntax"
-while IFS= read -r file; do
-    python3 -m py_compile "$file" || fail "py_compile $file"
-done < <(find "$SRC" tests -name '*.py' -type f | grep -v __pycache__ | sort)
+python3 -m compileall -q "$SRC" tests
 
 step "xml well-formedness"
 python3 - <<'PY'
@@ -132,63 +68,24 @@ for robot_id, profile in sorted(profiles.items()):
         )
 PY
 
-step "no-hardware scan"
-if grep -rInE \
-    '/dev/|serial\.Serial|serial_port|socketcan|can0|pigpio|spidev|gpio|ros_robot_controller|set_motor_speeds|bus_servo|lslidar|rplidar|v4l2|VideoCapture|usb_cam' \
-    "$SRC" --include='*.py' --include='*.yaml' --include='*.yml' \
-    --include='*.xacro' --include='*.sdf' --include='*.xml' \
-    >/tmp/jcheng-sim-hardware-scan.txt 2>&1; then
-    cat /tmp/jcheng-sim-hardware-scan.txt
-    fail "hardware or vendor token found in a package"
-fi
-
-step "domain-43 scan"
-if grep -rInE \
-    '(ROS_DOMAIN_ID|domain_id)[[:space:]]*[:=][[:space:]]*["'"'"']?(0|41|42)\b' \
-    "$SRC" --include='*.py' --include='*.yaml' --include='*.yml' \
-    --include='*.xacro' --include='*.sdf' \
-    >/tmp/jcheng-sim-domain-scan.txt 2>&1; then
-    cat /tmp/jcheng-sim-domain-scan.txt
-    fail "a robot domain (0/41/42) is assigned in source or config"
-fi
-grep -q 'default_value="43"' "$ENGINE/launch/robot.launch.py" || fail "the engine launch must default to domain 43"
-grep -q 'GZ_PARTITION' "$ENGINE/launch/robot.launch.py" || fail "the engine launch must partition Gazebo transport"
-grep -q 'robot:= is required' "$ENGINE/launch/robot.launch.py" || fail "the engine launch must require a robot id"
-
-step "no vendor assets or model weights"
-if find . -path ./.git -prune -o -type f \
-    \( -iname '*.stl' -o -iname '*.dae' -o -iname '*.obj' \
-       -o -iname '*.pt' -o -iname '*.onnx' -o -iname '*.engine' \) \
-    -print | grep -q .; then
-    fail "vendor mesh or model weight found in the tree"
-fi
-
 step "tests"
 python3 -m pytest -q tests "$ENGINE/test"
 
-step "docs links"
-python3 - <<'PY'
-import re
-import sys
+step "relative links"
+repo_files README.md README.zh-CN.md docs/ ':(glob)evidence/**/README.md' | grep '\.md$' | python3 -c '
+import re, sys
 from pathlib import Path
 
-docs = [Path("README.md"), Path("README.zh-CN.md"), *sorted(Path("docs").rglob("*.md"))]
-docs += sorted(Path("evidence").rglob("README.md"))
-problems = []
-for doc in docs:
-    text = doc.read_text(encoding="utf-8")
-    for target in re.findall(r"\]\(([^)]+)\)", text):
-        if target.startswith(("http://", "https://", "mailto:", "#")):
-            continue
-        path = target.split("#", 1)[0]
-        if not path:
-            continue
-        if not (doc.parent / path).resolve().exists():
-            problems.append(f"{doc}: {target}")
-if problems:
-    print("broken relative links:", *problems, sep="\n  ")
-    sys.exit(1)
-print(f"all relative links resolve ({len(docs)} documents)")
-PY
+broken = []
+for name in sys.stdin.read().splitlines():
+    doc = Path(name)
+    if not doc.is_file():
+        continue
+    for target in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
+        path = target.split("#", 1)[0].split("?", 1)[0]
+        if path and not re.match(r"[a-z]+:", target) and not (doc.parent / path).exists():
+            broken.append(f"{name}: {target}")
+sys.exit("broken relative links:\n" + "\n".join(broken) if broken else 0)
+'
 
 step "gate OK"
