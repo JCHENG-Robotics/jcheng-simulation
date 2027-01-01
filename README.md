@@ -353,9 +353,7 @@ robot. No hardware motion was commanded. Full report: [ACCEPTANCE.md](ACCEPTANCE
 
 ## License
 
-**Pending.** This repository deliberately ships no `LICENSE` while the
-organization review is open, matching `jcheng-interfaces`, `jcheng-system`,
-`jcheng-perception`, `jcheng-ops` and `.github`. See
-[LICENSE-REVIEW.md](LICENSE-REVIEW.md). The code migrated from the MIT-licensed
+MIT; see [LICENSE](LICENSE). The code migrated from the MIT-licensed
 `jcheng-manipulation` baseline retains its MIT notice in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); no vendor asset is present.
+The dependency inventory is in [LICENSE-REVIEW.md](LICENSE-REVIEW.md).

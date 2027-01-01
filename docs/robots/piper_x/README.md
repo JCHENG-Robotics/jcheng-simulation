@@ -170,8 +170,8 @@ never modified.
   `Mamengyiyi/PiperX-ToolKit` (no LICENSE).
 - Generate Gazebo/MuJoCo/USD assets from the MIT URDF instead of importing the
   unlicensed prebuilt assets.
-- Do not add a `LICENSE` file to this repository while the ecosystem licence
-  review is open; the upstream licences stay in the external bundle.
+- This repository's MIT `LICENSE` covers its own code only; the upstream
+  licences stay in the external bundle.
 
 ## 8. Related
 

@@ -83,7 +83,6 @@ from a simulation run.
 |---|---|---|---|
 | Copying vendor meshes/URDF into this repository | License and provenance problem | Gate asset scan; review | Keep in-tree URDFs primitive; point an external profile at an asset bundle under `$JCHENG_ASSET_ROOT` |
 | Adding model weights to the tree | Repository bloat and license ambiguity | Gate asset scan | Keep weights outside the repository (`/opt/jcheng/models/`) |
-| Adding a `LICENSE` before the review closes | Conflicts with organization policy | Gate required-file check | Leave `LICENSE-REVIEW.md` as the record |
 | External asset bundle missing | The profile fails to load; no plant starts | Error names the resolved path | Materialise the bundle (see `docs/robots/piper_x/`) or keep a text-only stand-in |
 
 ## 9. Related

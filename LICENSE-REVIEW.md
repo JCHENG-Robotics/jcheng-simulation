@@ -1,17 +1,15 @@
 # License review — jcheng-simulation
 
-> Status: **pending** as of 2026-11-26.
-> This repository deliberately ships **no `LICENSE`** while the organization
-> license review is open, matching `jcheng-interfaces`, `jcheng-system`,
-> `jcheng-perception`, `jcheng-ops` and `.github`.
+> Status: original code and documentation are **MIT** (owner decision,
+> 2027-01-01); see [LICENSE](LICENSE). Third-party items below keep their own
+> licenses and remain to be verified.
 
 ## 1. Current facts
 
 | Item | Fact |
 |---|---|
-| `LICENSE` file | Absent by design |
-| Organization policy | `.github/docs/license-review.md` — no `LICENSE` in the new repositories until the review is approved |
-| Exception | `jcheng-mobile` retains an MIT `LICENSE` added at initialization; `jcheng-manipulation` is the frozen MIT baseline |
+| `LICENSE` file | MIT, `Copyright (c) 2026 Kewei (Jericho) Cheng` |
+| Organization record | `.github/docs/license-review.md` |
 
 ## 2. Third-party inventory (to verify)
 
@@ -48,19 +46,21 @@ any image redistribution.
 **Provenance (resolved 2026-12-03).** The owner confirms that the
 `rjx/wyt/mujoco` code derived from `agx_arm_sim` (which has no LICENSE file
 upstream) is used with permission. The permission terms are held with the
-project's licence records; the pipeline is cleared for this repository's pending
-licence review. `agx_arm_sim` itself is still not fetched into the asset bundle;
-the code stays in-tree under that permission.
+project's licence records; `agx_arm_sim` itself is still not fetched into the
+asset bundle; the code stays in-tree under that permission. Whether the
+permission covers redistribution under this repository's MIT license is not
+recorded here; see section 3.
 
 ## 3. Open questions
 
-- [ ] Confirm the ecosystem-wide license decision before v1.0.
+- [x] Confirm the ecosystem-wide license decision before v1.0 — MIT.
+- [ ] Confirm that the `agx_arm_sim` permission covers redistribution under MIT,
+      or exclude `pipelines/piper_x_mujoco/{rjx,wyt}/mujoco` from the grant.
 - [ ] Decide whether simulation assets that derive from vendor geometry need a
       separate notice when they are eventually added.
 - [x] Decide whether a `THIRD_PARTY_NOTICES.md` is required for a published
-      simulation image. **Added 2026-11-26** for the MIT-derived Gate-2 code;
-      it does not add a root `LICENSE` and does not decide the repository's own
-      license.
+      simulation image. **Added 2026-11-26** for the MIT-derived Gate-2
+      code.
 
 ## 4. Related
 

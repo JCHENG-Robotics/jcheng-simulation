@@ -1,7 +1,8 @@
 # Third-party notices — jcheng-simulation
 
-This repository ships **no `LICENSE` file** while the organization license
-review is open; see [LICENSE-REVIEW.md](LICENSE-REVIEW.md).
+This repository's original code is MIT; see [LICENSE](LICENSE). The notices below
+cover material that originates elsewhere. Review status:
+[LICENSE-REVIEW.md](LICENSE-REVIEW.md).
 
 ## Code migrated from the frozen `jcheng-manipulation` baseline
 
