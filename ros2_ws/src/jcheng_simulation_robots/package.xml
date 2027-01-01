@@ -10,7 +10,7 @@
     access, no vendor assets, no real motion.
   </description>
   <maintainer email="chengkewei77@gmail.com">JerichoCheng</maintainer>
-  <license>Proprietary (license review pending; no LICENSE file)</license>
+  <license>MIT</license>
 
   <exec_depend>ament_index_python</exec_depend>
   <exec_depend>controller_manager</exec_depend>

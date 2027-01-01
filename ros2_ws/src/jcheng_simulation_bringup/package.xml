@@ -8,7 +8,7 @@
     implementation moved to jcheng_simulation_robots (robots/armpi_ultra).
   </description>
   <maintainer email="chengkewei77@gmail.com">JerichoCheng</maintainer>
-  <license>Proprietary (license review pending; no LICENSE file)</license>
+  <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
