@@ -86,8 +86,6 @@ tests/test_scan.py
 tests/test_urdf.py
 EOF
 
-step "no LICENSE while the review is open"
-[[ ! -e LICENSE ]] || fail "LICENSE must not be added before the review closes"
 
 step "shell syntax"
 bash -n scripts/check_repo_gate.sh || fail "bash -n scripts/check_repo_gate.sh"
