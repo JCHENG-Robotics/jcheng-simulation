@@ -65,8 +65,9 @@ def test_no_vendor_assets_or_model_weights():
     assert not found, f"vendor assets or weights found: {found}"
 
 
-def test_no_license_file_while_the_review_is_open():
-    assert not (ROOT / "LICENSE").exists()
+def test_license_is_present() -> None:
+    lic = ROOT / "LICENSE"
+    assert lic.exists() and "MIT License" in lic.read_text(encoding="utf-8")
     assert (ROOT / "LICENSE-REVIEW.md").exists()
 
 

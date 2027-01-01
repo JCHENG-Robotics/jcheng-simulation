@@ -15,8 +15,8 @@ schema_version: 1
 name: jcheng-simulation
 version: 0.2.0
 contract:
-  interfaces: ">=0.3,<0.4"
-  contract_hash: "sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358"
+  interfaces: ">=0.9,<0.10"
+  contract_hash: "sha256:e2688e9370382127d5886f3d50bfae37caed244a1eb8ce24cf27e94be44cd74f"
   system_api: ">=0.1,<0.2"
 safety:
   class: offline
