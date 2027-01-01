@@ -283,6 +283,8 @@ Gazebo 运行发生在操作员主机的 Jazzy/Harmonic 上，不在机器人上
 
 ## 许可
 
-MIT，见 [LICENSE](LICENSE)。从 MIT 许可的 `jcheng-manipulation` 基线迁移的
+MIT，见 [LICENSE](LICENSE)。**不包括** `pipelines/piper_x_mujoco/rjx/mujoco/` 与
+`pipelines/piper_x_mujoco/wyt/mujoco/`：这两个目录源自没有许可证的 `agx_arm_sim`，
+本仓库不授予其任何许可。从 MIT 许可的 `jcheng-manipulation` 基线迁移的
 代码保留其 MIT 声明，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)；仓库中
 不含任何厂商资产。依赖清单见 [LICENSE-REVIEW.md](LICENSE-REVIEW.md)。

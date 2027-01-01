@@ -353,7 +353,10 @@ robot. No hardware motion was commanded. Full report: [ACCEPTANCE.md](ACCEPTANCE
 
 ## License
 
-MIT; see [LICENSE](LICENSE). The code migrated from the MIT-licensed
+MIT; see [LICENSE](LICENSE). **Not covered:**
+`pipelines/piper_x_mujoco/rjx/mujoco/` and `pipelines/piper_x_mujoco/wyt/mujoco/`,
+which derive from the unlicensed `agx_arm_sim`; this repository grants no
+license for them. The code migrated from the MIT-licensed
 `jcheng-manipulation` baseline retains its MIT notice in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); no vendor asset is present.
 The dependency inventory is in [LICENSE-REVIEW.md](LICENSE-REVIEW.md).

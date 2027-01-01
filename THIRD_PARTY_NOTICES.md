@@ -1,6 +1,9 @@
 # Third-party notices — jcheng-simulation
 
-This repository's original code is MIT; see [LICENSE](LICENSE). The notices below
+This repository's original code is MIT; see [LICENSE](LICENSE). The
+`agx_arm_sim`-derived directories under
+[PiPER X MuJoCo code provenance](#piper-x-mujoco-code-provenance) are excluded
+from that license. The notices below
 cover material that originates elsewhere. Review status:
 [LICENSE-REVIEW.md](LICENSE-REVIEW.md).
 
@@ -115,6 +118,11 @@ from `agx_arm_sim` (the upstream repository has no LICENSE file) and is used
 with the owner's permission (recorded 2026-12-03). The upstream repository is
 not fetched into the asset bundle; the permission terms are held with the
 project's licence records.
+
+**These two directories are excluded from this repository's MIT license** (owner
+decision, 2027-01-01). The recorded permission does not state that it covers
+redistribution under MIT, so this repository grants no license for them. Each
+directory carries a `NOTICE.md` saying so.
 
 ## Dual NERO MuJoCo scenes (2026-12-28)
 

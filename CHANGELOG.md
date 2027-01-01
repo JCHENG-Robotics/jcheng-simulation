@@ -6,6 +6,10 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- **2027-01-01 — License scope.** `pipelines/piper_x_mujoco/{rjx,wyt}/mujoco`,
+  derived from the unlicensed `agx_arm_sim`, is excluded from the MIT license.
+  No code change.
+
 - **2026-12-28 — Dual NERO layout pipeline.** Adds `pipelines/dual_nero_mujoco/`:
   layout parameters, an MJCF generator, mesh-free scenes for two gantry
   candidates, a layout verifier and a collision scan with its recorded report.

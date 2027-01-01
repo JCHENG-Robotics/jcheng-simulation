@@ -115,5 +115,7 @@ together (a workaround for the old 28 mm bench hypothesis, not the root cause).
 - Analysis scripts (`tools/report_*.py`, `record_camera_review.py`,
   `mujoco/scripts/eval/check_ckpt.py`, `rl_grasp/train/diag_spec_api.py`) carry
   the 5090 path defaults; override them for another machine.
+- `rjx/mujoco/` and `wyt/mujoco/` are **not** covered by the repository's MIT
+  license; see the `NOTICE.md` in each.
 - License status and third-party notices: [LICENSE-REVIEW.md](../../LICENSE-REVIEW.md) and
   [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
