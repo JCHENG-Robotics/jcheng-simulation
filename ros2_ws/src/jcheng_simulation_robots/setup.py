@@ -37,7 +37,7 @@ setup(
         "Multi-robot offline simulation plant: robot catalog, deterministic "
         "mock plant and generic Gazebo Harmonic launch on domain 43."
     ),
-    license="Proprietary (license review pending; no LICENSE file)",
+    license="MIT",
     entry_points={
         "console_scripts": [
             "mock_plant = jcheng_simulation_robots.mock_node:main",
